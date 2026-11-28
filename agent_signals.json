@@ -1,10 +1,10 @@
 {
-  "updated": "2026-11-28T12:46:13.700926+01:00",
+  "updated": "2026-11-28T21:03:15.156212+01:00",
   "run_info": {
     "tickers_checked": 11,
     "signals_active": 1,
     "alerts_sent": 0,
-    "elapsed_s": 8.5,
+    "elapsed_s": 10.8,
     "market_phase": "Geschlossen"
   },
   "signals": {
@@ -49,7 +49,7 @@
       "uoa_drivers": [
         "UOA Call/Put 6.6×"
       ],
-      "uoa_atm_ratio": null,
+      "uoa_atm_ratio": 0.35381854883929575,
       "uoa_cp_ratio": 6.582217973231358
     },
     "ARAI": {
@@ -74,9 +74,9 @@
       "uoa_cp_ratio": null
     },
     "CABO": {
-      "score": 18,
-      "confidence": 33,
-      "drivers": "Spanne 19.1% + News-KI 8/30: Negative fundamentals (subscriber losses, revenue pressure, listing notice) and declining stock price indicate weak sent",
+      "score": 10,
+      "confidence": 17,
+      "drivers": "Spanne 19.1%",
       "price": 2.07,
       "chg_pct": -0.0,
       "rvol_4d": 0.71,
@@ -88,7 +88,7 @@
       "stocktwits": null,
       "combo_mult": 1.0,
       "active_triggers": 0,
-      "ki_sentiment_source": "llm",
+      "ki_sentiment_source": "keyword",
       "uoa_score": 0,
       "uoa_drivers": [],
       "uoa_atm_ratio": null,
@@ -139,9 +139,9 @@
       "uoa_cp_ratio": 1.2741116751269035
     },
     "METC": {
-      "score": 20,
+      "score": 28,
       "confidence": 33,
-      "drivers": "Spanne 6.3% + UOA Call/Put 3.2×",
+      "drivers": "Spanne 6.3% + News-KI 8/30: Massive stock decline with operational setbacks and analyst downgrades typically indicate weak sentiment and reduced sho + UOA Call/Put 3.2×",
       "price": 6.3,
       "chg_pct": 0.0,
       "rvol_4d": 0.57,
@@ -153,7 +153,7 @@
       "stocktwits": null,
       "combo_mult": 1.0,
       "active_triggers": 0,
-      "ki_sentiment_source": "keyword",
+      "ki_sentiment_source": "llm",
       "uoa_score": 10,
       "uoa_drivers": [
         "UOA Call/Put 3.2×"
@@ -180,12 +180,12 @@
       "uoa_score": 0,
       "uoa_drivers": [],
       "uoa_atm_ratio": 0.5024630541871922,
-      "uoa_cp_ratio": 0.5748251748251748
+      "uoa_cp_ratio": 0.5958041958041959
     },
     "RETO": {
       "score": 68,
       "confidence": 70,
-      "drivers": "Volumen 321.0× + 🚀 Massives Volumen 321.0×+ + Spanne 82.5% + News-KI 12/30: Share consolidation and direct offering dilute shares and reduce short-squeeze potential; moderate stock rise lacks fund",
+      "drivers": "Volumen 321.0× + 🚀 Massives Volumen 321.0×+ + Spanne 82.5% + News-KI 12/30: Share consolidation and direct offering dilute shareholder value and suggest weak fundamentals rather than short-squeeze",
       "price": 5.48,
       "chg_pct": 0.0,
       "rvol_4d": 321.03,
@@ -230,7 +230,7 @@
     "VEEA": {
       "score": 41,
       "confidence": 70,
-      "drivers": "Volumen 2.2× + Spanne 26.7% + News-KI 12/30: Positive business deals and partnerships, but no significant short interest metrics, insider accumulation, or catalyst d",
+      "drivers": "Volumen 2.2× + Spanne 26.7% + News-KI 12/30: Positive business developments and partnerships, but no short squeeze indicators (low float, high short interest, or cat",
       "price": 6.36,
       "chg_pct": 0.0,
       "rvol_4d": 2.19,
