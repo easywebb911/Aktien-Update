@@ -149,6 +149,15 @@ jobs:
           # scripts/resolve_run_phase.py.
         run: python generate_report.py
 
+      # FINRA-Split-Liste je Stichtag (E4, 30.11.2026): stille Sammlung,
+      # append-only finra_split_liste.jsonl. Eigener Schritt, fail-soft
+      # (Skript endet immer mit 0) und zusätzlich continue-on-error +
+      # timeout — darf den Tageslauf NIE abbrechen. Kein Score-/Filter-Effekt.
+      - name: FINRA-Split-Liste sammeln
+        continue-on-error: true
+        timeout-minutes: 3
+        run: python scripts/finra_split_liste.py
+
       - name: Commit and publish report
         id: commit_report
         run: |
@@ -273,6 +282,11 @@ jobs:
           # Tagesliste verloren und ist später nicht wiederherstellbar (Lehre #501).
           if [ -d pool_schatten ]; then
             git add pool_schatten/
+          fi
+          # finra_split_liste.jsonl: FINRA-Split-Liste je Stichtag (E4, 30.11.2026),
+          # append-only, nur vom Schritt „FINRA-Split-Liste sammeln“ geschrieben.
+          if [ -f finra_split_liste.jsonl ]; then
+            git add finra_split_liste.jsonl
           fi
           # Health-Check-Persistenz (Phase 1/2): die JSONL-Files werden vom
           # health_check.py-Hook lokal im Runner geschrieben — ohne ``git add``

@@ -4997,6 +4997,27 @@ Easy-Entscheid 22.11.2026, protected-ok b). Modul `verwaesserung.py` (pure), Que
 - Test `scripts/mock_test_verwaesserung.py`. **Rückweg:** Revert; das Feld ist ein benannter Schlüssel
   und einzeln entfernbar (Muster `purge_material_8k_events`).
 
+## FINRA-Split-Liste (seit 30.11.2026, finra_split_liste.jsonl)
+
+**Zweck:** stille Sammlung (Easy-Entscheid E4, RETO-Bericht 30.11.2026), welche Symbole FINRA je
+Short-Interest-Stichtag mit `stockSplitFlag` („Split im Meldezeitraum“, ohne Richtung) kennzeichnet —
+für Pool-Schatten-Ränge 11+ gibt es das Kennzeichen sonst nicht (nur Top-10/Watchlist über
+`aktienbasis_check`).
+
+- **Skript** `scripts/finra_split_liste.py`, eigener Schritt „FINRA-Split-Liste sammeln“ im Tageslauf
+  (`continue-on-error`, `timeout-minutes: 3`, Skript endet immer mit 0 — bricht den Tageslauf nie ab).
+- Stichtage über einen Anker-Abruf (AAPL) ab 15.10.2026; je **veröffentlichtem** Stichtag
+  (`finra_publication_date` < heute), der noch fehlt, **ein** gefilterter Abruf (settlementDate +
+  stockSplitFlag „S“). Der erste Lauf holt 15.10., 30.10. und 13.11.2026 nach.
+- Zeile je Stichtag: Symbol, Bestand, Vorbestand, Faktor vorher/jetzt, Hinweis
+  `zusammenlegung_wahrscheinlich` (≥ 3) / `teilung_wahrscheinlich` (≤ 1/3) / `unklar` — Hinweis, kein Beleg.
+- Plausibilität: Zeilen ohne den Stichtag oder ohne „S“ (Filter ignoriert) oder Antwort an der
+  Abruf-Grenze → nichts geschrieben, Grund in der Logzeile `[finra_split_liste] …`. Rate-Limit → Ende,
+  kein Retry. Append-only.
+- **Keine Kurse, kein Score-/Filter-/Push-/Anzeige-Effekt**, kein Konsument im Code. Auswertung nur nach
+  §7·0b (Fenster-Rollregel). Test `scripts/mock_test_finra_split_liste.py`. **Rückweg:** Revert; die
+  Datei darf liegen bleiben.
+
 ## Fenster-Rollregel für die Edge-Suche (seit 24.11.2026)
 
 Volltext: SESSION_HANDOVER §7·0b (Easy-Entscheid 24.11.2026); Zähler, Mehrfachtest-Zählung und
