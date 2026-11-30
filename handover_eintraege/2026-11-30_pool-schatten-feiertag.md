@@ -1,6 +1,6 @@
 ### 30.11.2026 — Pool-Schatten: kein Schreiben an US-Feiertagen + Doku-Vermerke (1 PR, Self-Merge)
 
-- `#?` (Branch `claude/pool-schatten-feiertag-p4q8`, kein Merge-Hash — Regel a). Easy-Auftrag 30.11.2026.
+- `#766` (Branch `claude/pool-schatten-feiertag-p4q8`, kein Merge-Hash — Regel a). Easy-Auftrag 30.11.2026.
   Befund: Postclose an Thanksgiving (Lauf 27.11. 03:46 UTC = 26.11. 22:46 ET) schrieb 32 Pool-Schatten-Zeilen
   date 2026-11-26 / bar_date 2026-11-25; der Backtest übersprang den Tag (Vintage-Guard `holiday_or_prior_bar`).
   Ursache: `pool_schatten.run()` übergab das Berichtsdatum selbst als bar_date an die Tagessperre. Fix: Tagessperre
