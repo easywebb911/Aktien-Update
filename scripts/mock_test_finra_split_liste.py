@@ -129,6 +129,17 @@ with tempfile.TemporaryDirectory() as d:
     check(res["uebersprungen"].get("2026-10-15") == "abgeschnitten" and not os.path.exists(p),
           "Antwort an der Abruf-Grenze → abgeschnitten, nichts geschrieben")
 
+with tempfile.TemporaryDirectory() as d:
+    p = os.path.join(d, "x.jsonl")
+
+    def empty(url, json=None, timeout=None, headers=None):  # noqa: A002
+        cf = {f["fieldName"]: f["fieldValue"] for f in json.get("compareFilters", [])}
+        if cf.get("symbolCode") == "AAPL":
+            return Resp(200, [{"settlementDate": "2026-10-15"}])
+        return Resp(204, None)
+    res = fs.run(path=p, today=TODAY, post_fn=empty, now_utc=NOW, pub_fn=pub)
+    check(res["uebersprungen"].get("2026-10-15") == "leer_unplausibel" and not os.path.exists(p),
+          "leere Antwort → nicht geschrieben, später erneut (kein dauerhaftes „0 Splits“)")
 check(fs.richtung(None, 5) == (None, "unklar") and fs.richtung(30, 10)[1] == "zusammenlegung_wahrscheinlich",
       "richtung() pure")
 

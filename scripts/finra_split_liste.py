@@ -10,7 +10,7 @@ unklar) — nur ein Hinweis, kein Beleg.
 Ablauf (ein Lauf, fail-soft, raise nie, Exit-Code immer 0):
   1. Stichtage über einen liquiden Anker (AAPL, ein Abruf) im Fenster ab
      ``START`` ermitteln (Muster ``scripts/erkundungsfeld.finra_settlement_dates``).
-  2. Je Stichtag, der veröffentlicht ist (``finra_publication_date`` ≤ heute)
+  2. Je Stichtag, der veröffentlicht ist (``finra_publication_date`` < heute)
      und noch nicht in der Datei steht: EIN gefilterter Abruf
      (settlementDate EQUAL + stockSplitFlag EQUAL "S").
   3. Plausibilität: Jede Zeile muss den Stichtag und das Kennzeichen tragen,
@@ -139,6 +139,11 @@ def fetch_split_rows(d: date, post_fn, clock, deadline) -> tuple[str, list[dict]
         return st, None
     if len(raw) >= LIMIT:
         return "abgeschnitten", None
+    # 0 Zeilen ist unplausibel (Archiv 49 Stichtage: je 13–66 mit „S“) → eher
+    # Filter-/Schnittstellen-Eigenheit; nicht als „keine Splits“ festschreiben,
+    # der nächste Lauf fragt erneut (Guardian #767).
+    if not raw:
+        return "leer_unplausibel", None
     rows = []
     for r in raw:
         if not isinstance(r, dict):
