@@ -19,29 +19,29 @@
     "ki_sentiment": 0
   },
   "last_seen": {
-    "finra": "2026-11-29T08:50:34Z",
-    "yfinance_singletons": "2026-11-29T08:50:39Z",
+    "finra": "2026-11-30T19:16:21Z",
+    "yfinance_singletons": "2026-11-30T19:16:27Z",
     "stocktwits": "2026-05-18T19:04:11Z",
-    "uoa": "2026-11-29T08:50:42Z",
-    "news_rss": "2026-11-29T08:50:42Z",
-    "edgar_8k": "2026-11-29T08:50:42Z",
-    "edgar_form4": "2026-11-29T08:50:42Z",
-    "edgar_13d_g": "2026-11-29T08:50:42Z",
-    "yahoo_screener": "2026-11-28T03:29:26Z",
+    "uoa": "2026-11-30T19:16:31Z",
+    "news_rss": "2026-11-30T19:16:31Z",
+    "edgar_8k": "2026-11-30T19:16:31Z",
+    "edgar_form4": "2026-11-30T19:16:31Z",
+    "edgar_13d_g": "2026-11-30T19:16:31Z",
+    "yahoo_screener": "2026-11-30T19:15:09Z",
     "earningswhispers": "2026-05-18T18:58:45Z",
-    "yfinance_batch": "2026-11-28T03:29:34Z",
-    "finviz": "2026-11-28T03:30:23Z",
+    "yfinance_batch": "2026-11-30T19:15:19Z",
+    "finviz": "2026-11-30T19:15:48Z",
     "finnhub": "2026-05-16T08:25:06Z",
     "stockanalysis": "2026-06-05T10:18:04Z",
-    "quote_proxy": "2026-11-28T03:30:24Z",
+    "quote_proxy": "2026-11-30T19:15:48Z",
     "borrow": "2026-07-31T22:18:32Z",
-    "ki_sentiment": "2026-11-29T08:50:42Z"
+    "ki_sentiment": "2026-11-30T19:16:31Z"
   },
-  "last_digest_sent": "2026-11-29",
-  "last_successful_run": "2026-11-29T08:50:42Z",
+  "last_digest_sent": "2026-12-01",
+  "last_successful_run": "2026-11-30T19:16:31Z",
   "weekly_digest": {
-    "last_monday_iso": "2026-11-23",
-    "retest_n": 305,
+    "last_monday_iso": "2026-11-30",
+    "retest_n": 317,
     "open_items_snapshot": {
       "pr532-or0-sibling-bugs": "beobachtet",
       "s6n-90plus-score-bucket-persistence": "offen",
@@ -124,7 +124,6 @@
       "options-intraday-erster-lauf": "offen",
       "datenpruefung-short-float-auswertung": "offen",
       "digest-startverzug": "beobachtet",
-      "edgar-abrufe-ausfall-1711": "beobachtet",
       "zeitplan-verzug-folgen": "offen",
       "pool-schatten": "offen",
       "ki-score-titel-boni-tot": "offen",
@@ -132,7 +131,10 @@
       "verwaesserung-sammlung": "offen",
       "ki-score-schwaechen": "offen",
       "verkuerzte-handelstage-feste-zeiten": "offen",
-      "anzeige-ampelfarben-unvalidiert": "offen"
+      "anzeige-ampelfarben-unvalidiert": "offen",
+      "digest-totalausfall-quelle": "offen",
+      "fenster-rollregel": "offen",
+      "auswertungs-skripte-frist": "offen"
     }
   }
 }
