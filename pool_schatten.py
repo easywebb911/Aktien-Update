@@ -394,8 +394,11 @@ def log_line(res: dict) -> str:
 
 
 def is_warning(res: dict) -> bool:
+    # „kein_bar_des_tages“ an einem Listen-Handelstag ist auffällig (ungeplante
+    # Schließung oder Kursquelle hängt) → als Warnung führen (Guardian #766).
     return (res.get("status") == "fehler" or res.get("top10_konsistent") is False
-            or bool(res.get("rang_inkonsistent")))
+            or bool(res.get("rang_inkonsistent"))
+            or res.get("grund") == "kein_bar_des_tages")
 
 
 # ── Digest (einziger Konsument) ──────────────────────────────────────────────

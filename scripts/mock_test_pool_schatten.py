@@ -272,6 +272,7 @@ with tempfile.TemporaryDirectory() as d:
     check(r_none["status"] == "geschrieben", "bar_date überall leer: Missing-Regel wie Backtest (schreiben)")
 check("[pool_schatten] uebersprungen: feiertag" == ps.log_line(r_tg), f"Logzeile mit Grund: {ps.log_line(r_tg)}")
 check(not ps.is_warning(r_tg), "Feiertag ist keine Warnung")
+check(ps.is_warning(r_nb), "kein_bar_des_tages an Handelstag ist eine Warnung")
 
 # 9 Monatsdateien + Digest
 with tempfile.TemporaryDirectory() as d:
