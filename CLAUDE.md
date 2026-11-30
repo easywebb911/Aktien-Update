@@ -4919,7 +4919,11 @@ den Top-10 (Easy-Entscheid 21./22.11.2026, open_item `pool-schatten`).
 - **Nur lesen:** kein Abruf, keine Neuberechnung. Für Rang 11+ gibt es keine Teil-Scores
   (`score()` speichert keine Zwischenwerte). Keine Renditen, keine Folgekurse.
 - **Gates:** Wochenende + Laufzeit-Gate des Vintage-Guards wie der Backtest-Append →
-  nichts geschrieben. Idempotent: Berichtstag schon in der Monatsdatei → nichts.
+  nichts geschrieben. Seit 30.11.2026 außerdem: US-Feiertag (`trading_date.is_us_trading_day` +
+  `config.US_MARKET_HOLIDAYS`, Grund „feiertag“) und Tag ohne eine einzige Zeile mit `bar_date` ==
+  Berichtstag („kein_bar_des_tages“) → nichts geschrieben; verkürzte Tage schreiben normal.
+  Die 32 Thanksgiving-Kopien vom 26.11.2026 (`bar_date` 2026-11-25) bleiben stehen: Zeilen mit
+  `date` ≠ `bar_date` überspringt jede Auswertung. Idempotent: Berichtstag schon in der Monatsdatei → nichts.
 - **Selbstkontrolle:** Top-10-Markierung gegen die nachgebildete Auswahlregel, Rangfolge
   gegen `score_auswahl` (Toleranz 0,01) → Kennzeichen + `log.warning`, kein Abbruch.
 - **Digest:** „🗂 Pool-Schatten: läuft · letzter Tag · Zeilen · Kandidaten je Tag (Median)“

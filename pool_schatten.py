@@ -311,6 +311,14 @@ def _default_gate():
     return _vintage_gate_decision
 
 
+def _is_trading_day(date_iso: str) -> bool:
+    """US-Handelstag nach derselben Quelle wie der Backtest-Pfad
+    (``trading_date.is_us_trading_day`` + ``config.US_MARKET_HOLIDAYS``)."""
+    import trading_date
+    from config import US_MARKET_HOLIDAYS
+    return trading_date.is_us_trading_day(date.fromisoformat(date_iso), US_MARKET_HOLIDAYS)
+
+
 def run(enriched, top10, *, report_date: str, root: str = ".",
         now_et=None, run_ts: str | None = None, code_sha: str | None = None,
         min_rvol: float | None = None, gate_fn=None, write_fn=None,
@@ -332,6 +340,12 @@ def run(enriched, top10, *, report_date: str, root: str = ".",
             return {"status": "uebersprungen", "grund": "kein_berichtstag"}
         if date.fromisoformat(date_iso).weekday() >= 5:
             return {"status": "uebersprungen", "grund": "wochenende", "date": date_iso}
+        # Börsen-Feiertag (30.11.2026, Befund Thanksgiving 26.11.: 32 Kopien des
+        # 25.11. mit bar_date 2026-11-25). Gleiche Quelle wie der Backtest-Pfad
+        # (Vintage-Guard: ``trading_date`` + ``config.US_MARKET_HOLIDAYS``) —
+        # keine zweite Feiertagsliste. Verkürzte Tage (24.12.) sind Handelstage.
+        if not _is_trading_day(date_iso):
+            return {"status": "uebersprungen", "grund": "feiertag", "date": date_iso}
         act, grund = gate_fn(report_date, date_iso, now_et)
         if act == "skip":
             return {"status": "uebersprungen", "grund": grund, "date": date_iso}
@@ -344,6 +358,16 @@ def run(enriched, top10, *, report_date: str, root: str = ".",
         rows, info = build_rows(list(enriched), list(top10), report_date=report_date,
                                 run_ts=run_ts, code_sha=code_sha, min_rvol=min_rvol,
                                 now_et=now_et, gate_fn=gate_fn, cik_fn=cik_fn)
+        # Zweites Netz wie der Backtest (Vintage-Guard ``holiday_or_prior_bar``):
+        # trägt KEINE Zeile die Tageszeile des Berichtstags (bar_date == date),
+        # ist der Tag nicht gehandelt worden (ungeplante Schließung, fehlender
+        # Feiertag in der Liste) → nichts schreiben. Einzelne Zeilen mit älterem
+        # bar_date an einem echten Handelstag bleiben wie bisher (gekennzeichnet).
+        # Fehlt bar_date überall, gilt wie im Backtest die Missing-Regel (schreiben).
+        _bars = {str(r.get("bar_date")) for r in rows if r.get("bar_date")}
+        if _bars and date_iso not in _bars:
+            return {"status": "uebersprungen", "grund": "kein_bar_des_tages",
+                    "date": date_iso, "pool_size": len(rows)}
         info["cik_null"] = sum(1 for r in rows if r.get("cik") is None)
         status, n = write_fn(rows, root)
         return {"status": status, "date": date_iso, "zeilen": n,

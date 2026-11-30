@@ -235,10 +235,48 @@ with tempfile.TemporaryDirectory() as d:
           and not os.path.exists(os.path.join(d, "pool_schatten")),
           "Laufzeit-Gate + Wochenende: nichts geschrieben")
 
+# 8b Feiertags-Schutz (30.11.2026, Befund Thanksgiving 26.11.2026)
+def _hol(rd_de, iso, now):
+    with tempfile.TemporaryDirectory() as d:
+        en, top = simulate_run([cand(f"F{i}", 80 - i, 2.0, bar_date=iso) for i in range(12)])
+        r = run(en, top, d, rd=rd_de, now_et=now)
+        p = os.path.join(d, "pool_schatten")
+        n = sum(len(ps._read_jsonl(os.path.join(p, f))) for f in os.listdir(p)) if os.path.isdir(p) else 0
+        return r, n
+r_tg, n_tg = _hol("26.11.2026", "2026-11-25", datetime(2026, 11, 26, 22, 46, tzinfo=ET))
+check(r_tg["status"] == "uebersprungen" and r_tg["grund"] == "feiertag" and n_tg == 0,
+      f"Thanksgiving 26.11.2026 (Kopie des 25.11.): 0 Zeilen, Grund feiertag ({r_tg}, {n_tg})")
+r_x, n_x = _hol("25.12.2026", "2026-12-24", datetime(2026, 12, 25, 18, 0, tzinfo=ET))
+r_n, n_n = _hol("01.01.2027", "2026-12-31", datetime(2027, 1, 1, 18, 0, tzinfo=ET))
+check(r_x["grund"] == "feiertag" and n_x == 0 and r_n["grund"] == "feiertag" and n_n == 0,
+      f"25.12.2026 und 01.01.2027: 0 Zeilen ({r_x.get('grund')}, {r_n.get('grund')})")
+r_e, n_e = _hol("24.12.2026", "2026-12-24", datetime(2026, 12, 24, 18, 0, tzinfo=ET))
+check(r_e["status"] == "geschrieben" and n_e == 12,
+      f"verkürzter Tag 24.12.2026 schreibt normal ({r_e.get('status')}, {n_e})")
+r_ok, n_ok = _hol("23.11.2026", "2026-11-23", NOW)
+check(r_ok["status"] == "geschrieben" and n_ok == 12, "normaler Handelstag unverändert")
+r_nb, n_nb = _hol("23.11.2026", "2026-11-20", NOW)
+check(r_nb["status"] == "uebersprungen" and r_nb["grund"] == "kein_bar_des_tages" and n_nb == 0,
+      "Handelstag ohne eine einzige Tageszeile des Tages (ungeplante Schließung): 0 Zeilen")
+with tempfile.TemporaryDirectory() as d:
+    mix = [cand(f"M{i}", 80 - i, 2.0) for i in range(11)] + [cand("MX", 50, 2.0, bar_date="2026-11-20")]
+    en, top = simulate_run(mix)
+    r_m = run(en, top, d)
+    rows_m = {r["ticker"]: r for r in rows_of(d)}
+    check(r_m["status"] == "geschrieben" and len(rows_m) == 12
+          and rows_m["MX"]["vintage_zeile"] == "holiday_or_prior_bar",
+          "einzelne ältere Tageszeile an echtem Handelstag: Tag geschrieben, Zeile gekennzeichnet (wie bisher)")
+with tempfile.TemporaryDirectory() as d:
+    en, top = simulate_run([cand(f"N{i}", 80 - i, 2.0, bar_date=None) for i in range(11)])
+    r_none = run(en, top, d)
+    check(r_none["status"] == "geschrieben", "bar_date überall leer: Missing-Regel wie Backtest (schreiben)")
+check("[pool_schatten] uebersprungen: feiertag" == ps.log_line(r_tg), f"Logzeile mit Grund: {ps.log_line(r_tg)}")
+check(not ps.is_warning(r_tg), "Feiertag ist keine Warnung")
+
 # 9 Monatsdateien + Digest
 with tempfile.TemporaryDirectory() as d:
     check("noch keine Zeile" in ps.digest_line(d), "Digest ohne Daten")
-    en, top = simulate_run([cand(f"K{i}", 80 - i, 2.0) for i in range(12)])
+    en, top = simulate_run([cand(f"K{i}", 80 - i, 2.0, bar_date="2026-10-30") for i in range(12)])
     run(en, top, d, rd="30.10.2026", now_et=datetime(2026, 10, 30, 18, 0, tzinfo=ET))
     en, top = simulate_run([cand(f"L{i}", 80 - i, 2.0) for i in range(20)])
     run(en, top, d)
