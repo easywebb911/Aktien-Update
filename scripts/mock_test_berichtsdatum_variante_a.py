@@ -189,12 +189,18 @@ def _stock(t):
 def _append(tmp, report_date, now_et, tickers=("AAA", "BBB")):
     cwd = os.getcwd()
     os.chdir(tmp)
+    # Fix 30.11.2026: der 90-Tage-Prune rechnet mit date.today(); die Fall-Daten
+    # (27.08.2026) fielen ab 25.11.2026 heraus → Test war zeitabhängig rot. Prune
+    # im Test abschalten (Fenster groß), das Verhalten unter Test bleibt gleich.
+    _old_max = bh.BACKTEST_MAX_DAYS
+    bh.BACKTEST_MAX_DAYS = 100000
     try:
         return bh._append_backtest_entries(
             [_stock(t) for t in tickers], report_date, pool_size=len(tickers),
             compute_sub_scores_fn=lambda s: {"struct": 0, "catalyst": 0, "timing": 0},
             safe_float_fn=_safe_float, now_et=now_et)
     finally:
+        bh.BACKTEST_MAX_DAYS = _old_max
         os.chdir(cwd)
 
 
