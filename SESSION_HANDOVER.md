@@ -9170,6 +9170,18 @@ zu lesen; kein einzelner Beleg reicht allein für eine Score- oder Filter-Änder
 Protokolleintrag, der Änderung und Grund festhält. Ein Revert wird ebenfalls als Protokolleintrag
 festgehalten.
 
+### ERRATUM 30.11.2026 — Vermerk zu „VORABREGISTRIERUNG — SUW“ (Split im Fenster, keine Regeländerung)
+
+Datierter Zusatz (Easy-Entscheid E1 vom 30.11.2026, protected-ok für genau diesen Zusatz). Bewusst als eigener
+Abschnitt NACH dem Block: `scripts/suw_eval.py` prüft den Block per MD5 (`FREEZE_BLOCK_MD5`); ein Zusatz im
+Block hätte den Test-Lauf ohne Skript-Nachzug blockiert. Block, Skript und Auswertung bleiben unverändert.
+
+Vermerk 30.11.2026 (nach Einsicht nur in Merkmale, keine Ergebnisse): FINRA-Tagesmengen (CNMSshvol) sind
+nicht split-bereinigt, Yahoo-Schlusskurse (auch mit auto_adjust=False) schon. Liegt eine Zusammenlegung oder
+Teilung im Fenster D−20…D−1, mischt der Wert zwei Maßstäbe. Bekannt in der Population: DKI 29.10.2026
+(FINRA-Kennzeichen Stichtag 30.10.); Kennzeichen-Daten fehlen für 67 von 120 Zeilen. Die eingefrorene
+Auswertung bleibt unverändert; der Bericht nennt die Zahl der Einträge mit Split im Fenster.
+
 ### ✅ STATUS-PANEL — 6. Eintrag `si_position_history` — ERLEDIGT (PR #430, 14.07.)
 
 Vorarbeit 13.07. (Read-only-Diagnose) → Bau 14.07. **nach** dem ersten Postclose-
