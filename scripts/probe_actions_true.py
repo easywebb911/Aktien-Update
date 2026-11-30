@@ -70,6 +70,12 @@ def compare(df0, df1, tickers) -> dict:
             res.setdefault("roh_index_ungleich", []).append(t)
         a = a.dropna(how="all")
         b = b.dropna(how="all", subset=[c for c in OHLCV if c in b.columns])
+        # Leere Ticker (Abruf-Ausfall) nie als „gleich“ zählen (Guardian #768)
+        if a.empty or b.empty:
+            key = ("leer_in_beiden" if a.empty and b.empty
+                   else "leer_nur_ohne_actions" if a.empty else "leer_nur_mit_actions")
+            res.setdefault(key, []).append(t)
+            continue
         neu = [c for c in b.columns if c not in a.columns]
         for c in neu:
             if c not in res["spalten_neu"]:
@@ -80,10 +86,15 @@ def compare(df0, df1, tickers) -> dict:
             res["index_ungleich"].append(t)
             if len(b.index) > len(a.index):
                 res["zeilen_mehr_mit_actions"].append(t)
+            elif len(b.index) < len(a.index):
+                res.setdefault("zeilen_weniger_mit_actions", []).append(t)
+            # Zeilen, die nur ohne actions existieren, gelten als ungleich
+            if set(a.index) - set(b.index):
+                res.setdefault("ohlcv_ungleich", {}).setdefault(t, []).append("zeilen_fehlen_mit_actions")
         bad = [c for c in OHLCV if c in a.columns and (c not in b.columns
                or not _same(list(a[c].reindex(b.index)), list(b[c])))]
-        if bad:
-            res["ohlcv_ungleich"][t] = bad
+        if bad or t in res["ohlcv_ungleich"]:
+            res["ohlcv_ungleich"].setdefault(t, []).extend(bad)
         else:
             res["ohlcv_gleich"] += 1
         same_last = (len(a) and len(b) and a.index[-1] == b.index[-1]
@@ -101,6 +112,13 @@ def compare(df0, df1, tickers) -> dict:
 
 
 def main() -> int:
+    # Vorbehalt (Guardian #768): die zwei Abrufe laufen nacheinander. Läuft die
+    # Probe in der US-Sitzung oder bevor der Schluss endgültig ist (bis 07:00 ET
+    # des Folgetags), kann sich die letzte Zeile dazwischen ändern → ein
+    # „ungleich“ dort ist dann kein actions-Effekt. Laufzeit wird geloggt.
+    from datetime import datetime, timezone
+    print(f"[probe_actions_true] Laufzeit UTC {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M')}"
+          " — bitte außerhalb 09:30 ET bis 07:00 ET (Folgetag) starten", flush=True)
     tickers = tickers_from_repo(".")
     print(f"[probe_actions_true] Ticker aus dem Repo: {len(tickers)}", flush=True)
     if not tickers:
