@@ -1,5 +1,5 @@
 {
-  "last_run": "2026-11-30T20:16:31.282829+01:00",
+  "last_run": "2026-11-30T23:36:50.818695+01:00",
   "cooldowns": {
     "anomaly_score_jump_XRX": "2026-05-03T18:47:15.315486+02:00",
     "anomaly_uoa_extreme_TDOC": "2026-05-04T13:47:00.365949+02:00",
@@ -112,18 +112,6 @@
     "earnings_immediate_PLCE_04.09.2026": "2026-09-04T01:21:25.342435+02:00"
   },
   "push_history": [
-    {
-      "ts": "2026-11-04T18:16:38.507401+01:00",
-      "ticker": "WOLF",
-      "kind": "exit_p2",
-      "severity": "trigger",
-      "trigger": "catalyst,profit_lock,trend_break",
-      "body": "🔻 Exit-Signale WOLF: catalyst, profit_lock, trend_break crit · Warnung pressure 66/100",
-      "success": false,
-      "suppressed": false,
-      "suppress_reason": null,
-      "conviction_score": null
-    },
     {
       "ts": "2026-11-04T23:40:15.811154+01:00",
       "ticker": "AMC",
@@ -1311,6 +1299,18 @@
       "suppressed": false,
       "suppress_reason": null,
       "conviction_score": null
+    },
+    {
+      "ts": "2026-11-30T23:36:47.158674+01:00",
+      "ticker": "NNE",
+      "kind": "earnings_immediate",
+      "severity": "default",
+      "trigger": null,
+      "body": "NNE Earnings-Sofort-Alert (in 0d, KI 65)",
+      "success": false,
+      "suppressed": false,
+      "suppress_reason": null,
+      "conviction_score": 56
     }
   ],
   "prev_conviction_scores": {
