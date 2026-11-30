@@ -5,14 +5,12 @@ Vergleicht DENSELBEN Abruf wie ``generate_report.get_yfinance_batch``
 threads=True)``) einmal ohne und einmal mit ``actions=True``.
 
 Gibt NUR Ja/Nein-Vergleiche und Zählungen aus — KEINE Kurs-, Volumen- oder
-Datumswerte einzelner Zeilen (Blindfenster, §7·0b). Ticker = alle Kandidaten
-des jüngsten Pool-Schatten-Tags ∪ Top-10 des jüngsten Backtest-Tags (aus dem
-Repo, ohne Netz). Kein Schreiben ins Repo, kein Eingriff in den Tageslauf.
+Datumswerte einzelner Zeilen (Blindfenster, §7·0b). Ticker = Top-10 der jüngsten 5
+Backtest-Tage (aus dem Repo, ohne Netz). Kein Schreiben ins Repo, kein Eingriff in den Tageslauf.
 Endet immer mit 0.
 """
 from __future__ import annotations
 
-import glob
 import json
 import math
 import os
@@ -21,30 +19,18 @@ import sys
 OHLCV = ["Open", "High", "Low", "Close", "Volume"]
 
 
-def tickers_from_repo(root: str = ".") -> list[str]:
+def tickers_from_repo(root: str = ".", n_days: int = 5) -> list[str]:
+    """Top-10 der jüngsten ``n_days`` Backtest-Tage (ohne Bootstrap), aus dem Repo."""
     out: set[str] = set()
-    files = sorted(glob.glob(os.path.join(root, "pool_schatten", "*.jsonl")))
-    if files:
-        rows = []
-        with open(files[-1], encoding="utf-8") as fh:
-            for ln in fh:
-                try:
-                    rows.append(json.loads(ln))
-                except ValueError:
-                    pass
-        good = [r for r in rows if r.get("date") == r.get("bar_date")]
-        if good:
-            last = max(r["date"] for r in good)
-            out |= {r["ticker"] for r in good if r["date"] == last}
     try:
         with open(os.path.join(root, "backtest_history.json"), encoding="utf-8") as fh:
             bt = json.load(fh)
         def _iso(d):
             p = str(d).split(".")
             return f"{p[2]}-{p[1]}-{p[0]}" if len(p) == 3 else ""
-        days = sorted({_iso(e.get("date")) for e in bt if not e.get("bootstrap")})
-        if days:
-            out |= {e["ticker"] for e in bt if _iso(e.get("date")) == days[-1]}
+        days = sorted({_iso(e.get("date")) for e in bt if not e.get("bootstrap")} - {""})
+        keep = set(days[-n_days:])
+        out |= {e["ticker"] for e in bt if _iso(e.get("date")) in keep and not e.get("bootstrap")}
     except Exception:  # noqa: BLE001
         pass
     return sorted(t for t in out if t)
