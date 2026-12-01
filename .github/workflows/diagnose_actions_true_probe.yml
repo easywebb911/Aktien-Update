@@ -1,0 +1,37 @@
+name: Diagnose actions=True Probe — ändert actions den Batch-Abruf? (read-only)
+
+# Wegwerf-Probe (Easy-Entscheid E5, 30.11.2026). Vergleicht denselben
+# yf.download-Abruf wie generate_report.get_yfinance_batch einmal ohne und einmal
+# mit actions=True. Ausgabe NUR Ja/Nein-Vergleiche und Zählungen, keine Kurs-
+# oder Volumenwerte (Blindfenster). KEINE Repo-Writes, KEINE Secrets, kein
+# Eingriff in den Tageslauf. Trigger: nur workflow_dispatch.
+# Rückweg: diese Datei + scripts/probe_actions_true.py per PR entfernen.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: diagnose-actions-true-probe
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies (wie Tageslauf)
+        run: pip install -r requirements.txt
+
+      - name: Probe — mit/ohne actions=True vergleichen
+        run: python scripts/probe_actions_true.py
