@@ -165,6 +165,15 @@ Anker.
   ntfy mit Tap-Weg; Digest-Zeile POSTCLOSE nennt den Tap-Weg. Test `scripts/mock_test_commit_and_push.py`
   (Wegwerf-Repos). Rückweg: Revert.
 
+### 01.12.2026 — Wegwerf-Probe actions=True im Batch-Abruf (1 PR, Easy-Merge)
+
+- `#768` (Branch `claude/probe-actions-true-v2n6`, kein Merge-Hash — Regel a). Easy-Entscheid E5 vom 30.11.2026.
+  Neuer Workflow `diagnose_actions_true_probe.yml` (nur Hand-Start, `contents: read`) + `scripts/probe_actions_true.py`:
+  vergleicht denselben `yf.download` wie `get_yfinance_batch` ohne/mit `actions=True` für die Top-10 der jüngsten
+  5 Backtest-Tage; Ausgabe nur Ja/Nein und Zählungen (Spalten, Index roh/bereinigt, OHLCV gleich,
+  letzte Zeile gleich, Ticker mit Split/Dividende im Jahr), keine Kurswerte. Kein Eingriff in den Tageslauf.
+  Rückweg: beide Dateien per PR entfernen.
+
 ### 30.11.2026 — FINRA-Split-Liste + SUW-Vermerk + Regel-Entwurf Nr. 4 + open_item Finviz (1 PR, Easy-Merge)
 
 - `#767` (Branch `claude/split-liste-vermerke-r8t3`, kein Merge-Hash — Regel a). Easy-Entscheide E1–E4 zum RETO-Bericht 30.11.2026.
