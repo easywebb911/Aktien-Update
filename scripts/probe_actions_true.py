@@ -172,7 +172,8 @@ def part1(t, a, b, exd) -> dict:
     out["abweichend_vor_letztem_stichtag"] = sum(1 for i in vor if last_ex and _d(i) < last_ex)
     out["abweichend_am_oder_nach_letztem_stichtag"] = len(vor) - out["abweichend_vor_letztem_stichtag"]
     # Faktor-Stufen (Verhältnis ohne/mit actions), gerundet — nur Anzahl ausgegeben
-    lv = [round(float(a.at[i, "Close"]) / float(b.at[i, "Close"]), 6) for i in vor]
+    lv = [round(float(a.at[i, "Close"]) / float(b.at[i, "Close"]), 6)
+          if float(b.at[i, "Close"]) else float("nan") for i in vor]
     stufen, wechsel = 1, []
     for k in range(1, len(lv)):
         if lv[k] != lv[k - 1]:
@@ -184,8 +185,11 @@ def part1(t, a, b, exd) -> dict:
     # gleicher Faktor auf Open/High/Low wie auf Close?
     same_ohl = 0
     for i, f in zip(vor, lv):
-        ok = all(c in a.columns and _eq(float(a.at[i, c]) / float(b.at[i, c]), f)
-                 for c in ("Open", "High", "Low"))
+        try:
+            ok = all(c in a.columns and _eq(float(a.at[i, c]) / float(b.at[i, c]), f)
+                     for c in ("Open", "High", "Low"))
+        except (ZeroDivisionError, TypeError, ValueError):
+            ok = False
         same_ohl += 1 if ok else 0
     out["zeilen_ohl_gleicher_faktor"] = same_ohl
     # zusammenhängend? (abweichende Zeilen lückenlos im gemeinsamen Index)
@@ -193,14 +197,14 @@ def part1(t, a, b, exd) -> dict:
     out["zusammenhaengend"] = pos == list(range(pos[0], pos[0] + len(pos)))
     nxt = pos[-1] + 1
     out["erste_gleiche_zeile_danach_ist_stichtag"] = (
-        _d(idx[nxt]) in exd if nxt < len(idx) else None)
+        _d(idx[nxt]) in exd if nxt < len(idx) and _d(idx[nxt]) < BLIND_FROM else None)
     return out
 
 
 def part2(t, v0, v1, raw, r1) -> dict:
     """Je Variante: Tage mit Übereinstimmung zu raw Close / Adj Close / Wahrheits-Abruf."""
     out = {"tage": 0, "ab_blind_ausgelassen": 0, "tage_raw_ne_adj": 0}
-    for key in ("v0_raw", "v0_adj", "v1_raw", "v1_adj", "v0_wa", "v1_wa", "raw_wa", "adj_wa"):
+    for key in ("v0_raw", "v0_adj", "v1_raw", "v1_adj", "tage_wa", "v0_wa", "v1_wa", "raw_wa", "adj_wa"):
         out[key] = 0
     for key in ("v0_raw", "v0_adj", "v0_keins", "v1_raw", "v1_adj", "v1_keins"):
         out["an_div_tagen_" + key] = 0
@@ -219,6 +223,7 @@ def part2(t, v0, v1, raw, r1) -> dict:
         out["v1_adj"] += _eq(c1, ac)
         if r1 is not None and i in r1.index:
             w = r1.at[i, "Close"]
+            out["tage_wa"] += 1
             out["v0_wa"] += _eq(c0, w)
             out["v1_wa"] += _eq(c1, w)
             out["raw_wa"] += _eq(rc, w)
@@ -229,7 +234,7 @@ def part2(t, v0, v1, raw, r1) -> dict:
                 k = "raw" if _eq(c, rc) else "adj" if _eq(c, ac) else "keins"
                 out[f"an_div_tagen_{v}_{k}"] += 1
     if r1 is None:
-        for key in ("v0_wa", "v1_wa", "raw_wa", "adj_wa"):
+        for key in ("tage_wa", "v0_wa", "v1_wa", "raw_wa", "adj_wa"):
             out.pop(key)
     return out
 
@@ -311,6 +316,36 @@ def s17_breakdown(root: str = ".") -> dict:
     return out
 
 
+def _ticker_e5c(yf, t, a, b, r, raw0, multi, res1, res2, div_t) -> None:
+    exd = _exdates(r)
+    if exd:
+        div_t.append(t)
+    p1 = part1(t, a, b, exd)
+    if p1["abweichend"]:
+        res1[t] = p1
+    r1 = None
+    if exd or p1["abweichend"]:
+        try:
+            r1 = yf.Ticker(t).history(period="1y", interval="1d", auto_adjust=True, actions=True)
+            r1 = None if r1 is None or r1.empty else r1
+        except Exception:  # noqa: BLE001
+            r1 = None
+        if r1 is not None:
+            r1.index = r1.index.tz_localize(None) if getattr(r1.index, "tz", None) else r1.index
+            r1.index = [i.normalize() for i in r1.index]
+    res2[t] = part2(t, a, b, r, r1)
+    # Punkt 4: ändert actions=True den unbereinigten Abruf (treffer_score)?
+    r0 = _sub(raw0, t, multi)
+    if r0 is not None:
+        n = g = 0
+        for i in r0.index:
+            if _d(i) < BLIND_FROM and i in r.index:
+                n += 1
+                g += _eq(r0.at[i, "Close"], r.at[i, "Close"])
+        res2[t]["raw_ohne_vs_mit_actions_tage"] = n
+        res2[t]["raw_ohne_vs_mit_actions_gleich"] = g
+
+
 def main_e5c(yf) -> None:
     print("[probe_actions_true] === Teil E5c ===", flush=True)
     tickers = tickers_from_repo(".")
@@ -330,33 +365,11 @@ def main_e5c(yf) -> None:
         if a is None or b is None or r is None:
             fehlt.append(t)
             continue
-        exd = _exdates(r)
-        if exd:
-            div_t.append(t)
-        p1 = part1(t, a, b, exd)
-        if p1["abweichend"]:
-            res1[t] = p1
-        r1 = None
-        if exd or p1["abweichend"]:
-            try:
-                r1 = yf.Ticker(t).history(period="1y", interval="1d", auto_adjust=True, actions=True)
-                r1 = None if r1 is None or r1.empty else r1
-            except Exception:  # noqa: BLE001
-                r1 = None
-            if r1 is not None:
-                r1.index = r1.index.tz_localize(None) if getattr(r1.index, "tz", None) else r1.index
-                r1.index = [i.normalize() for i in r1.index]
-        res2[t] = part2(t, a, b, r, r1)
-        # Punkt 4: ändert actions=True den unbereinigten Abruf (treffer_score)?
-        r0 = _sub(raw0, t, multi)
-        if r0 is not None:
-            n = g = 0
-            for i in r0.index:
-                if _d(i) < BLIND_FROM and i in r.index:
-                    n += 1
-                    g += _eq(r0.at[i, "Close"], r.at[i, "Close"])
-            res2[t]["raw_ohne_vs_mit_actions_tage"] = n
-            res2[t]["raw_ohne_vs_mit_actions_gleich"] = g
+        try:
+            _ticker_e5c(yf, t, a, b, r, raw0, multi, res1, res2, div_t)
+        except Exception as exc:  # noqa: BLE001 — je Ticker, Rest läuft weiter (Guardian #770)
+            res2.setdefault("_fehler", {})[t] = type(exc).__name__
+    res2_fehler = res2.pop("_fehler", {})
     agg = {}
     for t, d in res2.items():
         for k, v in d.items():
@@ -364,7 +377,8 @@ def main_e5c(yf) -> None:
     print(json.dumps({"teil1_abweichende_ticker": res1,
                       "teil2_summe_alle": agg,
                       "teil2_dividenden_ticker": {t: res2[t] for t in div_t if t in res2},
-                      "dividenden_ticker": div_t, "fehlt": fehlt},
+                      "dividenden_ticker": div_t, "fehlt": fehlt,
+                      "fehler_je_ticker": res2_fehler},
                      ensure_ascii=False, indent=1, sort_keys=True), flush=True)
     # Teil 3
     ent = entries_since(".")
