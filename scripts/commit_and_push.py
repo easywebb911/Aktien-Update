@@ -119,8 +119,7 @@ def _append_log(entry: dict) -> None:
         fh.write(json.dumps(entry, ensure_ascii=False, sort_keys=True) + "\n")
 
 
-_RETRY_PUSH = ("fetch first", "non-fast-forward", "[rejected]", "failed to push some refs",
-               "cannot lock ref")
+_RETRY_PUSH = ("fetch first", "non-fast-forward", "[rejected]", "cannot lock ref")
 _TRANSIENT = ("could not resolve host", "unable to access", "timed out", "connection reset",
               "the remote end hung up", "502", "503", "504", "500 ")
 
@@ -139,7 +138,7 @@ def _attempt(attempt: int, resolved: list[dict]) -> tuple[str, str | None]:
     pull = _git("pull", "--rebase", "origin", "main")
     if pull.returncode != 0:
         if not _rebase_active():
-            dirty = _git("status", "--porcelain").stdout.strip()
+            dirty = _git("status", "--porcelain", "--untracked-files=no").stdout.strip()
             if dirty:
                 _log("git pull --rebase scheiterte vor Rebase-Start: nicht ge-add-ete Datei(en)")
                 print(dirty, flush=True)
