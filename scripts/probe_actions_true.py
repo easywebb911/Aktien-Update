@@ -8,6 +8,17 @@ Gibt NUR Ja/Nein-Vergleiche und Zählungen aus — KEINE Kurs-, Volumen- oder
 Datumswerte einzelner Zeilen (Blindfenster, §7·0b). Ticker = Top-10 der jüngsten 5
 Backtest-Tage (aus dem Repo, ohne Netz). Kein Schreiben ins Repo, kein Eingriff in den Tageslauf.
 Endet immer mit 0.
+
+Teil E5c (Easy-Entscheid 01.12.2026, nur Zählungen/Ja-Nein, keine Kurswerte):
+1. Abweichende Ticker (MPT): Zeilenzahl, Zeitraum, Lage zu Dividenden-Stichtagen,
+   einheitlicher Faktor oder punktuell.
+2. Welche Variante ist richtig: Vergleich ohne/mit actions gegen ``auto_adjust=False``
+   (Close = unbereinigt bis auf Splits, Adj Close = dividendenbereinigt) und gegen den
+   Abruf des Wahrheits-Abgleichs (``Ticker.history(auto_adjust=True, actions=True)``).
+3. Betroffenheit: Top-10-Einträge seit 21.07.2026 mit Dividende im 1-Jahres-Fenster;
+   Zusammenhang mit S17 (entry_price ≠ Schluss D) — nur Zählungen.
+Zeilen ab BLIND_FROM (24.10.2026) gehen in keinen Kursvergleich ein, nur in Zählungen
+„ausgelassen“.
 """
 from __future__ import annotations
 
@@ -111,6 +122,275 @@ def compare(df0, df1, tickers) -> dict:
     return res
 
 
+BLIND_FROM = "2026-10-24"
+START_3 = "2026-07-21"
+REL_TOL = 1e-6
+
+
+def _d(ts) -> str:
+    return str(getattr(ts, "date", lambda: ts)())[:10]
+
+
+def _eq(x, y) -> bool:
+    try:
+        x, y = float(x), float(y)
+    except (TypeError, ValueError):
+        return False
+    if math.isnan(x) or math.isnan(y) or y == 0:
+        return False
+    return abs(x / y - 1.0) <= REL_TOL
+
+
+def _sub(df, t, multi):
+    try:
+        x = df[t] if multi else df
+    except Exception:  # noqa: BLE001
+        return None
+    x = x.dropna(subset=[c for c in ("Close",) if c in x.columns])
+    return None if x.empty else x
+
+
+def _exdates(df) -> list[str]:
+    if df is None or "Dividends" not in df.columns:
+        return []
+    return [_d(i) for i, v in df["Dividends"].fillna(0).items() if v and v > 0]
+
+
+def part1(t, a, b, exd) -> dict:
+    """Abweichende Zeilen ohne vs. mit actions — nur Zählungen und Datumsangaben."""
+    idx = [i for i in a.index if i in b.index]
+    diff = [i for i in idx if not _eq(a.at[i, "Close"], b.at[i, "Close"])]
+    vor = [i for i in diff if _d(i) < BLIND_FROM]
+    out = {"zeilen_gemeinsam": len(idx), "abweichend": len(diff),
+           "abweichend_vor_blind": len(vor), "abweichend_ab_blind_nur_gezaehlt": len(diff) - len(vor),
+           "erste_abweichung": _d(vor[0]) if vor else None,
+           "letzte_abweichung": _d(vor[-1]) if vor else None,
+           "dividenden_stichtage": exd}
+    if not vor:
+        return out
+    last_ex = max(exd) if exd else None
+    out["abweichend_vor_letztem_stichtag"] = sum(1 for i in vor if last_ex and _d(i) < last_ex)
+    out["abweichend_am_oder_nach_letztem_stichtag"] = len(vor) - out["abweichend_vor_letztem_stichtag"]
+    # Faktor-Stufen (Verhältnis ohne/mit actions), gerundet — nur Anzahl ausgegeben
+    lv = [round(float(a.at[i, "Close"]) / float(b.at[i, "Close"]), 6) for i in vor]
+    stufen, wechsel = 1, []
+    for k in range(1, len(lv)):
+        if lv[k] != lv[k - 1]:
+            stufen += 1
+            wechsel.append(_d(vor[k]))
+    out["faktor_stufen"] = stufen
+    out["faktor_wechsel_an_stichtag"] = sum(1 for w in wechsel if w in exd)
+    out["faktor_wechsel_sonst"] = len(wechsel) - out["faktor_wechsel_an_stichtag"]
+    # gleicher Faktor auf Open/High/Low wie auf Close?
+    same_ohl = 0
+    for i, f in zip(vor, lv):
+        ok = all(c in a.columns and _eq(float(a.at[i, c]) / float(b.at[i, c]), f)
+                 for c in ("Open", "High", "Low"))
+        same_ohl += 1 if ok else 0
+    out["zeilen_ohl_gleicher_faktor"] = same_ohl
+    # zusammenhängend? (abweichende Zeilen lückenlos im gemeinsamen Index)
+    pos = [idx.index(i) for i in vor]
+    out["zusammenhaengend"] = pos == list(range(pos[0], pos[0] + len(pos)))
+    nxt = pos[-1] + 1
+    out["erste_gleiche_zeile_danach_ist_stichtag"] = (
+        _d(idx[nxt]) in exd if nxt < len(idx) else None)
+    return out
+
+
+def part2(t, v0, v1, raw, r1) -> dict:
+    """Je Variante: Tage mit Übereinstimmung zu raw Close / Adj Close / Wahrheits-Abruf."""
+    out = {"tage": 0, "ab_blind_ausgelassen": 0, "tage_raw_ne_adj": 0}
+    for key in ("v0_raw", "v0_adj", "v1_raw", "v1_adj", "v0_wa", "v1_wa", "raw_wa", "adj_wa"):
+        out[key] = 0
+    for key in ("v0_raw", "v0_adj", "v0_keins", "v1_raw", "v1_adj", "v1_keins"):
+        out["an_div_tagen_" + key] = 0
+    for i in raw.index:
+        if _d(i) >= BLIND_FROM:
+            out["ab_blind_ausgelassen"] += 1
+            continue
+        if i not in v0.index or i not in v1.index:
+            continue
+        out["tage"] += 1
+        rc, ac = raw.at[i, "Close"], raw.at[i, "Adj Close"] if "Adj Close" in raw.columns else None
+        c0, c1 = v0.at[i, "Close"], v1.at[i, "Close"]
+        out["v0_raw"] += _eq(c0, rc)
+        out["v0_adj"] += _eq(c0, ac)
+        out["v1_raw"] += _eq(c1, rc)
+        out["v1_adj"] += _eq(c1, ac)
+        if r1 is not None and i in r1.index:
+            w = r1.at[i, "Close"]
+            out["v0_wa"] += _eq(c0, w)
+            out["v1_wa"] += _eq(c1, w)
+            out["raw_wa"] += _eq(rc, w)
+            out["adj_wa"] += _eq(ac, w)
+        if ac is not None and not _eq(rc, ac):      # Zeilen, an denen Dividende wirkt
+            out["tage_raw_ne_adj"] += 1
+            for v, c in (("v0", c0), ("v1", c1)):
+                k = "raw" if _eq(c, rc) else "adj" if _eq(c, ac) else "keins"
+                out[f"an_div_tagen_{v}_{k}"] += 1
+    if r1 is None:
+        for key in ("v0_wa", "v1_wa", "raw_wa", "adj_wa"):
+            out.pop(key)
+    return out
+
+
+def entries_since(root: str = ".", start: str = START_3) -> list[tuple[str, str]]:
+    """Top-10-Einträge (Forward, ohne Bootstrap) ab ``start``: Export ∪ backtest_history."""
+    def _iso(d):
+        p = str(d).split(".")
+        return f"{p[2]}-{p[1]}-{p[0]}" if len(p) == 3 else ""
+    out: set[tuple[str, str]] = set()
+    try:
+        with open(os.path.join(root, "matured_backtest_export.jsonl"), encoding="utf-8") as fh:
+            for ln in fh:
+                try:
+                    r = json.loads(ln)
+                except ValueError:
+                    continue
+                if r.get("provenance") == "forward" and _iso(r.get("date")) >= start and r.get("ticker"):
+                    out.add((r["ticker"], _iso(r["date"])))
+    except OSError:
+        pass
+    try:
+        with open(os.path.join(root, "backtest_history.json"), encoding="utf-8") as fh:
+            for e in json.load(fh):
+                if not e.get("bootstrap") and _iso(e.get("date")) >= start and e.get("ticker"):
+                    out.add((e["ticker"], _iso(e["date"])))
+    except (OSError, ValueError):
+        pass
+    return sorted(out)
+
+
+def s17_breakdown(root: str = ".") -> dict:
+    """entry_price ≠ close_d (outcome_path) je Kennzeichen — ohne Netz, nur Zählungen."""
+    try:
+        import config
+        tol = float(getattr(config, "TRUTH_CHECK_ENTRY_PRICE_TOL_PCT", 0.02))
+    except Exception:  # noqa: BLE001
+        tol = 0.02
+    op = {}
+    try:
+        with open(os.path.join(root, "outcome_path.jsonl"), encoding="utf-8") as fh:
+            for ln in fh:
+                try:
+                    r = json.loads(ln)
+                    op[(r.get("ticker"), r.get("date"))] = r
+                except ValueError:
+                    continue
+    except OSError:
+        return {}
+    out: dict = {}
+    seen = set()
+    try:
+        fh = open(os.path.join(root, "matured_backtest_export.jsonl"), encoding="utf-8")
+    except OSError:
+        return {}
+    with fh:
+        for ln in fh:
+            try:
+                r = json.loads(ln)
+            except ValueError:
+                continue
+            k = (r.get("ticker"), r.get("date"))
+            if k in seen:
+                continue
+            seen.add(k)
+            o = op.get(k)
+            ep = r.get("entry_price")
+            cd = o.get("close_d") if o else None
+            if not (isinstance(ep, (int, float)) and isinstance(cd, (int, float)) and cd > 0):
+                continue
+            if abs(ep - cd) / cd * 100 <= tol + 1e-9:
+                continue
+            kz = ("split+div" if o.get("split_im_fenster") and o.get("dividende_im_fenster")
+                  else "split" if o.get("split_im_fenster")
+                  else "dividende" if o.get("dividende_im_fenster") else "keine")
+            rich = "close_d_kleiner" if cd < ep else "close_d_groesser"
+            key = f"{kz}/{rich}"
+            out[key] = out.get(key, 0) + 1
+    return out
+
+
+def main_e5c(yf) -> None:
+    print("[probe_actions_true] === Teil E5c ===", flush=True)
+    tickers = tickers_from_repo(".")
+    kw = dict(period="1y", group_by="ticker", threads=True, progress=False)
+    try:
+        v0 = yf.download(tickers, auto_adjust=True, **kw)
+        v1 = yf.download(tickers, auto_adjust=True, actions=True, **kw)
+        raw = yf.download(tickers, auto_adjust=False, actions=True, **kw)
+    except Exception as exc:  # noqa: BLE001
+        print(f"[probe_actions_true] E5c Abruf fehlgeschlagen: {type(exc).__name__} — kein Retry", flush=True)
+        return
+    multi = len(tickers) > 1
+    res1, res2, div_t, fehlt = {}, {}, [], []
+    for t in tickers:
+        a, b, r = _sub(v0, t, multi), _sub(v1, t, multi), _sub(raw, t, multi)
+        if a is None or b is None or r is None:
+            fehlt.append(t)
+            continue
+        exd = _exdates(r)
+        if exd:
+            div_t.append(t)
+        p1 = part1(t, a, b, exd)
+        if p1["abweichend"]:
+            res1[t] = p1
+        r1 = None
+        if exd or p1["abweichend"]:
+            try:
+                r1 = yf.Ticker(t).history(period="1y", interval="1d", auto_adjust=True, actions=True)
+                r1 = None if r1 is None or r1.empty else r1
+            except Exception:  # noqa: BLE001
+                r1 = None
+            if r1 is not None:
+                r1.index = r1.index.tz_localize(None) if getattr(r1.index, "tz", None) else r1.index
+                r1.index = [i.normalize() for i in r1.index]
+        res2[t] = part2(t, a, b, r, r1)
+    agg = {}
+    for t, d in res2.items():
+        for k, v in d.items():
+            agg[k] = agg.get(k, 0) + v
+    print(json.dumps({"teil1_abweichende_ticker": res1,
+                      "teil2_summe_alle": agg,
+                      "teil2_dividenden_ticker": {t: res2[t] for t in div_t if t in res2},
+                      "dividenden_ticker": div_t, "fehlt": fehlt},
+                     ensure_ascii=False, indent=1, sort_keys=True), flush=True)
+    # Teil 3
+    ent = entries_since(".")
+    tk = sorted({t for t, _ in ent})
+    out3 = {"eintraege_seit_21_07": len(ent), "ticker": len(tk)}
+    try:
+        act = yf.download(tk, auto_adjust=False, actions=True, **kw)
+    except Exception as exc:  # noqa: BLE001
+        print(f"[probe_actions_true] Teil 3 Abruf fehlgeschlagen: {type(exc).__name__} — kein Retry", flush=True)
+        act = None
+    if act is not None and not getattr(act, "empty", True):
+        mul = len(tk) > 1
+        exmap, leer = {}, 0
+        for t in tk:
+            x = _sub(act, t, mul)
+            if x is None:
+                leer += 1
+                continue
+            exmap[t] = _exdates(x)
+        from datetime import date, timedelta
+        def _plus(d, n):
+            return (date.fromisoformat(d) + timedelta(days=n)).isoformat()
+        out3.update({
+            "ticker_ohne_daten": leer,
+            "ticker_mit_dividende_im_jahr": sum(1 for v in exmap.values() if v),
+            "eintraege_ticker_mit_dividende_im_jahr": sum(1 for t, _ in ent if exmap.get(t)),
+            "eintraege_stichtag_nach_D_bis_D+16_kalendertage": sum(
+                1 for t, d in ent if any(d < x <= _plus(d, 16) for x in exmap.get(t, []))),
+            "davon_ab_blind_nur_gezaehlt": sum(
+                1 for t, d in ent if d >= BLIND_FROM
+                and any(d < x <= _plus(d, 16) for x in exmap.get(t, []))),
+        })
+    out3["s17_entry_price_ungleich_close_d"] = s17_breakdown(".")
+    print("[probe_actions_true] Teil 3:", flush=True)
+    print(json.dumps(out3, ensure_ascii=False, indent=1, sort_keys=True), flush=True)
+
+
 def main() -> int:
     # Vorbehalt (Guardian #768): die zwei Abrufe laufen nacheinander. Läuft die
     # Probe in der US-Sitzung oder bevor der Schluss endgültig ist (bis 07:00 ET
@@ -139,6 +419,10 @@ def main() -> int:
     res = compare(df0, df1, tickers)
     print("[probe_actions_true] Ergebnis (nur Vergleiche/Zählungen, keine Werte):", flush=True)
     print(json.dumps(res, ensure_ascii=False, indent=1, sort_keys=True), flush=True)
+    try:
+        main_e5c(yf)
+    except Exception as exc:  # noqa: BLE001
+        print(f"[probe_actions_true] E5c Fehler: {type(exc).__name__}", flush=True)
     return 0
 
 
