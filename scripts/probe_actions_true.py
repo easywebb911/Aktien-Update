@@ -319,6 +319,7 @@ def main_e5c(yf) -> None:
         v0 = yf.download(tickers, auto_adjust=True, **kw)
         v1 = yf.download(tickers, auto_adjust=True, actions=True, **kw)
         raw = yf.download(tickers, auto_adjust=False, actions=True, **kw)
+        raw0 = yf.download(tickers, auto_adjust=False, **kw)   # wie treffer_score (Punkt 4)
     except Exception as exc:  # noqa: BLE001
         print(f"[probe_actions_true] E5c Abruf fehlgeschlagen: {type(exc).__name__} — kein Retry", flush=True)
         return
@@ -346,6 +347,16 @@ def main_e5c(yf) -> None:
                 r1.index = r1.index.tz_localize(None) if getattr(r1.index, "tz", None) else r1.index
                 r1.index = [i.normalize() for i in r1.index]
         res2[t] = part2(t, a, b, r, r1)
+        # Punkt 4: ändert actions=True den unbereinigten Abruf (treffer_score)?
+        r0 = _sub(raw0, t, multi)
+        if r0 is not None:
+            n = g = 0
+            for i in r0.index:
+                if _d(i) < BLIND_FROM and i in r.index:
+                    n += 1
+                    g += _eq(r0.at[i, "Close"], r.at[i, "Close"])
+            res2[t]["raw_ohne_vs_mit_actions_tage"] = n
+            res2[t]["raw_ohne_vs_mit_actions_gleich"] = g
     agg = {}
     for t, d in res2.items():
         for k, v in d.items():
