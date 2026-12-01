@@ -5042,6 +5042,27 @@ Wiedervorlage im open_item `fenster-rollregel`. Kurz:
   sofort erlaubt, werden im open_item `fenster-rollregel` vermerkt und zählen nicht gegen das Suchbudget.
 - Freeze-Blöcke bleiben unverändert („blind“ dort = Blindfenster 1).
 
+## Push des Tageslaufs: Wiederholung und Notnetz (seit 01.12.2026, Kurzplan B PR 1)
+
+`scripts/commit_and_push.py` übernimmt im Schritt „Commit and publish report“ Rebase und Push
+(der `git add`-Block und `git commit` bleiben im Workflow):
+
+- bis **5 Versuche** (Pausen 10/20/40/60 s = 130 s, Job-Timeout 10 min);
+- Konflikt in einer Datei, die nicht auf `.json` endet, oder JSON-Konflikt **ab Versuch 2** →
+  laut scheitern (Rebase abbrechen, nichts pushen) — die Wiederholung löst die stille Regel nie
+  häufiger aus als vorher;
+- JSON-Konflikt im **1. Versuch** wie bisher „Stand des anderen Laufs“ (`--ours` im Rebase), jetzt mit
+  Log-Zeile und Eintrag in `push_conflict_log.jsonl` (union). Ersatz durch die Besitz-Tabelle kommt mit
+  Kurzplan B PR 2 (eigener Kurzplan + Mini-Stopp);
+- bei Fehlschlag: Artefakt `push-notnetz-<Run>` (Patch + geänderte Dateien, 14 Tage), ntfy-Meldung mit
+  Tap-Weg; die Digest-Zeile „POSTCLOSE“ nennt den Tap-Weg. **Nachholen ohne Datei-Arbeit:** Tageslauf
+  neu starten, Phase `postclose`, bis 09:30 ET des Folgehandelstags (Vintage-Fenster); das Artefakt ist
+  nur letzte Reserve.
+
+Test `scripts/mock_test_commit_and_push.py` (Wegwerf-Repos, ohne Netz). Der KI-Lauf nutzt den alten Block
+noch (Umstellung erst nach Entscheid). **Rückweg:** Revert (Workflow-Block, Skript, `.gitattributes`-Zeile);
+`push_conflict_log.jsonl` darf liegen bleiben.
+
 ## Totmann-Signal an healthchecks.io (seit 02.11.2026)
 
 **Zweck:** Ein Wächter, der selbst per GitHub-Zeitplan läuft (Health-Digest,

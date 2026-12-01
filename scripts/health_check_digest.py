@@ -298,6 +298,9 @@ def digest_day(now_ts: datetime) -> str:
 # Anstoß aus dem Daily-Run (workflow_dispatch-Inputs, über env): Status des
 # Postclose-Laufs. Nur einfache Werte (GitHub job.status / Run-Nummer).
 _UPSTREAM_STATUS_OK = frozenset({"success", "failure", "cancelled"})
+# Tap-Weg zum Nachholen (Kurzplan B, PR 1, 01.12.2026): Workflow-Seite des Tageslaufs.
+_NACHHOL_URL = ("https://github.com/easywebb911/Aktien-Update/actions/workflows/"
+                "daily-squeeze-report.yml")
 
 
 def upstream_fail(status: str | None, run_id: str | None) -> dict | None:
@@ -311,7 +314,9 @@ def upstream_fail(status: str | None, run_id: str | None) -> dict | None:
         rid = "?"
     wort = "fehlgeschlagen" if st == "failure" else "abgebrochen"
     return {"id": "POSTCLOSE", "severity": "crit", "count": 1,
-            "detail": f"Postclose-Lauf {wort} (Run {rid}) — Digest per Anstoß gesendet"}
+            "detail": f"Postclose-Lauf {wort} (Run {rid}) — Digest per Anstoß gesendet. "
+                      f"Nachholen ohne Datei-Arbeit: {_NACHHOL_URL} → Run workflow → run_phase "
+                      f"postclose (bis 09:30 ET)"}
 
 
 def _already_sent_today(state: dict, today_iso: str) -> bool:

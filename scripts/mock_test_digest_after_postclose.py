@@ -61,13 +61,15 @@ check(dg.digest_day(U(2026, 11, 18, 21, 0)) == "2026-11-19", "21:00 UTC → Folg
 # 2/3 Upstream
 f = dg.upstream_fail("failure", "44015119805")
 check(f == {"id": "POSTCLOSE", "severity": "crit", "count": 1,
-            "detail": "Postclose-Lauf fehlgeschlagen (Run 44015119805) — Digest per Anstoß gesendet"},
+            "detail": "Postclose-Lauf fehlgeschlagen (Run 44015119805) — Digest per Anstoß gesendet. "
+                      "Nachholen ohne Datei-Arbeit: https://github.com/easywebb911/Aktien-Update/actions/"
+                      "workflows/daily-squeeze-report.yml → Run workflow → run_phase postclose (bis 09:30 ET)"},
       f"failure → crit: {f}")
 check(dg.upstream_fail("cancelled", "1")["detail"].startswith("Postclose-Lauf abgebrochen"), "cancelled → abgebrochen")
 check(dg.upstream_fail("success", "1") is None and dg.upstream_fail("", "") is None
       and dg.upstream_fail(None, None) is None, "Erfolg / kein Anstoß → nichts")
-check(dg.upstream_fail("$(rm)", "1") is None and dg.upstream_fail("failure", "1;x")["detail"].endswith(
-      "(Run ?) — Digest per Anstoß gesendet"), "unbekannte Werte nicht übernommen")
+check(dg.upstream_fail("$(rm)", "1") is None and "(Run ?) — Digest per Anstoß gesendet" in
+      dg.upstream_fail("failure", "1;x")["detail"], "unbekannte Werte nicht übernommen")
 body, title, prio, _ = __import__("health_check").format_digest_body(
     [f], [], n_runs=3, last_run_iso=None, digest_date="2026-11-18")
 check(title.startswith("⚠️") and prio == "high" and "POSTCLOSE" in body, "crit → ⚠️-Titel, high")
