@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-01T11:10:34.458493+01:00",
+  "updated": "2026-12-01T12:52:07.743926+01:00",
   "run_info": {
     "tickers_checked": 12,
     "signals_active": 0,
     "alerts_sent": 0,
-    "elapsed_s": 12.3,
+    "elapsed_s": 15.9,
     "market_phase": "Pre-Market"
   },
   "signals": {
@@ -74,7 +74,7 @@
     "CABO": {
       "score": 53,
       "confidence": 70,
-      "drivers": "Volumen 4.2× + ⚡ Extremes Volumen 4.2×+ + Spanne 59.8% + News-KI 8/30: Negative fundamentals (subscriber losses, revenue pressure, listing notice) and downward price movement indicate weak se",
+      "drivers": "Volumen 4.2× + ⚡ Extremes Volumen 4.2×+ + Spanne 59.8% + News-KI 8/30: Negative fundamentals (subscriber losses, ARPU pressure, listing notice) and declining stock price indicate weak sentime",
       "price": 3.08,
       "chg_pct": -0.0,
       "rvol_4d": 4.15,
@@ -95,7 +95,7 @@
     "EVEX": {
       "score": 68,
       "confidence": 70,
-      "drivers": "Volumen 2.5× + Spanne 11.4% + News-KI 8/30: Early-stage aviation company with minimal short interest indicators; operational updates lack catalyst strength for sque + FINRA Short-Vol 100% + UOA Call/Put 7.0×",
+      "drivers": "Volumen 2.5× + Spanne 11.4% + News-KI 8/30: Early-stage aviation company with minimal short interest signals; operational progress updates lack catalyst strength fo + FINRA Short-Vol 100% + UOA Call/Put 7.0×",
       "price": 1.37,
       "chg_pct": 0.0,
       "rvol_4d": 2.53,
@@ -133,13 +133,13 @@
       "ki_sentiment_source": "keyword",
       "uoa_score": 0,
       "uoa_drivers": [],
-      "uoa_atm_ratio": null,
+      "uoa_atm_ratio": 0.0,
       "uoa_cp_ratio": 0.25
     },
     "MPT": {
-      "score": 37,
+      "score": 40,
       "confidence": 70,
-      "drivers": "Volumen 1.7× + Spanne 15.3% + News-KI 12/30: Volatile price movements without fundamental catalysts suggest retail interest, but dividend yield trap concerns and lac",
+      "drivers": "Volumen 1.7× + Spanne 15.3% + News: short seller",
       "price": 1.99,
       "chg_pct": 0.0,
       "rvol_4d": 1.7,
@@ -151,7 +151,7 @@
       "stocktwits": null,
       "combo_mult": 1.0,
       "active_triggers": 1,
-      "ki_sentiment_source": "llm",
+      "ki_sentiment_source": "keyword",
       "uoa_score": 0,
       "uoa_drivers": [],
       "uoa_atm_ratio": null,
@@ -165,7 +165,7 @@
       "chg_pct": 0.0,
       "rvol_4d": 1.49,
       "rvol_20d": 1.42,
-      "earnings": null,
+      "earnings": "in 76 Tagen (15.02.2027)",
       "fda_date": null,
       "upcoming_event": null,
       "insider_buy": false,
@@ -183,7 +183,7 @@
     "RETO": {
       "score": 68,
       "confidence": 70,
-      "drivers": "Volumen 7.5× + 🚀 Massives Volumen 7.5×+ + Spanne 303.5% + News-KI 12/30: Share consolidation and direct offering dilute shares, reducing squeeze potential; modest 8% rise lacks strong short-squ",
+      "drivers": "Volumen 7.5× + 🚀 Massives Volumen 7.5×+ + Spanne 303.5% + News-KI 12/30: Share consolidation and direct offering dilute shares and reduce short-squeeze potential; moderate stock rise alone insu",
       "price": 11.85,
       "chg_pct": 0.0,
       "rvol_4d": 7.5,
@@ -244,13 +244,13 @@
       "uoa_cp_ratio": null
     },
     "WGS": {
-      "score": 0,
-      "confidence": 0,
-      "drivers": "",
+      "score": 25,
+      "confidence": 33,
+      "drivers": "Volumen 1.7× + Spanne 11.6%",
       "price": 53.94,
-      "chg_pct": 0.0,
-      "rvol_4d": 0.0,
-      "rvol_20d": null,
+      "chg_pct": -0.0,
+      "rvol_4d": 1.68,
+      "rvol_20d": 0.94,
       "earnings": "in 83 Tagen (22.02.2027)",
       "fda_date": null,
       "upcoming_event": null,
