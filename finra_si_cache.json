@@ -878,8 +878,50 @@
    ],
    "symbol_geprueft": true
   },
+  "EVEX": {
+   "abgerufen_utc": "2026-12-01T10:09:17+00:00",
+   "records": [
+    {
+     "bestand": 15033445,
+     "revision": null,
+     "settlement_date": "2026-11-13",
+     "split": null
+    },
+    {
+     "bestand": 15285197,
+     "revision": null,
+     "settlement_date": "2026-10-30",
+     "split": null
+    },
+    {
+     "bestand": 14407755,
+     "revision": null,
+     "settlement_date": "2026-10-15",
+     "split": null
+    },
+    {
+     "bestand": 13841089,
+     "revision": null,
+     "settlement_date": "2026-09-30",
+     "split": null
+    },
+    {
+     "bestand": 12151825,
+     "revision": null,
+     "settlement_date": "2026-09-15",
+     "split": null
+    },
+    {
+     "bestand": 11245983,
+     "revision": null,
+     "settlement_date": "2026-08-31",
+     "split": null
+    }
+   ],
+   "symbol_geprueft": true
+  },
   "FDMT": {
-   "abgerufen_utc": "2026-11-25T04:33:03+00:00",
+   "abgerufen_utc": "2026-12-01T10:09:17+00:00",
    "records": [
     {
      "bestand": 11240382,
@@ -2081,6 +2123,48 @@
     },
     {
      "bestand": 18592,
+     "revision": null,
+     "settlement_date": "2026-08-31",
+     "split": null
+    }
+   ],
+   "symbol_geprueft": true
+  },
+  "SANA": {
+   "abgerufen_utc": "2026-12-01T10:09:17+00:00",
+   "records": [
+    {
+     "bestand": 40730221,
+     "revision": null,
+     "settlement_date": "2026-11-13",
+     "split": null
+    },
+    {
+     "bestand": 40600271,
+     "revision": null,
+     "settlement_date": "2026-10-30",
+     "split": null
+    },
+    {
+     "bestand": 40846893,
+     "revision": null,
+     "settlement_date": "2026-10-15",
+     "split": null
+    },
+    {
+     "bestand": 38725699,
+     "revision": null,
+     "settlement_date": "2026-09-30",
+     "split": null
+    },
+    {
+     "bestand": 41374811,
+     "revision": null,
+     "settlement_date": "2026-09-15",
+     "split": null
+    },
+    {
+     "bestand": 41563334,
      "revision": null,
      "settlement_date": "2026-08-31",
      "split": null

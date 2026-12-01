@@ -791,6 +791,15 @@
     "substrate": "en",
     "reason": null
   },
+  "EVEX": {
+    "qid": "Q110723009",
+    "title": "Eve_Air_Mobility",
+    "resolved_at": "2026-12-01T10:09:23Z",
+    "issuer_verified": true,
+    "company_name_at_resolve": "Eve Holding, Inc.",
+    "substrate": "en",
+    "reason": null
+  },
   "EVGO": {
     "qid": null,
     "title": null,

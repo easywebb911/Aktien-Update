@@ -1953,6 +1953,12 @@
       "shares_short": 10897478,
       "short_pct_float": 22.1,
       "pub_date": "2026-11-10"
+    },
+    {
+      "settlement_date": "2026-11-13",
+      "shares_short": 11240382,
+      "short_pct_float": 22.79,
+      "pub_date": "2026-11-24"
     }
   ],
   "VSTM": [
@@ -5040,6 +5046,12 @@
       "shares_short": 18765089,
       "short_pct_float": 35.63,
       "pub_date": "2026-11-10"
+    },
+    {
+      "settlement_date": "2026-11-13",
+      "shares_short": 16673549,
+      "short_pct_float": 31.66,
+      "pub_date": "2026-11-24"
     }
   ],
   "EOSE": [
@@ -8385,6 +8397,12 @@
       "shares_short": 2765604,
       "short_pct_float": 26.22,
       "pub_date": "2026-10-26"
+    },
+    {
+      "settlement_date": "2026-11-13",
+      "shares_short": 2253462,
+      "short_pct_float": 20.73,
+      "pub_date": "2026-11-24"
     }
   ],
   "LGIH": [
@@ -8640,6 +8658,12 @@
       "shares_short": 9750213,
       "short_pct_float": 23.08,
       "pub_date": "2026-11-10"
+    },
+    {
+      "settlement_date": "2026-11-13",
+      "shares_short": 10327372,
+      "short_pct_float": 24.45,
+      "pub_date": "2026-11-24"
     }
   ],
   "SBGI": [
@@ -9525,6 +9549,12 @@
       "shares_short": 38720295,
       "short_pct_float": 25.24,
       "pub_date": "2026-11-10"
+    },
+    {
+      "settlement_date": "2026-11-13",
+      "shares_short": 37334999,
+      "short_pct_float": 24.23,
+      "pub_date": "2026-11-24"
     }
   ],
   "CISS": [
@@ -10419,6 +10449,12 @@
       "shares_short": 12085395,
       "short_pct_float": 16.93,
       "pub_date": "2026-11-10"
+    },
+    {
+      "settlement_date": "2026-11-13",
+      "shares_short": 12560542,
+      "short_pct_float": 17.53,
+      "pub_date": "2026-11-24"
     }
   ],
   "NTST": [

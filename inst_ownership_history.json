@@ -3864,6 +3864,11 @@
       "date": "2026-11-20",
       "inst_ownership": 0.7075,
       "insider_ownership": 0.09436
+    },
+    {
+      "date": "2026-11-30",
+      "inst_ownership": 0.70721,
+      "insider_ownership": 0.09436
     }
   ],
   "NMAX": [
@@ -4201,6 +4206,11 @@
       "date": "2026-11-03",
       "inst_ownership": 0.49972,
       "insider_ownership": 0.49106
+    },
+    {
+      "date": "2026-11-30",
+      "inst_ownership": 0.53401,
+      "insider_ownership": 0.40611
     }
   ],
   "GLOB": [
@@ -4585,6 +4595,11 @@
     {
       "date": "2026-11-27",
       "inst_ownership": 0.97538,
+      "insider_ownership": 0.07135
+    },
+    {
+      "date": "2026-11-30",
+      "inst_ownership": 0.97546,
       "insider_ownership": 0.07135
     }
   ],
@@ -5204,6 +5219,11 @@
     {
       "date": "2026-11-24",
       "inst_ownership": 1.0407801,
+      "insider_ownership": 0.026670001
+    },
+    {
+      "date": "2026-11-30",
+      "inst_ownership": 1.04092,
       "insider_ownership": 0.026670001
     }
   ],
@@ -7550,6 +7570,11 @@
       "date": "2026-11-20",
       "inst_ownership": 0.92063004,
       "insider_ownership": 0.00199
+    },
+    {
+      "date": "2026-11-30",
+      "inst_ownership": 0.92060995,
+      "insider_ownership": 0.00199
     }
   ],
   "RXRX": [
@@ -7819,6 +7844,11 @@
     {
       "date": "2026-11-23",
       "inst_ownership": 0.94532996,
+      "insider_ownership": 0.03017
+    },
+    {
+      "date": "2026-11-30",
+      "inst_ownership": 0.94615,
       "insider_ownership": 0.03017
     }
   ],
@@ -11828,6 +11858,11 @@
       "date": "2026-11-23",
       "inst_ownership": 1.081,
       "insider_ownership": 0.02696
+    },
+    {
+      "date": "2026-11-30",
+      "inst_ownership": 1.08194,
+      "insider_ownership": 0.026970001
     }
   ],
   "AMPX": [
@@ -13888,6 +13923,11 @@
       "date": "2026-11-27",
       "inst_ownership": 0.93615997,
       "insider_ownership": 0.06948
+    },
+    {
+      "date": "2026-11-30",
+      "inst_ownership": 0.93624,
+      "insider_ownership": 0.06948
     }
   ],
   "PRKS": [
@@ -14923,6 +14963,11 @@
       "date": "2026-11-25",
       "inst_ownership": 0.34557998,
       "insider_ownership": 0.24503
+    },
+    {
+      "date": "2026-11-30",
+      "inst_ownership": 0.3456,
+      "insider_ownership": 0.24503
     }
   ],
   "BFLY": [
@@ -15311,6 +15356,11 @@
     {
       "date": "2026-11-27",
       "inst_ownership": 0.65042996,
+      "insider_ownership": 0.01699
+    },
+    {
+      "date": "2026-11-30",
+      "inst_ownership": 0.65086997,
       "insider_ownership": 0.01699
     }
   ],
