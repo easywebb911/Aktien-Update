@@ -180,9 +180,45 @@ with tempfile.TemporaryDirectory() as t:
           and remote_file(bare, t, "push_conflict_log.jsonl") is None,
           "ohne Konflikt: Versuch 1, kein Log-Eintrag, unverändertes Verhalten")
 
-# 6) Pausen: Summe 130 s, deutlich unter dem Job-Timeout (10 min)
+# 5b) 403/Rechte → kein Retry-Reflex, sofort laut (CLAUDE.md Merge-Disziplin c)
+with tempfile.TemporaryDirectory() as t:
+    bare, c = setup(t)
+    hook = os.path.join(c["A"], ".git", "hooks", "pre-push")
+    with open(hook, "w") as fh:
+        fh.write("#!/bin/sh\necho 'remote: Permission to repo denied (403)' >&2\nexit 1\n")
+    os.chmod(hook, 0o755)
+    write(c["A"], "index.html", "<p>x</p>\n")
+    git(c["A"], "add", "-A"); git(c["A"], "commit", "-m", "Daily")
+    r = run_script(c["A"], t)
+    check(r.returncode == 1 and "Push abgelehnt (Versuch 2)" not in r.stdout and "push_fehler" in r.stdout,
+          "403 beim Push: kein zweiter Versuch, laut mit Grund")
+    check(os.path.isfile(os.path.join(t, "notnetz", "INFO.txt")), "403: Notnetz da")
+
+# 5c) Ausnahme im Auflöser (modify/delete-Konflikt in .json) → nie am Notnetz vorbei
+with tempfile.TemporaryDirectory() as t:
+    bare, c = setup(t)
+    git(c["B"], "rm", "-q", "app_data.json")
+    git(c["B"], "commit", "-qm", "del"); git(c["B"], "push", "-q", "origin", "main")
+    write(c["A"], "app_data.json", '{"a":1,"daily":3}')
+    git(c["A"], "add", "-A"); git(c["A"], "commit", "-m", "Daily")
+    r = run_script(c["A"], t)
+    st = git(c["A"], "status", check_=False).stdout
+    check(r.returncode == 1 and os.path.isfile(os.path.join(t, "notnetz", "INFO.txt"))
+          and not os.path.isdir(os.path.join(c["A"], ".git", "rebase-merge"))
+          and not os.path.isdir(os.path.join(c["A"], ".git", "rebase-apply")) and "GESCHEITERT" in r.stdout,
+          f"Ausnahme/Sonderkonflikt: rot, Notnetz da, kein halber Rebase ({r.stdout.strip()[-120:]})")
+
+# 5d) Tap-Hinweis passt zur Phase
 sys.path.insert(0, str(ROOT))
 import scripts.commit_and_push as cp  # noqa: E402
+os.environ["RUN_PHASE"] = "premarket"
+h_pre = cp.tap_hint()
+os.environ["RUN_PHASE"] = "postclose"
+h_post = cp.tap_hint()
+check("run_phase premarket" in h_pre and "09:30" not in h_pre and "run_phase postclose" in h_post
+      and "09:30 ET" in h_post, "Tap-Hinweis: Premarket ohne 09:30-Grenze, Postclose mit")
+
+# 6) Pausen: Summe 130 s, deutlich unter dem Job-Timeout (10 min)
 check(sum(cp.PAUSES_S) == 130 and cp.MAX_ATTEMPTS == 5 and len(cp.PAUSES_S) == cp.MAX_ATTEMPTS - 1,
       "5 Versuche, Pausen 10/20/40/60 s (130 s)")
 
