@@ -37,3 +37,6 @@ vintage_guard_log.jsonl       merge=union
 # (health_check.persist_coverage_row, open "a", kein Prune) — Konflikt-Abbruch
 # des Premarket-Laufs 24.11.2026 (Run 45452185706) bei gleichzeitigem KI-Tick.
 coverage_history.jsonl        merge=union
+# push_conflict_log.jsonl: Protokoll von scripts/commit_and_push.py (Kurzplan B, PR 1,
+# 01.12.2026) — reiner Append, Tageslauf (und später KI-Lauf) schreiben.
+push_conflict_log.jsonl       merge=union
