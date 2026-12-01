@@ -155,6 +155,9 @@ Anker.
 
 *(Einträge ab 17.11.2026 kommen aus `handover_eintraege/` (eine Datei je PR), neueste zuerst; ältere Einträge stehen darunter.)*
 
+### 01.12.2026 — Probe E5c: Dividenden-Bereinigung im Batch-Abruf (nur Zählungen)
+- `#770` (Branch `claude/probe-e5c-dividenden-k3p9`): `scripts/probe_actions_true.py` um Teil E5c erweitert (Easy-Entscheid 01.12., Variante c erweitert). (1) abweichende Ticker ohne/mit `actions=True` (MPT): Zeilenzahl, Zeitraum, Lage zu Dividenden-Stichtagen, Faktor-Stufen; (2) je Variante Tage mit Übereinstimmung zu `auto_adjust=False` Close/Adj Close und zum Abruf des Wahrheits-Abgleichs; (3) Top-10-Einträge seit 21.07. mit Dividende im Jahr + S17-Aufschlüsselung `entry_price ≠ close_d` nach Kennzeichen; (4) unbereinigter Abruf ohne/mit `actions=True` (wie `treffer_score`) — gleiche Close-Tage. Nur Zählungen/Datumsangaben, keine Kurswerte; Zeilen ab 24.10.2026 nur gezählt. Workflow unverändert, kein Eingriff in den Tageslauf; Batch-Abruf `generate_report.py` bleibt unverändert. Rückweg: Probe-Workflow + Skript per PR entfernen, sobald 1–3 beantwortet.
+
 ### 01.12.2026 — Tageslauf-Push mit Wiederholung und Notnetz (Kurzplan B, PR 1; 1 PR, Easy-Merge)
 
 - `#769` (Branch `claude/push-retry-notnetz-h6w1`, kein Merge-Hash — Regel a). Easy-Entscheid 01.12.2026 (Reihenfolge B-PR 1 →
