@@ -1,0 +1,49 @@
+name: Nachhol-Wächter Postclose
+
+# Zweite Leine zum Wächter-Schritt am Ende des KI-Laufs (Easy-Entscheid
+# 01.12.2026). Fehlt der Postclose für den letzten Handelstag D und läuft kein
+# Tageslauf, startet scripts/nachhol_waechter.py den Tageslauf mit
+# run_phase=postclose (bis 09:30 ET − 30 min, höchstens 2× je D).
+# Zeitpläne liegen im Fenster 00:00–09:00 ET (Sommer- und Winterzeit).
+# Kein Secret außer GITHUB_TOKEN und NTFY_TOPIC, kein externer Auslöser,
+# eigene concurrency-Gruppe (nicht mit Tageslauf/KI-Lauf geteilt).
+# Schreibt nichts ins Repo. Rückweg: Datei per PR entfernen.
+
+on:
+  schedule:
+    - cron: '7 7 * * *'
+    - cron: '7 10 * * *'
+    - cron: '37 12 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: nachhol-waechter
+  cancel-in-progress: false
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  waechter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Nachhol-Wächter (Postclose)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python scripts/nachhol_waechter.py

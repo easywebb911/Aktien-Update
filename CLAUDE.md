@@ -5063,6 +5063,35 @@ Test `scripts/mock_test_commit_and_push.py` (Wegwerf-Repos, ohne Netz). Der KI-L
 noch (Umstellung erst nach Entscheid). **Rückweg:** Revert (Workflow-Block, Skript, `.gitattributes`-Zeile);
 `push_conflict_log.jsonl` darf liegen bleiben.
 
+## Nachhol-Wächter Postclose (seit 02.12.2026)
+
+`scripts/nachhol_waechter.py` startet den Tageslauf mit `run_phase=postclose` per
+`workflow_dispatch`, wenn der Postclose für den letzten Handelstag D fehlt
+(Easy-Entscheid 01.12.2026; GitHub verschob den 21:37-Zeitplan 27.10.–01.12. um
+3,2–12,5 h, am 01.12. kam er gar nicht).
+
+- **Wo:** letzter Schritt vor dem Totmann-Ping im KI-Lauf (`if: always()`,
+  `continue-on-error`) und eigener Workflow `nachhol_waechter.yml` (07:07, 10:07,
+  12:37 UTC = 00:00–09:00 ET in Sommer- und Winterzeit; eigene concurrency-Gruppe,
+  schreibt nichts ins Repo).
+- **Regeln (`decide`, pure):** D = letzter US-Handelstag strikt vor dem ET-Datum
+  (`config.US_MARKET_HOLIDAYS`; verkürzte Tage zählen) → frühestens ab 00:00 ET nach D,
+  höchstens bis `postclose_window_end(D)` − 30 min; nur wenn `backtest_history.json` auf
+  main keinen Nicht-Bootstrap-Eintrag für D hat; nicht, wenn ein Tageslauf läuft oder
+  wartet; höchstens 2 Wächter-Starts je D (gezählt über die Lauf-Liste,
+  `github-actions[bot]`). Unbekannt → nie starten.
+- **Meldung:** ntfy „Postclose TT.MM. nachgeholt“ bzw. „Wächter-Start gescheitert“
+  (Exit 1, kein Retry). Ein verlorener Tag erscheint im Digest weiter über S15/S12.
+- **Doppelläufe** (verspäteter Zeitplan-Lauf nach dem Wächter-Lauf): alle Schreiber sind
+  über ihren Schlüssel geschützt; `suw_daily.jsonl` seit diesem PR über (datum, ticker)
+  (`treffer_score.append_daily`, schreibt an Nicht-Handelstagen außerdem nichts).
+- **Rechte:** `GITHUB_TOKEN` mit `actions: write`; kein neues Secret, kein externer Auslöser.
+  Ein so gestarteter Lauf löst keine `workflow_run`-Folgen aus (GitHub-Regel); Anstöße
+  innerhalb des Tageslaufs (KI, Digest, Ping) laufen normal.
+
+Test `scripts/mock_test_nachhol_waechter.py`. **Rückweg:** Revert (Schritt im KI-Lauf,
+Workflow, Skript); `append_daily` fällt auf reines Anhängen zurück.
+
 ## Totmann-Signal an healthchecks.io (seit 02.11.2026)
 
 **Zweck:** Ein Wächter, der selbst per GitHub-Zeitplan läuft (Health-Digest,

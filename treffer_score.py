@@ -271,10 +271,37 @@ def field_from_item(it: dict) -> dict:
 
 
 def append_daily(items: Sequence[dict], path=DAILY_FILE, *, now: datetime | None = None) -> int:
-    """Hängt je Eintrag eine Zeile an ``suw_daily.jsonl`` (nur anhängen)."""
+    """Hängt je Eintrag eine Zeile an ``suw_daily.jsonl`` (nur anhängen).
+
+    Seit 02.12.2026 (Nachhol-Wächter, A2): keine Doppelzeile über (datum, ticker)
+    — ein zweiter Postclose für denselben Tag schreibt nichts erneut. Und kein
+    Schreiben für einen Nicht-Handelstag (Thanksgiving 26.11.2026: 10 leere
+    Zeilen; diese bleiben stehen, jede Auswertung überspringt Feiertags-Zeilen).
+    Rückgabe: Zahl der geschriebenen Zeilen."""
     ts = (now or datetime.now(timezone.utc)).isoformat(timespec="seconds")
+    seen: set[tuple] = set()
+    try:
+        with open(path, encoding="utf-8") as fh:
+            for ln in fh:
+                try:
+                    o = json.loads(ln)
+                except ValueError:
+                    continue
+                if isinstance(o, dict):
+                    seen.add((o.get("datum"), o.get("ticker")))
+    except OSError:
+        pass
     lines = []
     for it in items:
+        key = (it.get("datum"), it.get("ticker"))
+        if key in seen:
+            continue
+        try:
+            if not suw_eval.is_trading_day(date.fromisoformat(str(it.get("datum")))):
+                continue
+        except ValueError:
+            pass
+        seen.add(key)
         row = {"schema_v": SCHEMA_V, "datum": it.get("datum"), "ticker": it.get("ticker"),
                "pool_position": it.get("pool_position"), "wert": it.get("wert"),
                "rang": it.get("rang"), "n_mit_wert": it.get("n_mit_wert"),
