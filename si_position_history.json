@@ -2076,6 +2076,12 @@
       "shares_short": 20856472,
       "short_pct_float": 24.79,
       "pub_date": "2026-11-10"
+    },
+    {
+      "settlement_date": "2026-11-13",
+      "shares_short": 22419051,
+      "short_pct_float": 26.65,
+      "pub_date": "2026-11-24"
     }
   ],
   "FTK": [
@@ -2463,6 +2469,12 @@
       "shares_short": 38669691,
       "short_pct_float": 26.84,
       "pub_date": "2026-11-10"
+    },
+    {
+      "settlement_date": "2026-11-13",
+      "shares_short": 38961491,
+      "short_pct_float": 27.11,
+      "pub_date": "2026-11-24"
     }
   ],
   "AMRC": [
@@ -2514,6 +2526,12 @@
       "shares_short": 5018061,
       "short_pct_float": 18.47,
       "pub_date": "2026-11-10"
+    },
+    {
+      "settlement_date": "2026-11-13",
+      "shares_short": 4216494,
+      "short_pct_float": 15.52,
+      "pub_date": "2026-11-24"
     }
   ],
   "TROX": [
@@ -2796,6 +2814,12 @@
       "shares_short": 6386715,
       "short_pct_float": 24.16,
       "pub_date": "2026-11-10"
+    },
+    {
+      "settlement_date": "2026-11-13",
+      "shares_short": 5882723,
+      "short_pct_float": 22.25,
+      "pub_date": "2026-11-24"
     }
   ],
   "VOR": [
@@ -4887,6 +4911,12 @@
       "shares_short": 7928668,
       "short_pct_float": 16.96,
       "pub_date": "2026-11-10"
+    },
+    {
+      "settlement_date": "2026-11-13",
+      "shares_short": 8039903,
+      "short_pct_float": 17.19,
+      "pub_date": "2026-11-24"
     }
   ],
   "AVTX": [
@@ -5391,6 +5421,12 @@
       "shares_short": 8182538,
       "short_pct_float": 34.74,
       "pub_date": "2026-10-26"
+    },
+    {
+      "settlement_date": "2026-11-13",
+      "shares_short": 8656627,
+      "short_pct_float": 36.67,
+      "pub_date": "2026-11-24"
     }
   ],
   "CCOI": [
@@ -5454,6 +5490,12 @@
       "shares_short": 7247135,
       "short_pct_float": 19.62,
       "pub_date": "2026-11-10"
+    },
+    {
+      "settlement_date": "2026-11-13",
+      "shares_short": 8414469,
+      "short_pct_float": 22.78,
+      "pub_date": "2026-11-24"
     }
   ],
   "EZPW": [
@@ -8691,6 +8733,12 @@
       "shares_short": 4339707,
       "short_pct_float": 31.99,
       "pub_date": "2026-11-10"
+    },
+    {
+      "settlement_date": "2026-11-13",
+      "shares_short": 3539018,
+      "short_pct_float": 25.95,
+      "pub_date": "2026-11-24"
     }
   ],
   "ABCL": [
@@ -9204,6 +9252,12 @@
       "shares_short": 23117030,
       "short_pct_float": 25.71,
       "pub_date": "2026-11-10"
+    },
+    {
+      "settlement_date": "2026-11-13",
+      "shares_short": 27264496,
+      "short_pct_float": 30.32,
+      "pub_date": "2026-11-24"
     }
   ],
   "HIVE": [
@@ -9603,6 +9657,12 @@
       "shares_short": 17124622,
       "short_pct_float": 23.76,
       "pub_date": "2026-11-10"
+    },
+    {
+      "settlement_date": "2026-11-13",
+      "shares_short": 17917739,
+      "short_pct_float": 24.84,
+      "pub_date": "2026-11-24"
     }
   ],
   "WOOF": [
@@ -11826,6 +11886,12 @@
       "shares_short": 12957165,
       "short_pct_float": 280.89,
       "pub_date": "2026-11-10"
+    },
+    {
+      "settlement_date": "2026-11-13",
+      "shares_short": 13342175,
+      "short_pct_float": 280.89,
+      "pub_date": "2026-11-24"
     }
   ],
   "NVVE": [
@@ -12741,6 +12807,12 @@
       "shares_short": 163774728,
       "short_pct_float": 36.17,
       "pub_date": "2026-11-10"
+    },
+    {
+      "settlement_date": "2026-11-13",
+      "shares_short": 159086108,
+      "short_pct_float": 35.18,
+      "pub_date": "2026-11-24"
     }
   ],
   "CLSK": [
@@ -13565,6 +13637,21 @@
       "settlement_date": "2026-11-13",
       "shares_short": 4650942,
       "short_pct_float": 26.22,
+      "pub_date": "2026-11-24"
+    }
+  ],
+  "PARA": [
+    {
+      "settlement_date": "2026-10-15",
+      "shares_short": 257,
+      "short_pct_float": null,
+      "pub_date": "2026-10-26",
+      "seeded": true
+    },
+    {
+      "settlement_date": "2026-11-13",
+      "shares_short": 33030,
+      "short_pct_float": 160.43,
       "pub_date": "2026-11-24"
     }
   ]
