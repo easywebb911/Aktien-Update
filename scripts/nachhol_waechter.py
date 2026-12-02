@@ -15,12 +15,18 @@ Regeln (``decide`` ist pure und deterministisch):
 - D = letzter US-Handelstag STRIKT vor dem ET-Kalenderdatum (Feiertage aus
   ``config.US_MARKET_HOLIDAYS``, dieselbe Quelle wie der Backtest; verkürzte Tage
   sind Handelstage). Der Wächter greift also frühestens ab 00:00 ET nach D.
-- nur bis ``postclose_window_end(D)`` minus ``PUFFER_MIN`` (30 min);
+- nur bis ``postclose_window_end(D)`` minus ``PUFFER_MIN`` (30 min) UND nur, solange
+  die ET-Uhrzeit des Kalendertags vor 09:30 − ``PUFFER_MIN`` liegt (Guardian #773:
+  am Wochenende/Feiertag nach 09:30 ET wäre der Berichtstag eines Postclose-Laufs
+  der Kalendertag selbst und ``resolve_run_phase`` machte daraus ``premarket``) —
+  damit gilt ``report_trading_date(now) == D``;
 - nur wenn ``backtest_history.json`` auf main KEINEN Nicht-Bootstrap-Eintrag mit
   Datum D hat;
 - nicht, wenn ein Tageslauf läuft oder wartet;
-- höchstens ``MAX_DISPATCH`` (2) Wächter-Starts je D (gezählt über die
-  Lauf-Liste: workflow_dispatch durch ``github-actions[bot]`` seit 16:20 ET D).
+- höchstens ``MAX_DISPATCH`` (2) Starts je D, gezählt über die Lauf-Liste:
+  workflow_dispatch durch ``github-actions[bot]`` seit 16:20 ET D. Mitgezählt wird
+  auch ein Start durch ``redeploy-on-source-change.yml`` (derselbe Bot, nur Hand-Start)
+  — Richtung konservativ (eher ein Start weniger).
 Kein externer Auslöser, kein neues Secret: ``GITHUB_TOKEN`` (``actions: write``).
 GitHub-Rate-Limit / 403: kein Retry, Grund im Log.
 """
@@ -70,7 +76,11 @@ def decide(now_utc: datetime, *, holidays, backtest_dates: set[str] | None,
     d = last_trading_day_before(et.date(), holidays)
     end = td.postclose_window_end(d, holidays)
     out = {"D": d.isoformat(), "grenze_et": end.isoformat(), "aktion": "nichts"}
-    if now_utc >= (end - timedelta(minutes=PUFFER_MIN)).astimezone(timezone.utc):
+    cut = (datetime.combine(et.date(), td.US_SESSION_OPEN_ET, tzinfo=td._NY)
+           - timedelta(minutes=PUFFER_MIN))
+    if (now_utc >= (end - timedelta(minutes=PUFFER_MIN)).astimezone(timezone.utc)
+            or et >= cut
+            or td.report_trading_date(now_utc, holidays) != d):
         out["grund"] = "ausserhalb_fenster"
         return out
     if backtest_dates is None:

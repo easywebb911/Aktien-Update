@@ -46,8 +46,27 @@ check(dec("2026-12-02T13:55:00")["aktion"] == "starten", "08:55 ET → noch im F
 r = dec("2026-12-02T02:00:00")
 check(r["D"] == "2026-11-30" and r["grund"] == "ausserhalb_fenster",
       f"Abend des Handelstags (21:00 ET) → D=Vortag, Fenster vorbei, kein Griff vor Mitternacht ({r})")
-r = dec("2026-11-28T20:00:00")
-check(r["D"] == "2026-11-27" and r["aktion"] == "starten", f"Samstag, Freitag fehlt → starten ({r})")
+r = dec("2026-11-28T12:00:00")
+check(r["D"] == "2026-11-27" and r["aktion"] == "starten", f"Samstag 07:00 ET, Freitag fehlt → starten ({r})")
+for t, lbl in (("2026-11-28T20:00:00", "Samstag 15:00 ET"), ("2026-11-29T02:00:00", "Samstag 21:00 ET"),
+               ("2026-11-26T17:00:00", "Thanksgiving 12:00 ET")):
+    r = dec(t)
+    check(r["grund"] == "ausserhalb_fenster", f"{lbl}: kein Start (Berichtstag wäre der Kalendertag) ({r})")
+r = dec("2026-11-29T13:00:00")
+check(r["D"] == "2026-11-27" and r["aktion"] == "starten", f"Sonntag 08:00 ET → starten ({r})")
+import trading_date as _td  # noqa: E402
+import resolve_run_phase as _rp  # noqa: E402
+from datetime import timedelta as _tdl  # noqa: E402
+bad = []
+t0 = U("2026-11-20T00:00:00")
+for k in range(0, 24 * 60 * 20, 7):
+    now = t0 + _tdl(minutes=k)
+    r = nw.decide(now, holidays=HOL, backtest_dates=set(), running=0, dispatched=0)
+    if r["aktion"] == "starten":
+        if (_td.report_trading_date(now, HOL).isoformat() != r["D"]
+                or _rp.resolve_run_phase("workflow_dispatch", None, "postclose", now)[0] != "postclose"):
+            bad.append(now.isoformat())
+check(not bad, f"jeder Start in 20 Tagen (7-min-Raster): Berichtstag == D und Phase bleibt postclose ({bad[:3]})")
 r = dec("2026-11-27T07:00:00")
 check(r["D"] == "2026-11-25" and r["aktion"] == "starten",
       f"Thanksgiving übersprungen: 27.11. 02:00 ET → D=25.11. ({r})")

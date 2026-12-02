@@ -5076,15 +5076,23 @@ noch (Umstellung erst nach Entscheid). **Rückweg:** Revert (Workflow-Block, Skr
   schreibt nichts ins Repo).
 - **Regeln (`decide`, pure):** D = letzter US-Handelstag strikt vor dem ET-Datum
   (`config.US_MARKET_HOLIDAYS`; verkürzte Tage zählen) → frühestens ab 00:00 ET nach D,
-  höchstens bis `postclose_window_end(D)` − 30 min; nur wenn `backtest_history.json` auf
+  höchstens bis `postclose_window_end(D)` − 30 min und an JEDEM Kalendertag nur vor
+  09:00 ET (sonst wäre am Wochenende/Feiertag der Berichtstag der Kalendertag selbst —
+  Guardian #773; Test: jeder Start hat `report_trading_date == D` und Phase postclose); nur wenn `backtest_history.json` auf
   main keinen Nicht-Bootstrap-Eintrag für D hat; nicht, wenn ein Tageslauf läuft oder
   wartet; höchstens 2 Wächter-Starts je D (gezählt über die Lauf-Liste,
   `github-actions[bot]`). Unbekannt → nie starten.
 - **Meldung:** ntfy „Postclose TT.MM. nachgeholt“ bzw. „Wächter-Start gescheitert“
   (Exit 1, kein Retry). Ein verlorener Tag erscheint im Digest weiter über S15/S12.
-- **Doppelläufe** (verspäteter Zeitplan-Lauf nach dem Wächter-Lauf): alle Schreiber sind
-  über ihren Schlüssel geschützt; `suw_daily.jsonl` seit diesem PR über (datum, ticker)
-  (`treffer_score.append_daily`, schreibt an Nicht-Handelstagen außerdem nichts).
+- **Doppelläufe** (verspäteter Zeitplan-Lauf nach dem Wächter-Lauf): Tages-Datensätze sind
+  über ihren Schlüssel geschützt (`backtest_history`, `pool_schatten`, `exit_shadow_log`,
+  `finra_split_liste`, `options_oi_history`, `apewisdom`, `news_coverage_history`, seit diesem
+  PR auch `suw_daily.jsonl` über (datum, ticker); `append_daily` schreibt an
+  Nicht-Handelstagen außerdem nichts). Lauf-Logs (`score_inflation_log`,
+  `coverage_history`, `provider_health`, `health_check_log`, `vintage_guard_log`) bekommen
+  je Lauf eigene Zeilen mit Zeitstempel — ein zweiter Lauf erzeugt dort eine zweite
+  Lauf-Zeile, wie heute schon bei Hand-Starts. Mitgezählt bei den 2 Starts wird auch ein
+  Start durch `redeploy-on-source-change.yml` (derselbe Bot; konservativ).
 - **Rechte:** `GITHUB_TOKEN` mit `actions: write`; kein neues Secret, kein externer Auslöser.
   Ein so gestarteter Lauf löst keine `workflow_run`-Folgen aus (GitHub-Regel); Anstöße
   innerhalb des Tageslaufs (KI, Digest, Ping) laufen normal.
