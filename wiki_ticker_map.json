@@ -989,6 +989,15 @@
     "substrate": "en",
     "reason": null
   },
+  "GLUE": {
+    "qid": "Q115011580",
+    "title": null,
+    "resolved_at": "2026-12-02T05:40:21Z",
+    "issuer_verified": false,
+    "company_name_at_resolve": "Monte Rosa Therapeutics, Inc.",
+    "substrate": "none",
+    "reason": "no_article"
+  },
   "GO": {
     "qid": "Q5609934",
     "title": "Grocery_Outlet",
@@ -1537,6 +1546,15 @@
     "company_name_at_resolve": "PAR Technology Corporation",
     "substrate": "none",
     "reason": "no_p249"
+  },
+  "PARA": {
+    "qid": null,
+    "title": null,
+    "resolved_at": "2026-12-02T05:40:21Z",
+    "issuer_verified": false,
+    "company_name_at_resolve": "Parabolic Technologies, Inc.",
+    "substrate": "none",
+    "reason": "defunct"
   },
   "PCRX": {
     "qid": null,

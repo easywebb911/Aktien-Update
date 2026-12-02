@@ -1046,6 +1046,48 @@
    ],
    "symbol_geprueft": true
   },
+  "FCEL": {
+   "abgerufen_utc": "2026-12-02T05:40:13+00:00",
+   "records": [
+    {
+     "bestand": 22164146,
+     "revision": null,
+     "settlement_date": "2026-11-13",
+     "split": null
+    },
+    {
+     "bestand": 23598382,
+     "revision": null,
+     "settlement_date": "2026-10-30",
+     "split": null
+    },
+    {
+     "bestand": 25811962,
+     "revision": null,
+     "settlement_date": "2026-10-15",
+     "split": null
+    },
+    {
+     "bestand": 24465442,
+     "revision": null,
+     "settlement_date": "2026-09-30",
+     "split": null
+    },
+    {
+     "bestand": 24900440,
+     "revision": null,
+     "settlement_date": "2026-09-15",
+     "split": null
+    },
+    {
+     "bestand": 20099349,
+     "revision": null,
+     "settlement_date": "2026-08-31",
+     "split": null
+    }
+   ],
+   "symbol_geprueft": true
+  },
   "FDMT": {
    "abgerufen_utc": "2026-12-01T10:09:17+00:00",
    "records": [
