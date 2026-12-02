@@ -1,4 +1,3 @@
-{"run_ts": "2026-11-02T06:04:05Z", "run_phase": "ki_agent_tick", "schema_v": 1, "state_fails": [], "provider_fails": []}
 {"run_ts": "2026-11-02T15:54:26Z", "run_phase": "ki_agent_tick", "schema_v": 1, "state_fails": [], "provider_fails": []}
 {"run_ts": "2026-11-02T15:56:03Z", "run_phase": "premarket", "schema_v": 1, "state_fails": [], "provider_fails": []}
 {"run_ts": "2026-11-02T15:56:46Z", "run_phase": "ki_agent_tick", "schema_v": 1, "state_fails": [], "provider_fails": []}
@@ -177,3 +176,4 @@
 {"run_ts": "2026-12-02T02:34:00Z", "run_phase": "ki_agent_tick", "schema_v": 1, "state_fails": [], "provider_fails": []}
 {"run_ts": "2026-12-02T05:41:01Z", "run_phase": "postclose", "schema_v": 1, "state_fails": [{"id": "S11", "severity": "warn", "detail": "kein echter premarket-Run (run_phase==tsp=='premarket') seit 15 Werktagen (Schwelle 5) — Cron-Drift/-Drop oder Sammlung gestorben"}, {"id": "S12", "severity": "crit", "detail": "kein echter postclose-Run (run_phase==tsp=='postclose') seit 3 Werktagen (Schwelle 2) — Backtest-EOD-Append fehlt; jeder gedroppte postclose ist permanenter Datenverlust"}, {"id": "S17", "severity": "warn", "detail": "Export-Plausibilität: 1 Zeile(n) mit entry_price ≠ Schluss D (outcome_path), 0 mit Datum an einem Nicht-Handelstag (Preis geprüft 809, mit Kapitalmaßnahme 21, Altbestand Preis 55 / Datum 0) — nur Zählung, keine Werte"}], "provider_fails": []}
 {"run_ts": "2026-12-02T05:42:25Z", "run_phase": "ki_agent_tick", "schema_v": 1, "state_fails": [], "provider_fails": []}
+{"run_ts": "2026-12-02T10:54:21Z", "run_phase": "ki_agent_tick", "schema_v": 1, "state_fails": [], "provider_fails": []}
