@@ -3,12 +3,12 @@
   "davon_null_nach_grund": {},
   "erneut_versuchen": 0,
   "geschrieben": 10,
-  "last_run_utc": "2026-12-01T04:11:25+00:00",
+  "last_run_utc": "2026-12-02T11:58:42+00:00",
   "leer_vorgemerkt": {},
-  "nicht_reif": 10,
-  "pruefung_hoch_tief_abweichend": 1,
+  "nicht_reif": 20,
+  "pruefung_hoch_tief_abweichend": 0,
   "pruefung_nicht_moeglich": 0,
   "rate_limit_abbruch": false,
   "schema_v": 1,
-  "zeilen_gesamt": 310
+  "zeilen_gesamt": 320
 }
