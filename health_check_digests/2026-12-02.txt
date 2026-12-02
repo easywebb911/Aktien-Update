@@ -1,0 +1,46 @@
+Health-Check-Digest 2026-12-02 — vollständig (erstellt 2026-12-02 05:42 UTC)
+
+⚠️ Health-Check-Digest 2026-12-02
+🔴 1 crit · 🟡 2 warn · ✅ 3 ok
+
+State-Fails:
+  • S11: kein echter premarket-Run (run_phase==tsp=='premarket') seit 15 Werktagen (Schwelle 5) — Cron-Drift/-Drop oder Sammlung gestorben (3× im 24h-Fenster)
+  • S12: kein echter postclose-Run (run_phase==tsp=='postclose') seit 3 Werktagen (Schwelle 2) — Backtest-EOD-Append fehlt; jeder gedroppte postclose ist permanenter Datenverlust (2× im 24h-Fenster)
+  • S17: Export-Plausibilität: 1 Zeile(n) mit entry_price ≠ Schluss D (outcome_path), 0 mit Datum an einem Nicht-Handelstag (Preis geprüft 809, mit Kapitalmaßnahme 21, Altbestand Preis 55 / Datum 0) — nur Zählung, keine Werte (3× im 24h-Fenster)
+
+📊 Re-Test-Zähler (§4): n = 321/250 · Export 1507 Zeilen
+🧪 Freeze-Zähler: Setup/Conviction n = 240/250 · Rate 70 Zeilen/7 Handelstage (28T) · KI-Abdeckung (letzter Report-Tag) 10/10
+🔍 Wahrheits-Abgleich: 160 Zeilen · 0 Abweichung · 12 neu-adjustiert · 3 bekannt (geprüft) · 0 unbekannt (Yahoo 0, leer 0) · max |Δ| 0,52 pp · Score-Abgleich 1 Abend(e)/10 Zeilen: 0 mit |Δ| ≥ 0,5, Wechsel 70 0 (Info 0), Rangwechsel max 0
+🏛 Inst-Ownership: läuft · 398 Ticker · 3056 Punkte
+🎯 Options-OI: läuft · 2026-12-01: 10 Ticker mit Kette (von 10) · 231 gesamt · 804 Punkte
+📦 Options-Rohkette: läuft · 286 Ticker-Tage · letzter Tag 2026-12-01: 10 Ticker · Bid&Ask > 0 bei 1 von 39 ATM-nahen Strikes (±10 %)
+📈 Kursverlauf: läuft · 812 Zeilen · jüngster Einstieg 13.11.2026 · letzter Lauf 01.12.2026
+🕐 Minutenkurse: läuft · 310 Einstiege · jüngster Tag 1 27.11.2026 · letzter Lauf 01.12.2026 · 10 ohne Minuten
+🧾 Gewinn-Felder (letzter Bericht 01.12.): Überraschung 10/10 · letzter 8-K-Termin 10/10 · 8-K 14 Tage 10/10
+🕳 Halbzeilen (Kurs-Batch, letzte Zeile ohne Schluss): Postclose 02.12. 05:39 UTC 1,3 % · Premarket 02.12. 02:32 UTC 97,4 % — Hinweis, kein Alarm
+🧩 0 Einträge entfallen: Zeile nicht füllbar (24 h) · 0 in 7 Tagen
+📉 FTD: läuft (no_new_file) · neuestes File cnsfails202611a.zip · 66 Ticker · 437 Punkte · zuletzt verfügbar 2026-11-30
+📋 Reg-SHO: läuft · nasdaq=ok:1 nyse=ok:23 · heute 10 geprüft / 0 none · 804 Punkte
+📰 News-Abdeckung: letzter Lauf Top-10 10/10 · Watchlist 1/2 · Quelle yfinance 0 / RSS 53
+🗣 Reddit-Schatten (ApeWisdom): läuft · 3 Ticker · 9 Punkte
+📡 Abdeckung options_atm: letzter Lauf 5/5
+📡 Abdeckung earnings_date: letzter Lauf 10/10
+📡 Abdeckung earnings_surprise: letzter Lauf 10/10
+ℹ️ reddit_mentions: bekannt tot (siehe open_items: bekannt-tote-quellen-digest)
+ℹ️ fda_calendar: bekannt tot (siehe open_items: bekannt-tote-quellen-digest)
+ℹ️ openinsider: bekannt tot (siehe open_items: bekannt-tote-quellen-digest)
+📡 Abdeckung apewisdom_shadow: letzter Lauf 12/12
+📡 Abdeckungs-Übersicht: 0 von 4 Quellen unter Baseline · 3 bekannt tot (ausgenommen)
+📅 Heute fällig: datenpruefung-short-float-auswertung – Datenprüfung Short Float/Aktienbasis: Häufigkeit auswerten, dann Filter-Entscheid
+🧪 Setup-Edge/Conviction: n = 240/250, ca. 10.0 Zeilen/Tag
+🧪 KI-Score: n = 240/250, ca. 10.0 Zeilen/Tag
+🧪 Exit-B.1 (§4) ausgewertet: exit_b1_a: nicht belegt (Haupt: Unklar, Sensitivität: Unklar); exit_b1_b: nicht belegt (Haupt: Unklar, Sensitivität: Unklar), Details in eval_results.jsonl
+🧪 SUW (Einstiegstage): n = 14/60
+📐 Treffer-Score: 10/10 mit Wert (Stand 01.12., vorläufig)
+🧾 Optionen Handelszeit (30.11.): Kette 6/10 · ATM-Paar 4/6 (67 %)
+🟡 Datenprüfung Short Float (01.12.): 2 von 10 auffällig (EROC, PARA)
+🧾 Verwässerung (01.12.): 4 von 10 mit 424B5 · 6 mit 424B · 0 unbekannt
+🗂 Pool-Schatten: läuft · letzter Tag 01.12. · Zeilen 269 · Kandidaten je Tag (Median) 36 · CIK 40/40
+🤖 Haiku: 11/12 Parse-Fehler (letzter Lauf 02:34 UTC) · 24 h: 28/36 in 3 Läufen
+🗣 ApeWisdom-Schatten: 227/500 Top-10-Einstiege mit Abdeckungs-Angabe (Wiedervorlage bei 500)
+Letzter erfolgreicher Run: 2026-12-02T05:41:01Z
