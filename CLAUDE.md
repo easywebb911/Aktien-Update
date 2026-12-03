@@ -5094,7 +5094,11 @@ noch (Umstellung erst nach Entscheid). **Rückweg:** Revert (Workflow-Block, Skr
   keine Zeile, Logzeile „suw_daily nicht geschrieben — Vintage-Guard: <Grund>“. Der
   Doppelschutz zählt nur gültige Bestandszeilen (`treffer_score._row_valid`: Handelstag und
   Guard zum Zeitpunkt `berechnet_utc`) — die ungültigen Zeilen vom 26.11. (Feiertag), 02.12.
-  17:01 UTC und 03.12. 21:09 UTC (before_close) blockieren keinen späteren gültigen Lauf. Lauf-Logs (`score_inflation_log`,
+  17:01 UTC und 03.12. 21:09 UTC (before_close) blockieren keinen späteren gültigen Lauf.
+  Auch die Leser (`load_last_postclose`, `load_last_value_per_ticker`: Anzeige-Rückfall,
+  Digest-Zeile) überspringen ungültige Zeilen; der Digest-Workflow installiert dafür
+  yfinance (der Guard liegt in `backtest_history`). Backtest-Append, Pool-Schatten und
+  `suw_daily` entscheiden mit EINER Uhrzeit (`_vg_now_et`, gemessen nach der KI-Berechnung). Lauf-Logs (`score_inflation_log`,
   `coverage_history`, `provider_health`, `health_check_log`, `vintage_guard_log`) bekommen
   je Lauf eigene Zeilen mit Zeitstempel — ein zweiter Lauf erzeugt dort eine zweite
   Lauf-Zeile, wie heute schon bei Hand-Starts. Mitgezählt bei den 2 Starts wird auch ein

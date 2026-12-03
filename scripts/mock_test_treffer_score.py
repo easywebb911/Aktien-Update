@@ -470,8 +470,12 @@ check("N8 Leser überspringen ungültige Zeilen (letzter Postclose nicht aus ein
       and _d_last != "2026-12-03", str(_d_last))
 _src = (ROOT / "generate_report.py").read_text(encoding="utf-8")
 _m = _src.index('_vg_now_et = datetime.now(ZoneInfo("America/New_York"))')
-check("N9 EINE Uhrzeit für Backtest-Append, Pool-Schatten und suw_daily",
-      _src.count("now_et=_vg_now_et") == 3 and _m < _src.index("now_et=_vg_now_et"))
+check("N9 EINE Uhrzeit für Backtest-Append, Pool-Schatten und suw_daily (nach der KI-Berechnung)",
+      _src.count("now_et=_vg_now_et") == 3 and _m < _src.index("now_et=_vg_now_et")
+      and _src.index("_fresh_ki_signals = _compute_fresh_ki_signals_for_backtest(top10)") < _m)
+_dw = (ROOT / ".github/workflows/health_check_digest.yml").read_text(encoding="utf-8")
+check("N10 Digest-Workflow installiert yfinance (Guard für die Treffer-Zeile)",
+      "pip install requests yfinance" in _dw)
 _i = _src.index("def _apply_treffer_score(")
 _seg = _src[_i:_src.index("\ndef ", _i + 10)]
 check("N7 generate_report: Vintage-Guard vor append_daily, gleiche Funktion, Logzeile mit Grund",

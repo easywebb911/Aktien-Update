@@ -20913,10 +20913,7 @@ def main():
     # 12.05.). Bestehende premarket-Einträge bleiben unverändert (kein
     # retroaktiver Cleanup), die Backtest-Auswertung muss dafür später per
     # ``market_regime``/``vix_level``-Filter bereinigt werden.
-    # EINE Uhrzeit für alle Vintage-Guard-Entscheidungen dieses Laufs (Backtest-
-    # Append, Pool-Schatten, suw_daily) — Guardian #773: sonst können die Schreiber
-    # an den Grenzen 16:20 / 09:30 ET verschieden entscheiden.
-    _vg_now_et = datetime.now(ZoneInfo("America/New_York"))
+    _vg_now_et = None   # gesetzt im Postclose-Zweig direkt vor dem Backtest-Append
     if run_phase == "postclose":
         # KI-Score-Coverage-Fix (11.10.2026): frische, GENAU für diese
         # finalen Top-10-Ticker berechnete KI-Werte — läuft bewusst HIER
@@ -20924,6 +20921,11 @@ def main():
         # scores weiter oben, direkt vor dem Append) und schreibt NICHT auf
         # ``top10``-Stock-Dicts zurück. Fail-soft, niemals blockierend.
         _fresh_ki_signals = _compute_fresh_ki_signals_for_backtest(top10)
+        # EINE Uhrzeit für alle Vintage-Guard-Entscheidungen dieses Laufs (Backtest-
+        # Append, Pool-Schatten, suw_daily) — Guardian #773: sonst können die Schreiber
+        # an den Grenzen 16:20 / 09:30 ET verschieden entscheiden. Gemessen NACH der
+        # KI-Berechnung, also so nah am Append wie bisher.
+        _vg_now_et = datetime.now(ZoneInfo("America/New_York"))
         _n_backtest_appended = _append_backtest_entries(
             top10, report_date, pool_size=len(enriched),
             compute_sub_scores_fn=_compute_sub_scores,

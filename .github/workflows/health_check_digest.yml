@@ -84,7 +84,10 @@ jobs:
           cache: 'pip'
 
       - name: Install runtime dependencies
-        run: pip install requests
+        # yfinance seit #773: treffer_score liest den Vintage-Guard aus
+        # backtest_history (importiert yfinance) — sonst fiele die Digest-Zeile
+        # „Treffer-Score“ auf die reine Handelstag-Prüfung zurück.
+        run: pip install requests yfinance
 
       # Ablauf seit 17.11.2026 (Befund 16.11.: 6189-Byte-Digest kam als
       # verfallener ntfy-Anhang an): (1) prepare rechnet, legt den Volltext
