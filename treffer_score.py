@@ -270,11 +270,70 @@ def field_from_item(it: dict) -> dict:
             "datum": it.get("datum"), "stand": it.get("stand"), "grund": it.get("grund")}
 
 
-def append_daily(items: Sequence[dict], path=DAILY_FILE, *, now: datetime | None = None) -> int:
-    """Hängt je Eintrag eine Zeile an ``suw_daily.jsonl`` (nur anhängen)."""
+def _row_valid(o: dict, gate_fn) -> bool:
+    """Zählt eine BESTEHENDE ``suw_daily``-Zeile für den Doppelschutz mit?
+
+    Nur, wenn sie aus einem gültigen Postclose stammt (Nachtrag #773, 03.12.2026):
+    ``datum`` ist ein US-Handelstag UND derselbe Vintage-Guard wie beim Backtest-
+    Append (``backtest_history._vintage_gate_decision``, Laufzeit-Teil) hätte zum
+    Zeitpunkt ``berechnet_utc`` angehängt. So blockieren die ungültigen
+    Bestandszeilen (26.11. Feiertag, 02.12. 17:01 UTC, 03.12. 21:09 UTC —
+    before_close) keinen späteren gültigen Lauf. Unlesbare Zeitstempel zählen
+    als gültig (lieber keine Doppelzeile)."""
+    try:
+        d = date.fromisoformat(str(o.get("datum")))
+    except ValueError:
+        return True
+    if not suw_eval.is_trading_day(d):
+        return False
+    if gate_fn is None:
+        return True
+    try:
+        from zoneinfo import ZoneInfo
+        ts = datetime.fromisoformat(str(o.get("berechnet_utc")).replace("Z", "+00:00"))
+        if ts.tzinfo is None:
+            ts = ts.replace(tzinfo=timezone.utc)
+        act, _ = gate_fn(d.strftime("%d.%m.%Y"), d.isoformat(), ts.astimezone(ZoneInfo("America/New_York")))
+    except Exception:  # noqa: BLE001
+        return True
+    return act == "append"
+
+
+def append_daily(items: Sequence[dict], path=DAILY_FILE, *, now: datetime | None = None,
+                 gate_fn=None) -> int:
+    """Hängt je Eintrag eine Zeile an ``suw_daily.jsonl`` (nur anhängen).
+
+    Seit 02.12.2026 (Nachhol-Wächter, A2): keine Doppelzeile über (datum, ticker)
+    — gezählt werden dabei nur Zeilen eines GÜLTIGEN Laufs (``_row_valid``;
+    ``gate_fn`` = Vintage-Guard, vom Aufrufer übergeben). Und kein Schreiben für
+    einen Nicht-Handelstag (Thanksgiving 26.11.2026: 10 leere Zeilen; diese
+    bleiben stehen, jede Auswertung überspringt Feiertags-Zeilen). Ob DIESER Lauf
+    überhaupt schreiben darf, entscheidet der Aufrufer mit demselben Guard.
+    Rückgabe: Zahl der geschriebenen Zeilen."""
     ts = (now or datetime.now(timezone.utc)).isoformat(timespec="seconds")
+    seen: set[tuple] = set()
+    try:
+        with open(path, encoding="utf-8") as fh:
+            for ln in fh:
+                try:
+                    o = json.loads(ln)
+                except ValueError:
+                    continue
+                if isinstance(o, dict) and _row_valid(o, gate_fn):
+                    seen.add((o.get("datum"), o.get("ticker")))
+    except OSError:
+        pass
     lines = []
     for it in items:
+        key = (it.get("datum"), it.get("ticker"))
+        if key in seen:
+            continue
+        try:
+            if not suw_eval.is_trading_day(date.fromisoformat(str(it.get("datum")))):
+                continue
+        except ValueError:
+            pass
+        seen.add(key)
         row = {"schema_v": SCHEMA_V, "datum": it.get("datum"), "ticker": it.get("ticker"),
                "pool_position": it.get("pool_position"), "wert": it.get("wert"),
                "rang": it.get("rang"), "n_mit_wert": it.get("n_mit_wert"),
@@ -287,9 +346,21 @@ def append_daily(items: Sequence[dict], path=DAILY_FILE, *, now: datetime | None
     return len(lines)
 
 
-def load_last_postclose(path=DAILY_FILE) -> tuple[str | None, dict]:
+def _default_gate():
+    """Vintage-Guard für die Leser (lazy; ohne ``backtest_history`` im Pfad —
+    z. B. ohne yfinance — bleibt nur die Handelstag-Prüfung)."""
+    try:
+        from backtest_history import _vintage_gate_decision
+        return _vintage_gate_decision
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def load_last_postclose(path=DAILY_FILE, *, gate_fn=None) -> tuple[str | None, dict]:
     """Letzter Postclose-Tag in ``suw_daily.jsonl``: (Datum ISO, {ticker: Zeile}).
+    Nur Zeilen eines gültigen Laufs (``_row_valid``, Guardian #773).
     Fehlende/kaputte Datei → (None, {})."""
+    gate_fn = gate_fn or _default_gate()
     rows: list[dict] = []
     try:
         with open(path, "r", encoding="utf-8") as fh:
@@ -298,7 +369,8 @@ def load_last_postclose(path=DAILY_FILE) -> tuple[str | None, dict]:
                     obj = json.loads(line)
                 except (json.JSONDecodeError, ValueError):
                     continue
-                if isinstance(obj, dict) and obj.get("datum") and obj.get("ticker"):
+                if (isinstance(obj, dict) and obj.get("datum") and obj.get("ticker")
+                        and _row_valid(obj, gate_fn)):
                     rows.append(obj)
     except OSError:
         return None, {}
@@ -312,9 +384,11 @@ def load_last_postclose(path=DAILY_FILE) -> tuple[str | None, dict]:
     return last, out
 
 
-def load_last_value_per_ticker(path=DAILY_FILE) -> dict:
+def load_last_value_per_ticker(path=DAILY_FILE, *, gate_fn=None) -> dict:
     """{ticker: jüngste Postclose-Zeile mit endlichem Wert} aus
-    ``suw_daily.jsonl`` (für den Rückfall im Vorschau-Lauf). Fail-soft."""
+    ``suw_daily.jsonl`` (für den Rückfall im Vorschau-Lauf). Nur Zeilen eines
+    gültigen Laufs (``_row_valid``, Guardian #773). Fail-soft."""
+    gate_fn = gate_fn or _default_gate()
     out: dict = {}
     try:
         with open(path, "r", encoding="utf-8") as fh:
@@ -324,7 +398,7 @@ def load_last_value_per_ticker(path=DAILY_FILE) -> dict:
                 except (json.JSONDecodeError, ValueError):
                     continue
                 if not (isinstance(obj, dict) and obj.get("ticker") and obj.get("datum")
-                        and _finite(obj.get("wert"))):
+                        and _finite(obj.get("wert")) and _row_valid(obj, gate_fn)):
                     continue
                 cur = out.get(obj["ticker"])
                 if cur is None or str(obj["datum"]) >= str(cur["datum"]):

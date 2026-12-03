@@ -13,6 +13,7 @@ on:
 
 permissions:
   contents: write   # Für Commit von agent_signals.json / agent_state.json
+  actions: write    # Nachhol-Wächter: startet bei fehlendem Postclose den Tageslauf (02.12.2026)
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
@@ -131,6 +132,20 @@ jobs:
             fi
           fi
           git push origin main
+
+      # Nachhol-Wächter (Easy-Entscheid 01.12.2026, Kurzplan): fehlt der
+      # Postclose für den letzten Handelstag D und läuft kein Tageslauf, wird
+      # der Tageslauf in der Phase postclose gestartet (bis 09:30 ET − 30 min,
+      # höchstens 2× je D). Läuft auch nach einem roten KI-Lauf; ein Fehler
+      # färbt nur diesen Schritt rot. Siehe scripts/nachhol_waechter.py.
+      - name: Nachhol-Wächter (Postclose)
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 2
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python scripts/nachhol_waechter.py
 
       # Totmann-Signal an healthchecks.io (Easy-Entscheid 02.11.2026): LETZTER
       # Schritt, nur bei erfolgreichem Lauf. Bleibt der Ping aus, alarmiert

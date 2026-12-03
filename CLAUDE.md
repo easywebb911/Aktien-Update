@@ -5063,6 +5063,53 @@ Test `scripts/mock_test_commit_and_push.py` (Wegwerf-Repos, ohne Netz). Der KI-L
 noch (Umstellung erst nach Entscheid). **Rückweg:** Revert (Workflow-Block, Skript, `.gitattributes`-Zeile);
 `push_conflict_log.jsonl` darf liegen bleiben.
 
+## Nachhol-Wächter Postclose (seit 02.12.2026)
+
+`scripts/nachhol_waechter.py` startet den Tageslauf mit `run_phase=postclose` per
+`workflow_dispatch`, wenn der Postclose für den letzten Handelstag D fehlt
+(Easy-Entscheid 01.12.2026; GitHub verschob den 21:37-Zeitplan 27.10.–01.12. um
+3,2–12,5 h, am 01.12. kam er gar nicht).
+
+- **Wo:** letzter Schritt vor dem Totmann-Ping im KI-Lauf (`if: always()`,
+  `continue-on-error`) und eigener Workflow `nachhol_waechter.yml` (07:07, 10:07,
+  12:37 UTC = 00:00–09:00 ET in Sommer- und Winterzeit; eigene concurrency-Gruppe,
+  schreibt nichts ins Repo).
+- **Regeln (`decide`, pure):** D = letzter US-Handelstag strikt vor dem ET-Datum
+  (`config.US_MARKET_HOLIDAYS`; verkürzte Tage zählen) → frühestens ab 00:00 ET nach D,
+  höchstens bis `postclose_window_end(D)` − 30 min und an JEDEM Kalendertag nur vor
+  09:00 ET (sonst wäre am Wochenende/Feiertag der Berichtstag der Kalendertag selbst —
+  Guardian #773; Test: jeder Start hat `report_trading_date == D` und Phase postclose); nur wenn `backtest_history.json` auf
+  main keinen Nicht-Bootstrap-Eintrag für D hat; nicht, wenn ein Tageslauf läuft oder
+  wartet; höchstens 2 Wächter-Starts je D (gezählt über die Lauf-Liste,
+  `github-actions[bot]`). Unbekannt → nie starten.
+- **Meldung:** ntfy „Postclose TT.MM. nachgeholt“ bzw. „Wächter-Start gescheitert“
+  (Exit 1, kein Retry). Ein verlorener Tag erscheint im Digest weiter über S15/S12.
+- **Doppelläufe** (verspäteter Zeitplan-Lauf nach dem Wächter-Lauf): Tages-Datensätze sind
+  über ihren Schlüssel geschützt (`backtest_history`, `pool_schatten`, `exit_shadow_log`,
+  `finra_split_liste`, `options_oi_history`, `apewisdom`, `news_coverage_history`, seit diesem
+  PR auch `suw_daily.jsonl` über (datum, ticker); `append_daily` schreibt an
+  Nicht-Handelstagen außerdem nichts). **`suw_daily` nur aus gültigem Lauf** (Nachtrag
+  03.12.2026): `_apply_treffer_score` fragt vor dem Anhängen denselben Vintage-Guard wie der
+  Backtest-Append (`backtest_history._vintage_gate_decision`, Laufzeit-Teil); verworfen →
+  keine Zeile, Logzeile „suw_daily nicht geschrieben — Vintage-Guard: <Grund>“. Der
+  Doppelschutz zählt nur gültige Bestandszeilen (`treffer_score._row_valid`: Handelstag und
+  Guard zum Zeitpunkt `berechnet_utc`) — die ungültigen Zeilen vom 26.11. (Feiertag), 02.12.
+  17:01 UTC und 03.12. 21:09 UTC (before_close) blockieren keinen späteren gültigen Lauf.
+  Auch die Leser (`load_last_postclose`, `load_last_value_per_ticker`: Anzeige-Rückfall,
+  Digest-Zeile) überspringen ungültige Zeilen; der Digest-Workflow installiert dafür
+  yfinance (der Guard liegt in `backtest_history`). Backtest-Append, Pool-Schatten und
+  `suw_daily` entscheiden mit EINER Uhrzeit (`_vg_now_et`, gemessen nach der KI-Berechnung). Lauf-Logs (`score_inflation_log`,
+  `coverage_history`, `provider_health`, `health_check_log`, `vintage_guard_log`) bekommen
+  je Lauf eigene Zeilen mit Zeitstempel — ein zweiter Lauf erzeugt dort eine zweite
+  Lauf-Zeile, wie heute schon bei Hand-Starts. Mitgezählt bei den 2 Starts wird auch ein
+  Start durch `redeploy-on-source-change.yml` (derselbe Bot; konservativ).
+- **Rechte:** `GITHUB_TOKEN` mit `actions: write`; kein neues Secret, kein externer Auslöser.
+  Ein so gestarteter Lauf löst keine `workflow_run`-Folgen aus (GitHub-Regel); Anstöße
+  innerhalb des Tageslaufs (KI, Digest, Ping) laufen normal.
+
+Test `scripts/mock_test_nachhol_waechter.py`. **Rückweg:** Revert (Schritt im KI-Lauf,
+Workflow, Skript); `append_daily` fällt auf reines Anhängen zurück.
+
 ## Totmann-Signal an healthchecks.io (seit 02.11.2026)
 
 **Zweck:** Ein Wächter, der selbst per GitHub-Zeitplan läuft (Health-Digest,

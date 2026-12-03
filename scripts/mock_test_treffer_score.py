@@ -33,6 +33,9 @@ def check(name, cond, detail=""):
 
 
 D = date(2026, 9, 15)
+from zoneinfo import ZoneInfo as _ZI
+from datetime import datetime as _DT
+NOW_PC = _DT(2026, 9, 15, 17, 0, tzinfo=_ZI("America/New_York"))  # gültiger Postclose (Vintage-Guard)
 NOHOL: frozenset = frozenset()
 W = S.window_days(D, holidays=NOHOL)
 
@@ -171,7 +174,7 @@ with tempfile.TemporaryDirectory() as td:
         return T.compute_for_top10(top10, rd, cache_dir=td, fetch_finra=make_fetch(sv_wl),
                                    fetch_closes=closes_hand, holidays=NOHOL,
                                    extra=extra, intraday=intraday)
-    gr._apply_treffer_score(top, "postclose", D, compute=fake_compute, daily_path=dp, extra=wl)
+    gr._apply_treffer_score(top, "postclose", D, compute=fake_compute, daily_path=dp, extra=wl, now_et=NOW_PC)
     check("14 Postclose: nur Feld treffer_score neu, Reihenfolge + alle anderen Felder gleich",
           [s["ticker"] for s in top] == order_before
           and all({k: v for k, v in s.items() if k != "treffer_score"} == b for s, b in zip(top, before)))
@@ -271,7 +274,7 @@ with tempfile.TemporaryDirectory() as td:
             return fake_compute(top10, rd, cache_dir=cache_dir, extra=extra, intraday=intraday)
         t2 = [stock("AA", 21.0), stock("BB", 17.5)]
         w2 = [stock("WL", 21.0)]
-        gr._apply_treffer_score(t2, "postclose", D, compute=wl_fails, daily_path=dp2, extra=w2)
+        gr._apply_treffer_score(t2, "postclose", D, compute=wl_fails, daily_path=dp2, extra=w2, now_et=NOW_PC)
         rows2 = [json.loads(x) for x in dp2.read_text(encoding="utf-8").splitlines()]
         check("15c Postclose: Top-10-Abruf ohne Watchlist (getrennt), Watchlist-Fehler → "
               "Top-10-Werte + suw_daily.jsonl unberührt",
@@ -284,7 +287,7 @@ with tempfile.TemporaryDirectory() as td:
         raise RuntimeError("kaputt")
     x = [stock("AA", 21.0)]
     try:
-        gr._apply_treffer_score(x, "postclose", D, compute=raising, daily_path=dp)
+        gr._apply_treffer_score(x, "postclose", D, compute=raising, daily_path=dp, now_et=NOW_PC)
         ok17 = x[0]["treffer_score"]["wert"] is None
     except Exception:  # noqa: BLE001
         ok17 = False
@@ -359,7 +362,7 @@ other = [f for f in ("backtest_history.py", "matured_export.py", "score_inflatio
 check("26 Backtest/Export/KI-Agent/Freeze-Auswertung lesen Feld und Datei nie", other == [], str(other))
 i_conv = src_gr.index("apply_conviction_scores(top10, _anomalies_today")
 i_bt = src_gr.index("_n_backtest_appended = _append_backtest_entries(")
-i_ts = src_gr.index("_apply_treffer_score(top10, run_phase, _report_day,\n                         extra=_wl_outsiders_for_pool)")
+i_ts = src_gr.index("_apply_treffer_score(top10, run_phase, _report_day,\n                         extra=_wl_outsiders_for_pool, now_et=_vg_now_et)")
 i_html = src_gr.index("html = generate_html(top10, report_date")
 check("27 Aufruf nach Conviction und Backtest-Append, vor generate_html", i_conv < i_bt < i_ts < i_html)
 
@@ -396,7 +399,8 @@ with tempfile.TemporaryDirectory() as td:
     T.append_daily([{"datum": "2026-09-15", "ticker": "AA", "wert": 1.0, "rang": 1, "n_mit_wert": 1,
                      "stand": "vorläufig"},
                     {"datum": "2026-09-15", "ticker": "BB", "wert": None, "rang": None, "n_mit_wert": 1,
-                     "stand": "vorläufig"}], p)
+                     "stand": "vorläufig"}], p,
+                   now=datetime(2026, 9, 15, 21, 30, tzinfo=__import__("datetime").timezone.utc))
     check("36 Digest-Zeile „Treffer-Score: x/N mit Wert“",
           T.digest_line(p) == "📐 Treffer-Score: 1/2 mit Wert (Stand 15.09., vorläufig)", T.digest_line(p))
 dg = (ROOT / "scripts" / "health_check_digest.py").read_text(encoding="utf-8")
@@ -418,6 +422,65 @@ except Exception:  # noqa: BLE001
 finally:
     gr.datetime = _orig_dt
 check("39 v1 == v2 mit Treffer-Score-Fixture (_render_test)", ok39)
+
+# ── Nachtrag #773 (03.12.2026): suw_daily nur aus einem gültigen Postclose ──────
+from backtest_history import _vintage_gate_decision as _VG  # noqa: E402
+with tempfile.TemporaryDirectory() as td7:
+    dp7 = pathlib.Path(td7) / "suw_daily.jsonl"
+    t7 = [stock("AA", 21.0), stock("BB", 17.5)]
+
+    def fc7(top10, rd, cache_dir=None, extra=(), intraday=False):
+        return T.compute_for_top10(top10, rd, cache_dir=td7, fetch_finra=make_fetch(sv_hand),
+                                   fetch_closes=closes_hand, holidays=NOHOL,
+                                   intraday=intraday)
+    ET = __import__("zoneinfo").ZoneInfo("America/New_York")
+    early = datetime(2026, 9, 15, 12, 1, tzinfo=ET)
+    gr._apply_treffer_score([dict(x) for x in t7], "postclose", D, compute=fc7, daily_path=dp7, now_et=early)
+    check("N1 (a) verfrühter Lauf (12:01 ET, before_close) schreibt nichts", not dp7.exists())
+    # ungültige Bestandszeilen wie am 02.12. (berechnet 16:01 UTC = 12:01 EDT)
+    dp7.write_text("".join(json.dumps({"datum": D.isoformat(), "ticker": t, "berechnet_utc":
+                                       "2026-09-15T16:01:00+00:00"}) + "\n" for t in ("AA", "BB")),
+                   encoding="utf-8")
+    gr._apply_treffer_score([dict(x) for x in t7], "postclose", D, compute=fc7, daily_path=dp7,
+                            now_et=datetime(2026, 9, 15, 17, 0, tzinfo=ET))
+    rows7 = [json.loads(x) for x in dp7.read_text(encoding="utf-8").splitlines()]
+    check("N2 (b) gültiger Lauf nach verfrühtem schreibt alle Top-10-Zeilen (ungültige blockieren nicht)",
+          len(rows7) == 4 and sum(1 for r in rows7 if r["berechnet_utc"].startswith("2026-09-15T16:01")) == 2,
+          str(len(rows7)))
+    raw7 = dp7.read_bytes()
+    gr._apply_treffer_score([dict(x) for x in t7], "postclose", D, compute=fc7, daily_path=dp7,
+                            now_et=datetime(2026, 9, 16, 1, 0, tzinfo=ET))
+    check("N3 (c) zweiter gültiger Lauf (Nachtlauf) schreibt 0, Datei byte-gleich", dp7.read_bytes() == raw7)
+    n = T.append_daily([{"datum": "2026-11-26", "ticker": "CC"}], dp7, gate_fn=_VG)
+    check("N4 (d) Feiertag 26.11. schreibt 0", n == 0 and dp7.read_bytes() == raw7)
+    check("N5 bestehende Zeilen nie geändert (nur angehängt)", dp7.read_bytes().startswith(
+        "".join(json.dumps({"datum": D.isoformat(), "ticker": t, "berechnet_utc": "2026-09-15T16:01:00+00:00"})
+                + "\n" for t in ("AA", "BB")).encode("utf-8")))
+# echte Bestandszeilen: genau 26.11., 02.12. 17:01 UTC und 03.12. 21:09 UTC ungültig
+_real = [json.loads(x) for x in (ROOT / "suw_daily.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
+_bad = sorted({(r["datum"], r["berechnet_utc"][:16]) for r in _real if not T._row_valid(r, _VG)})
+_exp = {("2026-11-26", "2026-11-27T03:46"), ("2026-12-02", "2026-12-02T17:01"), ("2026-12-03", "2026-12-03T21:09")}
+check("N6 echte Datei: ungültige Läufe = Feiertag + zwei verfrühte (andere gültig)",
+      set(_bad) <= _exp and {("2026-11-26", "2026-11-27T03:46"), ("2026-12-02", "2026-12-02T17:01")} <= set(_bad),
+      str(_bad))
+_d_last, _rows_last = T.load_last_postclose(ROOT / "suw_daily.jsonl", gate_fn=_VG)
+_lv = T.load_last_value_per_ticker(ROOT / "suw_daily.jsonl", gate_fn=_VG)
+check("N8 Leser überspringen ungültige Zeilen (letzter Postclose nicht aus einem verworfenen Lauf)",
+      all(T._row_valid(r, _VG) for r in _rows_last.values()) and all(T._row_valid(r, _VG) for r in _lv.values())
+      and _d_last != "2026-12-03", str(_d_last))
+_src = (ROOT / "generate_report.py").read_text(encoding="utf-8")
+_m = _src.index('_vg_now_et = datetime.now(ZoneInfo("America/New_York"))')
+check("N9 EINE Uhrzeit für Backtest-Append, Pool-Schatten und suw_daily (nach der KI-Berechnung)",
+      _src.count("now_et=_vg_now_et") == 3 and _m < _src.index("now_et=_vg_now_et")
+      and _src.index("_fresh_ki_signals = _compute_fresh_ki_signals_for_backtest(top10)") < _m)
+_dw = (ROOT / ".github/workflows/health_check_digest.yml").read_text(encoding="utf-8")
+check("N10 Digest-Workflow installiert yfinance (Guard für die Treffer-Zeile)",
+      "pip install requests yfinance" in _dw)
+_i = _src.index("def _apply_treffer_score(")
+_seg = _src[_i:_src.index("\ndef ", _i + 10)]
+check("N7 generate_report: Vintage-Guard vor append_daily, gleiche Funktion, Logzeile mit Grund",
+      _seg.index("_vintage_gate_decision") < _seg.index("_ts.append_daily(") and
+      "suw_daily nicht geschrieben — Vintage-Guard" in _seg and "gate_fn=_vg" in _seg)
 
 print()
 if FAILS:
