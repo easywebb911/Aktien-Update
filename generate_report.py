@@ -4056,7 +4056,7 @@ def _apply_treffer_score(top10: list, run_phase: str, report_day, *,
                     # damit _row_valid die Zeile später genauso einstuft.
                     _ts.append_daily(items[:n_top], path, gate_fn=_vg,
                                      now=_vg_now.astimezone(timezone.utc))
-            except OSError as exc:
+            except Exception as exc:  # noqa: BLE001 — Logzeile + Watchlist laufen weiter (Guardian #773)
                 log.warning("Treffer-Score: suw_daily.jsonl nicht geschrieben (%s)", exc)
             n_val = sum(1 for it in items[:n_top] if _finite(it.get("wert")))
             print(f"[treffer_score] {n_val}/{n_top} mit Wert · {info}", flush=True)
@@ -20913,6 +20913,10 @@ def main():
     # 12.05.). Bestehende premarket-Einträge bleiben unverändert (kein
     # retroaktiver Cleanup), die Backtest-Auswertung muss dafür später per
     # ``market_regime``/``vix_level``-Filter bereinigt werden.
+    # EINE Uhrzeit für alle Vintage-Guard-Entscheidungen dieses Laufs (Backtest-
+    # Append, Pool-Schatten, suw_daily) — Guardian #773: sonst können die Schreiber
+    # an den Grenzen 16:20 / 09:30 ET verschieden entscheiden.
+    _vg_now_et = datetime.now(ZoneInfo("America/New_York"))
     if run_phase == "postclose":
         # KI-Score-Coverage-Fix (11.10.2026): frische, GENAU für diese
         # finalen Top-10-Ticker berechnete KI-Werte — läuft bewusst HIER
@@ -20924,7 +20928,8 @@ def main():
             top10, report_date, pool_size=len(enriched),
             compute_sub_scores_fn=_compute_sub_scores,
             safe_float_fn=_safe_float,
-            fresh_ki_signals=_fresh_ki_signals)
+            fresh_ki_signals=_fresh_ki_signals,
+            now_et=_vg_now_et)
         # Pool-Schatten (Easy-Entscheid 21./22.11.2026): ALLE bewerteten
         # Kandidaten des Tages (enriched, Rang = Score-Reihenfolge) still nach
         # pool_schatten/JJJJ-MM.jsonl. Nur lesend am Objekt, kein Abruf, keine
@@ -20933,7 +20938,7 @@ def main():
         try:
             import pool_schatten as _pool_schatten
             _ps_res = _pool_schatten.run(
-                enriched, top10, report_date=report_date,
+                enriched, top10, report_date=report_date, now_et=_vg_now_et,
                 code_sha=os.environ.get("GITHUB_SHA") or None)
             _ps_line = _pool_schatten.log_line(_ps_res)
             if _pool_schatten.is_warning(_ps_res):
@@ -20994,7 +20999,7 @@ def main():
     # gespeicherte Reihenfolge. Der eingefrorene SUW-Test liest dieses Feld nie
     # (rechnet selbst aus endgültigen Daten, scripts/suw_eval.py). Fail-soft.
     _apply_treffer_score(top10, run_phase, _report_day,
-                         extra=_wl_outsiders_for_pool)
+                         extra=_wl_outsiders_for_pool, now_et=_vg_now_et)
 
     # Watchlist-Karten-Snapshot VOR generate_html aufbauen, damit der
     # Chat-Synthese-Builder (_build_chat_synthesis_ctx) den enriched

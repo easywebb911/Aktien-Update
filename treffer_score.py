@@ -346,9 +346,21 @@ def append_daily(items: Sequence[dict], path=DAILY_FILE, *, now: datetime | None
     return len(lines)
 
 
-def load_last_postclose(path=DAILY_FILE) -> tuple[str | None, dict]:
+def _default_gate():
+    """Vintage-Guard für die Leser (lazy; ohne ``backtest_history`` im Pfad —
+    z. B. ohne yfinance — bleibt nur die Handelstag-Prüfung)."""
+    try:
+        from backtest_history import _vintage_gate_decision
+        return _vintage_gate_decision
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def load_last_postclose(path=DAILY_FILE, *, gate_fn=None) -> tuple[str | None, dict]:
     """Letzter Postclose-Tag in ``suw_daily.jsonl``: (Datum ISO, {ticker: Zeile}).
+    Nur Zeilen eines gültigen Laufs (``_row_valid``, Guardian #773).
     Fehlende/kaputte Datei → (None, {})."""
+    gate_fn = gate_fn or _default_gate()
     rows: list[dict] = []
     try:
         with open(path, "r", encoding="utf-8") as fh:
@@ -357,7 +369,8 @@ def load_last_postclose(path=DAILY_FILE) -> tuple[str | None, dict]:
                     obj = json.loads(line)
                 except (json.JSONDecodeError, ValueError):
                     continue
-                if isinstance(obj, dict) and obj.get("datum") and obj.get("ticker"):
+                if (isinstance(obj, dict) and obj.get("datum") and obj.get("ticker")
+                        and _row_valid(obj, gate_fn)):
                     rows.append(obj)
     except OSError:
         return None, {}
@@ -371,9 +384,11 @@ def load_last_postclose(path=DAILY_FILE) -> tuple[str | None, dict]:
     return last, out
 
 
-def load_last_value_per_ticker(path=DAILY_FILE) -> dict:
+def load_last_value_per_ticker(path=DAILY_FILE, *, gate_fn=None) -> dict:
     """{ticker: jüngste Postclose-Zeile mit endlichem Wert} aus
-    ``suw_daily.jsonl`` (für den Rückfall im Vorschau-Lauf). Fail-soft."""
+    ``suw_daily.jsonl`` (für den Rückfall im Vorschau-Lauf). Nur Zeilen eines
+    gültigen Laufs (``_row_valid``, Guardian #773). Fail-soft."""
+    gate_fn = gate_fn or _default_gate()
     out: dict = {}
     try:
         with open(path, "r", encoding="utf-8") as fh:
@@ -383,7 +398,7 @@ def load_last_value_per_ticker(path=DAILY_FILE) -> dict:
                 except (json.JSONDecodeError, ValueError):
                     continue
                 if not (isinstance(obj, dict) and obj.get("ticker") and obj.get("datum")
-                        and _finite(obj.get("wert"))):
+                        and _finite(obj.get("wert")) and _row_valid(obj, gate_fn)):
                     continue
                 cur = out.get(obj["ticker"])
                 if cur is None or str(obj["datum"]) >= str(cur["datum"]):

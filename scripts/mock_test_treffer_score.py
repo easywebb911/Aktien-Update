@@ -362,7 +362,7 @@ other = [f for f in ("backtest_history.py", "matured_export.py", "score_inflatio
 check("26 Backtest/Export/KI-Agent/Freeze-Auswertung lesen Feld und Datei nie", other == [], str(other))
 i_conv = src_gr.index("apply_conviction_scores(top10, _anomalies_today")
 i_bt = src_gr.index("_n_backtest_appended = _append_backtest_entries(")
-i_ts = src_gr.index("_apply_treffer_score(top10, run_phase, _report_day,\n                         extra=_wl_outsiders_for_pool)")
+i_ts = src_gr.index("_apply_treffer_score(top10, run_phase, _report_day,\n                         extra=_wl_outsiders_for_pool, now_et=_vg_now_et)")
 i_html = src_gr.index("html = generate_html(top10, report_date")
 check("27 Aufruf nach Conviction und Backtest-Append, vor generate_html", i_conv < i_bt < i_ts < i_html)
 
@@ -399,7 +399,8 @@ with tempfile.TemporaryDirectory() as td:
     T.append_daily([{"datum": "2026-09-15", "ticker": "AA", "wert": 1.0, "rang": 1, "n_mit_wert": 1,
                      "stand": "vorläufig"},
                     {"datum": "2026-09-15", "ticker": "BB", "wert": None, "rang": None, "n_mit_wert": 1,
-                     "stand": "vorläufig"}], p)
+                     "stand": "vorläufig"}], p,
+                   now=datetime(2026, 9, 15, 21, 30, tzinfo=__import__("datetime").timezone.utc))
     check("36 Digest-Zeile „Treffer-Score: x/N mit Wert“",
           T.digest_line(p) == "📐 Treffer-Score: 1/2 mit Wert (Stand 15.09., vorläufig)", T.digest_line(p))
 dg = (ROOT / "scripts" / "health_check_digest.py").read_text(encoding="utf-8")
@@ -462,7 +463,15 @@ _exp = {("2026-11-26", "2026-11-27T03:46"), ("2026-12-02", "2026-12-02T17:01"), 
 check("N6 echte Datei: ungültige Läufe = Feiertag + zwei verfrühte (andere gültig)",
       set(_bad) <= _exp and {("2026-11-26", "2026-11-27T03:46"), ("2026-12-02", "2026-12-02T17:01")} <= set(_bad),
       str(_bad))
+_d_last, _rows_last = T.load_last_postclose(ROOT / "suw_daily.jsonl", gate_fn=_VG)
+_lv = T.load_last_value_per_ticker(ROOT / "suw_daily.jsonl", gate_fn=_VG)
+check("N8 Leser überspringen ungültige Zeilen (letzter Postclose nicht aus einem verworfenen Lauf)",
+      all(T._row_valid(r, _VG) for r in _rows_last.values()) and all(T._row_valid(r, _VG) for r in _lv.values())
+      and _d_last != "2026-12-03", str(_d_last))
 _src = (ROOT / "generate_report.py").read_text(encoding="utf-8")
+_m = _src.index('_vg_now_et = datetime.now(ZoneInfo("America/New_York"))')
+check("N9 EINE Uhrzeit für Backtest-Append, Pool-Schatten und suw_daily",
+      _src.count("now_et=_vg_now_et") == 3 and _m < _src.index("now_et=_vg_now_et"))
 _i = _src.index("def _apply_treffer_score(")
 _seg = _src[_i:_src.index("\ndef ", _i + 10)]
 check("N7 generate_report: Vintage-Guard vor append_daily, gleiche Funktion, Logzeile mit Grund",
