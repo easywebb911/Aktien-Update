@@ -5088,7 +5088,13 @@ noch (Umstellung erst nach Entscheid). **Rückweg:** Revert (Workflow-Block, Skr
   über ihren Schlüssel geschützt (`backtest_history`, `pool_schatten`, `exit_shadow_log`,
   `finra_split_liste`, `options_oi_history`, `apewisdom`, `news_coverage_history`, seit diesem
   PR auch `suw_daily.jsonl` über (datum, ticker); `append_daily` schreibt an
-  Nicht-Handelstagen außerdem nichts). Lauf-Logs (`score_inflation_log`,
+  Nicht-Handelstagen außerdem nichts). **`suw_daily` nur aus gültigem Lauf** (Nachtrag
+  03.12.2026): `_apply_treffer_score` fragt vor dem Anhängen denselben Vintage-Guard wie der
+  Backtest-Append (`backtest_history._vintage_gate_decision`, Laufzeit-Teil); verworfen →
+  keine Zeile, Logzeile „suw_daily nicht geschrieben — Vintage-Guard: <Grund>“. Der
+  Doppelschutz zählt nur gültige Bestandszeilen (`treffer_score._row_valid`: Handelstag und
+  Guard zum Zeitpunkt `berechnet_utc`) — die ungültigen Zeilen vom 26.11. (Feiertag), 02.12.
+  17:01 UTC und 03.12. 21:09 UTC (before_close) blockieren keinen späteren gültigen Lauf. Lauf-Logs (`score_inflation_log`,
   `coverage_history`, `provider_health`, `health_check_log`, `vintage_guard_log`) bekommen
   je Lauf eigene Zeilen mit Zeitstempel — ein zweiter Lauf erzeugt dort eine zweite
   Lauf-Zeile, wie heute schon bei Hand-Starts. Mitgezählt bei den 2 Starts wird auch ein

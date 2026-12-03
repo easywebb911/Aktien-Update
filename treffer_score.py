@@ -270,13 +270,45 @@ def field_from_item(it: dict) -> dict:
             "datum": it.get("datum"), "stand": it.get("stand"), "grund": it.get("grund")}
 
 
-def append_daily(items: Sequence[dict], path=DAILY_FILE, *, now: datetime | None = None) -> int:
+def _row_valid(o: dict, gate_fn) -> bool:
+    """Zählt eine BESTEHENDE ``suw_daily``-Zeile für den Doppelschutz mit?
+
+    Nur, wenn sie aus einem gültigen Postclose stammt (Nachtrag #773, 03.12.2026):
+    ``datum`` ist ein US-Handelstag UND derselbe Vintage-Guard wie beim Backtest-
+    Append (``backtest_history._vintage_gate_decision``, Laufzeit-Teil) hätte zum
+    Zeitpunkt ``berechnet_utc`` angehängt. So blockieren die ungültigen
+    Bestandszeilen (26.11. Feiertag, 02.12. 17:01 UTC, 03.12. 21:09 UTC —
+    before_close) keinen späteren gültigen Lauf. Unlesbare Zeitstempel zählen
+    als gültig (lieber keine Doppelzeile)."""
+    try:
+        d = date.fromisoformat(str(o.get("datum")))
+    except ValueError:
+        return True
+    if not suw_eval.is_trading_day(d):
+        return False
+    if gate_fn is None:
+        return True
+    try:
+        from zoneinfo import ZoneInfo
+        ts = datetime.fromisoformat(str(o.get("berechnet_utc")).replace("Z", "+00:00"))
+        if ts.tzinfo is None:
+            ts = ts.replace(tzinfo=timezone.utc)
+        act, _ = gate_fn(d.strftime("%d.%m.%Y"), d.isoformat(), ts.astimezone(ZoneInfo("America/New_York")))
+    except Exception:  # noqa: BLE001
+        return True
+    return act == "append"
+
+
+def append_daily(items: Sequence[dict], path=DAILY_FILE, *, now: datetime | None = None,
+                 gate_fn=None) -> int:
     """Hängt je Eintrag eine Zeile an ``suw_daily.jsonl`` (nur anhängen).
 
     Seit 02.12.2026 (Nachhol-Wächter, A2): keine Doppelzeile über (datum, ticker)
-    — ein zweiter Postclose für denselben Tag schreibt nichts erneut. Und kein
-    Schreiben für einen Nicht-Handelstag (Thanksgiving 26.11.2026: 10 leere
-    Zeilen; diese bleiben stehen, jede Auswertung überspringt Feiertags-Zeilen).
+    — gezählt werden dabei nur Zeilen eines GÜLTIGEN Laufs (``_row_valid``;
+    ``gate_fn`` = Vintage-Guard, vom Aufrufer übergeben). Und kein Schreiben für
+    einen Nicht-Handelstag (Thanksgiving 26.11.2026: 10 leere Zeilen; diese
+    bleiben stehen, jede Auswertung überspringt Feiertags-Zeilen). Ob DIESER Lauf
+    überhaupt schreiben darf, entscheidet der Aufrufer mit demselben Guard.
     Rückgabe: Zahl der geschriebenen Zeilen."""
     ts = (now or datetime.now(timezone.utc)).isoformat(timespec="seconds")
     seen: set[tuple] = set()
@@ -287,7 +319,7 @@ def append_daily(items: Sequence[dict], path=DAILY_FILE, *, now: datetime | None
                     o = json.loads(ln)
                 except ValueError:
                     continue
-                if isinstance(o, dict):
+                if isinstance(o, dict) and _row_valid(o, gate_fn):
                     seen.add((o.get("datum"), o.get("ticker")))
     except OSError:
         pass

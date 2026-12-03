@@ -4008,7 +4008,7 @@ def _treffer_data_attr(stock: dict) -> str:
 
 def _apply_treffer_score(top10: list, run_phase: str, report_day, *,
                          compute=None, daily_path=None, extra=None,
-                         now_berlin=None) -> None:
+                         now_berlin=None, now_et=None) -> None:
     """Setzt ``s["treffer_score"]`` je angezeigter Aktie (Top-10 + ``extra`` =
     Watchlist außerhalb der Top-10, Easy-Entscheid 23.11.2026).
 
@@ -4039,8 +4039,23 @@ def _apply_treffer_score(top10: list, run_phase: str, report_day, *,
             items, info = _compute(top10, report_day, cache_dir=_ts.CACHE_DIR)
             for s, it in zip(top10, items[:n_top]):
                 s["treffer_score"] = _ts.field_from_item(it)
+            # Nachtrag #773 (03.12.2026): suw_daily nur, wenn derselbe Vintage-Guard
+            # wie beim Backtest-Append (Laufzeit-Teil, gleiche Funktion) den Lauf
+            # zulässt — ein verspäteter Zeitplan-Lauf in der Sitzung des nächsten
+            # Tages (02.12. 12:01 ET, 03.12. 16:09 ET: before_close) schreibt nichts.
             try:
-                _ts.append_daily(items[:n_top], path)
+                from backtest_history import _vintage_gate_decision as _vg
+                _vg_now = now_et or datetime.now(ZoneInfo("America/New_York"))
+                _vg_act, _vg_grund = _vg(report_day.strftime("%d.%m.%Y"), report_day.isoformat(),
+                                         _vg_now)
+                if _vg_act == "skip":
+                    print(f"[treffer_score] suw_daily nicht geschrieben — Vintage-Guard: "
+                          f"{_vg_grund} (Berichtstag {report_day.isoformat()})", flush=True)
+                else:
+                    # berechnet_utc = derselbe Zeitpunkt wie die Guard-Entscheidung,
+                    # damit _row_valid die Zeile später genauso einstuft.
+                    _ts.append_daily(items[:n_top], path, gate_fn=_vg,
+                                     now=_vg_now.astimezone(timezone.utc))
             except OSError as exc:
                 log.warning("Treffer-Score: suw_daily.jsonl nicht geschrieben (%s)", exc)
             n_val = sum(1 for it in items[:n_top] if _finite(it.get("wert")))
