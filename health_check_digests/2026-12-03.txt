@@ -1,0 +1,53 @@
+Health-Check-Digest 2026-12-03 — vollständig (erstellt 2026-12-03 05:16 UTC)
+
+⚠️ Health-Check-Digest 2026-12-03
+🔴 2 crit · 🟡 3 warn · ✅ 1 ok
+
+State-Fails:
+  • S11: kein echter premarket-Run (run_phase==tsp=='premarket') seit 16 Werktagen (Schwelle 5) — Cron-Drift/-Drop oder Sammlung gestorben (3× im 24h-Fenster)
+  • S12: kein echter postclose-Run (run_phase==tsp=='postclose') seit 4 Werktagen (Schwelle 2) — Backtest-EOD-Append fehlt; jeder gedroppte postclose ist permanenter Datenverlust (3× im 24h-Fenster)
+  • S15: Postclose-Append vom Vintage-Guard verworfen (1× in 26 h, zuletzt before_close, Berichtsdatum 02.12.2026, Lauf 12:01 ET) — Berichtsdatum-Rückfall prüfen (2× im 24h-Fenster)
+  • S16: Wahrheits-Abgleich: 12 Zeilen weichen ab (KPTI 14.05.2026 max_gain_pct 45.69→275.0, KPTI 14.05.2026 max_drawdown_pct -33.04→-60.0, KPTI 15.05.2026 max_gain_pct 45.69→275.0)
+  • S17: Export-Plausibilität: 1 Zeile(n) mit entry_price ≠ Schluss D (outcome_path), 0 mit Datum an einem Nicht-Handelstag (Preis geprüft 819, mit Kapitalmaßnahme 21, Altbestand Preis 55 / Datum 0) — nur Zählung, keine Werte (3× im 24h-Fenster)
+
+📊 Re-Test-Zähler (§4): n = 324/250 · Export 1517 Zeilen
+🧪 Freeze-Zähler: Setup/Conviction n = 250/250 · Rate 80 Zeilen/8 Handelstage (28T) · KI-Abdeckung (letzter Report-Tag) 10/10
+🔍 Wahrheits-Abgleich: 131 Zeilen · 12 Abweichung · 12 neu-adjustiert · 3 bekannt (geprüft) · 0 unbekannt (Yahoo 0, leer 0) · max |Δ| 261,59 pp · Score-Abgleich 2 Abend(e)/20 Zeilen: 0 mit |Δ| ≥ 0,5, Wechsel 70 0 (Info 0), Rangwechsel max 0
+🏛 Inst-Ownership: läuft · 398 Ticker · 3085 Punkte
+🎯 Options-OI: läuft · 2026-12-02: 13 Ticker mit Kette (von 16) · 234 gesamt · 820 Punkte
+📦 Options-Rohkette: läuft · 299 Ticker-Tage · letzter Tag 2026-12-02: 13 Ticker · Bid&Ask > 0 bei 65 von 68 ATM-nahen Strikes (±10 %)
+📈 Kursverlauf: läuft · 822 Zeilen · jüngster Einstieg 16.11.2026 · letzter Lauf 02.12.2026
+🕐 Minutenkurse: läuft · 320 Einstiege · jüngster Tag 1 30.11.2026 · letzter Lauf 02.12.2026 · 10 ohne Minuten
+🧾 Gewinn-Felder (letzter Bericht 02.12.): Überraschung 8/10 · letzter 8-K-Termin 9/10 · 8-K 14 Tage 10/10
+🕳 Halbzeilen (Kurs-Batch, letzte Zeile ohne Schluss): Postclose 03.12. 05:14 UTC 0,0 % — Hinweis, kein Alarm
+🧩 0 Einträge entfallen: Zeile nicht füllbar (24 h) · 0 in 7 Tagen
+📉 FTD: läuft (no_new_file) · neuestes File cnsfails202611a.zip · 66 Ticker · 437 Punkte · zuletzt verfügbar 2026-11-30
+📋 Reg-SHO: läuft · nasdaq=ok:1 nyse=ok:26 · heute 6 geprüft / 0 none · 820 Punkte
+📰 News-Abdeckung: letzter Lauf Top-10 9/10 · Watchlist 1/2 · Quelle yfinance 0 / RSS 49
+🗣 Reddit-Schatten (ApeWisdom): läuft · 3 Ticker · 12 Punkte
+📡 Abdeckung options_atm: letzter Lauf 5/5
+📡 Abdeckung earnings_date: letzter Lauf 10/10
+📡 Abdeckung earnings_surprise: letzter Lauf 10/10
+ℹ️ reddit_mentions: bekannt tot (siehe open_items: bekannt-tote-quellen-digest)
+ℹ️ fda_calendar: bekannt tot (siehe open_items: bekannt-tote-quellen-digest)
+ℹ️ openinsider: bekannt tot (siehe open_items: bekannt-tote-quellen-digest)
+📡 Abdeckung apewisdom_shadow: letzter Lauf 12/12
+📡 Abdeckungs-Übersicht: 0 von 4 Quellen unter Baseline · 3 bekannt tot (ausgenommen)
+📅 Heute fällig: pr532-or0-sibling-bugs – PR #532 Sibling-Bugs: FINRA-or0-Muster (gefixt) + Matured-Export-Felder + <=0-Slip (beide noch offen)
+📅 Heute fällig: nan-bypass-baseline-70 – 70 offene Gruppe-A-NaN-Bypass-Funde (Lint-Baseline, PR #559)
+📅 Heute fällig: ki-score-edge-freeze – KI-Score-Edge-Test (ki_signal_score) -- Vorabregistrierung eingefroren 13.10.2026, Sammelphase noch nicht gestartet
+📅 Heute fällig: options-chain-raw-sammelfeld – Options-Rohketten-Sammelfeld (options_chain_raw.jsonl) -- Bid/Ask/Volumen/LastTradeDate je Strike, Lit-Check 17.10.2026 (Leihgebuehr + Net-Delta-Gamma)
+📅 Heute fällig: finra-ssr-utc-cache-key – FINRA-SSR-Cache-Schlüssel nutzt UTC-Datum statt US/Eastern-Handelstag
+⏰ Überfällig seit 1 Tagen: datenpruefung-short-float-auswertung
+🧪 Setup-Edge/Conviction ausgewertet: setup_edge_a: Beleg; setup_edge_b: Unklar; setup_edge_conviction_c: Unklar, Details in eval_results.jsonl
+🧪 KI-Score ausgewertet: ki_score_a: Beleg; ki_score_b: Unklar, Details in eval_results.jsonl
+🧪 Exit-B.1 (§4) ausgewertet: exit_b1_a: nicht belegt (Haupt: Unklar, Sensitivität: Unklar); exit_b1_b: nicht belegt (Haupt: Unklar, Sensitivität: Unklar), Details in eval_results.jsonl
+🧪 SUW (Einstiegstage): n = 15/60
+📐 Treffer-Score: 16/16 mit Wert (Stand 02.12., vorläufig)
+🧾 Optionen Handelszeit (30.11.): Kette 6/10 · ATM-Paar 4/6 (67 %)
+🔎 Datenprüfung Short Float (02.12.): 0 von 10 auffällig
+🧾 Verwässerung (02.12.): 2 von 10 mit 424B5 · 2 mit 424B · 0 unbekannt
+🗂 Pool-Schatten: läuft · letzter Tag 02.12. · Zeilen 300 · Kandidaten je Tag (Median) 35,5 · CIK 31/31
+🤖 Haiku: 11/12 Parse-Fehler (letzter Lauf 17:02 UTC) · 24 h: 34/36 in 3 Läufen
+🗣 ApeWisdom-Schatten: 237/500 Top-10-Einstiege mit Abdeckungs-Angabe (Wiedervorlage bei 500)
+Letzter erfolgreicher Run: 2026-12-03T05:15:48Z
