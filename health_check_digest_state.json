@@ -1,6 +1,6 @@
 {
   "consecutive_failures": {
-    "finra": 1,
+    "finra": 0,
     "yfinance_singletons": 0,
     "stocktwits": 0,
     "uoa": 0,
@@ -19,26 +19,26 @@
     "ki_sentiment": 0
   },
   "last_seen": {
-    "finra": "2026-12-02T02:33:51Z",
-    "yfinance_singletons": "2026-12-02T05:39:50Z",
+    "finra": "2026-12-02T17:02:06Z",
+    "yfinance_singletons": "2026-12-03T05:14:43Z",
     "stocktwits": "2026-05-18T19:04:11Z",
-    "uoa": "2026-12-02T02:34:00Z",
-    "news_rss": "2026-12-02T02:34:00Z",
-    "edgar_8k": "2026-12-02T02:34:00Z",
-    "edgar_form4": "2026-12-02T02:34:00Z",
-    "edgar_13d_g": "2026-12-02T02:34:00Z",
-    "yahoo_screener": "2026-12-02T05:39:36Z",
+    "uoa": "2026-12-02T17:02:16Z",
+    "news_rss": "2026-12-02T17:02:16Z",
+    "edgar_8k": "2026-12-02T17:02:16Z",
+    "edgar_form4": "2026-12-02T17:02:16Z",
+    "edgar_13d_g": "2026-12-02T17:02:16Z",
+    "yahoo_screener": "2026-12-03T05:14:29Z",
     "earningswhispers": "2026-05-18T18:58:45Z",
-    "yfinance_batch": "2026-12-02T05:39:50Z",
-    "finviz": "2026-12-02T05:41:01Z",
+    "yfinance_batch": "2026-12-03T05:14:42Z",
+    "finviz": "2026-12-03T05:15:48Z",
     "finnhub": "2026-05-16T08:25:06Z",
     "stockanalysis": "2026-06-05T10:18:04Z",
-    "quote_proxy": "2026-12-02T05:41:01Z",
+    "quote_proxy": "2026-12-03T05:15:48Z",
     "borrow": "2026-07-31T22:18:32Z",
-    "ki_sentiment": "2026-12-02T02:34:00Z"
+    "ki_sentiment": "2026-12-02T17:02:16Z"
   },
-  "last_digest_sent": "2026-12-02",
-  "last_successful_run": "2026-12-02T17:01:30Z",
+  "last_digest_sent": "2026-12-03",
+  "last_successful_run": "2026-12-03T05:15:48Z",
   "weekly_digest": {
     "last_monday_iso": "2026-11-30",
     "retest_n": 317,
