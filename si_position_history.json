@@ -1323,6 +1323,12 @@
       "shares_short": 24509918,
       "short_pct_float": 19.61,
       "pub_date": "2026-11-10"
+    },
+    {
+      "settlement_date": "2026-11-13",
+      "shares_short": 27237229,
+      "short_pct_float": 21.15,
+      "pub_date": "2026-11-24"
     }
   ],
   "IONQ": [
@@ -8676,6 +8682,12 @@
       "shares_short": 18920163,
       "short_pct_float": 21.38,
       "pub_date": "2026-11-10"
+    },
+    {
+      "settlement_date": "2026-11-13",
+      "shares_short": 17328512,
+      "short_pct_float": 19.58,
+      "pub_date": "2026-11-24"
     }
   ],
   "JJSF": [
@@ -9552,6 +9564,12 @@
       "shares_short": 53681529,
       "short_pct_float": 19.75,
       "pub_date": "2026-11-10"
+    },
+    {
+      "settlement_date": "2026-11-13",
+      "shares_short": 55632899,
+      "short_pct_float": 20.42,
+      "pub_date": "2026-11-24"
     }
   ],
   "CRVS": [
@@ -10284,6 +10302,12 @@
       "shares_short": 2172142,
       "short_pct_float": 21.61,
       "pub_date": "2026-11-10"
+    },
+    {
+      "settlement_date": "2026-11-13",
+      "shares_short": 2205633,
+      "short_pct_float": 21.94,
+      "pub_date": "2026-11-24"
     }
   ],
   "AKAN": [
@@ -12405,6 +12429,12 @@
       "shares_short": 61999741,
       "short_pct_float": 28.82,
       "pub_date": "2026-11-10"
+    },
+    {
+      "settlement_date": "2026-11-13",
+      "shares_short": 62344778,
+      "short_pct_float": 28.98,
+      "pub_date": "2026-11-24"
     }
   ],
   "EIKN": [
