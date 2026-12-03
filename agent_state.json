@@ -1,5 +1,5 @@
 {
-  "last_run": "2026-12-03T22:15:50.340744+01:00",
+  "last_run": "2026-12-03T22:45:35.376874+01:00",
   "cooldowns": {
     "anomaly_score_jump_XRX": "2026-05-03T18:47:15.315486+02:00",
     "anomaly_uoa_extreme_TDOC": "2026-05-04T13:47:00.365949+02:00",
@@ -1315,16 +1315,16 @@
   ],
   "prev_conviction_scores": {
     "QUBT": 79.0,
-    "INLF": 53.0,
-    "ADTN": 63.0,
-    "MNRO": 63.0,
-    "TYRA": 76.0,
+    "INLF": 52.0,
+    "ADTN": 64.0,
+    "TYRA": 77.0,
+    "MNRO": 62.0,
     "FGL": 61.0,
     "BYND": 47.0,
     "NUVB": 74.0,
     "VOYG": 64.0,
     "VUZI": 70.0,
-    "AMC": 13.0,
+    "AMC": 14.0,
     "VEEA": 12.0
   },
   "exit_cooldowns": {
