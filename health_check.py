@@ -291,9 +291,15 @@ def _gist_pull_age_hours(now_utc: datetime,
     return _iso_marker_age_hours(now_utc, path, "last_successful_gist_pull")
 
 
+# S12: zulässige Slots eines echten Postclose — abends (tsp postclose) oder
+# Nachtlauf vor 09:30 ET (tsp premarket, Variante A, Berichtstag = letzter
+# Handelstag). Gedriftete Tagläufe (open/midday/preclose) zählen nicht.
+_S12_POSTCLOSE_TSP = ("postclose", "premarket")
+
+
 def _last_phase_run_age_workdays(
     target_run_phase: str,
-    target_tsp: str,
+    target_tsp: "str | tuple[str, ...]",
     now_utc: datetime,
     log_path: str | None = None,
 ) -> int | None:
@@ -317,6 +323,11 @@ def _last_phase_run_age_workdays(
     - keine matchende Zeile vorhanden
     - JSON/Datums-Parse-Fehler
 
+    ``target_tsp`` darf ein Tupel sein (mehrere zulässige Slots) — S12
+    nutzt das für den Postclose-Nachtlauf (Variante A, seit 14.11.2026):
+    ein Postclose zwischen 00:00 und 09:30 ET hat tsp ``premarket``,
+    berichtet aber gültig für den letzten Handelstag (Wächter 03.12.2026).
+
     ``log_path`` wird zur Aufruf-Zeit aus dem Modul-Attribut gelesen
     (kein Default-Argument-Binding), damit Tests die Datei via
     ``patch.object(hc, "SCORE_INFLATION_LOG_FILE", ...)`` umlenken können.
@@ -324,6 +335,8 @@ def _last_phase_run_age_workdays(
     path = log_path if log_path is not None else SCORE_INFLATION_LOG_FILE
     if not os.path.exists(path):
         return None
+    accepted = ((target_tsp,) if isinstance(target_tsp, str)
+                else tuple(target_tsp))
     latest_ts: str | None = None
     try:
         with open(path, "r", encoding="utf-8") as fh:
@@ -336,7 +349,7 @@ def _last_phase_run_age_workdays(
                 except json.JSONDecodeError:
                     continue
                 if (row.get("run_phase") == target_run_phase
-                        and row.get("trading_session_phase") == target_tsp):
+                        and row.get("trading_session_phase") in accepted):
                     ts = row.get("run_ts")
                     if (isinstance(ts, str)
                             and (latest_ts is None or ts > latest_ts)):
@@ -1573,13 +1586,13 @@ def evaluate_state_invariants(
     # blockieren und ein fehlender postclose würde künftige Runs anhalten.
     if not ki_agent_only:
         s12_age_wd = _last_phase_run_age_workdays(
-            "postclose", "postclose", now_for_s8)
+            "postclose", _S12_POSTCLOSE_TSP, now_for_s8)
         if (s12_age_wd is not None
                 and s12_age_wd > HEALTH_CHECK_S12_MAX_WORKDAYS_NO_POSTCLOSE):
             fails.append({
                 "id": "S12", "severity": "crit",
                 "detail": (f"kein echter postclose-Run "
-                           f"(run_phase==tsp=='postclose') seit "
+                           f"(abends oder Nachtlauf vor 09:30 ET) seit "
                            f"{s12_age_wd} Werktagen (Schwelle "
                            f"{HEALTH_CHECK_S12_MAX_WORKDAYS_NO_POSTCLOSE}) — "
                            f"Backtest-EOD-Append fehlt; jeder gedroppte "

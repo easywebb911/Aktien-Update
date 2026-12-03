@@ -228,6 +228,52 @@ def test_10_s11_s12_block_present_with_ki_agent_only_gate():
         "S12 ist nicht durch ki_agent_only-Gate geschützt"
 
 
+# ── S12: Postclose-Nachtlauf (Variante A) zählt (Wächter 03.12.2026) ─────
+
+
+def test_11_s12_nachtlauf_counts_as_postclose():
+    """Postclose-Nachtlauf (00:14 ET, tsp premarket) zählt für S12 —
+    Fehlalarm 01.–03.12.2026 (Daten für 30.11./01.12./02.12. waren da)."""
+    path = _make_log([
+        {"run_phase": "postclose", "trading_session_phase": "postclose",
+         "run_ts": "2026-11-28T03:29:00Z"},
+        {"run_phase": "postclose", "trading_session_phase": "premarket",
+         "run_ts": "2026-12-03T05:14:00Z"},
+    ])
+    try:
+        age = hc._last_phase_run_age_workdays(
+            "postclose", hc._S12_POSTCLOSE_TSP,
+            datetime(2026, 12, 3, 5, 16, tzinfo=timezone.utc),
+            log_path=path,
+        )
+        assert age == 0, f"erwartet 0, got {age}"
+    finally:
+        os.unlink(path)
+
+
+def test_12_s12_drifted_daytime_postclose_not_counted():
+    """Postclose in der Handelszeit (tsp midday, Vintage-Guard verwirft)
+    zählt weiter NICHT; S11 bleibt streng (nur premarket+premarket)."""
+    path = _make_log([
+        {"run_phase": "postclose", "trading_session_phase": "postclose",
+         "run_ts": "2026-11-27T03:45:00Z"},
+        {"run_phase": "postclose", "trading_session_phase": "midday",
+         "run_ts": "2026-12-02T17:00:00Z"},
+        {"run_phase": "premarket", "trading_session_phase": "postclose",
+         "run_ts": "2026-12-02T02:32:00Z"},
+    ])
+    try:
+        now = datetime(2026, 12, 3, 5, 16, tzinfo=timezone.utc)
+        pc = hc._last_phase_run_age_workdays(
+            "postclose", hc._S12_POSTCLOSE_TSP, now, log_path=path)
+        assert pc == 4, f"S12 erwartet 4 (Fr–Do), got {pc}"
+        pm = hc._last_phase_run_age_workdays(
+            "premarket", "premarket", now, log_path=path)
+        assert pm is None, f"S11 erwartet None, got {pm}"
+    finally:
+        os.unlink(path)
+
+
 # ── Test-Runner ───────────────────────────────────────────────────────────
 
 
@@ -243,6 +289,8 @@ if __name__ == "__main__":
         test_08_constants_present_in_config,
         test_09_s9_exit_filter_isolates_S12,
         test_10_s11_s12_block_present_with_ki_agent_only_gate,
+        test_11_s12_nachtlauf_counts_as_postclose,
+        test_12_s12_drifted_daytime_postclose_not_counted,
     ]
     for t in tests:
         t()
