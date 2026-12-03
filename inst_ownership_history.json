@@ -2062,6 +2062,11 @@
       "date": "2026-11-19",
       "inst_ownership": 0.85162,
       "insider_ownership": 0.02883
+    },
+    {
+      "date": "2026-12-03",
+      "inst_ownership": 0.85173,
+      "insider_ownership": 0.02911
     }
   ],
   "IMRX": [
@@ -8166,6 +8171,11 @@
       "date": "2026-11-25",
       "inst_ownership": 1.17179,
       "insider_ownership": 0.055710003
+    },
+    {
+      "date": "2026-12-03",
+      "inst_ownership": 1.17221,
+      "insider_ownership": 0.055710003
     }
   ],
   "JELD": [
@@ -10970,6 +10980,11 @@
       "date": "2026-11-27",
       "inst_ownership": 0.48887002,
       "insider_ownership": 0.12126
+    },
+    {
+      "date": "2026-12-03",
+      "inst_ownership": 0.48867,
+      "insider_ownership": 0.12126
     }
   ],
   "ANNX": [
@@ -11808,6 +11823,11 @@
       "date": "2026-11-24",
       "inst_ownership": 1.15389,
       "insider_ownership": 0.02416
+    },
+    {
+      "date": "2026-12-03",
+      "inst_ownership": 1.15393,
+      "insider_ownership": 0.02416
     }
   ],
   "CRMT": [
@@ -12427,6 +12447,11 @@
       "date": "2026-11-25",
       "inst_ownership": 0.61923003,
       "insider_ownership": 0.34382
+    },
+    {
+      "date": "2026-12-03",
+      "inst_ownership": 0.61924,
+      "insider_ownership": 0.34896
     }
   ],
   "BTCT": [
@@ -13104,6 +13129,11 @@
     {
       "date": "2026-11-26",
       "inst_ownership": 0.21129999,
+      "insider_ownership": 0.5862
+    },
+    {
+      "date": "2026-12-03",
+      "inst_ownership": 0.21124001,
       "insider_ownership": 0.5862
     }
   ],
@@ -15111,6 +15141,11 @@
       "date": "2026-11-27",
       "inst_ownership": 0.97597003,
       "insider_ownership": 0.061739996
+    },
+    {
+      "date": "2026-12-03",
+      "inst_ownership": 0.97662,
+      "insider_ownership": 0.061739996
     }
   ],
   "RCAT": [
@@ -15805,6 +15840,11 @@
       "date": "2026-11-16",
       "inst_ownership": 0.0097,
       "insider_ownership": 0.04614
+    },
+    {
+      "date": "2026-12-03",
+      "inst_ownership": 0.32147,
+      "insider_ownership": 0.01396
     }
   ],
   "AMCX": [
@@ -15958,6 +15998,11 @@
       "date": "2026-11-19",
       "inst_ownership": 0.91944003,
       "insider_ownership": 0.207
+    },
+    {
+      "date": "2026-12-03",
+      "inst_ownership": 0.97323,
+      "insider_ownership": 0.20796
     }
   ],
   "LUXE": [
@@ -16218,6 +16263,20 @@
       "date": "2026-12-01",
       "inst_ownership": 0.00024000001,
       "insider_ownership": 8.9999994e-05
+    }
+  ],
+  "INLF": [
+    {
+      "date": "2026-12-03",
+      "inst_ownership": 0.016549999,
+      "insider_ownership": 0.01721
+    }
+  ],
+  "GP": [
+    {
+      "date": "2026-12-03",
+      "inst_ownership": 0.00616,
+      "insider_ownership": 0.32939997
     }
   ]
 }

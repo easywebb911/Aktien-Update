@@ -780,6 +780,12 @@
       "shares_short": 5628418,
       "short_pct_float": 27.31,
       "pub_date": "2026-11-10"
+    },
+    {
+      "settlement_date": "2026-11-13",
+      "shares_short": 4393668,
+      "short_pct_float": 21.31,
+      "pub_date": "2026-11-24"
     }
   ],
   "BBW": [
@@ -2361,6 +2367,12 @@
       "shares_short": 69273976,
       "short_pct_float": 47.44,
       "pub_date": "2026-11-10"
+    },
+    {
+      "settlement_date": "2026-11-13",
+      "shares_short": 59875029,
+      "short_pct_float": 41.0,
+      "pub_date": "2026-11-24"
     }
   ],
   "ENVX": [
@@ -7488,6 +7500,12 @@
       "shares_short": 53223,
       "short_pct_float": 82.16,
       "pub_date": "2026-07-24"
+    },
+    {
+      "settlement_date": "2026-11-13",
+      "shares_short": 61227,
+      "short_pct_float": 66.14,
+      "pub_date": "2026-11-24"
     }
   ],
   "TBCH": [
@@ -10542,6 +10560,12 @@
       "shares_short": 9901757,
       "short_pct_float": 23.75,
       "pub_date": "2026-11-10"
+    },
+    {
+      "settlement_date": "2026-11-13",
+      "shares_short": 9808690,
+      "short_pct_float": 23.47,
+      "pub_date": "2026-11-24"
     }
   ],
   "ADTN": [
@@ -13179,6 +13203,12 @@
       "shares_short": 28526,
       "short_pct_float": 38.86,
       "pub_date": "2026-11-10"
+    },
+    {
+      "settlement_date": "2026-11-13",
+      "shares_short": 24942,
+      "short_pct_float": 33.97,
+      "pub_date": "2026-11-24"
     }
   ],
   "GRRR": [
@@ -13754,6 +13784,21 @@
       "settlement_date": "2026-11-13",
       "shares_short": 33030,
       "short_pct_float": 160.43,
+      "pub_date": "2026-11-24"
+    }
+  ],
+  "GP": [
+    {
+      "settlement_date": "2026-10-15",
+      "shares_short": 21851,
+      "short_pct_float": null,
+      "pub_date": "2026-10-26",
+      "seeded": true
+    },
+    {
+      "settlement_date": "2026-11-13",
+      "shares_short": 1548457,
+      "short_pct_float": 67.3,
       "pub_date": "2026-11-24"
     }
   ]
