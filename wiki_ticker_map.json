@@ -35,6 +35,15 @@
     "substrate": "none",
     "reason": "no_p249"
   },
+  "ADTN": {
+    "qid": "Q4651203",
+    "title": "Adtran",
+    "resolved_at": "2026-12-03T21:43:27Z",
+    "issuer_verified": true,
+    "company_name_at_resolve": "ADTRAN Holdings, Inc.",
+    "substrate": "en",
+    "reason": null
+  },
   "AEHL": {
     "qid": null,
     "title": null,
@@ -1484,6 +1493,15 @@
     "substrate": "none",
     "reason": "no_p249"
   },
+  "NUVB": {
+    "qid": null,
+    "title": null,
+    "resolved_at": "2026-12-03T21:43:27Z",
+    "issuer_verified": false,
+    "company_name_at_resolve": "Nuvation Bio Inc.",
+    "substrate": "none",
+    "reason": "no_p249"
+  },
   "NUWE": {
     "qid": null,
     "title": null,
@@ -2158,6 +2176,15 @@
     "company_name_at_resolve": "Voyager Technologies, Inc.",
     "substrate": "none",
     "reason": "no_p249"
+  },
+  "VUZI": {
+    "qid": "Q7943726",
+    "title": "Vuzix",
+    "resolved_at": "2026-12-03T21:43:27Z",
+    "issuer_verified": true,
+    "company_name_at_resolve": "Vuzix Corporation",
+    "substrate": "en",
+    "reason": null
   },
   "VYX": {
     "qid": "Q524989",
