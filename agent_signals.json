@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-04T09:37:59.966718+01:00",
+  "updated": "2026-12-04T11:48:53.926090+01:00",
   "run_info": {
     "tickers_checked": 12,
-    "signals_active": 1,
+    "signals_active": 2,
     "alerts_sent": 0,
-    "elapsed_s": 9.5,
-    "market_phase": "Geschlossen"
+    "elapsed_s": 11.0,
+    "market_phase": "Pre-Market"
   },
   "signals": {
     "ADTN": {
@@ -97,9 +97,9 @@
       "uoa_cp_ratio": null
     },
     "INLF": {
-      "score": 66,
+      "score": 82,
       "confidence": 70,
-      "drivers": "Volumen 4.1× + ⚡ Extremes Volumen 4.1×+ + Spanne 18.8% + News: contract",
+      "drivers": "Volumen 4.1× + ⚡ Extremes Volumen 4.1×+ + Spanne 18.8% + News: halt, contract",
       "price": 2.06,
       "chg_pct": -0.0,
       "rvol_4d": 4.13,
@@ -118,9 +118,9 @@
       "uoa_cp_ratio": null
     },
     "MNRO": {
-      "score": 18,
+      "score": 25,
       "confidence": 33,
-      "drivers": "Spanne 16.0% + News-KI 8/30: Dividend suspension indicates financial stress but lacks the high short interest, low float, and positive catalyst eleme",
+      "drivers": "Spanne 16.0% + News: buyout",
       "price": 7.5,
       "chg_pct": 0.0,
       "rvol_4d": 1.08,
@@ -131,8 +131,8 @@
       "insider_buy": false,
       "stocktwits": null,
       "combo_mult": 1.0,
-      "active_triggers": 0,
-      "ki_sentiment_source": "llm",
+      "active_triggers": 1,
+      "ki_sentiment_source": "keyword",
       "uoa_score": 0,
       "uoa_drivers": [],
       "uoa_atm_ratio": null,
@@ -160,20 +160,20 @@
       "uoa_cp_ratio": 0.6900311526479751
     },
     "QUBT": {
-      "score": 10,
-      "confidence": 17,
-      "drivers": "UOA Call/Put 8.6×",
+      "score": 55,
+      "confidence": 70,
+      "drivers": "Volumen 3.9× + ⚡ Extremes Volumen 3.9×+ + Spanne 12.3% + UOA Call/Put 8.6×",
       "price": 6.21,
       "chg_pct": 0.0,
-      "rvol_4d": 0.0,
-      "rvol_20d": null,
+      "rvol_4d": 3.9,
+      "rvol_20d": 3.33,
       "earnings": "in 87 Tagen (01.03.2027)",
       "fda_date": null,
       "upcoming_event": null,
       "insider_buy": false,
       "stocktwits": null,
       "combo_mult": 1.0,
-      "active_triggers": 0,
+      "active_triggers": 1,
       "ki_sentiment_source": "keyword",
       "uoa_score": 10,
       "uoa_drivers": [
