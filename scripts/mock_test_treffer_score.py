@@ -463,12 +463,31 @@ _exp = {("2026-11-26", "2026-11-27T03:46"), ("2026-12-02", "2026-12-02T17:01"), 
 check("N6 echte Datei: ungültige Läufe = Feiertag + zwei verfrühte (andere gültig)",
       set(_bad) <= _exp and {("2026-11-26", "2026-11-27T03:46"), ("2026-12-02", "2026-12-02T17:01")} <= set(_bad),
       str(_bad))
+# N8 (Guardian #776): synthetische Datei, in der die UNGÜLTIGE Zeile jeweils die
+# letzte für Datum/Ticker bzw. der jüngste Tag ist — ohne Filter gewänne sie.
+_rows8 = [
+    {"datum": "2026-12-03", "ticker": "AA", "wert": 1.0, "berechnet_utc": "2026-12-03T21:43:00+00:00"},
+    {"datum": "2026-12-03", "ticker": "AA", "wert": 2.0, "berechnet_utc": "2026-12-03T21:09:00+00:00"},
+    {"datum": "2026-12-04", "ticker": "AA", "wert": 3.0, "berechnet_utc": "2026-12-04T17:00:00+00:00"},
+]
+_all_append = lambda *_a, **_k: ("append", "ok")  # noqa: E731 — Gegenprobe ohne Filterwirkung
+with tempfile.TemporaryDirectory() as _td8:
+    _p8 = pathlib.Path(_td8) / "suw_daily.jsonl"
+    _p8.write_text("".join(json.dumps(r) + "\n" for r in _rows8), encoding="utf-8")
+    _d8, _r8 = T.load_last_postclose(_p8, gate_fn=_VG)
+    _lv8 = T.load_last_value_per_ticker(_p8, gate_fn=_VG)
+    _d8g, _r8g = T.load_last_postclose(_p8, gate_fn=_all_append)
+    _lv8g = T.load_last_value_per_ticker(_p8, gate_fn=_all_append)
+check("N8 Leser überspringen ungültige Zeilen (verfrühter Lauf gewinnt nie, auch als letzte Zeile)",
+      _d8 == "2026-12-03" and _r8["AA"]["wert"] == 1.0 and _lv8["AA"]["wert"] == 1.0,
+      f"{_d8} {_r8.get('AA', {}).get('wert')} {_lv8.get('AA', {}).get('wert')}")
+check("N8 Gegenprobe: ohne Filterwirkung gewönne die ungültige Zeile (Test hat Zähne)",
+      _d8g == "2026-12-04" and _r8g["AA"]["wert"] == 3.0 and _lv8g["AA"]["wert"] == 3.0)
 _d_last, _rows_last = T.load_last_postclose(ROOT / "suw_daily.jsonl", gate_fn=_VG)
 _lv = T.load_last_value_per_ticker(ROOT / "suw_daily.jsonl", gate_fn=_VG)
-check("N8 Leser überspringen ungültige Zeilen (letzter Postclose nicht aus einem verworfenen Lauf)",
-      all(T._row_valid(r, _VG) for r in _rows_last.values()) and all(T._row_valid(r, _VG) for r in _lv.values())
-      and not any(str(r.get("berechnet_utc", "")).startswith("2026-12-03T21:09")
-                  for r in list(_rows_last.values()) + list(_lv.values())), str(_d_last))
+check("N8 echte Datei: Leser liefern nur gültige Zeilen",
+      all(T._row_valid(r, _VG) for r in _rows_last.values()) and all(T._row_valid(r, _VG) for r in _lv.values()),
+      str(_d_last))
 _src = (ROOT / "generate_report.py").read_text(encoding="utf-8")
 _m = _src.index('_vg_now_et = datetime.now(ZoneInfo("America/New_York"))')
 check("N9 EINE Uhrzeit für Backtest-Append, Pool-Schatten und suw_daily (nach der KI-Berechnung)",
