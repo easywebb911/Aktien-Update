@@ -155,6 +155,12 @@ Anker.
 
 *(Einträge ab 17.11.2026 kommen aus `handover_eintraege/` (eine Datei je PR), neueste zuerst; ältere Einträge stehen darunter.)*
 
+### 04.12.2026 — Externer Auslöser (Cloudflare) für den Nachhol-Wächter
+- `#778` (Branch `claude/cloudflare-waechter-ausloeser-c7p3`, Easy-Entscheid 04.12.2026, A5 nur hierfür aufgehoben, Manual-Merge): `nachhol_waechter.yml` bekommt die Eingabe `quelle` (Standard `hand`) und einen Laufnamen; ein Worker-Lauf heißt „Nachhol-Wächter (quelle cloudflare)“. Worker-Code `cloudflare/waechter-trigger/worker.js` (nur `scheduled`, `30 5,8,12 * * *` UTC, Schlüssel nur als Cloudflare-Secret) plus Safari-Anleitung `README.md` (Menüpfade/Links per Doku-Suche geprüft).
+- Digest: neue Zeile „🛰 Externer Auslöser: letzter extern ausgelöster Wächter-Lauf vor X h“ (`extern_ausloeser.py`, Digest-Workflow `actions: read`), Alarmzeile rot ab 26 h, gelb wenn die Lauf-Liste nicht lesbar ist; vor dem ersten externen Lauf ein Hinweis, ab 11.12.2026 gelb (Guardian).
+- Wächter: ntfy, wenn ein Tageslauf ≥ 30 min in der Warteschlange hängt — nur im externen Lauf, kein zweiter Start.
+- open_item `cloudflare-ausloeser-schluessel` (fällig 20.11.2027 = Ablauf − 14 Tage). Test `scripts/mock_test_extern_ausloeser.py` (ohne Netz). Easy richtet Worker und Schlüssel nach dem Merge laut README ein.
+
 ### 04.12.2026 — KPTI als „bekannt (geprüft)“ im Wahrheits-Abgleich
 - `#777` (Branch `claude/kpti-bekannt-geprueft-r5n8`, Easy-Entscheid 04.12.2026 Variante b): 21 KPTI-Abweichungen (max_gain_pct 275,0 / max_drawdown_pct −60,0 nachgerechnet, 12 Einstiegstage 14.05.–16.09.2026) in `truth_check_known.json` eingetragen. Grund „Yahoo-Reihe vermutlich defekt, nicht bestätigt; keine Zeile in laufenden Tests“. Keine Abfrage, kein Workflow, keine gespeicherten Werte geändert.
 - Test `scripts/mock_test_truth_check_known.py` um Fall 3b erweitert (alle 21 → bekannt; anderer Neuwert oder anderer Tag → wieder Abweichung). Nachtrag im open_item `kpti-ohne-kursdaten`.
