@@ -481,6 +481,25 @@ def trading_days_since(datum_iso: str, report_day: date, holidays=None) -> int |
     return n
 
 
+def split_count_text(items: Sequence[dict]) -> str:
+    """Zählung der Split-Kennzeichen je Lauf (Guardian #779: „alle unbekannt“
+    darf nicht still bleiben). Rückgabe z. B. „Split ja 1 · nein 9 · unbekannt 0“;
+    sind ALLE unbekannt, mit Warn-Präfix „⚠ Split-Kennzeichen fehlt“."""
+    ja = nein = unb = 0
+    for it in items or []:
+        v = it.get("split_im_fenster") if isinstance(it, dict) else None
+        if v is True:
+            ja += 1
+        elif v is False:
+            nein += 1
+        else:
+            unb += 1
+    txt = f"Split ja {ja} · nein {nein} · unbekannt {unb}"
+    if unb and not ja and not nein:
+        txt = "⚠ Split-Kennzeichen fehlt (Spalte 'Stock Splits' nicht gelesen) · " + txt
+    return txt
+
+
 def log_line(items: Sequence[dict]) -> str | None:
     """Eine Zeile für die Hand-Nachrechnung: erster Eintrag mit Wert."""
     for it in items:

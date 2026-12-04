@@ -626,6 +626,12 @@ check("K17 Vorschau weiter „vorläufig HH:MM Uhr“, kein Stand", "vorläufig 
 p0 = pil({"wert": None, "grund": "Tagesschluss fehlt", "datum": "2026-09-15"})
 check("K18 ohne Wert: kein Stand (nur „—“ + Grund)", "treffer-stand" not in p0 and "Tagesschluss fehlt" in p0)
 
+sc = T.split_count_text([{"split_im_fenster": True}, {"split_im_fenster": False}, {"split_im_fenster": None}])
+check("K19 Split-Zählung je Lauf", sc == "Split ja 1 · nein 1 · unbekannt 1", sc)
+sa = T.split_count_text([{"split_im_fenster": None}, {}])
+check("K20 alle unbekannt → Warnhinweis (nie still)", sa.startswith("⚠ Split-Kennzeichen fehlt") and "unbekannt 2" in sa, sa)
+check("K21 Logzeile im Report nutzt die Zählung", "_ts.split_count_text(items[:n_top])" in (ROOT / "generate_report.py").read_text(encoding="utf-8"))
+
 print()
 if FAILS:
     print(f"FEHLER: {len(FAILS)} Test(s) rot: {FAILS}")

@@ -4076,7 +4076,8 @@ def _apply_treffer_score(top10: list, run_phase: str, report_day, *,
             except Exception as exc:  # noqa: BLE001 — Logzeile + Watchlist laufen weiter (Guardian #773)
                 log.warning("Treffer-Score: suw_daily.jsonl nicht geschrieben (%s)", exc)
             n_val = sum(1 for it in items[:n_top] if _finite(it.get("wert")))
-            print(f"[treffer_score] {n_val}/{n_top} mit Wert · {info}", flush=True)
+            print(f"[treffer_score] {n_val}/{n_top} mit Wert · {info} · "
+                  f"{_ts.split_count_text(items[:n_top])}", flush=True)
             line = _ts.log_line(items)
             if line:
                 print(line, flush=True)
