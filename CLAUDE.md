@@ -5103,7 +5103,19 @@ noch (Umstellung erst nach Entscheid). **Rückweg:** Revert (Workflow-Block, Skr
   je Lauf eigene Zeilen mit Zeitstempel — ein zweiter Lauf erzeugt dort eine zweite
   Lauf-Zeile, wie heute schon bei Hand-Starts. Mitgezählt bei den 2 Starts wird auch ein
   Start durch `redeploy-on-source-change.yml` (derselbe Bot; konservativ).
-- **Rechte:** `GITHUB_TOKEN` mit `actions: write`; kein neues Secret, kein externer Auslöser.
+- **Rechte:** `GITHUB_TOKEN` mit `actions: write`; kein neues Secret im Repo.
+- **Externer Auslöser (seit 04.12.2026, Easy-Entscheid; A5 nur hierfür aufgehoben):** ein
+  Cloudflare-Worker (`cloudflare/waechter-trigger/`, nur `scheduled`, `30 5,8,12 * * *` UTC)
+  startet `nachhol_waechter.yml` mit Eingabe `quelle=cloudflare` (Laufname „Nachhol-Wächter
+  (quelle cloudflare)“). Schlüssel = fine-grained PAT nur „Actions: Read and write“ auf
+  Aktien-Update, 365 Tage, nur als Cloudflare-Secret (nie Repo/Chat/Log/URL). Digest-Zeile
+  „🛰 Externer Auslöser: letzter extern ausgelöster Wächter-Lauf vor X h“ (`extern_ausloeser.py`,
+  Digest-Workflow `actions: read`), Alarmzeile rot ab 26 h, gelb wenn Lauf-Liste unlesbar;
+  vor dem ersten externen Lauf nur Hinweis. Wartet ein Tageslauf ≥ 30 min in der Schlange,
+  meldet der Wächter das per ntfy — nur im externen Lauf (höchstens 3×/Tag), kein zweiter
+  Start. Kein ntfy aus dem Worker (Topic nicht beim Fremd-Anbieter). Ablauf-Erinnerung:
+  open_item `cloudflare-ausloeser-schluessel`. Test `scripts/mock_test_extern_ausloeser.py`.
+  Rückweg: Schlüssel widerrufen, Cron im Worker löschen; Digest-Zeile per PR entfernen.
   Ein so gestarteter Lauf löst keine `workflow_run`-Folgen aus (GitHub-Regel); Anstöße
   innerhalb des Tageslaufs (KI, Digest, Ping) laufen normal.
 

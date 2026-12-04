@@ -1242,6 +1242,15 @@
       "status": "offen",
       "status_date": "2026-11-30",
       "description": "Easy-Entscheid E3, 30.11.2026 (Diagnose read-only). BELEG provider_health (Git-Historie): letzter Lauf mit Finviz-Kandidaten 26.05.2026 03:21 UTC (item_count 20), erster ohne 26.05.2026 21:36 UTC; seither item_count 0 in allen Läufen. Tageslauf-Log: „Finviz Screener: Tabelle nicht gefunden — übersprungen“ (älteste noch abrufbare Logs ab 26.10.2026 jeder Lauf); Pool-Aufbau „0× SF≥10 % … 78× Rest“ = Kandidatenkreis nur aus Yahoo-Screenern. Finviz-Quote-Seiten (SF-Fallback) liefern weiter Werte. URSACHE (Vermutung, nicht belegt): Markup der Screener-Seite geändert (Parser sucht „Ticker“ in td der ersten Tabellenzeile); der Parser-Fix vom 27.09.2026 (BS4) hat nicht geholfen; alternativ Bot-/Login-Sperre nur für die Screener-Seite. KEIN ALARM, weil Provider-Schlüssel „finviz“ Screener und Quote-Fallback zusammenfasst (Tier 2 seit 19.05.2026): http_status 200, coverage_pct vom Quote-Fallback, item_count 0 wird nirgends bewertet. FOLGEN: alle Forward-Populationen ab 21.07.2026 (also alle eingefrorenen Tests) beruhen einheitlich auf einem Kandidatenkreis allein aus Yahoo. Vor dem Ausfall ist der Anteil „nur über Finviz“ nicht zählbar (source_pools erst ab Juli, Logs > 90 Tage weg); provider_health zeigt 12–20 Finviz-Ticker je Lauf, Überschneidung mit Yahoo unbekannt. OFFEN: Entscheidung Easy zu Reparatur/Alternative und Zeitpunkt (Empfehlung Claude: Schatten-Sammlung jetzt, Aufnahme in den Kandidatenkreis erst zu Stichtag 1, §7·0b); Alarm für item_count 0 einer Kandidatenquelle (vgl. digest-totalausfall-quelle)."
+    },
+    {
+      "id": "cloudflare-ausloeser-schluessel",
+      "title": "Cloudflare-Auslöser: GitHub-Schlüssel läuft ab (Erinnerung 14 Tage vorher)",
+      "opened": "2026-12-04",
+      "status": "offen",
+      "status_date": "2026-12-04",
+      "faellig_am": "2027-11-20",
+      "description": "Externer Auslöser für den Nachhol-Wächter (Easy-Entscheid 04.12.2026): Cloudflare-Worker waechter-trigger startet nachhol_waechter.yml mit einem fine-grained PAT „cloudflare-waechter“ (nur Actions: Read and write auf Aktien-Update), Laufzeit 365 Tage. faellig_am = Ablauf − 14 Tage, berechnet für einen Schlüssel vom 04.12.2026 (Ablauf 04.12.2027). Wird der Schlüssel später erstellt: faellig_am auf (Erstelldatum + 365 − 14) setzen. Erneuern: README cloudflare/waechter-trigger, Schritt 1 + 3; danach faellig_am fortschreiben. Ohne Erneuerung: ab Ablauf HTTP 401, im Cloudflare-Ereignis-Log sichtbar, nach 26 h rote Digest-Zeile „Externer Auslöser“."
     }
   ]
 }

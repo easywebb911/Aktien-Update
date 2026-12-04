@@ -27,8 +27,15 @@ Regeln (``decide`` ist pure und deterministisch):
   workflow_dispatch durch ``github-actions[bot]`` seit 16:20 ET D. Mitgezählt wird
   auch ein Start durch ``redeploy-on-source-change.yml`` (derselbe Bot, nur Hand-Start)
   — Richtung konservativ (eher ein Start weniger).
-Kein externer Auslöser, kein neues Secret: ``GITHUB_TOKEN`` (``actions: write``).
+Rechte: ``GITHUB_TOKEN`` (``actions: write``), kein neues Secret im Repo.
 GitHub-Rate-Limit / 403: kein Retry, Grund im Log.
+
+Externer Auslöser (Easy-Entscheid 04.12.2026): ein Cloudflare-Worker startet
+``nachhol_waechter.yml`` mit ``quelle=cloudflare`` (Env ``QUELLE``). Hängt ein
+Tageslauf länger als ``QUEUE_ALERT_MIN`` (30) Minuten in der Warteschlange, meldet
+der Wächter das per ntfy — nur im Lauf mit ``quelle=cloudflare`` (höchstens 3×
+am Tag, keine Push-Flut aus KI-Lauf und Zeitplan); sonst nur eine Log-Zeile.
+Ein zweiter Start erfolgt dabei nie (er stünde ebenfalls in der Schlange).
 """
 from __future__ import annotations
 
@@ -50,6 +57,9 @@ PUFFER_MIN = 30
 MAX_DISPATCH = 2
 WORKFLOW = "daily-squeeze-report.yml"
 WAITING = ("queued", "in_progress", "waiting", "requested", "pending")
+QUEUED = ("queued", "waiting", "requested", "pending")
+QUEUE_ALERT_MIN = 30
+QUEUE_ALERT_QUELLE = "cloudflare"
 BOT = "github-actions[bot]"
 
 
@@ -149,6 +159,42 @@ def run_counts(repo: str, d: date) -> tuple[int | None, int | None]:
         return None, None
 
 
+def quelle_from_env() -> str:
+    """Auslöser aus ``QUELLE`` (Workflow-Input), bereinigt auf [a-z0-9-], max. 20
+    Zeichen; leer → ``ki-lauf`` (Schritt am Ende des KI-Laufs setzt keine Quelle)."""
+    raw = (os.environ.get("QUELLE") or "").strip().lower()
+    clean = "".join(ch for ch in raw if ch.isalnum() or ch == "-")[:20]
+    return clean or "ki-lauf"
+
+
+def queue_alert(age_min: float | None, quelle: str) -> bool:
+    """Pure: ntfy „Tageslauf hängt in der Warteschlange“? Nur mit bekanntem Alter
+    ≥ ``QUEUE_ALERT_MIN`` UND im Lauf des externen Auslösers."""
+    return (age_min is not None and age_min >= QUEUE_ALERT_MIN
+            and quelle == QUEUE_ALERT_QUELLE)
+
+
+def oldest_queued_age_min(repo: str, now_utc: datetime) -> float | None:
+    """Alter (Minuten) des ältesten wartenden Tageslaufs; None = keiner/unbekannt.
+    Kein Retry."""
+    try:
+        oldest = None
+        for st in QUEUED:
+            js = _gh_json(f"repos/{repo}/actions/workflows/{WORKFLOW}/runs?status={st}&per_page=20")
+            for w in js.get("workflow_runs", []) or []:
+                c = w.get("created_at")
+                if not c:
+                    continue
+                t = datetime.fromisoformat(str(c).replace("Z", "+00:00"))
+                oldest = t if oldest is None or t < oldest else oldest
+        if oldest is None:
+            return None
+        return max(0.0, (now_utc - oldest).total_seconds() / 60.0)
+    except Exception as exc:  # noqa: BLE001
+        _log(f"Warteschlange nicht lesbar ({str(exc)[:160]}) — kein Retry")
+        return None
+
+
 def dispatch(repo: str) -> tuple[bool, str]:
     r = subprocess.run(["gh", "api", "-X", "POST",
                         f"repos/{repo}/actions/workflows/{WORKFLOW}/dispatches",
@@ -182,6 +228,8 @@ def _de(iso: str) -> str:
 def main(now_utc: datetime | None = None) -> int:
     now = now_utc or datetime.now(timezone.utc)
     repo = os.environ.get("GITHUB_REPOSITORY", "easywebb911/Aktien-Update")
+    quelle = quelle_from_env()
+    _log(f"quelle={quelle}")
     holidays = frozenset(getattr(config, "US_MARKET_HOLIDAYS", ()))
     pre = decide(now, holidays=holidays, backtest_dates=set(), running=0, dispatched=0)
     if pre["grund"] == "ausserhalb_fenster":
@@ -195,6 +243,15 @@ def main(now_utc: datetime | None = None) -> int:
     res = decide(now, holidays=holidays, backtest_dates=dates, running=running, dispatched=dispatched)
     _log(f"D={res['D']} Grenze {res['grenze_et']} → {res['aktion']} ({res['grund']}; "
          f"laufend={running}, wächter_starts={dispatched})")
+    if res["grund"] == "tageslauf_laeuft":
+        age = oldest_queued_age_min(repo, now)
+        if age is not None:
+            _log(f"ältester wartender Tageslauf: {age:.0f} min in der Warteschlange")
+        if queue_alert(age, quelle):
+            send_ntfy(f"Tageslauf haengt in der Warteschlange ({age:.0f} min)",
+                      f"Der Postclose für {_de(res['D'])} fehlt, ein Tageslauf wartet seit "
+                      f"{age:.0f} min auf einen Runner. Kein zweiter Start (er stünde ebenfalls "
+                      f"in der Schlange). Grenze 09:30 ET.", repo, priority="high")
     if res["aktion"] != "starten":
         return 0
     ok, err = dispatch(repo)
