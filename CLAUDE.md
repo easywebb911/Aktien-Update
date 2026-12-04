@@ -4889,7 +4889,7 @@ Conviction, Filter, Auswahl oder Reihenfolge (Wächter im Test).
   Float „nicht prüfbar“, steht zusätzlich eine Warnzeile mit den Gründen in den Alarmzeilen
   (`warn_line`, seit 22.11.2026).
 - Test `scripts/mock_test_aktienbasis_check.py` (FGL-Fixture). Auswertung: open_item
-  `datenpruefung-short-float-auswertung` (Wiedervorlage 02.12.2026). **Rückweg:** Revert; das Feld in
+  `datenpruefung-short-float-auswertung` (Entscheid 04.12.2026: nur kennzeichnen; Wiedervorlage nach Stichtag 1 oder 20.01.2027, was zuerst kommt). **Rückweg:** Revert; das Feld in
   alten Einträgen und der Cache dürfen liegen bleiben.
 
 ## Pool-Schatten (seit 22.11.2026, pool_schatten/)

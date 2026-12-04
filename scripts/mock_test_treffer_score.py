@@ -467,7 +467,8 @@ _d_last, _rows_last = T.load_last_postclose(ROOT / "suw_daily.jsonl", gate_fn=_V
 _lv = T.load_last_value_per_ticker(ROOT / "suw_daily.jsonl", gate_fn=_VG)
 check("N8 Leser überspringen ungültige Zeilen (letzter Postclose nicht aus einem verworfenen Lauf)",
       all(T._row_valid(r, _VG) for r in _rows_last.values()) and all(T._row_valid(r, _VG) for r in _lv.values())
-      and _d_last != "2026-12-03", str(_d_last))
+      and not any(str(r.get("berechnet_utc", "")).startswith("2026-12-03T21:09")
+                  for r in list(_rows_last.values()) + list(_lv.values())), str(_d_last))
 _src = (ROOT / "generate_report.py").read_text(encoding="utf-8")
 _m = _src.index('_vg_now_et = datetime.now(ZoneInfo("America/New_York"))')
 check("N9 EINE Uhrzeit für Backtest-Append, Pool-Schatten und suw_daily (nach der KI-Berechnung)",
