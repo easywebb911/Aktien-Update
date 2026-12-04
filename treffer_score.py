@@ -126,13 +126,20 @@ def prune_cache(cache_dir, keep: int = CACHE_KEEP_DAYS) -> int:
 
 
 # ── Abruf Yahoo (ohne Dividenden-Bereinigung) ────────────────────────────────
-def _fetch_closes_yf(tickers: Sequence[str], start: date, end_excl: date) -> dict:
-    """{ticker: {date: Close}} — yfinance auto_adjust=False, Spalte Close."""
+def _fetch_closes_yf(tickers: Sequence[str], start: date, end_excl: date, *,
+                     splits_out: dict | None = None) -> dict:
+    """{ticker: {date: Close}} — yfinance auto_adjust=False, Spalte Close.
+
+    ``actions=True`` (Easy-Entscheid 01.12.2026, Treffer-Kachel): derselbe Abruf
+    liefert die Spalte „Stock Splits“; ist ``splits_out`` übergeben, landen dort
+    je Ticker {Datum: Faktor} für Tage mit Split (Faktor != 0). Die Schlusskurse
+    bleiben unverändert (Probe E5c: mit und ohne actions an allen 8199 Tagen
+    gleich). Ticker ohne Spalte fehlen in ``splits_out`` (= unbekannt)."""
     import yfinance as yf
     out: dict = {}
     df = yf.download(list(tickers), start=start.isoformat(), end=end_excl.isoformat(),
-                     interval="1d", auto_adjust=False, group_by="ticker", threads=True,
-                     progress=False, timeout=YAHOO_TIMEOUT_S)
+                     interval="1d", auto_adjust=False, actions=True, group_by="ticker",
+                     threads=True, progress=False, timeout=YAHOO_TIMEOUT_S)
     if df is None or getattr(df, "empty", True):
         return out
     for t in tickers:
@@ -141,6 +148,19 @@ def _fetch_closes_yf(tickers: Sequence[str], start: date, end_excl: date) -> dic
             col = sub["Close"]
         except Exception:  # noqa: BLE001
             continue
+        if splits_out is not None:
+            try:
+                sp = {}
+                for idx, f in sub["Stock Splits"].items():
+                    try:
+                        f = float(f)
+                    except (TypeError, ValueError):
+                        continue
+                    if math.isfinite(f) and f != 0:
+                        sp[idx.date()] = f
+                splits_out[t] = sp
+            except Exception:  # noqa: BLE001 — Spalte fehlt: Split unbekannt
+                pass
         vals = {}
         for idx, c in col.items():
             try:
@@ -152,6 +172,32 @@ def _fetch_closes_yf(tickers: Sequence[str], start: date, end_excl: date) -> dic
         if vals:
             out[t] = vals
     return out
+
+
+def _accepts_splits(fn) -> bool:
+    """Nimmt der Abruf ``splits_out`` an? (Test-Attrappen ohne den Parameter
+    rechnen unverändert, Split dann unbekannt.)"""
+    try:
+        import inspect
+        return "splits_out" in inspect.signature(fn).parameters
+    except (TypeError, ValueError):
+        return False
+
+
+def _mark_split(it: dict, splits: dict | None, ticker, wdays, report_day: date) -> None:
+    """Kennzeichen „Split im Fenster“ (nur Kennzeichen, der Wert wird NICHT
+    umgerechnet). Fenster = die Fenstertage D−20 … D−1 des Rechenkerns; der Abruf
+    endet vor D, ein Split AM Tag D ist darin nicht sichtbar (dokumentiert).
+    ``split_im_fenster``: True / False / None (unbekannt: kein Abruf, keine
+    Spalte); ``split_tage``: [{datum, faktor}] aufsteigend."""
+    if splits is None or ticker not in splits:
+        it["split_im_fenster"] = None
+        it["split_tage"] = []
+        return
+    lo = min(wdays) if wdays else report_day
+    hits = sorted((d, f) for d, f in (splits.get(ticker) or {}).items() if lo <= d <= report_day)
+    it["split_im_fenster"] = bool(hits)
+    it["split_tage"] = [{"datum": d.isoformat(), "faktor": round(float(f), 6)} for d, f in hits]
 
 
 # ── Rang (Gleichstand wie im Freeze-Block: pool_position, dann Ticker) ───────
@@ -196,11 +242,11 @@ def compute_for_top10(top10: Sequence[dict], report_day: date, *, cache_dir=CACH
     for i, s in enumerate(top10, start=1):
         items.append({"ticker": s.get("ticker"), "pool_position": i, "wert": None,
                       "grund": None, "c_d": None, "r": None, "fehlende_tage": None,
-                      "top10": True})
+                      "top10": True, "split_im_fenster": None, "split_tage": []})
     for s in extra or ():
         items.append({"ticker": s.get("ticker"), "pool_position": None, "wert": None,
                       "grund": None, "c_d": None, "r": None, "fehlende_tage": None,
-                      "top10": False})
+                      "top10": False, "split_im_fenster": None, "split_tage": []})
     stocks = list(top10) + list(extra or ())
     try:
         wdays = suw_eval.window_days(report_day, holidays=holidays)
@@ -214,13 +260,20 @@ def compute_for_top10(top10: Sequence[dict], report_day: date, *, cache_dir=CACH
         for d, txt in texts.items():
             for sym, v in suw_eval.parse_finra(txt, set(tickers)).items():
                 sv_by_t.setdefault(sym, {})[d] = v
+        splits: dict | None = {} if _accepts_splits(fetch_closes) else None
         try:
-            closes = fetch_closes(tickers, min(wdays) - timedelta(days=5), report_day)
+            if splits is not None:
+                closes = fetch_closes(tickers, min(wdays) - timedelta(days=5), report_day,
+                                      splits_out=splits)
+            else:
+                closes = fetch_closes(tickers, min(wdays) - timedelta(days=5), report_day)
         except Exception as exc:  # noqa: BLE001
             closes = {}
+            splits = None
             info["yahoo_fehler"] = type(exc).__name__
         for it, s in zip(items, stocks):
             t = it["ticker"]
+            _mark_split(it, splits, t, wdays, report_day)
             c_d = s.get("price")
             if intraday:
                 if not (_finite(c_d) and c_d > 0):
@@ -267,7 +320,9 @@ def compute_for_top10(top10: Sequence[dict], report_day: date, *, cache_dir=CACH
 def field_from_item(it: dict) -> dict:
     """Feld ``treffer_score`` für das Stock-Dict."""
     return {"wert": it.get("wert"), "rang": it.get("rang"), "n_mit_wert": it.get("n_mit_wert"),
-            "datum": it.get("datum"), "stand": it.get("stand"), "grund": it.get("grund")}
+            "datum": it.get("datum"), "stand": it.get("stand"), "grund": it.get("grund"),
+            "split_im_fenster": it.get("split_im_fenster"),
+            "split_tage": list(it.get("split_tage") or [])}
 
 
 def _row_valid(o: dict, gate_fn) -> bool:
@@ -338,7 +393,9 @@ def append_daily(items: Sequence[dict], path=DAILY_FILE, *, now: datetime | None
                "pool_position": it.get("pool_position"), "wert": it.get("wert"),
                "rang": it.get("rang"), "n_mit_wert": it.get("n_mit_wert"),
                "stand": it.get("stand"), "grund": it.get("grund"), "c_d": it.get("c_d"),
-               "r": it.get("r"), "fehlende_tage": it.get("fehlende_tage"), "berechnet_utc": ts}
+               "r": it.get("r"), "fehlende_tage": it.get("fehlende_tage"), "berechnet_utc": ts,
+               "split_im_fenster": it.get("split_im_fenster"),
+               "split_tage": list(it.get("split_tage") or [])}
         lines.append(json.dumps(row, ensure_ascii=False, sort_keys=True))
     with open(path, "a", encoding="utf-8") as fh:
         for ln in lines:

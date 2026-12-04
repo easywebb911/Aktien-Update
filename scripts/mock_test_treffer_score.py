@@ -502,6 +502,130 @@ check("N7 generate_report: Vintage-Guard vor append_daily, gleiche Funktion, Log
       _seg.index("_vintage_gate_decision") < _seg.index("_ts.append_daily(") and
       "suw_daily nicht geschrieben — Vintage-Guard" in _seg and "gate_fn=_vg" in _seg)
 
+# ── Treffer-Kachel (Easy-Entscheid 01.12.2026): Split-Hinweis + „Stand TT.MM.“ ──
+def closes_split(splits_by_t):
+    def f(tickers, start, end_excl, *, splits_out=None):
+        out = closes_hand(tickers, start, end_excl)
+        if splits_out is not None:
+            for t in tickers:
+                if t in splits_by_t:
+                    splits_out[t] = dict(splits_by_t[t])
+        return out
+    return f
+
+
+with tempfile.TemporaryDirectory() as td:
+    top = [stock("AA", 21.0), stock("BB", 17.5), stock("CC", 21.0)]
+    base, _ = T.compute_for_top10(top, D, cache_dir=td, fetch_finra=make_fetch(sv_hand),
+                                  fetch_closes=closes_hand, holidays=NOHOL)
+    # RETO-artig: AA Reverse-Split 1:10 mitten im Fenster; CC: zwei Splits (einer vor
+    # dem Fenster, einer im Fenster); BB ohne Split; DD ohne Spalte (unbekannt).
+    sp = {"AA": {W[7]: 0.1}, "BB": {}, "CC": {W[0] - timedelta(days=4): 2.0, W[12]: 3.0, W[15]: 0.5}}
+    got, _ = T.compute_for_top10(top, D, cache_dir=td, fetch_finra=make_fetch(sv_hand),
+                                 fetch_closes=closes_split(sp), holidays=NOHOL)
+    gb = {it["ticker"]: it for it in got}
+    check("K1 RETO-artig: Split im Fenster → Kennzeichen + Datum/Faktor",
+          gb["AA"]["split_im_fenster"] is True
+          and gb["AA"]["split_tage"] == [{"datum": W[7].isoformat(), "faktor": 0.1}], str(gb["AA"]))
+    check("K2 ohne Split → False, leere Liste", gb["BB"]["split_im_fenster"] is False and gb["BB"]["split_tage"] == [])
+    check("K3 zwei Splits im Fenster beide gelistet, Split vor dem Fenster nicht",
+          [x["datum"] for x in gb["CC"]["split_tage"]] == [W[12].isoformat(), W[15].isoformat()])
+    keys = ("wert", "rang", "n_mit_wert", "r", "c_d", "fehlende_tage", "grund", "stand", "datum")
+    check("K4 Werte vor/nach identisch (Split wird NICHT umgerechnet)",
+          all(a[k] == b[k] for a, b in zip(base, got) for k in keys))
+    check("K5 Abruf-Attrappe ohne splits_out → Split unbekannt (None), Werte gleich",
+          all(it["split_im_fenster"] is None and it["split_tage"] == [] for it in base))
+    top_wl = [stock("DD", 21.0)]
+    wl, _ = T.compute_for_top10([], D, cache_dir=td, fetch_finra=make_fetch(lambda d: {"DD": 1}),
+                                fetch_closes=closes_split(sp), holidays=NOHOL, extra=top_wl)
+    check("K6 Ticker ohne Split-Spalte → unbekannt (None)", wl[0]["split_im_fenster"] is None)
+    boom = lambda tickers, start, end_excl, *, splits_out=None: (_ for _ in ()).throw(RuntimeError("x"))  # noqa: E731
+    bad, _ = T.compute_for_top10(top, D, cache_dir=td, fetch_finra=make_fetch(sv_hand),
+                                 fetch_closes=boom, holidays=NOHOL)
+    check("K7 Yahoo-Fehler → Split unbekannt, kein Abbruch", all(it["split_im_fenster"] is None for it in bad))
+    f = T.field_from_item(gb["AA"])
+    check("K8 Feld treffer_score trägt split_im_fenster + split_tage (Erweiterung)",
+          f["split_im_fenster"] is True and f["split_tage"][0]["faktor"] == 0.1
+          and all(k in f for k in ("wert", "rang", "n_mit_wert", "datum", "stand", "grund")))
+    p = pathlib.Path(td) / "suw_daily.jsonl"
+    T.append_daily(got, p, now=datetime(2026, 9, 15, 21, 0), gate_fn=None)
+    rows = [json.loads(x) for x in p.read_text(encoding="utf-8").splitlines()]
+    old_keys = {"schema_v", "datum", "ticker", "pool_position", "wert", "rang", "n_mit_wert", "stand",
+                "grund", "c_d", "r", "fehlende_tage", "berechnet_utc"}
+    check("K9 suw_daily: alte Schlüssel unverändert, nur zwei neue, schema_v bleibt",
+          all(set(r) == old_keys | {"split_im_fenster", "split_tage"} and r["schema_v"] == T.SCHEMA_V
+              for r in rows) and rows[0]["split_im_fenster"] is True)
+
+# echter Abruf-Pfad mit einer yfinance-Attrappe (ohne pandas, ohne Netz)
+class _Idx:
+    def __init__(self, d):
+        self._d = d
+
+    def date(self):
+        return self._d
+
+
+class _Col:
+    def __init__(self, m):
+        self.m = m
+
+    def items(self):
+        return [(_Idx(d), v) for d, v in self.m.items()]
+
+
+class _Frame:
+    def __init__(self, cols):
+        self.cols = cols
+        self.empty = False
+
+    def __getitem__(self, k):
+        return self.cols[k]
+
+
+_dl_kw = {}
+
+
+def _fake_download(tickers, **kw):
+    _dl_kw.update(kw)
+    a = _Frame({"Close": _Col({W[0]: 10.0, W[1]: 11.0}), "Stock Splits": _Col({W[0]: 0.0, W[1]: 0.25})})
+    b = _Frame({"Close": _Col({W[0]: 5.0})})  # ohne Split-Spalte
+    return _Frame({"AA": a, "BB": b})
+
+
+import types as _types  # noqa: E402
+_saved_yf = sys.modules.get("yfinance")
+sys.modules["yfinance"] = _types.SimpleNamespace(download=_fake_download)
+try:
+    _spl: dict = {}
+    _cl = T._fetch_closes_yf(["AA", "BB"], W[0], D, splits_out=_spl)
+    _cl2 = T._fetch_closes_yf(["AA", "BB"], W[0], D)
+finally:
+    if _saved_yf is not None:
+        sys.modules["yfinance"] = _saved_yf
+    else:
+        sys.modules.pop("yfinance", None)
+check("K10 Abruf: actions=True, auto_adjust=False, Ende exklusiv D",
+      _dl_kw.get("actions") is True and _dl_kw.get("auto_adjust") is False and _dl_kw.get("end") == D.isoformat())
+check("K11 Abruf: Split-Spalte gelesen (Faktor != 0), Ticker ohne Spalte fehlt (= unbekannt)",
+      _spl == {"AA": {W[1]: 0.25}}, str(_spl))
+check("K12 Abruf: Schlusskurse mit und ohne splits_out gleich", _cl == _cl2 == {"AA": {W[0]: 10.0, W[1]: 11.0}, "BB": {W[0]: 5.0}})
+check("K13 _accepts_splits: echter Abruf ja, alte Attrappe nein",
+      T._accepts_splits(T._fetch_closes_yf) and not T._accepts_splits(closes_hand))
+
+ps = pil({"wert": 4.0, "rang": 1, "n_mit_wert": 3, "datum": "2026-09-15", "split_im_fenster": True,
+          "split_tage": [{"datum": "2026-09-03", "faktor": 0.1}]})
+check("K14 Kachel: „Split im Fenster“ + Tooltip mit Datum, Wert unverändert",
+      "Split im Fenster" in ps and "03.09." in ps and "nicht umgerechnet" in ps and "+4,0\u00a0%" in ps)
+pn = pil({"wert": 4.0, "rang": 1, "n_mit_wert": 3, "datum": "2026-09-15", "split_im_fenster": False})
+pu = pil({"wert": 4.0, "rang": 1, "n_mit_wert": 3, "datum": "2026-09-15", "split_im_fenster": None})
+check("K15 ohne Split / unbekannt → kein Hinweis", "Split" not in pn and "Split" not in pu)
+check("K16 Abendwert (Postclose, ohne Zeit) → „Stand 15.09.“",
+      "Stand 15.09." in pn and "vorläufig" not in pn.split("treffer-stand")[1])
+pv = pil({"wert": 4.0, "rang": 1, "n_mit_wert": 3, "datum": "2026-09-15", "zeit": "17:42 Uhr"})
+check("K17 Vorschau weiter „vorläufig HH:MM Uhr“, kein Stand", "vorläufig 17:42 Uhr" in pv and 'treffer-stand">Stand' not in pv)
+p0 = pil({"wert": None, "grund": "Tagesschluss fehlt", "datum": "2026-09-15"})
+check("K18 ohne Wert: kein Stand (nur „—“ + Grund)", "treffer-stand" not in p0 and "Tagesschluss fehlt" in p0)
+
 print()
 if FAILS:
     print(f"FEHLER: {len(FAILS)} Test(s) rot: {FAILS}")

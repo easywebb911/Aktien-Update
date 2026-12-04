@@ -3966,21 +3966,38 @@ def _treffer_pillar_html(stock: dict) -> str:
     stand = ""
     if _finite(w) and t.get("zeit") and not t.get("aus_postclose"):
         stand = f"vorläufig {_treffer_esc(t['zeit'])}"
-    elif t.get("datum") and t.get("aus_postclose"):
+    elif t.get("datum") and (t.get("aus_postclose") or (_finite(w) and not t.get("zeit"))):
+        # Abendwert (Postclose, Befund 24.11.2026: Zeile fehlte) und Rückfall auf
+        # den letzten Abendwert tragen beide „Stand TT.MM.“.
         try:
             stand = "Stand " + datetime.strptime(str(t["datum"]), "%Y-%m-%d").strftime("%d.%m.")
         except ValueError:
             stand = ""
-    title = _treffer_esc(TREFFER_NOTE + (f" Kein Wert: {grund}." if grund else ""))
+    # Split im Fenster (Easy-Entscheid 01.12.2026): nur Kennzeichen, Wert NICHT
+    # umgerechnet. Unbekannt (None) → kein Hinweis.
+    split_note = ""
+    if t.get("split_im_fenster") is True:
+        tage = []
+        for sp in t.get("split_tage") or []:
+            try:
+                tage.append(datetime.strptime(str(sp.get("datum")), "%Y-%m-%d").strftime("%d.%m."))
+            except (ValueError, AttributeError):
+                continue
+        split_note = (" Aktiensplit im 20-Tage-Fenster"
+                      + (f" ({', '.join(tage)})" if tage else "")
+                      + ": Wert nicht umgerechnet, mit Vorsicht lesen.")
+    title = _treffer_esc(TREFFER_NOTE + (f" Kein Wert: {grund}." if grund else "") + split_note)
     sub_html = f'<div class="treffer-sub">{sub}</div>' if sub else ""
     grund_html = f'<div class="treffer-grund">{grund}</div>' if grund else ""
+    split_html = ('<div class="treffer-split">Split im Fenster</div>'
+                  if t.get("split_im_fenster") is True else "")
     stand_html = f'<div class="treffer-stand">{stand}</div>' if stand else ""
     return (f'<div class="cockpit-pillar cockpit-pillar-treffer" data-sb="treffer" '
             f'title="{title}">'
             f'<div class="cockpit-pillar-label">'
             f'<span class="cockpit-pillar-name">{TREFFER_LABEL}</span></div>'
             f'<div class="treffer-value">{val}</div>'
-            f'{sub_html}{grund_html}'
+            f'{sub_html}{grund_html}{split_html}'
             f'<span class="cockpit-status-badge treffer-schild">{TREFFER_SCHILD}</span>'
             f'{stand_html}'
             f'</div>')
@@ -4117,7 +4134,9 @@ def _apply_treffer_score(top10: list, run_phase: str, report_day, *,
                          "datum": r.get("datum"), "stand": r.get("stand"),
                          "grund": None, "aus_postclose": True,
                          "watchlist": not it.get("top10"),
-                         "grund_tagsueber": it.get("grund")}
+                         "grund_tagsueber": it.get("grund"),
+                         "split_im_fenster": r.get("split_im_fenster"),
+                         "split_tage": list(r.get("split_tage") or [])}
                     counts["rueckfall"] += 1
                 else:
                     if r is not None and age is not None:
