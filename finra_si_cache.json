@@ -419,6 +419,48 @@
    ],
    "symbol_geprueft": true
   },
+  "BBW": {
+   "abgerufen_utc": "2026-12-04T14:52:46+00:00",
+   "records": [
+    {
+     "bestand": 2654821,
+     "revision": null,
+     "settlement_date": "2026-11-13",
+     "split": null
+    },
+    {
+     "bestand": 2713102,
+     "revision": null,
+     "settlement_date": "2026-10-30",
+     "split": null
+    },
+    {
+     "bestand": 2819024,
+     "revision": null,
+     "settlement_date": "2026-10-15",
+     "split": null
+    },
+    {
+     "bestand": 2890593,
+     "revision": null,
+     "settlement_date": "2026-09-30",
+     "split": null
+    },
+    {
+     "bestand": 2896174,
+     "revision": null,
+     "settlement_date": "2026-09-15",
+     "split": null
+    },
+    {
+     "bestand": 2720704,
+     "revision": null,
+     "settlement_date": "2026-08-31",
+     "split": null
+    }
+   ],
+   "symbol_geprueft": true
+  },
   "BKKT": {
    "abgerufen_utc": "2026-12-02T02:32:51+00:00",
    "records": [
@@ -504,7 +546,7 @@
    "symbol_geprueft": true
   },
   "CABO": {
-   "abgerufen_utc": "2026-12-02T17:01:00+00:00",
+   "abgerufen_utc": "2026-12-04T14:52:46+00:00",
    "records": [
     {
      "bestand": 1946336,
@@ -662,6 +704,48 @@
     },
     {
      "bestand": 37413259,
+     "revision": null,
+     "settlement_date": "2026-08-31",
+     "split": null
+    }
+   ],
+   "symbol_geprueft": true
+  },
+  "CHPT": {
+   "abgerufen_utc": "2026-12-04T14:52:46+00:00",
+   "records": [
+    {
+     "bestand": 5882723,
+     "revision": null,
+     "settlement_date": "2026-11-13",
+     "split": null
+    },
+    {
+     "bestand": 6386715,
+     "revision": null,
+     "settlement_date": "2026-10-30",
+     "split": null
+    },
+    {
+     "bestand": 6171696,
+     "revision": null,
+     "settlement_date": "2026-10-15",
+     "split": null
+    },
+    {
+     "bestand": 5080799,
+     "revision": null,
+     "settlement_date": "2026-09-30",
+     "split": null
+    },
+    {
+     "bestand": 5625940,
+     "revision": null,
+     "settlement_date": "2026-09-15",
+     "split": null
+    },
+    {
+     "bestand": 5230524,
      "revision": null,
      "settlement_date": "2026-08-31",
      "split": null
@@ -2301,6 +2385,48 @@
    ],
    "symbol_geprueft": true
   },
+  "OCGN": {
+   "abgerufen_utc": "2026-12-04T14:52:46+00:00",
+   "records": [
+    {
+     "bestand": 112277125,
+     "revision": null,
+     "settlement_date": "2026-11-13",
+     "split": null
+    },
+    {
+     "bestand": 107672000,
+     "revision": null,
+     "settlement_date": "2026-10-30",
+     "split": null
+    },
+    {
+     "bestand": 107157106,
+     "revision": null,
+     "settlement_date": "2026-10-15",
+     "split": null
+    },
+    {
+     "bestand": 102053118,
+     "revision": null,
+     "settlement_date": "2026-09-30",
+     "split": null
+    },
+    {
+     "bestand": 106062298,
+     "revision": null,
+     "settlement_date": "2026-09-15",
+     "split": null
+    },
+    {
+     "bestand": 98309421,
+     "revision": null,
+     "settlement_date": "2026-08-31",
+     "split": null
+    }
+   ],
+   "symbol_geprueft": true
+  },
   "OFRM": {
    "abgerufen_utc": "2026-11-20T02:34:10+00:00",
    "records": [
@@ -2509,8 +2635,14 @@
    "symbol_geprueft": true
   },
   "PCT": {
-   "abgerufen_utc": "2026-11-23T18:11:02+00:00",
+   "abgerufen_utc": "2026-12-04T14:52:46+00:00",
    "records": [
+    {
+     "bestand": 59875029,
+     "revision": null,
+     "settlement_date": "2026-11-13",
+     "split": null
+    },
     {
      "bestand": 69273976,
      "revision": null,
@@ -2539,12 +2671,6 @@
      "bestand": 55536978,
      "revision": null,
      "settlement_date": "2026-08-31",
-     "split": null
-    },
-    {
-     "bestand": 55658802,
-     "revision": null,
-     "settlement_date": "2026-08-14",
      "split": null
     }
    ],
@@ -2711,6 +2837,48 @@
     },
     {
      "bestand": 18592,
+     "revision": null,
+     "settlement_date": "2026-08-31",
+     "split": null
+    }
+   ],
+   "symbol_geprueft": true
+  },
+  "RH": {
+   "abgerufen_utc": "2026-12-04T14:52:46+00:00",
+   "records": [
+    {
+     "bestand": 4454366,
+     "revision": null,
+     "settlement_date": "2026-11-13",
+     "split": null
+    },
+    {
+     "bestand": 4919672,
+     "revision": null,
+     "settlement_date": "2026-10-30",
+     "split": null
+    },
+    {
+     "bestand": 5446687,
+     "revision": null,
+     "settlement_date": "2026-10-15",
+     "split": null
+    },
+    {
+     "bestand": 5294580,
+     "revision": null,
+     "settlement_date": "2026-09-30",
+     "split": null
+    },
+    {
+     "bestand": 5003985,
+     "revision": null,
+     "settlement_date": "2026-09-15",
+     "split": null
+    },
+    {
+     "bestand": 4879844,
      "revision": null,
      "settlement_date": "2026-08-31",
      "split": null
@@ -3345,7 +3513,7 @@
    "symbol_geprueft": true
   },
   "VYX": {
-   "abgerufen_utc": "2026-11-27T03:45:53+00:00",
+   "abgerufen_utc": "2026-12-04T14:52:46+00:00",
    "records": [
     {
      "bestand": 26919206,
@@ -3513,8 +3681,14 @@
    "symbol_geprueft": true
   },
   "XPOF": {
-   "abgerufen_utc": "2026-11-19T15:45:54+00:00",
+   "abgerufen_utc": "2026-12-04T14:52:46+00:00",
    "records": [
+    {
+     "bestand": 10096363,
+     "revision": null,
+     "settlement_date": "2026-11-13",
+     "split": null
+    },
     {
      "bestand": 11290531,
      "revision": null,
@@ -3544,14 +3718,9 @@
      "revision": null,
      "settlement_date": "2026-08-31",
      "split": null
-    },
-    {
-     "bestand": 8947065,
-     "revision": null,
-     "settlement_date": "2026-08-14",
-     "split": null
     }
-   ]
+   ],
+   "symbol_geprueft": true
   }
  }
 }
