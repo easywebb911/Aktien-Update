@@ -155,6 +155,10 @@ Anker.
 
 *(Einträge ab 17.11.2026 kommen aus `handover_eintraege/` (eine Datei je PR), neueste zuerst; ältere Einträge stehen darunter.)*
 
+### 04.12.2026 — KPTI als „bekannt (geprüft)“ im Wahrheits-Abgleich
+- `#777` (Branch `claude/kpti-bekannt-geprueft-r5n8`, Easy-Entscheid 04.12.2026 Variante b): 21 KPTI-Abweichungen (max_gain_pct 275,0 / max_drawdown_pct −60,0 nachgerechnet, 12 Einstiegstage 14.05.–16.09.2026) in `truth_check_known.json` eingetragen. Grund „Yahoo-Reihe vermutlich defekt, nicht bestätigt; keine Zeile in laufenden Tests“. Keine Abfrage, kein Workflow, keine gespeicherten Werte geändert.
+- Test `scripts/mock_test_truth_check_known.py` um Fall 3b erweitert (alle 21 → bekannt; anderer Neuwert oder anderer Tag → wieder Abweichung). Nachtrag im open_item `kpti-ohne-kursdaten`.
+
 ### 04.12.2026 — Datenprüfung Short Float: Befund eingetragen, Variante (a) bleibt
 - `#776` (Branch `claude/open-item-short-float-befund-q8n3`): Easy-Entscheid 04.12.2026 zur Wiedervorlage 02.12.: Variante (a), nur kennzeichnen — kein Filter-/Score-Eingriff. open_item `datenpruefung-short-float-auswertung` mit Befund (90 Top-10-Zeilen 18.11.–01.12., 9 Abweichungen bei 8 Tickern, 3 zu hoch / 6 zu niedrig, keine belegte Top-10-Wirkung, 3 FINRA-Werte ≥ 100 %), Status `beobachtet`, neue Wiedervorlage nach Stichtag 1 oder 30 US-Handelstagen ab 04.12.2026 (20.01.2027), was zuerst kommt; CLAUDE.md-Abschnitt „Datenprüfung Aktienbasis / Short Float“ nachgezogen (Guardian). Dazu Test-Fix aus #773: `mock_test_treffer_score.py` N8 setzte voraus, dass der letzte gültige Postclose nicht der 03.12. ist — seit den gültigen Zeilen des Hand-Starts 21:43 UTC falsch; N8 prüft jetzt mit einer synthetischen Datei, in der die ungültige Zeile die letzte ist, plus Gegenprobe ohne Filterwirkung (Guardian-Nachtrag: der alte N8 blieb auch ohne Filter grün; Mutationsprobe: ohne `_row_valid` in den Lesern wird N8 rot). Kein Produktiv-Code.
 
