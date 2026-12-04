@@ -34,6 +34,237 @@
    "grund": "vor #680 am Zieltag-Abend aus vorläufigem Schlusskurs gefüllt und danach nie überschrieben (Commit f42f1549, 10.11.2026 18:23 ET)",
    "verweis": "open_item rendite-forward-abendzeile-nicht-final; #680",
    "entscheid_datum": "2026-11-12"
+  },
+  {
+   "datei": "export",
+   "ticker": "KPTI",
+   "date": "14.05.2026",
+   "feld": "max_drawdown_pct",
+   "alt": -33.04,
+   "vergleich": -60.0,
+   "grund": "Yahoo-Reihe vermutlich defekt, nicht bestätigt; keine Zeile in laufenden Tests (Neuberechnung liefert für alle KPTI-Zeilen identisch max_gain 275,0 / max_drawdown −60,0)",
+   "verweis": "S16-Fund Wahrheits-Abgleich 04.12.2026 (Lauf 2026-12-04T11:29:05Z); Easy-Entscheid 04.12.2026 Variante (b), keine Abfrage",
+   "entscheid_datum": "2026-12-04"
+  },
+  {
+   "datei": "export",
+   "ticker": "KPTI",
+   "date": "14.05.2026",
+   "feld": "max_gain_pct",
+   "alt": 45.69,
+   "vergleich": 275.0,
+   "grund": "Yahoo-Reihe vermutlich defekt, nicht bestätigt; keine Zeile in laufenden Tests (Neuberechnung liefert für alle KPTI-Zeilen identisch max_gain 275,0 / max_drawdown −60,0)",
+   "verweis": "S16-Fund Wahrheits-Abgleich 04.12.2026 (Lauf 2026-12-04T11:29:05Z); Easy-Entscheid 04.12.2026 Variante (b), keine Abfrage",
+   "entscheid_datum": "2026-12-04"
+  },
+  {
+   "datei": "export",
+   "ticker": "KPTI",
+   "date": "15.05.2026",
+   "feld": "max_drawdown_pct",
+   "alt": -24.6,
+   "vergleich": -60.0,
+   "grund": "Yahoo-Reihe vermutlich defekt, nicht bestätigt; keine Zeile in laufenden Tests (Neuberechnung liefert für alle KPTI-Zeilen identisch max_gain 275,0 / max_drawdown −60,0)",
+   "verweis": "S16-Fund Wahrheits-Abgleich 04.12.2026 (Lauf 2026-12-04T11:29:05Z); Easy-Entscheid 04.12.2026 Variante (b), keine Abfrage",
+   "entscheid_datum": "2026-12-04"
+  },
+  {
+   "datei": "export",
+   "ticker": "KPTI",
+   "date": "15.05.2026",
+   "feld": "max_gain_pct",
+   "alt": 45.69,
+   "vergleich": 275.0,
+   "grund": "Yahoo-Reihe vermutlich defekt, nicht bestätigt; keine Zeile in laufenden Tests (Neuberechnung liefert für alle KPTI-Zeilen identisch max_gain 275,0 / max_drawdown −60,0)",
+   "verweis": "S16-Fund Wahrheits-Abgleich 04.12.2026 (Lauf 2026-12-04T11:29:05Z); Easy-Entscheid 04.12.2026 Variante (b), keine Abfrage",
+   "entscheid_datum": "2026-12-04"
+  },
+  {
+   "datei": "export",
+   "ticker": "KPTI",
+   "date": "20.05.2026",
+   "feld": "max_drawdown_pct",
+   "alt": -15.03,
+   "vergleich": -60.0,
+   "grund": "Yahoo-Reihe vermutlich defekt, nicht bestätigt; keine Zeile in laufenden Tests (Neuberechnung liefert für alle KPTI-Zeilen identisch max_gain 275,0 / max_drawdown −60,0)",
+   "verweis": "S16-Fund Wahrheits-Abgleich 04.12.2026 (Lauf 2026-12-04T11:29:05Z); Easy-Entscheid 04.12.2026 Variante (b), keine Abfrage",
+   "entscheid_datum": "2026-12-04"
+  },
+  {
+   "datei": "export",
+   "ticker": "KPTI",
+   "date": "20.05.2026",
+   "feld": "max_gain_pct",
+   "alt": 35.23,
+   "vergleich": 275.0,
+   "grund": "Yahoo-Reihe vermutlich defekt, nicht bestätigt; keine Zeile in laufenden Tests (Neuberechnung liefert für alle KPTI-Zeilen identisch max_gain 275,0 / max_drawdown −60,0)",
+   "verweis": "S16-Fund Wahrheits-Abgleich 04.12.2026 (Lauf 2026-12-04T11:29:05Z); Easy-Entscheid 04.12.2026 Variante (b), keine Abfrage",
+   "entscheid_datum": "2026-12-04"
+  },
+  {
+   "datei": "export",
+   "ticker": "KPTI",
+   "date": "12.06.2026",
+   "feld": "max_drawdown_pct",
+   "alt": -14.09,
+   "vergleich": -60.0,
+   "grund": "Yahoo-Reihe vermutlich defekt, nicht bestätigt; keine Zeile in laufenden Tests (Neuberechnung liefert für alle KPTI-Zeilen identisch max_gain 275,0 / max_drawdown −60,0)",
+   "verweis": "S16-Fund Wahrheits-Abgleich 04.12.2026 (Lauf 2026-12-04T11:29:05Z); Easy-Entscheid 04.12.2026 Variante (b), keine Abfrage",
+   "entscheid_datum": "2026-12-04"
+  },
+  {
+   "datei": "export",
+   "ticker": "KPTI",
+   "date": "12.06.2026",
+   "feld": "max_gain_pct",
+   "alt": 18.85,
+   "vergleich": 275.0,
+   "grund": "Yahoo-Reihe vermutlich defekt, nicht bestätigt; keine Zeile in laufenden Tests (Neuberechnung liefert für alle KPTI-Zeilen identisch max_gain 275,0 / max_drawdown −60,0)",
+   "verweis": "S16-Fund Wahrheits-Abgleich 04.12.2026 (Lauf 2026-12-04T11:29:05Z); Easy-Entscheid 04.12.2026 Variante (b), keine Abfrage",
+   "entscheid_datum": "2026-12-04"
+  },
+  {
+   "datei": "export",
+   "ticker": "KPTI",
+   "date": "23.06.2026",
+   "feld": "max_drawdown_pct",
+   "alt": -12.21,
+   "vergleich": -60.0,
+   "grund": "Yahoo-Reihe vermutlich defekt, nicht bestätigt; keine Zeile in laufenden Tests (Neuberechnung liefert für alle KPTI-Zeilen identisch max_gain 275,0 / max_drawdown −60,0)",
+   "verweis": "S16-Fund Wahrheits-Abgleich 04.12.2026 (Lauf 2026-12-04T11:29:05Z); Easy-Entscheid 04.12.2026 Variante (b), keine Abfrage",
+   "entscheid_datum": "2026-12-04"
+  },
+  {
+   "datei": "export",
+   "ticker": "KPTI",
+   "date": "25.06.2026",
+   "feld": "max_drawdown_pct",
+   "alt": -12.21,
+   "vergleich": -60.0,
+   "grund": "Yahoo-Reihe vermutlich defekt, nicht bestätigt; keine Zeile in laufenden Tests (Neuberechnung liefert für alle KPTI-Zeilen identisch max_gain 275,0 / max_drawdown −60,0)",
+   "verweis": "S16-Fund Wahrheits-Abgleich 04.12.2026 (Lauf 2026-12-04T11:29:05Z); Easy-Entscheid 04.12.2026 Variante (b), keine Abfrage",
+   "entscheid_datum": "2026-12-04"
+  },
+  {
+   "datei": "export",
+   "ticker": "KPTI",
+   "date": "26.06.2026",
+   "feld": "max_drawdown_pct",
+   "alt": -12.21,
+   "vergleich": -60.0,
+   "grund": "Yahoo-Reihe vermutlich defekt, nicht bestätigt; keine Zeile in laufenden Tests (Neuberechnung liefert für alle KPTI-Zeilen identisch max_gain 275,0 / max_drawdown −60,0)",
+   "verweis": "S16-Fund Wahrheits-Abgleich 04.12.2026 (Lauf 2026-12-04T11:29:05Z); Easy-Entscheid 04.12.2026 Variante (b), keine Abfrage",
+   "entscheid_datum": "2026-12-04"
+  },
+  {
+   "datei": "export",
+   "ticker": "KPTI",
+   "date": "08.07.2026",
+   "feld": "max_drawdown_pct",
+   "alt": -40.29,
+   "vergleich": -60.0,
+   "grund": "Yahoo-Reihe vermutlich defekt, nicht bestätigt; keine Zeile in laufenden Tests (Neuberechnung liefert für alle KPTI-Zeilen identisch max_gain 275,0 / max_drawdown −60,0)",
+   "verweis": "S16-Fund Wahrheits-Abgleich 04.12.2026 (Lauf 2026-12-04T11:29:05Z); Easy-Entscheid 04.12.2026 Variante (b), keine Abfrage",
+   "entscheid_datum": "2026-12-04"
+  },
+  {
+   "datei": "export",
+   "ticker": "KPTI",
+   "date": "08.07.2026",
+   "feld": "max_gain_pct",
+   "alt": 45.72,
+   "vergleich": 275.0,
+   "grund": "Yahoo-Reihe vermutlich defekt, nicht bestätigt; keine Zeile in laufenden Tests (Neuberechnung liefert für alle KPTI-Zeilen identisch max_gain 275,0 / max_drawdown −60,0)",
+   "verweis": "S16-Fund Wahrheits-Abgleich 04.12.2026 (Lauf 2026-12-04T11:29:05Z); Easy-Entscheid 04.12.2026 Variante (b), keine Abfrage",
+   "entscheid_datum": "2026-12-04"
+  },
+  {
+   "datei": "export",
+   "ticker": "KPTI",
+   "date": "10.07.2026",
+   "feld": "max_drawdown_pct",
+   "alt": -38.76,
+   "vergleich": -60.0,
+   "grund": "Yahoo-Reihe vermutlich defekt, nicht bestätigt; keine Zeile in laufenden Tests (Neuberechnung liefert für alle KPTI-Zeilen identisch max_gain 275,0 / max_drawdown −60,0)",
+   "verweis": "S16-Fund Wahrheits-Abgleich 04.12.2026 (Lauf 2026-12-04T11:29:05Z); Easy-Entscheid 04.12.2026 Variante (b), keine Abfrage",
+   "entscheid_datum": "2026-12-04"
+  },
+  {
+   "datei": "export",
+   "ticker": "KPTI",
+   "date": "10.07.2026",
+   "feld": "max_gain_pct",
+   "alt": 45.72,
+   "vergleich": 275.0,
+   "grund": "Yahoo-Reihe vermutlich defekt, nicht bestätigt; keine Zeile in laufenden Tests (Neuberechnung liefert für alle KPTI-Zeilen identisch max_gain 275,0 / max_drawdown −60,0)",
+   "verweis": "S16-Fund Wahrheits-Abgleich 04.12.2026 (Lauf 2026-12-04T11:29:05Z); Easy-Entscheid 04.12.2026 Variante (b), keine Abfrage",
+   "entscheid_datum": "2026-12-04"
+  },
+  {
+   "datei": "export",
+   "ticker": "KPTI",
+   "date": "11.08.2026",
+   "feld": "max_drawdown_pct",
+   "alt": -17.89,
+   "vergleich": -60.0,
+   "grund": "Yahoo-Reihe vermutlich defekt, nicht bestätigt; keine Zeile in laufenden Tests (Neuberechnung liefert für alle KPTI-Zeilen identisch max_gain 275,0 / max_drawdown −60,0)",
+   "verweis": "S16-Fund Wahrheits-Abgleich 04.12.2026 (Lauf 2026-12-04T11:29:05Z); Easy-Entscheid 04.12.2026 Variante (b), keine Abfrage",
+   "entscheid_datum": "2026-12-04"
+  },
+  {
+   "datei": "export",
+   "ticker": "KPTI",
+   "date": "11.08.2026",
+   "feld": "max_gain_pct",
+   "alt": 13.41,
+   "vergleich": 275.0,
+   "grund": "Yahoo-Reihe vermutlich defekt, nicht bestätigt; keine Zeile in laufenden Tests (Neuberechnung liefert für alle KPTI-Zeilen identisch max_gain 275,0 / max_drawdown −60,0)",
+   "verweis": "S16-Fund Wahrheits-Abgleich 04.12.2026 (Lauf 2026-12-04T11:29:05Z); Easy-Entscheid 04.12.2026 Variante (b), keine Abfrage",
+   "entscheid_datum": "2026-12-04"
+  },
+  {
+   "datei": "export",
+   "ticker": "KPTI",
+   "date": "31.08.2026",
+   "feld": "max_drawdown_pct",
+   "alt": -42.06,
+   "vergleich": -60.0,
+   "grund": "Yahoo-Reihe vermutlich defekt, nicht bestätigt; keine Zeile in laufenden Tests (Neuberechnung liefert für alle KPTI-Zeilen identisch max_gain 275,0 / max_drawdown −60,0)",
+   "verweis": "S16-Fund Wahrheits-Abgleich 04.12.2026 (Lauf 2026-12-04T11:29:05Z); Easy-Entscheid 04.12.2026 Variante (b), keine Abfrage",
+   "entscheid_datum": "2026-12-04"
+  },
+  {
+   "datei": "export",
+   "ticker": "KPTI",
+   "date": "31.08.2026",
+   "feld": "max_gain_pct",
+   "alt": 37.1,
+   "vergleich": 275.0,
+   "grund": "Yahoo-Reihe vermutlich defekt, nicht bestätigt; keine Zeile in laufenden Tests (Neuberechnung liefert für alle KPTI-Zeilen identisch max_gain 275,0 / max_drawdown −60,0)",
+   "verweis": "S16-Fund Wahrheits-Abgleich 04.12.2026 (Lauf 2026-12-04T11:29:05Z); Easy-Entscheid 04.12.2026 Variante (b), keine Abfrage",
+   "entscheid_datum": "2026-12-04"
+  },
+  {
+   "datei": "export",
+   "ticker": "KPTI",
+   "date": "16.09.2026",
+   "feld": "max_drawdown_pct",
+   "alt": -38.86,
+   "vergleich": -60.0,
+   "grund": "Yahoo-Reihe vermutlich defekt, nicht bestätigt; keine Zeile in laufenden Tests (Neuberechnung liefert für alle KPTI-Zeilen identisch max_gain 275,0 / max_drawdown −60,0)",
+   "verweis": "S16-Fund Wahrheits-Abgleich 04.12.2026 (Lauf 2026-12-04T11:29:05Z); Easy-Entscheid 04.12.2026 Variante (b), keine Abfrage",
+   "entscheid_datum": "2026-12-04"
+  },
+  {
+   "datei": "export",
+   "ticker": "KPTI",
+   "date": "16.09.2026",
+   "feld": "max_gain_pct",
+   "alt": 35.42,
+   "vergleich": 275.0,
+   "grund": "Yahoo-Reihe vermutlich defekt, nicht bestätigt; keine Zeile in laufenden Tests (Neuberechnung liefert für alle KPTI-Zeilen identisch max_gain 275,0 / max_drawdown −60,0)",
+   "verweis": "S16-Fund Wahrheits-Abgleich 04.12.2026 (Lauf 2026-12-04T11:29:05Z); Easy-Entscheid 04.12.2026 Variante (b), keine Abfrage",
+   "entscheid_datum": "2026-12-04"
   }
  ]
 }
