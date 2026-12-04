@@ -12,8 +12,9 @@ letzte extern ausgelöste Lauf war.
   Lauf — z. B. Schlüssel abgelaufen/widerrufen (GitHub antwortet 401/403, der
   Worker kann nichts starten), Worker-Zeitplan gelöscht oder Cloudflare aus.
   Gelb, wenn die Lauf-Liste nicht lesbar ist (nie still).
-- Vor dem ersten externen Lauf: nur Hinweis „noch kein extern ausgelöster Lauf“
-  (kein Alarm, solange der Worker nicht eingerichtet ist).
+- Vor dem ersten externen Lauf: Hinweis „noch kein extern ausgelöster Lauf“; ab
+  ``NOCH_NIE_WARN_AB`` (11.12.2026) als gelbe Alarmzeile (Guardian #778: sonst
+  bliebe ein nie eingerichteter Worker oder ein scheiternder erster Start still).
 
 ``classify`` ist pure (Tests ohne Netz); ``fetch_runs`` ruft ``gh api`` (kein Retry).
 Kein Effekt auf Score, Filter, Auswahl, Anzeige oder Push.
@@ -28,6 +29,11 @@ from datetime import datetime, timezone
 WORKFLOW = "nachhol_waechter.yml"
 MARKER = "Nachhol-Wächter (quelle cloudflare)"
 ROT_AB_H = 26
+# Guardian #778: „noch nie“ darf nicht dauerhaft still bleiben (Worker nie
+# eingerichtet oder allererster Dispatch scheitert mit 401/422). Ab diesem Tag
+# (UTC) wird „noch kein extern ausgelöster Lauf“ zur gelben Alarmzeile. Bei
+# bewusstem Verzicht auf den Worker: Digest-Zeile per PR entfernen.
+NOCH_NIE_WARN_AB = "2026-12-11"
 PREFIX = "🛰 Externer Auslöser"
 
 
@@ -57,7 +63,8 @@ def classify(runs: list[dict] | None, now_utc: datetime, *, error: str | None = 
         if t is not None:
             ext.append((t, r))
     if not ext:
-        return {"zustand": "noch_nie"}
+        return {"zustand": "noch_nie",
+                "warn_noch_nie": now_utc.date().isoformat() >= NOCH_NIE_WARN_AB}
     t, r = max(ext, key=lambda x: x[0])
     age_h = max(0.0, (now_utc - t).total_seconds() / 3600.0)
     ergebnis = r.get("conclusion") or r.get("status") or "?"
@@ -84,6 +91,9 @@ def warn_line(info: dict) -> str | None:
                 f"Settings → Trigger Events → View events")
     if z == "unlesbar":
         return f"🟡 Externer Auslöser: Lauf-Liste nicht lesbar ({info.get('grund')})"
+    if z == "noch_nie" and info.get("warn_noch_nie"):
+        return ("🟡 Externer Auslöser: noch kein extern ausgelöster Wächter-Lauf — Worker "
+                "eingerichtet? Cloudflare: Worker → Settings → Trigger Events → View events")
     return None
 
 

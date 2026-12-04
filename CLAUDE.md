@@ -5111,7 +5111,7 @@ noch (Umstellung erst nach Entscheid). **Rückweg:** Revert (Workflow-Block, Skr
   Aktien-Update, 365 Tage, nur als Cloudflare-Secret (nie Repo/Chat/Log/URL). Digest-Zeile
   „🛰 Externer Auslöser: letzter extern ausgelöster Wächter-Lauf vor X h“ (`extern_ausloeser.py`,
   Digest-Workflow `actions: read`), Alarmzeile rot ab 26 h, gelb wenn Lauf-Liste unlesbar;
-  vor dem ersten externen Lauf nur Hinweis. Wartet ein Tageslauf ≥ 30 min in der Schlange,
+  vor dem ersten externen Lauf nur Hinweis, ab 11.12.2026 gelb (nie dauerhaft still). Wartet ein Tageslauf ≥ 30 min in der Schlange,
   meldet der Wächter das per ntfy — nur im externen Lauf (höchstens 3×/Tag), kein zweiter
   Start. Kein ntfy aus dem Worker (Topic nicht beim Fremd-Anbieter). Ablauf-Erinnerung:
   open_item `cloudflare-ausloeser-schluessel`. Test `scripts/mock_test_extern_ausloeser.py`.

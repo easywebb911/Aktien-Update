@@ -49,7 +49,12 @@ check(i["zustand"] == "rot" and ea.warn_line(i).startswith("🔴"), "genau 26 h 
 i = ea.classify([run(25.9)], NOW)
 check(i["zustand"] == "ok", "25,9 h → noch ok", i)
 i = ea.classify([run(1, title="Nachhol-Wächter (quelle hand)"), run(1, title="Nachhol-Wächter (Zeitplan)")], NOW)
-check(i["zustand"] == "noch_nie" and ea.warn_line(i) is None, "Hand-/Zeitplan-Läufe zählen nicht; noch nie → kein Alarm")
+check(i["zustand"] == "noch_nie" and ea.warn_line(i) is None, "Hand-/Zeitplan-Läufe zählen nicht; noch nie (vor Stichtag) → kein Alarm")
+i2 = ea.classify([], datetime(2026, 12, 11, 0, 5, tzinfo=timezone.utc))
+check(ea.warn_line(i2) and ea.warn_line(i2).startswith("🟡") and "noch kein" in ea.warn_line(i2),
+      "noch nie ab 11.12.2026 → gelbe Alarmzeile (nie dauerhaft still)", i2)
+i3 = ea.classify([], datetime(2026, 12, 10, 23, 59, tzinfo=timezone.utc))
+check(ea.warn_line(i3) is None, "10.12.2026 23:59 → noch kein Alarm")
 check("noch kein extern ausgelöster" in ea.digest_line(i), "noch-nie-Zeile")
 i = ea.classify([run(1, event="schedule")], NOW)
 check(i["zustand"] == "noch_nie", "falsches Ereignis zählt nicht")

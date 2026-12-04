@@ -91,6 +91,10 @@ Deshalb:
 | Event „Error … HTTP 422“ | Eingabe `quelle` fehlt im Workflow (PR nicht gemergt) | PR mergen |
 | „Secret GH_DISPATCH_TOKEN fehlt“ | Secret nicht gesetzt/gelöscht | Schritt 3 |
 | Digest rot „vor > 26 h“ | kein externer Lauf seit 26 h | Cloudflare-Events ansehen |
+| Digest gelb „noch kein extern ausgelöster Wächter-Lauf“ (ab 11.12.2026) | Worker nie gelaufen oder erster Start gescheitert | Cloudflare-Events ansehen |
+
+Hinweis: Ein Hand-Start mit Eingabe `quelle` = `cloudflare` sieht im Digest wie ein
+externer Lauf aus. Für Hand-Starts das Feld auf `hand` lassen.
 
 Der Worker meldet **nicht** selbst per ntfy. Das ntfy-Topic wird bewusst nicht beim
 Fremd-Anbieter hinterlegt (CLAUDE.md, Totmann-Signal). Sichtbar wird ein Fehler über
