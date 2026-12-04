@@ -5,9 +5,14 @@ name: Nachhol-Wächter Postclose
 # Tageslauf, startet scripts/nachhol_waechter.py den Tageslauf mit
 # run_phase=postclose (bis 09:30 ET − 30 min, höchstens 2× je D).
 # Zeitpläne liegen im Fenster 00:00–09:00 ET (Sommer- und Winterzeit).
-# Kein Secret außer GITHUB_TOKEN und NTFY_TOPIC, kein externer Auslöser,
-# eigene concurrency-Gruppe (nicht mit Tageslauf/KI-Lauf geteilt).
-# Schreibt nichts ins Repo. Rückweg: Datei per PR entfernen.
+# Kein Secret außer GITHUB_TOKEN und NTFY_TOPIC, eigene concurrency-Gruppe
+# (nicht mit Tageslauf/KI-Lauf geteilt). Schreibt nichts ins Repo.
+# Externer Auslöser (Easy-Entscheid 04.12.2026, A5 nur hierfür aufgehoben):
+# ein Cloudflare-Worker (cloudflare/waechter-trigger/) startet diesen Workflow
+# per workflow_dispatch mit quelle=cloudflare; der Laufname macht das in der
+# Lauf-Liste erkennbar (Digest-Zeile „Externer Auslöser“). Der Schlüssel liegt
+# nur bei Cloudflare, nie im Repo. Rückweg: Schlüssel widerrufen, Worker-
+# Zeitplan löschen; Datei per PR entfernen.
 
 on:
   schedule:
@@ -15,6 +20,14 @@ on:
     - cron: '7 10 * * *'
     - cron: '37 12 * * *'
   workflow_dispatch:
+    inputs:
+      quelle:
+        description: 'Auslöser (hand / cloudflare)'
+        type: string
+        required: false
+        default: 'hand'
+
+run-name: ${{ github.event_name == 'workflow_dispatch' && format('Nachhol-Wächter (quelle {0})', inputs.quelle) || 'Nachhol-Wächter (Zeitplan)' }}
 
 permissions:
   contents: read
@@ -46,4 +59,5 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          QUELLE: ${{ github.event_name == 'workflow_dispatch' && inputs.quelle || 'zeitplan' }}
         run: python scripts/nachhol_waechter.py

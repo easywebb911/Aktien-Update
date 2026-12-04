@@ -55,6 +55,7 @@ on:
 
 permissions:
   contents: write   # Für Commit von health_check_digest_state.json
+  actions: read     # Lauf-Liste nachhol_waechter.yml (Digest-Zeile „Externer Auslöser“)
 
 # Anstoß (Daily-Run) und Zeitplan können zusammenfallen: nacheinander statt
 # parallel — der zweite Lauf sieht dann last_digest_sent und sendet nicht.
@@ -101,6 +102,8 @@ jobs:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           UPSTREAM_STATUS: ${{ inputs.upstream_status }}
           UPSTREAM_RUN: ${{ inputs.upstream_run }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EXTERN_AUSLOESER_CHECK: '1'
         run: python scripts/health_check_digest.py --phase prepare --outbox "$RUNNER_TEMP/digest_outbox.json"
 
       - name: Publish full digest (health_check_digests/)

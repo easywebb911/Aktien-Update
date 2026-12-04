@@ -766,6 +766,18 @@ def main(*, now_ts: datetime | None = None,
         _vw_warn = verwaesserung.warn_line(ROOT / hc.BACKTEST_FILE)
     except Exception as _vw_exc:  # pragma: no cover — äußerster Fail-Soft-Guard
         log.warning("Verwässerung-Digest unerwartet: %r", _vw_exc)
+    # Externer Auslöser (Cloudflare-Worker → nachhol_waechter.yml, 04.12.2026):
+    # „letzter extern ausgelöster Wächter-Lauf vor X h“, rot ab 26 h (Alarmzeile).
+    # Liest die Lauf-Liste per gh api — nur im Digest-Workflow
+    # (EXTERN_AUSLOESER_CHECK=1), damit Tests ohne Netz laufen. Raise-frei.
+    _ext_warn = None
+    if os.environ.get("EXTERN_AUSLOESER_CHECK") == "1":
+        try:
+            import extern_ausloeser  # noqa: E402  (Repo-Root liegt im sys.path)
+            _ext_line, _ext_warn = extern_ausloeser.lines(now_ts)
+            eval_lines.append(_ext_line)
+        except Exception as _ext_exc:  # pragma: no cover — äußerster Fail-Soft-Guard
+            log.warning("Externer-Auslöser-Digest unerwartet: %r", _ext_exc)
     # Pool-Schatten (22.11.2026): „läuft · letzter Tag · Zeilen · Kandidaten je
     # Tag (Median)“ über alle Monatsdateien. Reine Zählung, fail-soft.
     _pool_warn = None
@@ -847,6 +859,8 @@ def main(*, now_ts: datetime | None = None,
         watchdog_lines = list(watchdog_lines or []) + [_vw_warn]
     if _oi_warn:
         watchdog_lines = list(watchdog_lines or []) + list(_oi_warn)
+    if _ext_warn:
+        watchdog_lines = list(watchdog_lines or []) + [_ext_warn]
 
     body, title, priority, tags = hc.format_digest_body(
         state_fails, prov_fails,
