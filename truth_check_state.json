@@ -1,6 +1,6 @@
 {
  "export_lines_seen": 1527,
- "last_run_ts": "2026-12-03T22:03:12Z",
+ "last_run_ts": "2026-12-04T11:29:05Z",
  "recheck": [
   "export|FLNG|12.11.2026",
   "export|FIP|10.11.2026",
@@ -28,10 +28,11 @@
   "export|KPTI|10.07.2026",
   "export|KPTI|11.08.2026",
   "export|KPTI|31.08.2026",
-  "export|KPTI|16.09.2026"
+  "export|KPTI|16.09.2026",
+  "export|MNRO|25.08.2026"
  ],
  "retry": [],
- "rotation_pos": 190,
+ "rotation_pos": 200,
  "schema_v": 1,
  "score_abgleich_abende": [
   "2026-11-17T04:09:37Z",
