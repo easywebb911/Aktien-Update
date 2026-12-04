@@ -804,9 +804,9 @@
       "id": "kpti-ohne-kursdaten",
       "title": "KPTI: Yahoo liefert keine Kursdaten (outcome_path null)",
       "opened": "2026-11-13",
-      "description": "outcome_path-Backfill 12.11.2026: alle drei Forward-Einstiege von KPTI (11.08., 31.08., 16.09.2026) null mit Grund ticker_ohne_kursdaten; letzter Top-10-Auftritt 16.09.2026, seit Anfang Oktober nicht mehr in score_history. Technische Entscheidung 13.11.2026: NICHT auf TRUTH_CHECK_DELISTED gesetzt — einziger Beleg ist ein leerer Yahoo-Abruf (Sandbox ohne Yahoo, kein zweiter Beleg wie Delisting-Meldung oder Ticker-Wechsel). Prüfen beim nächsten Wahrheits-Abgleich/Abruf; bei erneut leerer Antwort plus Beleg (Börsen-/SEC-Meldung) eintragen. Wirkung auf Paper C: 3 von 668 Zeilen fehlen, Momentum 0,6/7,1/10,8 %, keine Verzerrung zu einer Momentum-Gruppe.",
+      "description": "outcome_path-Backfill 12.11.2026: alle drei Forward-Einstiege von KPTI (11.08., 31.08., 16.09.2026) null mit Grund ticker_ohne_kursdaten; letzter Top-10-Auftritt 16.09.2026, seit Anfang Oktober nicht mehr in score_history. Technische Entscheidung 13.11.2026: NICHT auf TRUTH_CHECK_DELISTED gesetzt — einziger Beleg ist ein leerer Yahoo-Abruf (Sandbox ohne Yahoo, kein zweiter Beleg wie Delisting-Meldung oder Ticker-Wechsel). Prüfen beim nächsten Wahrheits-Abgleich/Abruf; bei erneut leerer Antwort plus Beleg (Börsen-/SEC-Meldung) eintragen. Wirkung auf Paper C: 3 von 668 Zeilen fehlen, Momentum 0,6/7,1/10,8 %, keine Verzerrung zu einer Momentum-Gruppe. NACHTRAG 04.12.2026 (S16-Fund, Easy-Entscheid Variante b): Der Wahrheits-Abgleich vom 04.12.2026 (Lauf 2026-12-04T11:29:05Z) rechnete für alle KPTI-Export-Zeilen identisch max_gain_pct 275,0 und max_drawdown_pct −60,0 nach (21 Abweichungen an 12 Einstiegstagen 14.05.–16.09.2026). Eingetragen in truth_check_known.json als „bekannt (geprüft)“, Grund „Yahoo-Reihe vermutlich defekt, nicht bestätigt; keine Zeile in laufenden Tests“. Keine Abfrage, kein Workflow, keine gespeicherten Werte geändert. Greift nur, solange gespeicherter und neu berechneter Wert unverändert sind; ändert Yahoo die Reihe, meldet S16 wieder.",
       "status": "offen",
-      "status_date": "2026-11-13"
+      "status_date": "2026-12-04"
     },
     {
       "id": "rendite-forward-abendzeile-nicht-final",

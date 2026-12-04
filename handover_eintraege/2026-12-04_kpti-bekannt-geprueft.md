@@ -1,0 +1,3 @@
+### 04.12.2026 — KPTI als „bekannt (geprüft)“ im Wahrheits-Abgleich
+- `#?` (Branch `claude/kpti-bekannt-geprueft-r5n8`, Easy-Entscheid 04.12.2026 Variante b): 21 KPTI-Abweichungen (max_gain_pct 275,0 / max_drawdown_pct −60,0 nachgerechnet, 12 Einstiegstage 14.05.–16.09.2026) in `truth_check_known.json` eingetragen. Grund „Yahoo-Reihe vermutlich defekt, nicht bestätigt; keine Zeile in laufenden Tests“. Keine Abfrage, kein Workflow, keine gespeicherten Werte geändert.
+- Test `scripts/mock_test_truth_check_known.py` um Fall 3b erweitert (alle 21 → bekannt; anderer Neuwert oder anderer Tag → wieder Abweichung). Nachtrag im open_item `kpti-ohne-kursdaten`.
