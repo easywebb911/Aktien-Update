@@ -5779,6 +5779,11 @@
       "date": "2026-12-01",
       "inst_ownership": 0.26569,
       "insider_ownership": 0.04074
+    },
+    {
+      "date": "2026-12-03",
+      "inst_ownership": 0.26569,
+      "insider_ownership": 0.040700004
     }
   ],
   "CABA": [
@@ -6611,6 +6616,11 @@
       "date": "2026-12-02",
       "inst_ownership": 0.73928,
       "insider_ownership": 0.00477
+    },
+    {
+      "date": "2026-12-03",
+      "inst_ownership": 0.73928,
+      "insider_ownership": 0.00529
     }
   ],
   "ABSI": [
