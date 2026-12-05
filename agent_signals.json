@@ -1,21 +1,21 @@
 {
-  "updated": "2026-12-04T18:59:13.186785+01:00",
+  "updated": "2026-12-05T01:58:40.473693+01:00",
   "run_info": {
     "tickers_checked": 12,
     "signals_active": 1,
     "alerts_sent": 0,
-    "elapsed_s": 10.7,
-    "market_phase": "Regulär"
+    "elapsed_s": 12.3,
+    "market_phase": "After-Hours"
   },
   "signals": {
     "AMC": {
-      "score": 20,
-      "confidence": 33,
-      "drivers": "Spanne 7.5% + UOA Call/Put 4.5×",
-      "price": 3.23,
-      "chg_pct": -0.01,
-      "rvol_4d": 0.86,
-      "rvol_20d": 0.7,
+      "score": 10,
+      "confidence": 17,
+      "drivers": "UOA Call/Put 4.9×",
+      "price": 3.29,
+      "chg_pct": 0.0,
+      "rvol_4d": 0.0,
+      "rvol_20d": null,
       "earnings": "in 81 Tagen (23.02.2027)",
       "fda_date": null,
       "upcoming_event": null,
@@ -26,19 +26,19 @@
       "ki_sentiment_source": "keyword",
       "uoa_score": 10,
       "uoa_drivers": [
-        "UOA Call/Put 4.5×"
+        "UOA Call/Put 4.9×"
       ],
-      "uoa_atm_ratio": 0.21028781053596957,
-      "uoa_cp_ratio": 4.539432176656152
+      "uoa_atm_ratio": 0.7566936094973478,
+      "uoa_cp_ratio": 4.882573860791187
     },
     "BBW": {
-      "score": 20,
-      "confidence": 33,
-      "drivers": "Spanne 6.6% + UOA Call/Put 2.6×",
-      "price": 19.1,
-      "chg_pct": 0.08,
-      "rvol_4d": 0.72,
-      "rvol_20d": 1.94,
+      "score": 10,
+      "confidence": 17,
+      "drivers": "Spanne 6.6%",
+      "price": 19.13,
+      "chg_pct": -0.0,
+      "rvol_4d": 1.14,
+      "rvol_20d": 3.05,
       "earnings": "in 97 Tagen (11.03.2027)",
       "fda_date": null,
       "upcoming_event": null,
@@ -47,44 +47,42 @@
       "combo_mult": 1.0,
       "active_triggers": 0,
       "ki_sentiment_source": "keyword",
-      "uoa_score": 10,
-      "uoa_drivers": [
-        "UOA Call/Put 2.6×"
-      ],
-      "uoa_atm_ratio": 0.7123287671232876,
-      "uoa_cp_ratio": 2.6490066225165565
+      "uoa_score": 0,
+      "uoa_drivers": [],
+      "uoa_atm_ratio": 1.2511415525114156,
+      "uoa_cp_ratio": 1.8675213675213675
     },
     "BYND": {
       "score": 45,
       "confidence": 70,
-      "drivers": "Volumen 1.5× + Spanne 24.3% + SEC Form 4 + UOA Call/Put 9.0×",
-      "price": 8.06,
-      "chg_pct": -0.04,
-      "rvol_4d": 1.53,
-      "rvol_20d": 2.33,
+      "drivers": "Volumen 2.8× + Spanne 28.7% + SEC Form 4 + UOA Call-Vol/OI 4.0× ATM",
+      "price": 7.95,
+      "chg_pct": -0.0,
+      "rvol_4d": 2.78,
+      "rvol_20d": 4.3,
       "earnings": "in 82 Tagen (24.02.2027)",
       "fda_date": null,
       "upcoming_event": null,
       "insider_buy": false,
       "stocktwits": null,
       "combo_mult": 1.0,
-      "active_triggers": 0,
+      "active_triggers": 1,
       "ki_sentiment_source": "keyword",
       "uoa_score": 10,
       "uoa_drivers": [
-        "UOA Call/Put 9.0×"
+        "UOA Call-Vol/OI 4.0× ATM"
       ],
-      "uoa_atm_ratio": 2.2164862614487926,
-      "uoa_cp_ratio": 9.038354253835426
+      "uoa_atm_ratio": 4.008695652173913,
+      "uoa_cp_ratio": 1.875298614429049
     },
     "CABO": {
       "score": 10,
       "confidence": 17,
       "drivers": "Spanne 18.1%",
-      "price": 2.01,
-      "chg_pct": -0.08,
-      "rvol_4d": 0.36,
-      "rvol_20d": 0.82,
+      "price": 2.15,
+      "chg_pct": 0.0,
+      "rvol_4d": 0.85,
+      "rvol_20d": 1.89,
       "earnings": "in 87 Tagen (01.03.2027)",
       "fda_date": null,
       "upcoming_event": null,
@@ -99,36 +97,38 @@
       "uoa_cp_ratio": null
     },
     "CHPT": {
-      "score": 100,
+      "score": 68,
       "confidence": 70,
-      "drivers": "Volumen 7.2× + 🚀 Massives Volumen 7.2×+ + Spanne 28.3% + SEC 8-K + News: earnings beat + FINRA Short-Vol 57%",
-      "price": 10.23,
-      "chg_pct": -0.02,
-      "rvol_4d": 7.16,
-      "rvol_20d": 9.65,
+      "drivers": "Volumen 8.3× + 🚀 Massives Volumen 8.3×+ + Spanne 33.1% + News-KI 8/30: Positive earnings milestone suggests improving fundamentals rather than squeeze setup; no mention of high short interest + UOA Call/Put 2.0×",
+      "price": 9.4,
+      "chg_pct": -0.0,
+      "rvol_4d": 8.32,
+      "rvol_20d": 11.53,
       "earnings": "in 89 Tagen (03.03.2027)",
       "fda_date": null,
       "upcoming_event": null,
       "insider_buy": false,
       "stocktwits": null,
-      "combo_mult": 1.1,
-      "active_triggers": 2,
-      "ki_sentiment_source": "keyword",
-      "uoa_score": 0,
-      "uoa_drivers": [],
-      "uoa_atm_ratio": 0.7873051224944321,
-      "uoa_cp_ratio": 1.8695887445887447,
+      "combo_mult": 1.0,
+      "active_triggers": 1,
+      "ki_sentiment_source": "llm",
+      "uoa_score": 10,
+      "uoa_drivers": [
+        "UOA Call/Put 2.0×"
+      ],
+      "uoa_atm_ratio": 0.9330798479087452,
+      "uoa_cp_ratio": 2.0111867704280155,
       "push_silenced": true,
       "silenced_reason": "+38% 2T"
     },
     "OCGN": {
       "score": 20,
       "confidence": 33,
-      "drivers": "Spanne 11.1% + UOA Call/Put 10.4×",
-      "price": 1.08,
+      "drivers": "Spanne 14.1% + UOA Call/Put 11.8×",
+      "price": 1.11,
       "chg_pct": 0.0,
-      "rvol_4d": 0.49,
-      "rvol_20d": 0.92,
+      "rvol_4d": 0.81,
+      "rvol_20d": 1.53,
       "earnings": "in 90 Tagen (04.03.2027)",
       "fda_date": null,
       "upcoming_event": null,
@@ -139,19 +139,19 @@
       "ki_sentiment_source": "keyword",
       "uoa_score": 10,
       "uoa_drivers": [
-        "UOA Call/Put 10.4×"
+        "UOA Call/Put 11.8×"
       ],
-      "uoa_atm_ratio": 0.03714981729598051,
-      "uoa_cp_ratio": 10.433333333333334
+      "uoa_atm_ratio": 0.050954120990661794,
+      "uoa_cp_ratio": 11.848484848484848
     },
     "PCT": {
-      "score": 35,
+      "score": 60,
       "confidence": 70,
-      "drivers": "Spanne 11.4% + FINRA Short-Vol 51% + UOA Call/Put 2.9×",
-      "price": 1.99,
-      "chg_pct": -0.25,
-      "rvol_4d": 0.81,
-      "rvol_20d": 0.48,
+      "drivers": "Volumen 1.5× + Spanne 16.3% + FINRA Short-Vol 77% + UOA Call/Put 5.8×",
+      "price": 2.03,
+      "chg_pct": -0.0,
+      "rvol_4d": 1.53,
+      "rvol_20d": 0.93,
       "earnings": "in 83 Tagen (25.02.2027)",
       "fda_date": null,
       "upcoming_event": null,
@@ -162,19 +162,19 @@
       "ki_sentiment_source": "keyword",
       "uoa_score": 10,
       "uoa_drivers": [
-        "UOA Call/Put 2.9×"
+        "UOA Call/Put 5.8×"
       ],
-      "uoa_atm_ratio": 0.3489795918367347,
-      "uoa_cp_ratio": 2.88
+      "uoa_atm_ratio": 0.28085991678224687,
+      "uoa_cp_ratio": 5.783505154639175
     },
     "RH": {
-      "score": 25,
-      "confidence": 33,
-      "drivers": "Earnings in 6 Tagen (10.12.2026) + Spanne 5.3% + Earnings in 6d",
-      "price": 97.9,
+      "score": 40,
+      "confidence": 70,
+      "drivers": "Earnings in 6 Tagen (10.12.2026) + Volumen 1.6× + Spanne 7.0% + Earnings in 6d",
+      "price": 97.87,
       "chg_pct": 0.0,
-      "rvol_4d": 0.75,
-      "rvol_20d": 0.9,
+      "rvol_4d": 1.65,
+      "rvol_20d": 2.01,
       "earnings": "in 6 Tagen (10.12.2026)",
       "fda_date": null,
       "upcoming_event": "Earnings in 6 Tagen (10.12.2026)",
@@ -185,24 +185,24 @@
       "ki_sentiment_source": "keyword",
       "uoa_score": 0,
       "uoa_drivers": [],
-      "uoa_atm_ratio": 0.782051282051282,
-      "uoa_cp_ratio": 1.1548913043478262
+      "uoa_atm_ratio": 0.3076923076923077,
+      "uoa_cp_ratio": 0.6786516853932584
     },
     "TYRA": {
-      "score": 45,
-      "confidence": 33,
-      "drivers": "Spanne 14.9% + FINRA Short-Vol 28918% + SEC Form 4",
-      "price": 27.36,
-      "chg_pct": 0.02,
-      "rvol_4d": 1.21,
-      "rvol_20d": 1.52,
+      "score": 35,
+      "confidence": 70,
+      "drivers": "Volumen 2.2× + Spanne 14.9% + SEC Form 4",
+      "price": 26.91,
+      "chg_pct": -0.0,
+      "rvol_4d": 2.23,
+      "rvol_20d": 2.79,
       "earnings": "in 88 Tagen (02.03.2027)",
       "fda_date": null,
       "upcoming_event": null,
       "insider_buy": false,
       "stocktwits": null,
       "combo_mult": 1.0,
-      "active_triggers": 0,
+      "active_triggers": 1,
       "ki_sentiment_source": "keyword",
       "uoa_score": 0,
       "uoa_drivers": [],
@@ -212,11 +212,11 @@
     "VEEA": {
       "score": 22,
       "confidence": 33,
-      "drivers": "Spanne 9.6% + News-KI 12/30: Positive business developments but lacks short squeeze indicators: no mention of high short interest, low float, or sign",
-      "price": 5.46,
+      "drivers": "Spanne 9.6% + News-KI 12/30: VEEA lacks high short interest, significant retail momentum, and catalyst urgency needed for a short squeeze despite pos",
+      "price": 5.61,
       "chg_pct": 0.0,
-      "rvol_4d": 0.36,
-      "rvol_20d": 0.18,
+      "rvol_4d": 0.62,
+      "rvol_20d": 0.37,
       "earnings": null,
       "fda_date": null,
       "upcoming_event": null,
@@ -231,13 +231,13 @@
       "uoa_cp_ratio": null
     },
     "VYX": {
-      "score": 45,
+      "score": 70,
       "confidence": 70,
-      "drivers": "Spanne 5.8% + News: contract + SEC Form 4 + UOA Call/Put 3.8×",
-      "price": 9.81,
-      "chg_pct": 0.05,
-      "rvol_4d": 0.34,
-      "rvol_20d": 0.27,
+      "drivers": "Spanne 5.8% + News: contract + FINRA Short-Vol 93% + SEC Form 4 + UOA Call/Put 5.7×",
+      "price": 9.77,
+      "chg_pct": 0.0,
+      "rvol_4d": 0.88,
+      "rvol_20d": 0.73,
       "earnings": "in 83 Tagen (25.02.2027)",
       "fda_date": null,
       "upcoming_event": null,
@@ -248,19 +248,19 @@
       "ki_sentiment_source": "keyword",
       "uoa_score": 10,
       "uoa_drivers": [
-        "UOA Call/Put 3.8×"
+        "UOA Call/Put 5.7×"
       ],
       "uoa_atm_ratio": 4.413452202312649e-05,
-      "uoa_cp_ratio": 3.772727272727273
+      "uoa_cp_ratio": 5.65
     },
     "XPOF": {
-      "score": 18,
+      "score": 10,
       "confidence": 17,
-      "drivers": "News-KI 8/30: Earnings call transcripts indicate normal operational reporting with no signs of extreme short positioning, negative sen + UOA Call/Put 2.3×",
-      "price": 4.74,
-      "chg_pct": -0.11,
-      "rvol_4d": 0.16,
-      "rvol_20d": 0.1,
+      "drivers": "UOA Call/Put 2.4×",
+      "price": 4.71,
+      "chg_pct": 0.0,
+      "rvol_4d": 0.76,
+      "rvol_20d": 0.46,
       "earnings": "in 83 Tagen (25.02.2027)",
       "fda_date": null,
       "upcoming_event": null,
@@ -268,13 +268,13 @@
       "stocktwits": null,
       "combo_mult": 1.0,
       "active_triggers": 0,
-      "ki_sentiment_source": "llm",
+      "ki_sentiment_source": "keyword",
       "uoa_score": 10,
       "uoa_drivers": [
-        "UOA Call/Put 2.3×"
+        "UOA Call/Put 2.4×"
       ],
-      "uoa_atm_ratio": 0.05434782608695652,
-      "uoa_cp_ratio": 2.3214285714285716
+      "uoa_atm_ratio": 0.057971014492753624,
+      "uoa_cp_ratio": 2.357142857142857
     }
   }
 }
