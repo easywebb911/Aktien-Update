@@ -1466,8 +1466,14 @@
    "symbol_geprueft": true
   },
   "FLWS": {
-   "abgerufen_utc": "2026-11-20T02:34:10+00:00",
+   "abgerufen_utc": "2026-12-05T00:57:38+00:00",
    "records": [
+    {
+     "bestand": 7450125,
+     "revision": null,
+     "settlement_date": "2026-11-13",
+     "split": null
+    },
     {
      "bestand": 7664845,
      "revision": null,
@@ -1497,14 +1503,9 @@
      "revision": null,
      "settlement_date": "2026-08-31",
      "split": null
-    },
-    {
-     "bestand": 7754157,
-     "revision": null,
-     "settlement_date": "2026-08-14",
-     "split": null
     }
-   ]
+   ],
+   "symbol_geprueft": true
   },
   "GLOB": {
    "abgerufen_utc": "2026-11-24T05:29:41+00:00",
@@ -2344,7 +2345,7 @@
    ]
   },
   "NUVB": {
-   "abgerufen_utc": "2026-12-03T21:09:37+00:00",
+   "abgerufen_utc": "2026-12-05T00:57:38+00:00",
    "records": [
     {
      "bestand": 62344778,
@@ -3220,7 +3221,7 @@
    ]
   },
   "TYRA": {
-   "abgerufen_utc": "2026-12-03T21:09:37+00:00",
+   "abgerufen_utc": "2026-12-05T00:57:38+00:00",
    "records": [
     {
      "bestand": 9808690,
@@ -3298,6 +3299,48 @@
      "bestand": 23208255,
      "revision": null,
      "settlement_date": "2026-08-14",
+     "split": null
+    }
+   ],
+   "symbol_geprueft": true
+  },
+  "UP": {
+   "abgerufen_utc": "2026-12-05T00:57:38+00:00",
+   "records": [
+    {
+     "bestand": 957250,
+     "revision": null,
+     "settlement_date": "2026-11-13",
+     "split": null
+    },
+    {
+     "bestand": 896408,
+     "revision": null,
+     "settlement_date": "2026-10-30",
+     "split": null
+    },
+    {
+     "bestand": 859531,
+     "revision": null,
+     "settlement_date": "2026-10-15",
+     "split": null
+    },
+    {
+     "bestand": 930483,
+     "revision": null,
+     "settlement_date": "2026-09-30",
+     "split": null
+    },
+    {
+     "bestand": 951967,
+     "revision": null,
+     "settlement_date": "2026-09-15",
+     "split": null
+    },
+    {
+     "bestand": 908402,
+     "revision": null,
+     "settlement_date": "2026-08-31",
      "split": null
     }
    ],

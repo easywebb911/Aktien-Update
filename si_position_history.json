@@ -1596,6 +1596,12 @@
       "shares_short": 8429,
       "short_pct_float": 15.09,
       "pub_date": "2026-07-10"
+    },
+    {
+      "settlement_date": "2026-11-13",
+      "shares_short": 10252,
+      "short_pct_float": 16.24,
+      "pub_date": "2026-11-24"
     }
   ],
   "SOC": [
@@ -5703,6 +5709,12 @@
       "shares_short": 3656612,
       "short_pct_float": 16.56,
       "pub_date": "2026-09-10"
+    },
+    {
+      "settlement_date": "2026-11-13",
+      "shares_short": 3973600,
+      "short_pct_float": 17.95,
+      "pub_date": "2026-11-24"
     }
   ],
   "PGEN": [
@@ -8418,6 +8430,12 @@
       "shares_short": 7664845,
       "short_pct_float": 36.39,
       "pub_date": "2026-11-10"
+    },
+    {
+      "settlement_date": "2026-11-13",
+      "shares_short": 7450125,
+      "short_pct_float": 35.37,
+      "pub_date": "2026-11-24"
     }
   ],
   "SBH": [
@@ -11076,6 +11094,12 @@
       "shares_short": 951967,
       "short_pct_float": 16.46,
       "pub_date": "2026-09-24"
+    },
+    {
+      "settlement_date": "2026-11-13",
+      "shares_short": 957250,
+      "short_pct_float": 16.24,
+      "pub_date": "2026-11-24"
     }
   ],
   "RARE": [
@@ -11223,6 +11247,12 @@
       "shares_short": 56908509,
       "short_pct_float": 25.3,
       "pub_date": "2026-10-26"
+    },
+    {
+      "settlement_date": "2026-11-13",
+      "shares_short": 51496761,
+      "short_pct_float": 22.89,
+      "pub_date": "2026-11-24"
     }
   ],
   "RUN": [
@@ -13874,6 +13904,21 @@
       "settlement_date": "2026-11-13",
       "shares_short": 4454366,
       "short_pct_float": 47.53,
+      "pub_date": "2026-11-24"
+    }
+  ],
+  "TPB": [
+    {
+      "settlement_date": "2026-10-15",
+      "shares_short": 3235523,
+      "short_pct_float": null,
+      "pub_date": "2026-10-26",
+      "seeded": true
+    },
+    {
+      "settlement_date": "2026-11-13",
+      "shares_short": 3240600,
+      "short_pct_float": 16.98,
       "pub_date": "2026-11-24"
     }
   ]

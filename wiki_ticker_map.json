@@ -1520,6 +1520,15 @@
     "substrate": "en",
     "reason": null
   },
+  "OCGN": {
+    "qid": "Q106698278",
+    "title": null,
+    "resolved_at": "2026-12-05T00:57:46Z",
+    "issuer_verified": false,
+    "company_name_at_resolve": "Ocugen, Inc.",
+    "substrate": "none",
+    "reason": "no_article"
+  },
   "OFRM": {
     "qid": null,
     "title": null,
@@ -2086,6 +2095,15 @@
     "company_name_at_resolve": "Uniti Group Inc.",
     "substrate": "none",
     "reason": "no_article"
+  },
+  "UP": {
+    "qid": "Q56273933",
+    "title": "Wheels_Up",
+    "resolved_at": "2026-12-05T00:57:46Z",
+    "issuer_verified": true,
+    "company_name_at_resolve": "Wheels Up Experience Inc.",
+    "substrate": "en",
+    "reason": null
   },
   "UPBD": {
     "qid": null,

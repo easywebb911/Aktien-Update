@@ -7306,6 +7306,11 @@
       "date": "2026-11-30",
       "inst_ownership": 0.80113,
       "insider_ownership": 0.19603
+    },
+    {
+      "date": "2026-12-04",
+      "inst_ownership": 0.80114,
+      "insider_ownership": 0.19543
     }
   ],
   "ZD": [
@@ -7712,6 +7717,11 @@
     {
       "date": "2026-11-26",
       "inst_ownership": 1.01344,
+      "insider_ownership": 0.02604
+    },
+    {
+      "date": "2026-12-04",
+      "inst_ownership": 1.01348,
       "insider_ownership": 0.02604
     }
   ],
@@ -8840,6 +8850,11 @@
       "date": "2026-09-10",
       "inst_ownership": 1.30381,
       "insider_ownership": 0.011770001
+    },
+    {
+      "date": "2026-12-04",
+      "inst_ownership": 1.24402,
+      "insider_ownership": 0.01179
     }
   ],
   "FMC": [
@@ -13043,6 +13058,11 @@
       "date": "2026-10-08",
       "inst_ownership": 0.81388,
       "insider_ownership": 0.12696
+    },
+    {
+      "date": "2026-12-04",
+      "inst_ownership": 0.80817,
+      "insider_ownership": 0.12647
     }
   ],
   "RARE": [
@@ -13269,6 +13289,11 @@
       "date": "2026-11-19",
       "inst_ownership": 0.81459,
       "insider_ownership": 0.41641
+    },
+    {
+      "date": "2026-12-04",
+      "inst_ownership": 0.81464994,
+      "insider_ownership": 0.41641
     }
   ],
   "PRTA": [
@@ -13320,6 +13345,11 @@
       "date": "2026-11-05",
       "inst_ownership": 0.97567004,
       "insider_ownership": 0.04052
+    },
+    {
+      "date": "2026-12-04",
+      "inst_ownership": 0.97161,
+      "insider_ownership": 0.040510003
     }
   ],
   "RUN": [
@@ -16409,6 +16439,20 @@
       "date": "2026-12-04",
       "inst_ownership": 0.94913,
       "insider_ownership": 0.18115
+    }
+  ],
+  "TPB": [
+    {
+      "date": "2026-12-04",
+      "inst_ownership": 1.04115,
+      "insider_ownership": 0.04283
+    }
+  ],
+  "BH-A": [
+    {
+      "date": "2026-12-04",
+      "inst_ownership": 1.05656,
+      "insider_ownership": 0.00379
     }
   ]
 }
