@@ -693,6 +693,29 @@ with tempfile.TemporaryDirectory() as tdg:
           rr[0]["treffer_score"].get("wert") == 20.0 and stand_of(prr) == "Stand 15.09.",
           rr[0]["treffer_score"])
 
+# G6 (Guardian #779 Nachlauf): Guard wirft → „vorläufig“ (Lauf-Uhrzeit), nichts geschrieben, Wert/Rang gleich
+import backtest_history as _BH  # noqa: E402
+with tempfile.TemporaryDirectory() as tdx:
+    dpx = pathlib.Path(tdx) / "suw_daily.jsonl"
+
+    def fcx(top10, rd, cache_dir=None, extra=(), intraday=False):
+        return T.compute_for_top10(top10, rd, cache_dir=tdx, fetch_finra=make_fetch(sv_wl),
+                                   fetch_closes=closes_hand, holidays=NOHOL,
+                                   extra=extra, intraday=intraday)
+    _orig_vg = _BH._vintage_gate_decision
+    _BH._vintage_gate_decision = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("kaputt"))
+    try:
+        tx = [stock("AA", 21.0), stock("BB", 17.5)]
+        gr._apply_treffer_score(tx, "postclose", D, compute=fcx, daily_path=dpx,
+                                now_et=datetime(2026, 9, 15, 17, 0, tzinfo=_ETZ))
+    finally:
+        _BH._vintage_gate_decision = _orig_vg
+    px = gr._treffer_pillar_html(tx[0])
+    check("G6 Guard wirft → „vorläufig 23:00 Uhr“, suw_daily nicht geschrieben, Wert/Rang wie G1",
+          stand_of(px) == "vorläufig 23:00 Uhr" and not dpx.exists()
+          and tx[0]["treffer_score"]["wert"] == ta[0]["treffer_score"]["wert"]
+          and tx[0]["treffer_score"]["rang"] == ta[0]["treffer_score"]["rang"], tx[0]["treffer_score"])
+
 print()
 if FAILS:
     print(f"FEHLER: {len(FAILS)} Test(s) rot: {FAILS}")
