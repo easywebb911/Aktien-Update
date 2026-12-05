@@ -4054,17 +4054,35 @@ def _apply_treffer_score(top10: list, run_phase: str, report_day, *,
         n_top = len(top10)
         if not intraday:
             items, info = _compute(top10, report_day, cache_dir=_ts.CACHE_DIR)
-            for s, it in zip(top10, items[:n_top]):
-                s["treffer_score"] = _ts.field_from_item(it)
             # Nachtrag #773 (03.12.2026): suw_daily nur, wenn derselbe Vintage-Guard
             # wie beim Backtest-Append (Laufzeit-Teil, gleiche Funktion) den Lauf
             # zulässt — ein verspäteter Zeitplan-Lauf in der Sitzung des nächsten
             # Tages (02.12. 12:01 ET, 03.12. 16:09 ET: before_close) schreibt nichts.
+            # Easy-Entscheid 05.12.2026 (Guardian #779, Fund 3): dieselbe Entscheidung
+            # bestimmt das Etikett. Lehnt der Guard ab (oder ist er nicht ermittelbar),
+            # zeigt die Kachel „vorläufig HH:MM Uhr“ statt „Stand TT.MM.“ — nur das
+            # Etikett, Wert und Rang unverändert.
+            _vg_act, _vg_grund, _vg, _vg_now = "skip", "guard_unbekannt", None, None
             try:
                 from backtest_history import _vintage_gate_decision as _vg
                 _vg_now = now_et or datetime.now(ZoneInfo("America/New_York"))
                 _vg_act, _vg_grund = _vg(report_day.strftime("%d.%m.%Y"), report_day.isoformat(),
                                          _vg_now)
+            except Exception as exc:  # noqa: BLE001 — konservativ: vorläufig, nichts schreiben
+                _vg_act, _vg_grund = "skip", f"guard_fehler: {type(exc).__name__}"
+                log.warning("Treffer-Score: Vintage-Guard nicht ermittelbar (%s)", exc)
+            _pc_zeit = None
+            if _vg_act == "skip":
+                # dieselbe Lauf-Uhrzeit wie die Guard-Entscheidung, in Berlin (wie die Vorschau)
+                _nb = (_vg_now.astimezone(ZoneInfo("Europe/Berlin")) if _vg_now is not None
+                       else (now_berlin or datetime.now(ZoneInfo("Europe/Berlin"))))
+                _pc_zeit = _nb.strftime("%H:%M Uhr")
+            for s, it in zip(top10, items[:n_top]):
+                f = _ts.field_from_item(it)
+                if _pc_zeit and _finite(f.get("wert")):
+                    f["zeit"] = _pc_zeit
+                s["treffer_score"] = f
+            try:
                 if _vg_act == "skip":
                     print(f"[treffer_score] suw_daily nicht geschrieben — Vintage-Guard: "
                           f"{_vg_grund} (Berichtstag {report_day.isoformat()})", flush=True)
@@ -4088,6 +4106,8 @@ def _apply_treffer_score(top10: list, run_phase: str, report_day, *,
                     for s, it in zip(extra, wl_items):
                         f = _ts.field_from_item(it)
                         f["watchlist"] = True
+                        if _pc_zeit and _finite(f.get("wert")):
+                            f["zeit"] = _pc_zeit
                         s["treffer_score"] = f
                     n_wl = sum(1 for it in wl_items if _finite(it.get("wert")))
                     print(f"[treffer_score] Watchlist: {n_wl}/{len(extra)} mit Wert · "

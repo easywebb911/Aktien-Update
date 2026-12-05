@@ -609,7 +609,7 @@ der Vortagsschluss). Kein Tageswert → Rückfall auf den letzten Postclose-Wert
 Tickers mit „Stand TT.MM.“, nur wenn höchstens 3 Handelstage alt (`RUECKFALL_MAX_HANDELSTAGE`),
 ohne Rang und ohne `data-treffer`; sonst „—“ mit Grund, nie 0.
 **Treffer-Kachel (seit 04.12.2026, Easy-Entscheid 01.12.):** der Abendwert (Postclose) zeigt
-„Stand TT.MM.“ (fehlte, Befund 24.11.); Vorschau bleibt „vorläufig HH:MM Uhr“. Der eigene Abruf
+„Stand TT.MM.“ (fehlte, Befund 24.11.); Vorschau bleibt „vorläufig HH:MM Uhr“. Lehnt der Vintage-Guard den Postclose-Lauf ab (dieselbe Funktion und Lauf-Uhrzeit wie beim `suw_daily`-Schreiben, #773) oder ist er nicht ermittelbar, zeigt die Kachel „vorläufig HH:MM Uhr“ (Berlin) statt „Stand“ — nur das Etikett (Easy-Entscheid 05.12.2026, Guardian #779 Fund 3). Der eigene Abruf
 `treffer_score._fetch_closes_yf` holt mit `actions=True` die Split-Spalte (Schlusskurse unverändert):
 Split an einem Fenstertag D−20…D−1 → Kachel „Split im Fenster“ (Tooltip mit Datum), Felder
 `split_im_fenster` (True/False/None = unbekannt) + `split_tage` im Feld und in `suw_daily.jsonl`

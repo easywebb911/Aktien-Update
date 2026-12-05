@@ -632,6 +632,67 @@ sa = T.split_count_text([{"split_im_fenster": None}, {}])
 check("K20 alle unbekannt → Warnhinweis (nie still)", sa.startswith("⚠ Split-Kennzeichen fehlt") and "unbekannt 2" in sa, sa)
 check("K21 Logzeile im Report nutzt die Zählung", "_ts.split_count_text(items[:n_top])" in (ROOT / "generate_report.py").read_text(encoding="utf-8"))
 
+# ── Easy-Entscheid 05.12.2026 (Guardian #779, Fund 3): Etikett folgt dem Vintage-Guard ──
+_ETZ = __import__("zoneinfo").ZoneInfo("America/New_York")
+
+
+def stand_of(html):
+    """Text des Etiketts (div treffer-stand), ohne Tooltip."""
+    import re as _re
+    m = _re.search(r'<div class="treffer-stand">([^<]*)</div>', html)
+    return m.group(1) if m else ""
+
+with tempfile.TemporaryDirectory() as tdg:
+    dpg = pathlib.Path(tdg) / "suw_daily.jsonl"
+
+    def fcg(top10, rd, cache_dir=None, extra=(), intraday=False):
+        return T.compute_for_top10(top10, rd, cache_dir=tdg, fetch_finra=make_fetch(sv_wl),
+                                   fetch_closes=closes_hand, holidays=NOHOL,
+                                   extra=extra, intraday=intraday)
+
+    def run_pc(now):
+        tt, ww = [stock("AA", 21.0), stock("BB", 17.5)], [stock("WL", 21.0)]
+        gr._apply_treffer_score(tt, "postclose", D, compute=fcg, daily_path=dpg, extra=ww, now_et=now)
+        return tt, ww
+    ta, wa = run_pc(datetime(2026, 9, 15, 17, 0, tzinfo=_ETZ))
+    pa = gr._treffer_pillar_html(ta[0])
+    check("G1 Guard erlaubt (17:00 ET) → „Stand 15.09.“, kein „vorläufig“, Rang bleibt",
+          stand_of(pa) == "Stand 15.09." and "zeit" not in ta[0]["treffer_score"]
+          and isinstance(ta[0]["treffer_score"]["rang"], int), ta[0]["treffer_score"])
+    for hh, mm, lbl, berlin in ((12, 1, "12:01 ET", "18:01 Uhr"), (16, 9, "16:09 ET", "22:09 Uhr")):
+        before = dpg.read_bytes() if dpg.exists() else b""
+        tr, wr = run_pc(datetime(2026, 9, 15, hh, mm, tzinfo=_ETZ))
+        pr = gr._treffer_pillar_html(tr[0])
+        pw = gr._treffer_pillar_html(wr[0])
+        check(f"G2 Guard lehnt ab ({lbl}) → „vorläufig {berlin}“ statt „Stand“ (Top-10 + Watchlist)",
+              stand_of(pr) == f"vorläufig {berlin}" and stand_of(pw) == f"vorläufig {berlin}", pr[-300:])
+        check(f"G3 ({lbl}) nur das Etikett: Wert und Rang wie im erlaubten Lauf, suw_daily unverändert",
+              tr[0]["treffer_score"]["wert"] == ta[0]["treffer_score"]["wert"]
+              and tr[0]["treffer_score"]["rang"] == ta[0]["treffer_score"]["rang"]
+              and (dpg.read_bytes() if dpg.exists() else b"") == before)
+    pv = gr._treffer_pillar_html({"treffer_score": {"wert": 4.0, "rang": 1, "n_mit_wert": 3,
+                                                    "datum": "2026-09-15", "zeit": "17:42 Uhr"}})
+    check("G4 Vorschau unverändert „vorläufig HH:MM Uhr“", stand_of(pv) == "vorläufig 17:42 Uhr")
+    # Rückfall: ungültige (abgelehnte) Abendzeile 16.09. 12:01 ET + gültige 15.09. → Stand 15.09.
+    dpr = pathlib.Path(tdg) / "suw_rf.jsonl"
+    dpr.write_text(
+        json.dumps({"datum": "2026-09-15", "ticker": "AA", "wert": 20.0, "stand": "vorläufig",
+                    "berechnet_utc": "2026-09-15T21:00:00+00:00"}) + "\n"
+        + json.dumps({"datum": "2026-09-16", "ticker": "AA", "wert": 99.0, "stand": "vorläufig",
+                      "berechnet_utc": "2026-09-16T16:01:00+00:00"}) + "\n", encoding="utf-8")
+    td_l = tempfile.mkdtemp()
+    rr = [stock("AA", 30.0)]
+    gr._apply_treffer_score(rr, "premarket", date(2026, 9, 17), daily_path=dpr, now_berlin=BERLIN_FIX,
+                            compute=lambda t10, rd, cache_dir=None, extra=(), intraday=False:
+                            T.compute_for_top10(t10, rd, cache_dir=td_l,
+                                                fetch_finra=lambda d, timeout: (None, "fehler"),
+                                                fetch_closes=closes_hand, holidays=NOHOL,
+                                                extra=extra, intraday=intraday))
+    prr = gr._treffer_pillar_html(rr[0])
+    check("G5 Rückfall auf letzten GÜLTIGEN Abendwert → dessen „Stand 15.09.“ (abgelehnte 16.09. übersprungen)",
+          rr[0]["treffer_score"].get("wert") == 20.0 and stand_of(prr) == "Stand 15.09.",
+          rr[0]["treffer_score"])
+
 print()
 if FAILS:
     print(f"FEHLER: {len(FAILS)} Test(s) rot: {FAILS}")
