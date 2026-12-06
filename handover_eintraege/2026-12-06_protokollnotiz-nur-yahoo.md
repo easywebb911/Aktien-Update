@@ -1,0 +1,4 @@
+### 06.12.2026 — Protokollnotiz „Kandidatenkreis seit 26.05.2026 nur Yahoo“ in den laufenden Freeze-Blöcken
+- `#?` (Branch `claude/protokollnotiz-yahoo-q3n5`): datierte Notiz (Easy-Entscheid 06.12.2026, protected-ok genau für diese Notiz), Wortlaut aus PR #782. Angehängt am Ende der ungepinnten Blöcke Setup-Edge-Re-Test, KI-Score-Edge-Test, Paper C Replikation, H-I Rendite, Landkarte K1/K2.
+- Für die per MD5 gepinnten Blöcke (Paper C handelbar: `mock_test_outcome_path`; Hypothesen-Runde November 2026: `hypothesen_nov26_eval`; SUW: `suw_eval`) je ein eigener Abschnitt „ERRATUM 06.12.2026 — Protokollnotiz …“ dahinter (Muster ERRATUM 30.11.2026); diese drei Blöcke byte-gleich, Pins geprüft.
+- Keine Änderung an Population, Regel oder Auswertung. Nicht berührt (nicht in Easys Liste): Exit-B.1-Nachfolger, Holm-Familie November, H5.
