@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-05T19:00:09.384611+01:00",
+  "updated": "2026-12-06T01:05:37.982644+01:00",
   "run_info": {
     "tickers_checked": 12,
     "signals_active": 0,
     "alerts_sent": 0,
-    "elapsed_s": 11.2,
+    "elapsed_s": 8.2,
     "market_phase": "Geschlossen"
   },
   "signals": {
@@ -77,9 +77,9 @@
       "uoa_cp_ratio": 2.1158536585365852
     },
     "CABO": {
-      "score": 18,
-      "confidence": 33,
-      "drivers": "Spanne 18.6% + News-KI 8/30: Negative fundamentals (subscriber losses, ARPU pressure, listing notice) combined with falling stock price indicate weak",
+      "score": 10,
+      "confidence": 17,
+      "drivers": "Spanne 18.6%",
       "price": 2.15,
       "chg_pct": 0.0,
       "rvol_4d": 0.87,
@@ -91,7 +91,7 @@
       "stocktwits": null,
       "combo_mult": 1.0,
       "active_triggers": 0,
-      "ki_sentiment_source": "llm",
+      "ki_sentiment_source": "keyword",
       "uoa_score": 0,
       "uoa_drivers": [],
       "uoa_atm_ratio": null,
@@ -236,9 +236,9 @@
       "uoa_cp_ratio": 2.257425742574257
     },
     "UP": {
-      "score": 68,
+      "score": 60,
       "confidence": 70,
-      "drivers": "Volumen 1.8× + Spanne 21.4% + News-KI 8/30: Routine earnings announcements and partnership news lack the short squeeze catalysts of high short interest, significant + FINRA Short-Vol 98% + SEC Form 4",
+      "drivers": "Volumen 1.8× + Spanne 21.4% + FINRA Short-Vol 98% + SEC Form 4",
       "price": 1.38,
       "chg_pct": -0.0,
       "rvol_4d": 1.81,
@@ -250,7 +250,7 @@
       "stocktwits": null,
       "combo_mult": 1.0,
       "active_triggers": 0,
-      "ki_sentiment_source": "llm",
+      "ki_sentiment_source": "keyword",
       "uoa_score": 0,
       "uoa_drivers": [],
       "uoa_atm_ratio": null,
