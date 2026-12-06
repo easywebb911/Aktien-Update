@@ -24,7 +24,7 @@ Postclose fehlt. Meistens tut er nichts.
   (hier 1), 10 ms CPU je Lauf (Warten auf GitHub zählt nicht als CPU), 100 000
   Anfragen/Tag (hier 3).
 
-## Einrichtung am iPhone (Safari)
+## Einrichtung (iPhone + Computer)
 
 Vor dem Start: der GitHub-PR mit Eingabe `quelle` ist gemergt.
 
