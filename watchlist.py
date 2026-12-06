@@ -1,4 +1,4 @@
-# Automatisch aktualisiert: 2026-11-29 16:00 UTC
+# Automatisch aktualisiert: 2026-12-06 16:08 UTC
 """
 Auto-generated watchlist of curated local-exchange tickers per market.
 Updated weekly by update_watchlist.py — do not edit manually.
