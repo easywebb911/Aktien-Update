@@ -20997,8 +20997,12 @@ def main():
         # Score, Boost, Anzeige, Push oder backtest_history.json.
         try:
             import sucher_schatten as _sucher_schatten
+            # Yahoo-Kreis ohne Watchlist-Bypass; Bypass-Ticker getrennt (im_watchlist).
             _ss_res = _sucher_schatten.run(
-                {c.get("ticker") for c in enriched}, {s.get("ticker") for s in top10},
+                {c.get("ticker") for c in enriched if not c.get("manual_personal")},
+                {s.get("ticker") for s in top10},
+                watchlist_tickers={c.get("ticker") for c in enriched
+                                   if c.get("manual_personal")},
                 report_date=report_date, now_et=_vg_now_et,
                 code_sha=os.environ.get("GITHUB_SHA") or None,
                 bar_dates=[c.get("bar_date") for c in enriched])

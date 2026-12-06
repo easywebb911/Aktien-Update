@@ -5025,15 +5025,18 @@ Kandidatenkreis besteht seit 26.05.2026 nur aus Yahoo (Finviz-Screener tot, open
   Zählung: 15.10. 57, 30.10. 52, 13.11. 42 Kandidaten.
 - **Zeile** je Kandidat und Berichtstag D: `date`, `ticker`, `run_ts`, `berechnet_utc`, `quelle`,
   `stichtag`, `veroeffentlicht`, `regel_version`, `regel_zweig`, `merkmale` (FINRA-Felder +
-  Split-Richtung aus `finra_split_liste.jsonl`), `im_yahoo_pool`, `im_top10`, `code_sha`,
+  Split-Richtung aus `finra_split_liste.jsonl`), `im_yahoo_pool` (ohne Watchlist-Bypass),
+  `im_top10`, `im_watchlist` (persönliche Watchlist, Filter-Bypass), `code_sha`,
   `schema_v`. Der Stichtag bleibt ~2 Wochen gleich; täglich neu ist die Mitgliedschaft im
   Yahoo-Kreis/Top-10.
 - **Schutz:** Wochenende, Feiertag, Vintage-Guard, „kein Bar des Tages“ → nichts, kein Abruf.
-  Doppelschutz je (date, ticker) nur gegen gültige Zeilen (`row_valid`). Antwort leer bei beiden
+  Steht D schon mit einer gültigen Zeile in der Datei → kein Abruf, nichts (ein Stichtag je
+  Tag); zusätzlich Doppelschutz je (date, ticker) nur gegen gültige Zeilen (`row_valid`). Antwort leer bei beiden
   Zweigen, abgeschnitten (≥ 5000), Filter ignoriert, HTTP-Fehler → nichts geschrieben.
   Privatsphäre-Riegel wie Pool-Schatten. Keine `.gitattributes`-union (wie Pool-Schatten /
   Split-Liste: union würde bei zwei parallelen Läufen Doppelzeilen erzeugen).
-- **Digest:** „🔎 Sucher-Schatten: läuft · letzter Tag · Zeilen · davon nicht im Yahoo-Kreis“;
+- **Digest:** „🔎 Sucher-Schatten: läuft · letzter Tag · Zeilen · am letzten Tag n (A x · B y), davon
+  nicht im Yahoo-Kreis“;
   🔴-Warnzeile, wenn die letzten 3 Postclose-Tage keine Zeile haben (erst ab der ersten Zeile).
 - **NUTZUNGSREGEL (§7·0b):** bis Stichtag 1 nur Merkmale und Zählungen — keine Folgekurse,
   Renditen oder Treffer für keinen Ticker dieser Datei; der geplante Riegel

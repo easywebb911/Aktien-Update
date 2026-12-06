@@ -144,7 +144,7 @@ with tempfile.TemporaryDirectory() as td:
     check(a["BOTH"]["regel_zweig"] == ["A", "B"], "Ticker in beiden Zweigen: eine Zeile, beide Zweige")
     keys = {"schema_v", "date", "ticker", "run_ts", "berechnet_utc", "quelle", "stichtag",
             "veroeffentlicht", "regel_version", "regel_zweig", "merkmale", "im_yahoo_pool",
-            "im_top10", "code_sha"}
+            "im_top10", "im_watchlist", "code_sha"}
     check(set(rows[0]) == keys, "Zeilen-Schema", set(rows[0]) ^ keys)
     check(rows[0]["date"] == D and rows[0]["code_sha"] == "abc" and rows[0]["berechnet_utc"] == "2026-12-04T22:30:00Z",
           "date, code_sha, berechnet_utc = Guard-Uhrzeit")
@@ -166,6 +166,24 @@ with tempfile.TemporaryDirectory() as td:
     rows = rows_of(td)
     check(res["status"] == "geschrieben" and res["zeilen"] == 3 and rows[0] == bad,
           "ungültige Bestandszeile blockiert nicht; Bestand unverändert vorne", res)
+with tempfile.TemporaryDirectory() as td:
+    p = Path(td) / ss.SUCHER_DIR / "2026-12.jsonl"
+    p.parent.mkdir(parents=True)
+    good = {"date": D, "ticker": "ALT", "stichtag": "2026-10-30", "berechnet_utc": "2026-12-04T22:00:00Z"}
+    p.write_text(json.dumps(good) + "\n", encoding="utf-8")
+    log = []
+    res = run(td, post_fn=make_post(A_ROWS, B_ROWS, log=log))
+    check(res["status"] == "schon_vorhanden" and not log and rows_of(td) == [good],
+          "gültige Zeile für D (anderer Ticker) → kein Abruf, nichts angehängt (ein Stichtag je Tag)", res)
+
+print("3b Watchlist-Bypass getrennt")
+with tempfile.TemporaryDirectory() as td:
+    ss.run({"ZZZ"}, set(), watchlist_tickers={"BBB"}, report_date=REP, root=td, now_et=NOW_OK,
+           code_sha=None, bar_dates=[D], post_fn=make_post(A_ROWS, B_ROWS), gate_fn=gate,
+           is_trading_fn=trading, pub_fn=pub, url="https://x")
+    a = {r["ticker"]: r for r in rows_of(td)}
+    check(a["BBB"]["im_watchlist"] is True and a["BBB"]["im_yahoo_pool"] is False
+          and a["AAA"]["im_watchlist"] is False, "im_watchlist getrennt von im_yahoo_pool", a.get("BBB"))
 
 print("4 Gates → nichts geschrieben")
 for lbl, kw, grund in (
@@ -235,7 +253,7 @@ with tempfile.TemporaryDirectory() as td:
     check(ss.warn_line(td, bh) is None, "vor dem Start keine Warnung")
     run(td)
     dl = ss.digest_line(td)
-    check("läuft · letzter Tag 04.12. (Stichtag 13.11.)" in dl and "davon nicht im Yahoo-Kreis 2" in dl, "Digest-Wortlaut", dl)
+    check("läuft · letzter Tag 04.12. (Stichtag 13.11.)" in dl and "(A 2 · B 2)" in dl and "davon nicht im Yahoo-Kreis 2" in dl, "Digest-Wortlaut", dl)
     w = ss.warn_line(td, bh)
     check(w and w.startswith("🔴") and "07.12., 08.12., 09.12." in w, "3 Postclose-Tage ohne Zeile → 🔴", w)
     bh.write_text(json.dumps([{"date": "04.12.2026"}, {"date": "07.12.2026"}, {"date": "08.12.2026"}]), encoding="utf-8")
@@ -247,8 +265,9 @@ i = gr.index("import sucher_schatten as _sucher_schatten")
 blk = gr[i - 600:i + 900]
 check("now_et=_vg_now_et" in blk and gr.index("_pool_schatten.run(") < i,
       "Hook nach Pool-Schatten, gleiche Guard-Uhrzeit (#773)")
-check('{c.get("ticker") for c in enriched}' in blk and '{s.get("ticker") for s in top10}' in blk,
-      "Hook übergibt nur Ticker-Mengen (Pool/Top-10 werden nicht verändert)")
+check('{c.get("ticker") for c in enriched if not c.get("manual_personal")}' in blk
+      and '{s.get("ticker") for s in top10}' in blk and "watchlist_tickers=" in blk,
+      "Hook übergibt nur Ticker-Mengen, Yahoo-Kreis ohne Watchlist-Bypass")
 check("except Exception as _ss_exc" in blk, "Hook fail-soft")
 wf = (ROOT / ".github/workflows/daily-squeeze-report.yml").read_text(encoding="utf-8")
 check("git add sucher_schatten/" in wf, "Tageslauf committet sucher_schatten/")

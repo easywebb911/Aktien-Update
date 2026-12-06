@@ -27,7 +27,9 @@ oder in der Top-10 stand — beides ändert sich täglich.
 
 Schutz wie die übrigen Abend-Schreiber seit #773: Wochenende/Feiertag → nichts;
 Vintage-Guard mit derselben Lauf-Uhrzeit; ``kein_bar_des_tages`` wie
-Pool-Schatten; Doppelschutz je (date, ticker) nur gegen GÜLTIGE Bestandszeilen
+Pool-Schatten; steht der Berichtstag schon mit einer GÜLTIGEN Zeile in der Datei,
+wird nichts abgerufen und nichts geschrieben (ein Stichtag je Tag); zusätzlich
+Doppelschutz je (date, ticker) nur gegen GÜLTIGE Bestandszeilen
 (Handelstag + Guard zur Zeit ``berechnet_utc``); Privatsphäre-Riegel auf die
 Feldnamen; raise-frei. Antwort leer, abgeschnitten, Filter ignoriert, Fehler oder
 Rate-Limit → NICHTS schreiben, kein Retry; der nächste Lauf versucht es neu.
@@ -233,7 +235,7 @@ def split_info(root, stichtag: str) -> tuple[dict, bool]:
 
 
 def build_rows(records: dict, *, date_iso: str, stichtag: str, pub: str, pool: set,
-               top10: set, run_ts: str, berechnet_utc: str, code_sha, splits: dict,
+               top10: set, watchlist: set = frozenset(), run_ts: str, berechnet_utc: str, code_sha, splits: dict,
                split_liste_da: bool) -> list[dict]:
     """Zeilen für den Berichtstag, sortiert nach Ticker (deterministisch).
     ``records``: {symbol: (FINRA-Datensatz, [zweige])}."""
@@ -272,6 +274,7 @@ def build_rows(records: dict, *, date_iso: str, stichtag: str, pub: str, pool: s
             },
             "im_yahoo_pool": sym in pool,
             "im_top10": sym in top10,
+            "im_watchlist": sym in watchlist,
             "code_sha": code_sha,
         }
         rows.append(privacy_clean(row))
@@ -372,11 +375,13 @@ def _default_pub_fn():
     return finra_publication_date
 
 
-def run(pool_tickers, top10_tickers, *, report_date: str, root: str = ".", now_et=None,
+def run(pool_tickers, top10_tickers, *, watchlist_tickers=None, report_date: str, root: str = ".", now_et=None,
         code_sha=None, bar_dates=None, post_fn=None, clock=None, gate_fn=None,
         is_trading_fn=None, pub_fn=None, url=None) -> dict:
     """Postclose-Hook. Raise nie: Fehler → ``status = fehler`` + Grund.
-    Merkmale nur vom Tag D oder früher (Stichtag mit Veröffentlichung <= D)."""
+    Merkmale nur vom Tag D oder früher (Stichtag mit Veröffentlichung <= D).
+    ``pool_tickers`` = Yahoo-Kreis OHNE Watchlist-Bypass (``manual_personal``);
+    ``watchlist_tickers`` = Bypass-Ticker (Feld ``im_watchlist``)."""
     calls = 0
     t0 = None
     try:
@@ -409,6 +414,10 @@ def run(pool_tickers, top10_tickers, *, report_date: str, root: str = ".", now_e
         bars = {str(b) for b in (bar_dates or []) if b}
         if bars and date_iso not in bars:
             return {"status": "uebersprungen", "grund": "kein_bar_des_tages", "date": date_iso}
+        # Ein Stichtag je Berichtstag: schon eine gültige Zeile für D → nichts (kein Abruf).
+        if any(o.get("date") == date_iso and row_valid(o, gate_fn, is_trading_fn)
+               for o in _read_jsonl(month_path(root, date_iso))):
+            return {"status": "schon_vorhanden", "date": date_iso, "abrufe": 0}
         deadline = t0 + BUDGET_S
         # 1) Stichtage
         st, raw = _post({"limit": 200, "compareFilters": [
@@ -456,7 +465,8 @@ def run(pool_tickers, top10_tickers, *, report_date: str, root: str = ".", now_e
         splits, split_da = split_info(root, stichtag)
         out = build_rows(records, date_iso=date_iso, stichtag=stichtag,
                          pub=pub_fn(sd).isoformat(), pool=set(pool_tickers or []),
-                         top10=set(top10_tickers or []), run_ts=run_ts,
+                         top10=set(top10_tickers or []),
+                         watchlist=set(watchlist_tickers or []), run_ts=run_ts,
                          berechnet_utc=berechnet_utc, code_sha=code_sha, splits=splits,
                          split_liste_da=split_da)
         status, n, n_skip = write_rows(out, root, gate_fn=gate_fn, is_trading_fn=is_trading_fn)
@@ -518,10 +528,13 @@ def digest_line(root) -> str:
         last = days[-1]
         day = [r for r in rows if r.get("date") == last]
         n_out = sum(1 for r in day if r.get("im_yahoo_pool") is False)
+        n_a = sum(1 for r in day if "A" in (r.get("regel_zweig") or []))
+        n_b = sum(1 for r in day if "B" in (r.get("regel_zweig") or []))
         st = {r.get("stichtag") for r in day}
         st_s = _fmt(sorted(x for x in st if isinstance(x, str))[-1]) if st else "?"
         return (f"🔎 Sucher-Schatten: läuft · letzter Tag {_fmt(last)} (Stichtag {st_s}) · "
-                f"Zeilen {len(rows)} · am letzten Tag {len(day)}, davon nicht im Yahoo-Kreis {n_out}")
+                f"Zeilen {len(rows)} · am letzten Tag {len(day)} (A {n_a} · B {n_b}), "
+                f"davon nicht im Yahoo-Kreis {n_out}")
     except Exception:  # noqa: BLE001
         return "🔎 Sucher-Schatten: Status nicht ermittelbar"
 
