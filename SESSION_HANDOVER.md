@@ -155,6 +155,12 @@ Anker.
 
 *(Einträge ab 17.11.2026 kommen aus `handover_eintraege/` (eine Datei je PR), neueste zuerst; ältere Einträge stehen darunter.)*
 
+### 06.12.2026 — Sucher-Schatten 1: zweiter Kandidaten-Sucher aus FINRA (nur Schatten)
+- `#782` (Branch `claude/sucher-schatten-finra-r7m2`): neues Modul `sucher_schatten.py`, Aufruf im Postclose nach dem Pool-Schatten (gleiche Guard-Uhrzeit), schreibt nur `sucher_schatten/JJJJ-MM.jsonl`. Quelle FINRA consolidatedShortInterest, 3 Abrufe je Lauf (gemessen 1,6–3,5 s). Regel `v1-2026-12-06` (DTC ≥ 20 oder +25 % Short-Bestand mit DTC ≥ 5, ADV ≥ 100 000, gelistete Märkte) vor dem Bau festgeschrieben; Zählung 57/52/42 Kandidaten an den Stichtagen 15.10./30.10./13.11.
+- Probe gegen Pool-Schatten: Stichtag 13.11. → 39 von 42 Kandidaten nie im Yahoo-Kreis (24.11.–04.12.). RETO/DKI würde die Regel nicht fangen (DTC 1) — ehrlich vermerkt, nicht nachgeregelt.
+- Digest-Zeile „🔎 Sucher-Schatten“, 🔴 bei 3 Postclose-Tagen ohne Zeile. Kein Score-/Filter-/Anzeige-/Push-Effekt. §7·0b: keine Folgekurse bis Stichtag 1 (Nachträge in `fenster-rollregel`, `auswertungs-skripte-frist`, `finviz-screener-ausfall`). Test `scripts/mock_test_sucher_schatten.py`; drei Wächter-Tests zählen den neuen Konsumenten mit.
+- Manueller Easy-Merge (neue Sammlung + neue Datenquelle). Nach dem Merge: ersten Postclose dokumentieren.
+
 ### 06.12.2026 — Cloudflare-Schlüssel: Wiedervorlage auf Ablaufdatum gesetzt
 - `#781` (Branch `claude/cloudflare-schluessel-wiedervorlage-p4t6`, Doku, Auto-Merge): open_item `cloudflare-ausloeser-schluessel` — Schlüssel `cloudflare-waechter` angelegt 05.12.2026, Ablauf laut GitHub 05.12.2027 (von Easy bestätigt) → `faellig_am` 2027-11-21 (vorher 2027-11-20, gerechnet ab 04.12.).
 
