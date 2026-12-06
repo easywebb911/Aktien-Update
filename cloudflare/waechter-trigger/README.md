@@ -24,7 +24,7 @@ Postclose fehlt. Meistens tut er nichts.
   (hier 1), 10 ms CPU je Lauf (Warten auf GitHub zählt nicht als CPU), 100 000
   Anfragen/Tag (hier 3).
 
-## Einrichtung am iPhone (Safari)
+## Einrichtung (iPhone + Computer)
 
 Vor dem Start: der GitHub-PR mit Eingabe `quelle` ist gemergt.
 
@@ -40,11 +40,17 @@ Vor dem Start: der GitHub-PR mit Eingabe `quelle` ist gemergt.
 5. „Generate token“ → Schlüssel kopieren. Er wird nur einmal angezeigt. Nicht in
    den Chat einfügen.
 
-### 2. Worker anlegen
+### 2. Worker anlegen (am Computer)
+
+**Dieser Schritt braucht einen Computer.** In Safari am iPhone blockiert der
+Cloudflare-Editor das Einfügen („Unable to read from the browser clipboard“,
+Einrichtung 06.12.2026). Die Schritte 1, 3, 4 und 5 gehen am iPhone.
 
 1. Öffnen: https://dash.cloudflare.com/?to=/:account/workers-and-pages
 2. „Create application“ → „Start with Hello World!“ → „Get started“.
-3. Name `waechter-trigger` → „Deploy“.
+3. Name frei wählbar, z. B. `waechter-trigger` → „Deploy“. Der Name hat keine
+   Funktion (der eingerichtete Worker heißt `waechter-trichter`). Unten steht
+   „Worker“ für den gewählten Namen.
 4. „Edit code“ → gesamten Inhalt löschen → Inhalt von `worker.js` aus diesem Ordner
    einfügen:
    https://github.com/easywebb911/Aktien-Update/blob/main/cloudflare/waechter-trigger/worker.js
@@ -52,7 +58,7 @@ Vor dem Start: der GitHub-PR mit Eingabe `quelle` ist gemergt.
 
 ### 3. Schlüssel als Secret speichern
 
-1. Worker `waechter-trigger` → **Settings** → **Variables and Secrets** → **Add**.
+1. Worker → **Settings** → **Variables and Secrets** → **Add**.
 2. Type **Secret**, Variable name `GH_DISPATCH_TOKEN`, Value = Schlüssel aus Schritt 1.
 3. „Deploy“. Der Wert ist danach im Dashboard nicht mehr sichtbar.
 
@@ -67,9 +73,13 @@ Vor dem Start: der GitHub-PR mit Eingabe `quelle` ist gemergt.
 Cloudflare bietet laut Doku im Dashboard keinen „Jetzt auslösen“-Knopf für Zeitpläne.
 Deshalb:
 
-1. Einen **zweiten, vorübergehenden** Cron-Eintrag auf eine Minute in ca. 20 min
-   setzen. Format `MM HH * * *` in **UTC**. Beispiel: jetzt 16:10 Berlin (Winter) =
-   15:10 UTC → `30 15 * * *`.
+1. Einen **zweiten, vorübergehenden** Cron-Eintrag auf eine Minute **mindestens
+   30 min in der Zukunft** setzen. Format `MM HH * * *` in **UTC** (deutsche
+   Winterzeit − 1 h, Sommerzeit − 2 h). Beispiel: jetzt 16:10 Berlin (Winter) =
+   15:10 UTC → `45 15 * * *`.
+   **Nach dem Anlegen nichts mehr am Eintrag ändern.** Am 06.12.2026 feuerte ein
+   Eintrag nicht, der 20 min vor der Zielzeit noch einmal geändert wurde
+   (Änderungen können bis zu 15 min brauchen, bis sie wirken).
 2. Nach der Uhrzeit prüfen:
    - Cloudflare: Worker → Settings → **Trigger Events** → **View events**.
      Erwartet: Erfolg. Im Log steht „dispatch HTTP 204“.
