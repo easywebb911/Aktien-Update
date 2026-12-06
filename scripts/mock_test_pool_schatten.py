@@ -340,6 +340,8 @@ for p in ROOT.rglob("*"):
 allowed = {"pool_schatten.py", "generate_report.py", "scripts/health_check_digest.py",
            "scripts/mock_test_pool_schatten.py", "scripts/run_ci_mock_tests.py",
            "scripts/mock_test_verwaesserung.py",
+           # Sucher-Schatten (06.12.2026): Test prüft nur die Hook-Reihenfolge
+           "scripts/mock_test_sucher_schatten.py",
            ".github/workflows/daily-squeeze-report.yml"}
 check(set(users) <= allowed, f"Konsumenten nur Digest/Writer/Workflow/Tests: {sorted(set(users) - allowed)}")
 gr_uses = re.findall(r"_pool_schatten\.(\w+)", src)

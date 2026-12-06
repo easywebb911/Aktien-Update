@@ -789,6 +789,15 @@ def main(*, now_ts: datetime | None = None,
         _pool_warn = pool_schatten.warn_line(ROOT, ROOT / hc.BACKTEST_FILE)
     except Exception as _ps_exc:  # pragma: no cover — äußerster Fail-Soft-Guard
         log.warning("Pool-Schatten-Digest unerwartet: %r", _ps_exc)
+    # Sucher-Schatten 1 (06.12.2026): „läuft · letzter Tag · Zeilen · davon nicht
+    # im Yahoo-Kreis“; 🔴 ohne Zeile an 3 Postclose-Tagen. Reine Zählung, fail-soft.
+    _ss_warn = None
+    try:
+        import sucher_schatten  # noqa: E402  (Repo-Root liegt im sys.path)
+        eval_lines.append(sucher_schatten.digest_line(ROOT))
+        _ss_warn = sucher_schatten.warn_line(ROOT, ROOT / hc.BACKTEST_FILE)
+    except Exception as _ss_exc:  # pragma: no cover — äußerster Fail-Soft-Guard
+        log.warning("Sucher-Schatten-Digest unerwartet: %r", _ss_exc)
     # ApeWisdom-Schatten (Easy-Entscheid 17.11.2026, open_item
     # apewisdom-abdeckung): Zähler bis zur Wiedervorlage bei 500 Einstiegen
     # mit Abdeckungs-Angabe. Nur Zählung, fail-soft.
@@ -853,6 +862,9 @@ def main(*, now_ts: datetime | None = None,
     # Pool-Schatten leer an einem Postclose-Tag → Warnzeile (wie Block 1).
     if _pool_warn:
         watchdog_lines = list(watchdog_lines or []) + [_pool_warn]
+    # Sucher-Schatten ohne Zeile an 3 Postclose-Tagen → 🔴-Zeile (06.12.2026).
+    if _ss_warn:
+        watchdog_lines = list(watchdog_lines or []) + [_ss_warn]
     if _ab_warn:
         watchdog_lines = list(watchdog_lines or []) + [_ab_warn]
     if _vw_warn:

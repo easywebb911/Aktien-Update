@@ -5005,6 +5005,42 @@ Easy-Entscheid 22.11.2026, protected-ok b). Modul `verwaesserung.py` (pure), Que
 - Test `scripts/mock_test_verwaesserung.py`. **Rückweg:** Revert; das Feld ist ein benannter Schlüssel
   und einzeln entfernbar (Muster `purge_material_8k_events`).
 
+## Sucher-Schatten 1 (seit 06.12.2026, sucher_schatten/)
+
+**Zweck:** zweiter Kandidaten-Sucher als stiller Schatten (Easy-Entscheid 05.12.2026). Der
+Kandidatenkreis besteht seit 26.05.2026 nur aus Yahoo (Finviz-Screener tot, open_item
+`finviz-screener-ausfall`; Finviz wird NICHT repariert). Der Sucher liest FINRA
+`consolidatedShortInterest` und sammelt Kandidaten, die der Yahoo-Kreis nicht hat.
+
+- **Modul** `sucher_schatten.py`, Aufruf in `main()` im Postclose-Zweig direkt nach dem
+  Pool-Schatten (übergibt nur Ticker-Mengen von `enriched`/`top10`, gleiche Guard-Uhrzeit
+  `_vg_now_et` wie #773), raise-frei. Schreibt `sucher_schatten/JJJJ-MM.jsonl` (append-only,
+  atomar), sonst nichts. Premarket/Intraday: kein Aufruf.
+- **Quelle:** je Lauf 3 Abrufe (Anker-Symbol AAPL für die Stichtage, dann je Regel-Zweig ein
+  server-gefilterter Abruf auf den jüngsten Stichtag mit Veröffentlichung ≤ D,
+  `finra_publication_date`). Gemessen 06.12.2026: 1,6–3,5 s. Budget 45 s, Rate-Limit → kein Retry.
+- **Regel `v1-2026-12-06`** (vor dem Bau festgeschrieben, nur aus Merkmalen, nie an Treffern
+  getunt): Markt NNM/SC/NYSE/AMEX, Symbol 1–5 Großbuchstaben, ADV ≥ 100 000 und
+  (A) DTC ≥ 20 oder (B) Short-Bestand +25 % zum Vorstichtag mit DTC ≥ 5 ohne Split-Kennzeichen.
+  Zählung: 15.10. 57, 30.10. 52, 13.11. 42 Kandidaten.
+- **Zeile** je Kandidat und Berichtstag D: `date`, `ticker`, `run_ts`, `berechnet_utc`, `quelle`,
+  `stichtag`, `veroeffentlicht`, `regel_version`, `regel_zweig`, `merkmale` (FINRA-Felder +
+  Split-Richtung aus `finra_split_liste.jsonl`), `im_yahoo_pool`, `im_top10`, `code_sha`,
+  `schema_v`. Der Stichtag bleibt ~2 Wochen gleich; täglich neu ist die Mitgliedschaft im
+  Yahoo-Kreis/Top-10.
+- **Schutz:** Wochenende, Feiertag, Vintage-Guard, „kein Bar des Tages“ → nichts, kein Abruf.
+  Doppelschutz je (date, ticker) nur gegen gültige Zeilen (`row_valid`). Antwort leer bei beiden
+  Zweigen, abgeschnitten (≥ 5000), Filter ignoriert, HTTP-Fehler → nichts geschrieben.
+  Privatsphäre-Riegel wie Pool-Schatten. Keine `.gitattributes`-union (wie Pool-Schatten /
+  Split-Liste: union würde bei zwei parallelen Läufen Doppelzeilen erzeugen).
+- **Digest:** „🔎 Sucher-Schatten: läuft · letzter Tag · Zeilen · davon nicht im Yahoo-Kreis“;
+  🔴-Warnzeile, wenn die letzten 3 Postclose-Tage keine Zeile haben (erst ab der ersten Zeile).
+- **NUTZUNGSREGEL (§7·0b):** bis Stichtag 1 nur Merkmale und Zählungen — keine Folgekurse,
+  Renditen oder Treffer für keinen Ticker dieser Datei; der geplante Riegel
+  `folgekurse_erlaubt()` gilt auch hier. Kein Score-/Filter-/Auswahl-/Boost-/Anzeige-/Push-Effekt;
+  einziger Leser ist der Digest. Test `scripts/mock_test_sucher_schatten.py`.
+  **Rückweg:** Revert; `sucher_schatten/` darf liegen bleiben.
+
 ## FINRA-Split-Liste (seit 30.11.2026, finra_split_liste.jsonl)
 
 **Zweck:** stille Sammlung (Easy-Entscheid E4, RETO-Bericht 30.11.2026), welche Symbole FINRA je

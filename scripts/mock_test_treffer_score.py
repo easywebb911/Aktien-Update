@@ -490,8 +490,8 @@ check("N8 echte Datei: Leser liefern nur gültige Zeilen",
       str(_d_last))
 _src = (ROOT / "generate_report.py").read_text(encoding="utf-8")
 _m = _src.index('_vg_now_et = datetime.now(ZoneInfo("America/New_York"))')
-check("N9 EINE Uhrzeit für Backtest-Append, Pool-Schatten und suw_daily (nach der KI-Berechnung)",
-      _src.count("now_et=_vg_now_et") == 3 and _m < _src.index("now_et=_vg_now_et")
+check("N9 EINE Uhrzeit für Backtest-Append, Pool-Schatten, Sucher-Schatten und suw_daily (nach der KI-Berechnung)",
+      _src.count("now_et=_vg_now_et") == 4 and _m < _src.index("now_et=_vg_now_et")
       and _src.index("_fresh_ki_signals = _compute_fresh_ki_signals_for_backtest(top10)") < _m)
 _dw = (ROOT / ".github/workflows/health_check_digest.yml").read_text(encoding="utf-8")
 check("N10 Digest-Workflow installiert yfinance (Guard für die Treffer-Zeile)",

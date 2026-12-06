@@ -153,7 +153,10 @@ for pth in ROOT.rglob("*"):
         except OSError:
             pass
 allowed = {"scripts/finra_split_liste.py", "scripts/mock_test_finra_split_liste.py",
-           "scripts/run_ci_mock_tests.py", ".github/workflows/daily-squeeze-report.yml"}
+           "scripts/run_ci_mock_tests.py", ".github/workflows/daily-squeeze-report.yml",
+           # Sucher-Schatten (06.12.2026): liest die Split-Richtung als Merkmal einer
+           # Schatten-Sammlung (kein Score-/Filter-/Anzeige-Pfad)
+           "sucher_schatten.py", "scripts/mock_test_sucher_schatten.py"}
 check(set(users) <= allowed, f"Konsumenten nur Workflow/Skript/Tests: {sorted(set(users) - allowed)}")
 
 print()
