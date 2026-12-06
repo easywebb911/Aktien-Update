@@ -286,6 +286,11 @@ jobs:
           if [ -d pool_schatten ]; then
             git add pool_schatten/
           fi
+          # sucher_schatten/JJJJ-MM.jsonl: Sucher-Schatten 1 (FINRA-Short-Interest,
+          # 06.12.2026), nur angehängt, nicht wiederherstellbar — wie pool_schatten.
+          if [ -d sucher_schatten ]; then
+            git add sucher_schatten/
+          fi
           # finra_split_liste.jsonl: FINRA-Split-Liste je Stichtag (E4, 30.11.2026),
           # append-only, nur vom Schritt „FINRA-Split-Liste sammeln“ geschrieben.
           if [ -f finra_split_liste.jsonl ]; then

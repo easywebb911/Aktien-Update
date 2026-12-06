@@ -20989,6 +20989,30 @@ def main():
                 print(_ps_line, flush=True)
         except Exception as _ps_exc:  # pragma: no cover — run() ist raise-frei
             log.warning("Pool-Schatten übersprungen (fail-soft): %r", _ps_exc)
+        # Sucher-Schatten 1 (Easy-Entscheid 05.12.2026): zweiter Kandidaten-Sucher
+        # als SCHATTEN — FINRA-Short-Interest, gefilterter Abruf je veröffentlichtem
+        # Stichtag (3 Abrufe), nach sucher_schatten/JJJJ-MM.jsonl. Gleiche Lauf-
+        # Uhrzeit wie Backtest-Append/Pool-Schatten (#773); raise-frei. Liest nur
+        # die Ticker-Mengen von Pool und Top-10 — kein Effekt auf Pool, Auswahl,
+        # Score, Boost, Anzeige, Push oder backtest_history.json.
+        try:
+            import sucher_schatten as _sucher_schatten
+            # Yahoo-Kreis ohne Watchlist-Bypass; Bypass-Ticker getrennt (im_watchlist).
+            _ss_res = _sucher_schatten.run(
+                {c.get("ticker") for c in enriched if not c.get("manual_personal")},
+                {s.get("ticker") for s in top10},
+                watchlist_tickers={c.get("ticker") for c in enriched
+                                   if c.get("manual_personal")},
+                report_date=report_date, now_et=_vg_now_et,
+                code_sha=os.environ.get("GITHUB_SHA") or None,
+                bar_dates=[c.get("bar_date") for c in enriched])
+            _ss_line = _sucher_schatten.log_line(_ss_res)
+            if _sucher_schatten.is_warning(_ss_res):
+                log.warning(_ss_line)
+            else:
+                print(_ss_line, flush=True)
+        except Exception as _ss_exc:  # pragma: no cover — run() ist raise-frei
+            log.warning("Sucher-Schatten übersprungen (fail-soft): %r", _ss_exc)
         # Append-only-Export gereifter Records (Analyse-only, prune-immun) —
         # trennt Anzeige (geprunetes backtest_history.json) von Analyse. EIN
         # additiver, FAIL-SOFT Aufruf: ein Export-Fehler darf den postclose-Lauf
