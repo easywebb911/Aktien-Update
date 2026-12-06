@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-06T18:10:06.167253+01:00",
+  "updated": "2026-12-07T00:23:15.672434+01:00",
   "run_info": {
     "tickers_checked": 12,
     "signals_active": 0,
     "alerts_sent": 0,
-    "elapsed_s": 9.3,
+    "elapsed_s": 12.2,
     "market_phase": "Geschlossen"
   },
   "signals": {
@@ -77,9 +77,9 @@
       "uoa_cp_ratio": 2.1158536585365852
     },
     "CABO": {
-      "score": 18,
-      "confidence": 33,
-      "drivers": "Spanne 18.6% + News-KI 8/30: Negative fundamentals (subscriber losses, revenue pressure, listing notice) and stock decline indicate weak momentum uns",
+      "score": 10,
+      "confidence": 17,
+      "drivers": "Spanne 18.6%",
       "price": 2.15,
       "chg_pct": 0.0,
       "rvol_4d": 0.87,
@@ -91,7 +91,7 @@
       "stocktwits": null,
       "combo_mult": 1.0,
       "active_triggers": 0,
-      "ki_sentiment_source": "llm",
+      "ki_sentiment_source": "keyword",
       "uoa_score": 0,
       "uoa_drivers": [],
       "uoa_atm_ratio": null,
@@ -144,9 +144,9 @@
       "uoa_cp_ratio": 14.472222222222221
     },
     "NUVB": {
-      "score": 28,
+      "score": 20,
       "confidence": 33,
-      "drivers": "Spanne 5.8% + News-KI 8/30: Positive drug approval news is bullish fundamentally, but no indicators of high short interest, low float, or squeeze-sp + UOA Call/Put 8.3×",
+      "drivers": "Spanne 5.8% + UOA Call/Put 8.3×",
       "price": 5.55,
       "chg_pct": 0.0,
       "rvol_4d": 1.36,
@@ -158,7 +158,7 @@
       "stocktwits": null,
       "combo_mult": 1.0,
       "active_triggers": 0,
-      "ki_sentiment_source": "llm",
+      "ki_sentiment_source": "keyword",
       "uoa_score": 10,
       "uoa_drivers": [
         "UOA Call/Put 8.3×"
@@ -257,13 +257,13 @@
       "uoa_cp_ratio": null
     },
     "VEEA": {
-      "score": 25,
-      "confidence": 33,
-      "drivers": "Spanne 9.6% + News: merger",
+      "score": 12,
+      "confidence": 17,
+      "drivers": "News-KI 12/30: Positive business developments and partnerships, but no clear evidence of high short interest, low float, or technical s",
       "price": 5.61,
       "chg_pct": 0.0,
-      "rvol_4d": 0.64,
-      "rvol_20d": 0.38,
+      "rvol_4d": 0.0,
+      "rvol_20d": null,
       "earnings": null,
       "fda_date": null,
       "upcoming_event": null,
@@ -271,7 +271,7 @@
       "stocktwits": null,
       "combo_mult": 1.0,
       "active_triggers": 1,
-      "ki_sentiment_source": "keyword",
+      "ki_sentiment_source": "llm",
       "uoa_score": 0,
       "uoa_drivers": [],
       "uoa_atm_ratio": null,
