@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-06T08:34:14.992925+01:00",
+  "updated": "2026-12-06T18:10:06.167253+01:00",
   "run_info": {
     "tickers_checked": 12,
     "signals_active": 0,
     "alerts_sent": 0,
-    "elapsed_s": 8.6,
+    "elapsed_s": 9.3,
     "market_phase": "Geschlossen"
   },
   "signals": {
@@ -77,9 +77,9 @@
       "uoa_cp_ratio": 2.1158536585365852
     },
     "CABO": {
-      "score": 10,
-      "confidence": 17,
-      "drivers": "Spanne 18.6%",
+      "score": 18,
+      "confidence": 33,
+      "drivers": "Spanne 18.6% + News-KI 8/30: Negative fundamentals (subscriber losses, revenue pressure, listing notice) and stock decline indicate weak momentum uns",
       "price": 2.15,
       "chg_pct": 0.0,
       "rvol_4d": 0.87,
@@ -91,7 +91,7 @@
       "stocktwits": null,
       "combo_mult": 1.0,
       "active_triggers": 0,
-      "ki_sentiment_source": "keyword",
+      "ki_sentiment_source": "llm",
       "uoa_score": 0,
       "uoa_drivers": [],
       "uoa_atm_ratio": null,
@@ -146,7 +146,7 @@
     "NUVB": {
       "score": 28,
       "confidence": 33,
-      "drivers": "Spanne 5.8% + News-KI 8/30: Positive FDA approval news is bullish but lacks short squeeze indicators like high short interest, borrow costs, or sque + UOA Call/Put 8.3×",
+      "drivers": "Spanne 5.8% + News-KI 8/30: Positive drug approval news is bullish fundamentally, but no indicators of high short interest, low float, or squeeze-sp + UOA Call/Put 8.3×",
       "price": 5.55,
       "chg_pct": 0.0,
       "rvol_4d": 1.36,
@@ -257,9 +257,9 @@
       "uoa_cp_ratio": null
     },
     "VEEA": {
-      "score": 22,
+      "score": 25,
       "confidence": 33,
-      "drivers": "Spanne 9.6% + News-KI 12/30: Positive business developments and partnerships, but no clear short-squeeze indicators such as high short interest, low ",
+      "drivers": "Spanne 9.6% + News: merger",
       "price": 5.61,
       "chg_pct": 0.0,
       "rvol_4d": 0.64,
@@ -271,7 +271,7 @@
       "stocktwits": null,
       "combo_mult": 1.0,
       "active_triggers": 1,
-      "ki_sentiment_source": "llm",
+      "ki_sentiment_source": "keyword",
       "uoa_score": 0,
       "uoa_drivers": [],
       "uoa_atm_ratio": null,
