@@ -155,6 +155,9 @@ Anker.
 
 *(Einträge ab 17.11.2026 kommen aus `handover_eintraege/` (eine Datei je PR), neueste zuerst; ältere Einträge stehen darunter.)*
 
+### 06.12.2026 — Cloudflare-Schlüssel: Wiedervorlage auf Ablaufdatum gesetzt
+- `#781` (Branch `claude/cloudflare-schluessel-wiedervorlage-p4t6`, Doku, Auto-Merge): open_item `cloudflare-ausloeser-schluessel` — Schlüssel `cloudflare-waechter` angelegt 05.12.2026, Ablauf laut GitHub 05.12.2027 (von Easy bestätigt) → `faellig_am` 2027-11-21 (vorher 2027-11-20, gerechnet ab 04.12.).
+
 ### 06.12.2026 — Cloudflare-Auslöser: Einrichtung erledigt, Anleitung nachgezogen
 - `#780` (Branch `claude/cloudflare-readme-iphone-k8q2`, Doku, Auto-Merge): Easy hat den Worker eingerichtet (Name `waechter-trichter`, Secret `GH_DISPATCH_TOKEN`, Cron `30 5,8,12 * * *`). Testlauf: Nachhol-Wächter-Lauf #7 (`workflow_dispatch`, 06.12. 15:25:45 UTC) „Nachhol-Wächter (quelle cloudflare)“, grün; Log `quelle=cloudflare`, „D=2026-12-04: außerhalb des Nachhol-Fensters — nichts zu tun“.
 - README `cloudflare/waechter-trigger/README.md`: Schritt 2 braucht einen Computer (Safari am iPhone blockiert das Einfügen im Cloudflare-Editor); Testlauf-Eintrag mindestens 30 min in der Zukunft, in UTC, danach nicht mehr ändern (ein 20 min vorher geänderter Eintrag feuerte am 06.12. nicht); Worker-Name frei wählbar.
