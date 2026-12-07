@@ -882,3 +882,6 @@
 {"date":"2026-12-07","run_phase":"premarket","quelle":"earnings_date","tick_hour":null,"ts_utc":"2026-12-07T19:36:54.855784+00:00","n_erwartet":10,"n_erhalten":10,"n_mit_daten":5,"error_counts":{}}
 {"date":"2026-12-07","run_phase":"premarket","quelle":"earnings_surprise","tick_hour":null,"ts_utc":"2026-12-07T19:36:54.857722+00:00","n_erwartet":10,"n_erhalten":10,"n_mit_daten":5,"error_counts":{}}
 {"date":"2026-12-07","run_phase":"premarket","quelle":"apewisdom_shadow","tick_hour":null,"ts_utc":"2026-12-07T19:36:54.859618+00:00","n_erwartet":11,"n_erhalten":11,"n_mit_daten":3,"error_counts":{}}
+{"date":"2026-12-07","run_phase":"ki_agent_tick","quelle":"reddit_mentions","tick_hour":"19","ts_utc":"2026-12-07T19:38:10.101890+00:00","n_erwartet":11,"n_erhalten":0,"n_mit_daten":0,"error_counts":{"RuntimeError":11}}
+{"date":"2026-12-07","run_phase":"ki_agent_tick","quelle":"fda_calendar","tick_hour":"19","ts_utc":"2026-12-07T19:38:10.104210+00:00","n_erwartet":1,"n_erhalten":0,"n_mit_daten":0,"error_counts":{"HTTPError":1}}
+{"date":"2026-12-07","run_phase":"ki_agent_tick","quelle":"openinsider","tick_hour":"19","ts_utc":"2026-12-07T19:38:10.106468+00:00","n_erwartet":11,"n_erhalten":0,"n_mit_daten":0,"error_counts":{"ConnectionError":11}}
