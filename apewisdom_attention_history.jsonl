@@ -525,3 +525,14 @@
 {"date":"2026-12-04","ticker":"FLWS","ts_utc":"2026-12-05T00:57:38.479251+00:00","found":true,"mentions":2,"mentions_24h_ago":null,"rank":170,"rank_24h_ago":0,"upvotes":2,"quelle":"apewisdom"}
 {"date":"2026-12-04","ticker":"NUVB","ts_utc":"2026-12-05T00:57:38.479300+00:00","found":false,"mentions":null,"mentions_24h_ago":null,"rank":null,"rank_24h_ago":null,"upvotes":null,"quelle":"apewisdom"}
 {"date":"2026-12-04","ticker":"UP","ts_utc":"2026-12-05T00:57:38.479311+00:00","found":true,"mentions":9,"mentions_24h_ago":16,"rank":61,"rank_24h_ago":45,"upvotes":10,"quelle":"apewisdom"}
+{"date":"2026-12-07","ticker":"AMC","ts_utc":"2026-12-07T19:36:53.702287+00:00","found":true,"mentions":4,"mentions_24h_ago":1,"rank":93,"rank_24h_ago":541,"upvotes":7,"quelle":"apewisdom"}
+{"date":"2026-12-07","ticker":"DKI","ts_utc":"2026-12-07T19:36:53.702340+00:00","found":false,"mentions":null,"mentions_24h_ago":null,"rank":null,"rank_24h_ago":null,"upvotes":null,"quelle":"apewisdom"}
+{"date":"2026-12-07","ticker":"FUBO","ts_utc":"2026-12-07T19:36:53.702350+00:00","found":false,"mentions":null,"mentions_24h_ago":null,"rank":null,"rank_24h_ago":null,"upvotes":null,"quelle":"apewisdom"}
+{"date":"2026-12-07","ticker":"GEMI","ts_utc":"2026-12-07T19:36:53.702355+00:00","found":false,"mentions":null,"mentions_24h_ago":null,"rank":null,"rank_24h_ago":null,"upvotes":null,"quelle":"apewisdom"}
+{"date":"2026-12-07","ticker":"INLF","ts_utc":"2026-12-07T19:36:53.702360+00:00","found":false,"mentions":null,"mentions_24h_ago":null,"rank":null,"rank_24h_ago":null,"upvotes":null,"quelle":"apewisdom"}
+{"date":"2026-12-07","ticker":"OCGN","ts_utc":"2026-12-07T19:36:53.702365+00:00","found":true,"mentions":1,"mentions_24h_ago":null,"rank":458,"rank_24h_ago":509,"upvotes":2,"quelle":"apewisdom"}
+{"date":"2026-12-07","ticker":"PCT","ts_utc":"2026-12-07T19:36:53.702370+00:00","found":false,"mentions":null,"mentions_24h_ago":null,"rank":null,"rank_24h_ago":null,"upvotes":null,"quelle":"apewisdom"}
+{"date":"2026-12-07","ticker":"POAS","ts_utc":"2026-12-07T19:36:53.702375+00:00","found":true,"mentions":2,"mentions_24h_ago":null,"rank":149,"rank_24h_ago":0,"upvotes":5,"quelle":"apewisdom"}
+{"date":"2026-12-07","ticker":"VEEA","ts_utc":"2026-12-07T19:36:53.702380+00:00","found":false,"mentions":null,"mentions_24h_ago":null,"rank":null,"rank_24h_ago":null,"upvotes":null,"quelle":"apewisdom"}
+{"date":"2026-12-07","ticker":"WFF","ts_utc":"2026-12-07T19:36:53.702384+00:00","found":false,"mentions":null,"mentions_24h_ago":null,"rank":null,"rank_24h_ago":null,"upvotes":null,"quelle":"apewisdom"}
+{"date":"2026-12-07","ticker":"WGS","ts_utc":"2026-12-07T19:36:53.702388+00:00","found":false,"mentions":null,"mentions_24h_ago":null,"rank":null,"rank_24h_ago":null,"upvotes":null,"quelle":"apewisdom"}

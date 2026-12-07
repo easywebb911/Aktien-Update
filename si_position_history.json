@@ -6786,6 +6786,12 @@
       "shares_short": 113576925,
       "short_pct_float": 34.89,
       "pub_date": "2026-11-10"
+    },
+    {
+      "settlement_date": "2026-11-13",
+      "shares_short": 109185178,
+      "short_pct_float": 33.54,
+      "pub_date": "2026-11-24"
     }
   ],
   "GO": [
@@ -7050,6 +7056,12 @@
       "shares_short": 22972303,
       "short_pct_float": 39.0,
       "pub_date": "2026-11-10"
+    },
+    {
+      "settlement_date": "2026-11-13",
+      "shares_short": 22816015,
+      "short_pct_float": 38.74,
+      "pub_date": "2026-11-24"
     }
   ],
   "DXC": [
@@ -11973,6 +11985,12 @@
       "shares_short": 23945400,
       "short_pct_float": 21.89,
       "pub_date": "2026-11-10"
+    },
+    {
+      "settlement_date": "2026-11-13",
+      "shares_short": 23354283,
+      "short_pct_float": 20.04,
+      "pub_date": "2026-11-24"
     }
   ],
   "REAL": [
@@ -13227,6 +13245,12 @@
       "shares_short": 16171009,
       "short_pct_float": 31.02,
       "pub_date": "2026-11-10"
+    },
+    {
+      "settlement_date": "2026-11-13",
+      "shares_short": 15270650,
+      "short_pct_float": 29.27,
+      "pub_date": "2026-11-24"
     }
   ],
   "UTI": [
