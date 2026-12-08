@@ -57,6 +57,7 @@ ALLOWLIST = [
     "minute_bars",
     "display_teil_b",
     "berichtsdatum_variante_a",
+    "tagesschutz",
     "suw_eval",
     "treffer_score",
     "schritt2_plausibilitaet",
