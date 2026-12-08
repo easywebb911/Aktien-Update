@@ -3990,6 +3990,12 @@
       "shares_short": 1412124,
       "short_pct_float": 19.16,
       "pub_date": "2026-11-10"
+    },
+    {
+      "settlement_date": "2026-11-13",
+      "shares_short": 1391390,
+      "short_pct_float": 18.35,
+      "pub_date": "2026-11-24"
     }
   ],
   "CMCO": [
@@ -11091,6 +11097,12 @@
       "shares_short": 101062980,
       "short_pct_float": 60.44,
       "pub_date": "2026-11-10"
+    },
+    {
+      "settlement_date": "2026-11-13",
+      "shares_short": 102703987,
+      "short_pct_float": 61.38,
+      "pub_date": "2026-11-24"
     }
   ],
   "UP": [

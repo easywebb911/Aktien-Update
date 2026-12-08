@@ -85,7 +85,7 @@
    ]
   },
   "ADTN": {
-   "abgerufen_utc": "2026-12-03T21:09:37+00:00",
+   "abgerufen_utc": "2026-12-08T18:29:04+00:00",
    "records": [
     {
      "bestand": 12560542,
@@ -211,7 +211,7 @@
    "symbol_geprueft": true
   },
   "AMC": {
-   "abgerufen_utc": "2026-12-07T19:36:54+00:00",
+   "abgerufen_utc": "2026-12-08T18:29:04+00:00",
    "records": [
     {
      "bestand": 35630325,
@@ -420,7 +420,7 @@
    "symbol_geprueft": true
   },
   "BBW": {
-   "abgerufen_utc": "2026-12-04T14:52:46+00:00",
+   "abgerufen_utc": "2026-12-08T18:29:04+00:00",
    "records": [
     {
      "bestand": 2654821,
@@ -496,6 +496,48 @@
     },
     {
      "bestand": 6004852,
+     "revision": null,
+     "settlement_date": "2026-08-31",
+     "split": null
+    }
+   ],
+   "symbol_geprueft": true
+  },
+  "BKSY": {
+   "abgerufen_utc": "2026-12-08T18:29:04+00:00",
+   "records": [
+    {
+     "bestand": 6424937,
+     "revision": null,
+     "settlement_date": "2026-11-13",
+     "split": null
+    },
+    {
+     "bestand": 6693088,
+     "revision": null,
+     "settlement_date": "2026-10-30",
+     "split": null
+    },
+    {
+     "bestand": 7002112,
+     "revision": null,
+     "settlement_date": "2026-10-15",
+     "split": null
+    },
+    {
+     "bestand": 6812699,
+     "revision": null,
+     "settlement_date": "2026-09-30",
+     "split": null
+    },
+    {
+     "bestand": 6944521,
+     "revision": null,
+     "settlement_date": "2026-09-15",
+     "split": null
+    },
+    {
+     "bestand": 6876649,
      "revision": null,
      "settlement_date": "2026-08-31",
      "split": null
@@ -963,7 +1005,7 @@
    "symbol_geprueft": true
   },
   "DKI": {
-   "abgerufen_utc": "2026-12-07T19:36:54+00:00",
+   "abgerufen_utc": "2026-12-08T18:29:04+00:00",
    "records": [
     {
      "bestand": 30177,
@@ -1425,8 +1467,14 @@
    "symbol_geprueft": true
   },
   "FIRY": {
-   "abgerufen_utc": "2026-11-18T15:41:08+00:00",
+   "abgerufen_utc": "2026-12-08T18:29:04+00:00",
    "records": [
+    {
+     "bestand": 1391390,
+     "revision": null,
+     "settlement_date": "2026-11-13",
+     "split": null
+    },
     {
      "bestand": 1412124,
      "revision": null,
@@ -1456,14 +1504,9 @@
      "revision": null,
      "settlement_date": "2026-08-31",
      "split": null
-    },
-    {
-     "bestand": 1535328,
-     "revision": null,
-     "settlement_date": "2026-08-14",
-     "split": null
     }
-   ]
+   ],
+   "symbol_geprueft": true
   },
   "FLNC": {
    "abgerufen_utc": "2026-12-02T02:32:51+00:00",
@@ -2177,6 +2220,48 @@
     }
    ]
   },
+  "LCID": {
+   "abgerufen_utc": "2026-12-08T18:29:04+00:00",
+   "records": [
+    {
+     "bestand": 102703987,
+     "revision": null,
+     "settlement_date": "2026-11-13",
+     "split": null
+    },
+    {
+     "bestand": 101062980,
+     "revision": null,
+     "settlement_date": "2026-10-30",
+     "split": null
+    },
+    {
+     "bestand": 99682322,
+     "revision": null,
+     "settlement_date": "2026-10-15",
+     "split": null
+    },
+    {
+     "bestand": 94436401,
+     "revision": null,
+     "settlement_date": "2026-09-30",
+     "split": null
+    },
+    {
+     "bestand": 89760707,
+     "revision": null,
+     "settlement_date": "2026-09-15",
+     "split": null
+    },
+    {
+     "bestand": 75654235,
+     "revision": null,
+     "settlement_date": "2026-08-31",
+     "split": null
+    }
+   ],
+   "symbol_geprueft": true
+  },
   "LZM": {
    "abgerufen_utc": "2026-11-27T16:41:24+00:00",
    "records": [
@@ -2804,7 +2889,7 @@
    "symbol_geprueft": true
   },
   "POAS": {
-   "abgerufen_utc": "2026-12-07T19:36:54+00:00",
+   "abgerufen_utc": "2026-12-08T18:29:04+00:00",
    "records": [
     {
      "bestand": 705530,
@@ -3557,7 +3642,7 @@
    "symbol_geprueft": true
   },
   "VEEA": {
-   "abgerufen_utc": "2026-12-07T19:36:54+00:00",
+   "abgerufen_utc": "2026-12-08T18:29:04+00:00",
    "records": [
     {
      "bestand": 195779,
@@ -3850,7 +3935,7 @@
    "symbol_geprueft": true
   },
   "WGS": {
-   "abgerufen_utc": "2026-12-07T19:36:54+00:00",
+   "abgerufen_utc": "2026-12-08T18:29:04+00:00",
    "records": [
     {
      "bestand": 6555650,
@@ -3934,7 +4019,7 @@
    "symbol_geprueft": true
   },
   "XPOF": {
-   "abgerufen_utc": "2026-12-04T14:52:46+00:00",
+   "abgerufen_utc": "2026-12-08T18:29:04+00:00",
    "records": [
     {
      "bestand": 10096363,
