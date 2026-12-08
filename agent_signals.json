@@ -1,17 +1,17 @@
 {
-  "updated": "2026-12-08T06:33:44.309448+01:00",
+  "updated": "2026-12-08T08:17:58.596948+01:00",
   "run_info": {
     "tickers_checked": 11,
     "signals_active": 2,
     "alerts_sent": 0,
-    "elapsed_s": 7.2,
+    "elapsed_s": 11.8,
     "market_phase": "Geschlossen"
   },
   "signals": {
     "AMC": {
-      "score": 25,
+      "score": 22,
       "confidence": 17,
-      "drivers": "News-KI 15/30: CEO legal threats create volatility but lack fundamental short-squeeze catalysts; business expansion is positive but doe + UOA Call/Put 2.8×",
+      "drivers": "News-KI 12/30: CEO legal threats create volatility but lack concrete short-squeeze catalysts; premium cinema expansion is positive fund + UOA Call/Put 2.8×",
       "price": 3.26,
       "chg_pct": -0.0,
       "rvol_4d": 1.02,
@@ -30,27 +30,6 @@
       ],
       "uoa_atm_ratio": null,
       "uoa_cp_ratio": 2.7841867765352166
-    },
-    "BKV": {
-      "score": 91,
-      "confidence": 70,
-      "drivers": "Volumen 15.5× + 🚀 Massives Volumen 15.5×+ + Spanne 26.9% + SEC 8-K + News-KI 8/30: Negative momentum (all-time low, withdrawn offering) with deal activity suggests fundamental weakness rather than short- + SEC Form 4",
-      "price": 11.44,
-      "chg_pct": -0.0,
-      "rvol_4d": 15.47,
-      "rvol_20d": 11.83,
-      "earnings": "in 79 Tagen (25.02.2027)",
-      "fda_date": null,
-      "upcoming_event": null,
-      "insider_buy": false,
-      "stocktwits": null,
-      "combo_mult": 1.1,
-      "active_triggers": 2,
-      "ki_sentiment_source": "llm",
-      "uoa_score": 0,
-      "uoa_drivers": [],
-      "uoa_atm_ratio": null,
-      "uoa_cp_ratio": 0.16049382716049382
     },
     "DKI": {
       "score": 25,
@@ -72,6 +51,29 @@
       "uoa_drivers": [],
       "uoa_atm_ratio": null,
       "uoa_cp_ratio": null
+    },
+    "FUBO": {
+      "score": 45,
+      "confidence": 70,
+      "drivers": "Spanne 11.4% + News: partnership + SEC Form 4 + UOA Call/Put 9.5×",
+      "price": 6.37,
+      "chg_pct": -0.0,
+      "rvol_4d": 1.19,
+      "rvol_20d": 1.07,
+      "earnings": "in 56 Tagen (02.02.2027)",
+      "fda_date": null,
+      "upcoming_event": null,
+      "insider_buy": false,
+      "stocktwits": null,
+      "combo_mult": 1.0,
+      "active_triggers": 1,
+      "ki_sentiment_source": "keyword",
+      "uoa_score": 10,
+      "uoa_drivers": [
+        "UOA Call/Put 9.5×"
+      ],
+      "uoa_atm_ratio": null,
+      "uoa_cp_ratio": 9.512195121951219
     },
     "GEMI": {
       "score": 55,
@@ -182,12 +184,12 @@
       "uoa_score": 0,
       "uoa_drivers": [],
       "uoa_atm_ratio": null,
-      "uoa_cp_ratio": 0.5714285714285714
+      "uoa_cp_ratio": 0.4067796610169492
     },
     "VEEA": {
-      "score": 68,
+      "score": 72,
       "confidence": 70,
-      "drivers": "Volumen 317.4× + 🚀 Massives Volumen 317.4×+ + Spanne 72.9% + News-KI 12/30: Positive business developments and partnerships, but no short squeeze indicators present (no short interest data, debt c",
+      "drivers": "Volumen 317.4× + 🚀 Massives Volumen 317.4×+ + Spanne 72.9% + News: merger",
       "price": 7.19,
       "chg_pct": 0.0,
       "rvol_4d": 317.41,
@@ -199,7 +201,7 @@
       "stocktwits": null,
       "combo_mult": 1.1,
       "active_triggers": 2,
-      "ki_sentiment_source": "llm",
+      "ki_sentiment_source": "keyword",
       "uoa_score": 0,
       "uoa_drivers": [],
       "uoa_atm_ratio": null,
@@ -227,9 +229,9 @@
       "uoa_cp_ratio": null
     },
     "WGS": {
-      "score": 43,
-      "confidence": 70,
-      "drivers": "Spanne 6.5% + News-KI 8/30: Positive news on CEO appointment and clinical adoption, but cash burn concerns and lack of short interest indicators wea + FINRA Short-Vol 75%",
+      "score": 35,
+      "confidence": 33,
+      "drivers": "Spanne 6.5% + FINRA Short-Vol 75%",
       "price": 64.98,
       "chg_pct": 0.0,
       "rvol_4d": 1.17,
@@ -241,7 +243,7 @@
       "stocktwits": null,
       "combo_mult": 1.0,
       "active_triggers": 0,
-      "ki_sentiment_source": "llm",
+      "ki_sentiment_source": "keyword",
       "uoa_score": 0,
       "uoa_drivers": [],
       "uoa_atm_ratio": null,
