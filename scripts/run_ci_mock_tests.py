@@ -61,6 +61,7 @@ ALLOWLIST = [
     "treffer_score",
     "schritt2_plausibilitaet",
     "fix_b_halbzeile",
+    "score_check_verworfen",
     "earnings_fields",
     "maxgain_none_not_zero",
     "postclose_gap_s15",

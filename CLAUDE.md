@@ -4634,7 +4634,11 @@ Hold, RS vs. SPY, rvol, Kombi-Bonus, relative Tagesbewegung — nur bei gespeich
 Boost). Eigener Log-Block `score_abgleich` (zählt NICHT in die Feld-Abweichungen). **S16:** warn ab
 1 Zeile |Δ| ≥ 0,5; crit ab 3 Zeilen in einem Lauf ODER Wechsel über/unter 70 MIT |Δ| ≥ 0,5;
 Wechsel um 70 bei |Δ| < 0,5 nur Info; Modell reproduziert gespeicherte Scores nicht → warn.
-Blind: nur Eingaben/Scores und Kurse bis D.
+Blind: nur Eingaben/Scores und Kurse bis D. **Seit 08.12.2026 (Easy-Entscheid):** Läufe, die der Vintage-Guard
+verworfen hat (`backtest_history._vintage_gate_decision` zum Zeitpunkt `run_ts`, z. B. 03.12.2026
+16:09 ET vor dem finalen Schluss), werden nicht nachgerechnet, im Block als `verworfene_laeufe`
+gezählt und als erledigt gemerkt; `guard_verfuegbar: false` = Guard nicht ladbar, dann wie bisher
+jeder Lauf. Test `scripts/mock_test_score_check_verworfen.py`.
 
 **Klasse „bekannt (geprüft)“ (seit 13.11.2026, #690):** `truth_check_known.json` listet geprüfte
 Abweichungen (datei, ticker, date, feld, gespeicherter Wert `alt`, Vergleichswert `vergleich`, Grund,

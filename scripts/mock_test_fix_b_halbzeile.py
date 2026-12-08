@@ -215,7 +215,13 @@ def test_score_check_run():
     blk3, done3 = sc.run_score_check(rows, date(2026, 11, 16), set(), fetch=fetch_rl)
     check("Rate-Limit → Abbruch, Abend bleibt offen", blk3["rate_limit_abbruch"] and done3 == [])
     src = (ROOT / "scripts" / "score_check.py").read_text(encoding="utf-8")
-    code = "\n".join(l for l in src.splitlines() if not l.strip().startswith(("#", '"', "*", "`")))
+    # Erlaubt (08.12.2026): genau der Import der Guard-FUNKTION aus dem Modul
+    # backtest_history (kein Lesen der Datei backtest_history.json).
+    _guard_imp = "from backtest_history import _vintage_gate_decision"
+    check("Guard-Import genau einmal, Datei backtest_history.json nie genannt",
+          src.count(_guard_imp) == 1 and "backtest_history.json" not in src)
+    code = "\n".join(l for l in src.splitlines() if not l.strip().startswith(("#", '"', "*", "`"))
+                     and _guard_imp not in l)
     check("Blindheit: keine Ergebnisfelder/-dateien im Code",
           not any(k in code for k in ("return_3d", "return_10d", "max_gain", "outcome_path",
                                       "forward_", "backtest_history", "matured_backtest_export")))
