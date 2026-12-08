@@ -1,0 +1,3 @@
+### 08.12.2026 — Score-Abgleich (S16) prüft keine vom Vintage-Guard verworfenen Läufe mehr
+- `#?` (Branch `claude/scoreabgleich-verworfen-m3t6`): `scripts/score_check.py` überspringt Postclose-Läufe, die der Vintage-Guard zum Laufzeitpunkt verworfen hat (Easy-Entscheid 08.12.2026). Anlass: S16 rot am 08.12. mit 5 Abweichungen vom 03.12.2026, davon 4 aus dem verworfenen Lauf 16:09 ET; die INLF-Abweichung aus dem gültigen Lauf 16:43 ET (vorläufiges Volumen) wird weiter gemeldet.
+- Neuer Zähler `verworfene_laeufe` + `guard_verfuegbar` im Block; Test `scripts/mock_test_score_check_verworfen.py` (inkl. echter Läufe 03.12.); Blindheits-Wächter in `mock_test_fix_b_halbzeile.py` erlaubt genau den Guard-Import.

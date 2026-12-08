@@ -234,9 +234,37 @@ def evening_day(run_ts: str) -> date:
     return d
 
 
-def select_evenings(log_rows: list[dict], final_cut: date, checked: set) -> list[tuple]:
+def _default_gate():
+    """Vintage-Guard des Backtest-Appends (``backtest_history._vintage_gate_decision``);
+    ``None``, wenn das Modul nicht ladbar ist (dann wird wie bisher jeder Abend geprüft)."""
+    try:
+        from backtest_history import _vintage_gate_decision
+        return _vintage_gate_decision
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def run_valid(run_ts: str, d: date, gate_fn) -> bool:
+    """Hätte der Vintage-Guard diesen Lauf zum Zeitpunkt ``run_ts`` angehängt?
+    (Easy-Entscheid 08.12.2026: verworfene Läufe — z. B. 03.12.2026 16:09 ET,
+    vor dem finalen Schluss — gehören nicht in den Score-Abgleich.) Kein Guard
+    oder unlesbarer Zeitpunkt → True (konservativ: weiter prüfen)."""
+    if gate_fn is None:
+        return True
+    try:
+        et = datetime.fromisoformat(run_ts.replace("Z", "+00:00")).astimezone(ET)
+        act, _ = gate_fn(d.strftime("%d.%m.%Y"), d.isoformat(), et)
+    except Exception:  # noqa: BLE001
+        return True
+    return act == "append"
+
+
+def select_evenings(log_rows: list[dict], final_cut: date, checked: set,
+                    gate_fn=None, skipped: list | None = None) -> list[tuple]:
     """Postclose-Abende mit Fix B (Zeilen tragen ``letzte_zeile``), D endgültig,
-    noch nicht geprüft. Älteste zuerst, höchstens ``MAX_EVENINGS_PER_RUN``."""
+    noch nicht geprüft. Älteste zuerst, höchstens ``MAX_EVENINGS_PER_RUN``.
+    Läufe, die der Vintage-Guard verworfen hat, werden übersprungen und in
+    ``skipped`` als ``(run_ts, D)`` gemeldet (seit 08.12.2026)."""
     by: dict = {}
     for r in log_rows:
         if (isinstance(r, dict) and r.get("run_phase") == "postclose" and r.get("ticker")
@@ -251,6 +279,10 @@ def select_evenings(log_rows: list[dict], final_cut: date, checked: set) -> list
         except ValueError:
             continue
         if d > final_cut:
+            continue
+        if not run_valid(ts, d, gate_fn):
+            if skipped is not None:
+                skipped.append((ts, d))
             continue
         out.append((ts, d, rows))
     return out[:MAX_EVENINGS_PER_RUN]
@@ -296,15 +328,26 @@ def rsi_pandas_ta(closes):
 
 
 def run_score_check(log_rows: list[dict], final_cut: date, checked: set,
-                    fetch=fetch_evening, rsi_fn=rsi_pandas_ta) -> tuple[dict, list[str]]:
+                    fetch=fetch_evening, rsi_fn=rsi_pandas_ta,
+                    gate_fn="auto") -> tuple[dict, list[str]]:
     """Ein Abgleich-Lauf. Returns ``(block_fürs_log, neu_geprüfte_run_ts)``.
-    Rate-Limit → Abbruch dieses Teils, noch offene Abende bleiben offen."""
+    Rate-Limit → Abbruch dieses Teils, noch offene Abende bleiben offen.
+    ``gate_fn`` = Vintage-Guard; ``"auto"`` lädt ihn aus ``backtest_history``.
+    Vom Guard verworfene Läufe werden nicht nachgerechnet, im Block unter
+    ``verworfene_laeufe`` gezählt und als erledigt zurückgegeben."""
+    if gate_fn == "auto":
+        gate_fn = _default_gate()
     block = {"abende": [], "zeilen": 0, "abw_ab_005": 0, "abw_ab_05": 0,
              "wechsel70_mit_abw": 0, "wechsel70_info": 0, "modell_nicht_reproduziert": 0,
              "momentum_nicht_pruefbar": 0, "rang_wechsel_max": 0, "ohne_kurse": 0,
-             "rate_limit_abbruch": False, "abweichungen": []}
+             "rate_limit_abbruch": False, "abweichungen": [],
+             "verworfene_laeufe": 0, "guard_verfuegbar": gate_fn is not None}
     done: list[str] = []
-    for ts, d, rows in select_evenings(log_rows, final_cut, checked):
+    skipped: list = []
+    evenings = select_evenings(log_rows, final_cut, checked, gate_fn, skipped)
+    block["verworfene_laeufe"] = len(skipped)
+    done.extend(ts for ts, _ in skipped)
+    for ts, d, rows in evenings:
         try:
             data, spx = fetch([r["ticker"] for r in rows], d)
         except Exception as exc:  # noqa: BLE001
