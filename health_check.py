@@ -737,6 +737,11 @@ def _s16_score_check_reasons(block) -> list[tuple[str, str]]:
     if m:
         out.append(("warn", f"Score-Abgleich: Modell reproduziert {m} gespeicherte Score(s) "
                             f"nicht — Messung prüfen"))
+    # Seit 08.12.2026: Guard nicht ladbar → verworfene Läufe werden wieder mit-
+    # geprüft (mögliche Fehlalarme). Fehlendes Feld (Alt-Zeilen) wird nicht gewertet.
+    if block.get("guard_verfuegbar") is False:
+        out.append(("warn", "Score-Abgleich: Vintage-Guard nicht ladbar — verworfene Läufe "
+                            "werden mitgeprüft (Abweichungen evtl. Fehlalarm)"))
     return out
 
 

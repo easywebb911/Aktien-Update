@@ -10,6 +10,7 @@ Ohne Netz (Kurse gestubbt, yfinance als leeres Modul).
     gezählt (verworfene_laeufe) und als erledigt zurückgegeben; gültiger Lauf
     desselben Tags wird weiter geprüft.
  3  Gegenprobe: gate_fn=None (altes Verhalten) rechnet beide Läufe nach.
+ 5  S16: guard_verfuegbar False → warn; True/fehlend → kein Fail.
  4  Echte Daten: in score_inflation_log.jsonl ist der Lauf 03.12.2026 21:09 UTC
     verworfen, 21:43 UTC gültig (sofern die Zeilen vorhanden sind).
 """
@@ -105,9 +106,20 @@ def test_real():
     check("später Lauf 03.12. gültig", all(sc.run_valid(t, D, VG) for t in late), late)
 
 
+def test_s16():
+    print("5 S16-Hinweis Guard nicht ladbar")
+    import health_check as hc
+    r = hc._s16_score_check_reasons({"guard_verfuegbar": False})
+    check("guard_verfuegbar False → warn", len(r) == 1 and r[0][0] == "warn"
+          and "Vintage-Guard nicht ladbar" in r[0][1], r)
+    check("guard_verfuegbar True → kein Fail", hc._s16_score_check_reasons({"guard_verfuegbar": True}) == [])
+    check("Alt-Zeile ohne Feld → kein Fail", hc._s16_score_check_reasons({"abw_ab_05": 0}) == [])
+
+
 if __name__ == "__main__":
     test_valid()
     test_run()
     test_real()
+    test_s16()
     print("FAIL:" if _fails else "OK: Score-Abgleich ohne verworfene Läufe", *_fails)
     sys.exit(1 if _fails else 0)
