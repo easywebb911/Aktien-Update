@@ -184,7 +184,7 @@ def test_panel_rows():
     # (Wächter dafür: scripts/mock_test_display_teil_b.py).
     check("Panel-Kopfzeile: Tests/Belege gezählt, kein Rendite-Beleg",
           re.search(r"\d+ Bestätigungstests ausgewertet, \d+ formale", rows) is not None
-          and "kein Beleg für eine Rendite" in rows
+          and "kein Beleg für die Rendite nach 10 Tagen" in rows
           and "kein Beleg für Gewinn ab Einstieg" in rows)
     check("Panel-Zeile Momentum 5T (Paper C)", "Momentum 5T (Paper C)" in rows)
     check("Panel-Zeile blau", re.search(r"Momentum 5T \(Paper C\).*conf-kind-pending", rows) is not None)

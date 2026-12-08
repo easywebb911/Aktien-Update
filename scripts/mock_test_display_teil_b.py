@@ -109,7 +109,12 @@ def test_labels_and_panel():
               txt.startswith("Stand 01.12.2026: 3 Bestätigungstests ausgewertet, 1 formaler Beleg"), txt)
         check("fehlende Datei → keine Kopfzeile (fail-soft)",
               gr._validation_summary_html(gr._eval_results_index(pathlib.Path(td) / "nix")) == "")
-    check("Kopfzeile verspricht keine Rendite", "kein Beleg für eine Rendite" in rows)
+    # 08.12.2026: seit der Auswertung 03.12. gibt es Belege für den 5-Tage-Treffer
+    # (Setup, KI) — die Kopfzeile nennt sie und schließt die 10-Tage-Rendite aus.
+    check("Kopfzeile: 10-Tage-Rendite ohne Beleg, kein Kaufsignal",
+          "kein Beleg für die Rendite nach 10 Tagen" in rows and "Kein Kaufsignal." in rows)
+    check("Kopfzeile behauptet nicht mehr „nur Gipfel-Ziele“",
+          "nur für Gipfel-Ziele" not in rows and "5-Tage-Treffer" in rows)
     k1 = re.search(r'<li class="sb-explorativ">(.*?)</li>', rows)
     check("K1-Zeile vorhanden, explorativ + 1 Fenster, ohne Status-Punkt",
           k1 is not None and "explorativ, 1 Fenster" in k1.group(1)
