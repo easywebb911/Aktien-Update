@@ -350,6 +350,15 @@
     "substrate": "none",
     "reason": "no_article"
   },
+  "BKV": {
+    "qid": null,
+    "title": null,
+    "resolved_at": "2026-12-08T05:31:49Z",
+    "issuer_verified": false,
+    "company_name_at_resolve": "BKV Corporation",
+    "substrate": "none",
+    "reason": "no_p249"
+  },
   "BKYI": {
     "qid": null,
     "title": null,
@@ -1646,6 +1655,15 @@
     "substrate": "en",
     "reason": null
   },
+  "POAS": {
+    "qid": null,
+    "title": null,
+    "resolved_at": "2026-12-08T05:31:49Z",
+    "issuer_verified": false,
+    "company_name_at_resolve": "Phaos Technology Holdings (Caym",
+    "substrate": "none",
+    "reason": "no_p249"
+  },
   "PRGO": {
     "qid": "Q2916497",
     "title": "Perrigo",
@@ -2237,6 +2255,15 @@
     "resolved_at": "2026-10-08T01:03:42Z",
     "issuer_verified": false,
     "company_name_at_resolve": "Wetour Robotics Limited",
+    "substrate": "none",
+    "reason": "no_p249"
+  },
+  "WFF": {
+    "qid": null,
+    "title": null,
+    "resolved_at": "2026-12-08T05:31:49Z",
+    "issuer_verified": false,
+    "company_name_at_resolve": "WF Holding Limited",
     "substrate": "none",
     "reason": "no_p249"
   },

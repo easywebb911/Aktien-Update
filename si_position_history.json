@@ -7347,6 +7347,12 @@
       "shares_short": 19051054,
       "short_pct_float": 23.35,
       "pub_date": "2026-10-26"
+    },
+    {
+      "settlement_date": "2026-11-13",
+      "shares_short": 18467301,
+      "short_pct_float": 22.39,
+      "pub_date": "2026-11-24"
     }
   ],
   "YELP": [
@@ -12183,6 +12189,12 @@
       "shares_short": 29318686,
       "short_pct_float": 24.42,
       "pub_date": "2026-11-10"
+    },
+    {
+      "settlement_date": "2026-11-13",
+      "shares_short": 34733334,
+      "short_pct_float": 28.93,
+      "pub_date": "2026-11-24"
     }
   ],
   "VISN": [
@@ -13943,6 +13955,21 @@
       "settlement_date": "2026-11-13",
       "shares_short": 3240600,
       "short_pct_float": 16.98,
+      "pub_date": "2026-11-24"
+    }
+  ],
+  "BKV": [
+    {
+      "settlement_date": "2026-10-15",
+      "shares_short": 10152647,
+      "short_pct_float": null,
+      "pub_date": "2026-10-26",
+      "seeded": true
+    },
+    {
+      "settlement_date": "2026-11-13",
+      "shares_short": 10216297,
+      "short_pct_float": 24.69,
       "pub_date": "2026-11-24"
     }
   ]

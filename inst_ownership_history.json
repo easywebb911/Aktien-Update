@@ -13572,6 +13572,11 @@
       "date": "2026-12-01",
       "inst_ownership": 1.3398199,
       "insider_ownership": 0.007850001
+    },
+    {
+      "date": "2026-12-07",
+      "inst_ownership": 1.3404601,
+      "insider_ownership": 0.007850001
     }
   ],
   "GENI": [
@@ -14576,6 +14581,11 @@
       "date": "2026-11-23",
       "inst_ownership": 0.61109,
       "insider_ownership": 0.10784
+    },
+    {
+      "date": "2026-12-07",
+      "inst_ownership": 0.60894,
+      "insider_ownership": 0.10784
     }
   ],
   "VISN": [
@@ -15246,6 +15256,11 @@
       "date": "2026-11-02",
       "inst_ownership": 1.04826,
       "insider_ownership": 0.05271
+    },
+    {
+      "date": "2026-12-07",
+      "inst_ownership": 1.00339,
+      "insider_ownership": 0.049239997
     }
   ],
   "CARS": [
@@ -16398,6 +16413,11 @@
       "date": "2026-11-25",
       "inst_ownership": 1.15827,
       "insider_ownership": 0.00648
+    },
+    {
+      "date": "2026-12-07",
+      "inst_ownership": 1.1581401,
+      "insider_ownership": 0.00648
     }
   ],
   "AADX": [
@@ -16508,6 +16528,13 @@
       "date": "2026-12-04",
       "inst_ownership": 1.05656,
       "insider_ownership": 0.00379
+    }
+  ],
+  "BKV": [
+    {
+      "date": "2026-12-07",
+      "inst_ownership": 0.49813,
+      "insider_ownership": 0.67049
     }
   ]
 }

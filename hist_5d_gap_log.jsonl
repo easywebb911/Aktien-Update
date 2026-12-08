@@ -826,3 +826,13 @@
 {"schema_v": 1, "run_ts": "2026-12-07T19:36:39Z", "ticker": "IQMXW", "reason": "nonfinite_cell", "dropped_day": "2026-12-03 00:00:00", "missing_cells": ["Volume", "High", "Low", "Close"], "n_days": null, "window": null}
 {"schema_v": 1, "run_ts": "2026-12-07T19:36:39Z", "ticker": "IQMXW", "reason": "nonfinite_cell", "dropped_day": "2026-12-04 00:00:00", "missing_cells": ["Volume", "High", "Low", "Close"], "n_days": null, "window": null}
 {"schema_v": 1, "run_ts": "2026-12-07T19:36:39Z", "ticker": "IQMXW", "reason": "insufficient_valid_days", "dropped_day": null, "missing_cells": [], "n_days": 1, "window": 5}
+{"schema_v": 1, "run_ts": "2026-12-08T05:31:25Z", "ticker": "SOS", "reason": "nonfinite_cell", "dropped_day": "2026-12-01 00:00:00", "missing_cells": ["Volume", "High", "Low", "Close"], "n_days": null, "window": null}
+{"schema_v": 1, "run_ts": "2026-12-08T05:31:25Z", "ticker": "SOS", "reason": "nonfinite_cell", "dropped_day": "2026-12-02 00:00:00", "missing_cells": ["Volume", "High", "Low", "Close"], "n_days": null, "window": null}
+{"schema_v": 1, "run_ts": "2026-12-08T05:31:25Z", "ticker": "SOS", "reason": "nonfinite_cell", "dropped_day": "2026-12-03 00:00:00", "missing_cells": ["Volume", "High", "Low", "Close"], "n_days": null, "window": null}
+{"schema_v": 1, "run_ts": "2026-12-08T05:31:25Z", "ticker": "SOS", "reason": "nonfinite_cell", "dropped_day": "2026-12-04 00:00:00", "missing_cells": ["Volume", "High", "Low", "Close"], "n_days": null, "window": null}
+{"schema_v": 1, "run_ts": "2026-12-08T05:31:25Z", "ticker": "SOS", "reason": "insufficient_valid_days", "dropped_day": null, "missing_cells": [], "n_days": 1, "window": 5}
+{"schema_v": 1, "run_ts": "2026-12-08T05:31:25Z", "ticker": "IQMXW", "reason": "nonfinite_cell", "dropped_day": "2026-12-01 00:00:00", "missing_cells": ["Volume", "High", "Low", "Close"], "n_days": null, "window": null}
+{"schema_v": 1, "run_ts": "2026-12-08T05:31:25Z", "ticker": "IQMXW", "reason": "nonfinite_cell", "dropped_day": "2026-12-02 00:00:00", "missing_cells": ["Volume", "High", "Low", "Close"], "n_days": null, "window": null}
+{"schema_v": 1, "run_ts": "2026-12-08T05:31:25Z", "ticker": "IQMXW", "reason": "nonfinite_cell", "dropped_day": "2026-12-03 00:00:00", "missing_cells": ["Volume", "High", "Low", "Close"], "n_days": null, "window": null}
+{"schema_v": 1, "run_ts": "2026-12-08T05:31:25Z", "ticker": "IQMXW", "reason": "nonfinite_cell", "dropped_day": "2026-12-04 00:00:00", "missing_cells": ["Volume", "High", "Low", "Close"], "n_days": null, "window": null}
+{"schema_v": 1, "run_ts": "2026-12-08T05:31:25Z", "ticker": "IQMXW", "reason": "insufficient_valid_days", "dropped_day": null, "missing_cells": [], "n_days": 1, "window": 5}
