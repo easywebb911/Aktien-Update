@@ -1,17 +1,17 @@
 {
-  "updated": "2026-12-08T08:17:58.596948+01:00",
+  "updated": "2026-12-08T08:43:21.444277+01:00",
   "run_info": {
     "tickers_checked": 11,
-    "signals_active": 2,
+    "signals_active": 1,
     "alerts_sent": 0,
-    "elapsed_s": 11.8,
+    "elapsed_s": 11.0,
     "market_phase": "Geschlossen"
   },
   "signals": {
     "AMC": {
-      "score": 22,
+      "score": 10,
       "confidence": 17,
-      "drivers": "News-KI 12/30: CEO legal threats create volatility but lack concrete short-squeeze catalysts; premium cinema expansion is positive fund + UOA Call/Put 2.8×",
+      "drivers": "UOA Call/Put 2.8×",
       "price": 3.26,
       "chg_pct": -0.0,
       "rvol_4d": 1.02,
@@ -22,8 +22,8 @@
       "insider_buy": false,
       "stocktwits": null,
       "combo_mult": 1.0,
-      "active_triggers": 1,
-      "ki_sentiment_source": "llm",
+      "active_triggers": 0,
+      "ki_sentiment_source": "keyword",
       "uoa_score": 10,
       "uoa_drivers": [
         "UOA Call/Put 2.8×"
@@ -184,12 +184,12 @@
       "uoa_score": 0,
       "uoa_drivers": [],
       "uoa_atm_ratio": null,
-      "uoa_cp_ratio": 0.4067796610169492
+      "uoa_cp_ratio": 0.5714285714285714
     },
     "VEEA": {
-      "score": 72,
+      "score": 58,
       "confidence": 70,
-      "drivers": "Volumen 317.4× + 🚀 Massives Volumen 317.4×+ + Spanne 72.9% + News: merger",
+      "drivers": "Volumen 317.4× + 🚀 Massives Volumen 317.4×+ + Spanne 72.9% + News-KI 8/30: Positive business developments but no indicators of high short interest, low float, or technical conditions typically as",
       "price": 7.19,
       "chg_pct": 0.0,
       "rvol_4d": 317.41,
@@ -199,9 +199,9 @@
       "upcoming_event": null,
       "insider_buy": false,
       "stocktwits": null,
-      "combo_mult": 1.1,
-      "active_triggers": 2,
-      "ki_sentiment_source": "keyword",
+      "combo_mult": 1.0,
+      "active_triggers": 1,
+      "ki_sentiment_source": "llm",
       "uoa_score": 0,
       "uoa_drivers": [],
       "uoa_atm_ratio": null,
