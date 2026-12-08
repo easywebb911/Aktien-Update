@@ -155,6 +155,11 @@ Anker.
 
 *(Einträge ab 17.11.2026 kommen aus `handover_eintraege/` (eine Datei je PR), neueste zuerst; ältere Einträge stehen darunter.)*
 
+### 06.12.2026 — Protokollnotiz „Kandidatenkreis seit 26.05.2026 nur Yahoo“ in den laufenden Freeze-Blöcken
+- `#783` (Branch `claude/protokollnotiz-yahoo-q3n5`): datierte Notiz (Easy-Entscheid 06.12.2026, protected-ok genau für diese Notiz), Wortlaut aus PR #782. Angehängt am Ende der ungepinnten Blöcke Setup-Edge-Re-Test, KI-Score-Edge-Test, Paper C Replikation, H-I Rendite, Landkarte K1/K2.
+- Für die per MD5 gepinnten Blöcke (Paper C handelbar: `mock_test_outcome_path`; Hypothesen-Runde November 2026: `hypothesen_nov26_eval`; SUW: `suw_eval`) je ein eigener Abschnitt „ERRATUM 06.12.2026 — Protokollnotiz …“ dahinter (Muster ERRATUM 30.11.2026); diese drei Blöcke byte-gleich, Pins geprüft.
+- Keine Änderung an Population, Regel oder Auswertung. Nicht berührt (nicht in Easys Liste): §4 (05.08.2026), Exit-B.1-Nachfolger, Holm-Familie November, H5.
+
 ### 06.12.2026 — Sucher-Schatten 1: zweiter Kandidaten-Sucher aus FINRA (nur Schatten)
 - `#782` (Branch `claude/sucher-schatten-finra-r7m2`): neues Modul `sucher_schatten.py`, Aufruf im Postclose nach dem Pool-Schatten (gleiche Guard-Uhrzeit), schreibt nur `sucher_schatten/JJJJ-MM.jsonl`. Quelle FINRA consolidatedShortInterest, 3 Abrufe je Lauf (gemessen 1,6–3,5 s). Regel `v1-2026-12-06` (DTC ≥ 20 oder +25 % Short-Bestand mit DTC ≥ 5, ADV ≥ 100 000, gelistete Märkte) vor dem Bau festgeschrieben; Zählung 57/52/42 Kandidaten an den Stichtagen 15.10./30.10./13.11.
 - Probe gegen Pool-Schatten: Stichtag 13.11. → 39 von 42 Kandidaten nie im Yahoo-Kreis (24.11.–04.12.). RETO/DKI würde die Regel nicht fangen (DTC 1) — ehrlich vermerkt, nicht nachgeregelt.
