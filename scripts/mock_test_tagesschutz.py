@@ -8,7 +8,8 @@ ebenso in suw_daily.jsonl. Ohne Netz.
     hängt für denselben Tag nichts an (Datei-Einträge unverändert).
  2  Gegenprobe: ein neuer Tag schreibt normal; Bootstrap-Einträge desselben
     Datums blockieren nicht.
- 3  Gegenprobe alter Code (Schutz nur (ticker, date)) hätte angehängt.
+ 3  Gegenprobe: gegen den Code von main (ohne Tagesschutz) sind 1 und 4 rot
+    (FUBO angehängt) — belegt im PR-Text, kein Selbstvergleich im Test.
  4  suw_daily.append_daily: Tag mit gültigen Zeilen → 0 Zeilen für neue Ticker;
     ungültige Bestandszeilen (Vintage-Guard verwirft) blockieren den Tag NICHT.
 """
@@ -142,12 +143,10 @@ def test_backtest():
         for k, v in orig.items():
             setattr(bh, k, v)
     src = (ROOT / "backtest_history.py").read_text(encoding="utf-8")
+    i_day = src.find("_day_present")
+    i_loop = src.find("for pos, s in enumerate(top10, start=1):")
     check("Schutz greift vor der Append-Schleife (existing_keys erweitert)",
-          src.index("_day_present") < src.index("for pos, s in enumerate(top10, start=1):"))
-    # 3 Gegenprobe alter Code: nur (ticker, date) → FUBO wäre neu gewesen
-    old_keys = {(t, "07.12.2026") for t in first}
-    check("Gegenprobe alter Schutz: FUBO wäre angehängt worden",
-          ("FUBO", "07.12.2026") not in old_keys)
+          0 <= i_day < i_loop, (i_day, i_loop))
 
 
 def _gate_all(rd, bar, now_et):

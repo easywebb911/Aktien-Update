@@ -1478,9 +1478,13 @@ def _append_backtest_entries(top10: list[dict], report_date: str,
         _blocked = [s["ticker"] for s in top10
                     if (s["ticker"], report_date) not in existing_keys]
         existing_keys |= {(s["ticker"], report_date) for s in top10}
-        log.info("Tagesschutz: %s hat schon Einträge — keine neuen angehängt "
-                 "(abweichende Top-10 dieses Laufs: %s)", report_date,
-                 ", ".join(_blocked) if _blocked else "keine")
+        # Bewusst in Kauf genommen (Guardian #784): fehlten dem ersten Lauf
+        # einzelne Einträge (Einzel-Guard, z. B. zeile_nicht_fuellbar), trägt
+        # auch ein späterer gültiger Lauf sie nicht mehr nach — daher warning.
+        (log.warning if _blocked else log.info)(
+            "Tagesschutz: %s hat schon Einträge — keine neuen angehängt "
+            "(gesperrt: %s)", report_date,
+            ", ".join(_blocked) if _blocked else "keine")
     # Vintage-Guard per-entry Bar-Datums-Tally (gesammelt, EIN Log nach Loop).
     _vg_skip_prior: list[tuple[str, str]] = []
     # Fix B (14.11.2026): Einträge, deren letzte Tageszeile im Postclose weder
