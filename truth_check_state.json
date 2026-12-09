@@ -1,6 +1,6 @@
 {
- "export_lines_seen": 1547,
- "last_run_ts": "2026-12-08T08:06:04Z",
+ "export_lines_seen": 1557,
+ "last_run_ts": "2026-12-09T07:35:15Z",
  "recheck": [
   "export|ABX|18.11.2026",
   "export|FLNG|12.11.2026",
@@ -30,10 +30,11 @@
   "export|KPTI|11.08.2026",
   "export|KPTI|31.08.2026",
   "export|KPTI|16.09.2026",
-  "export|MNRO|25.08.2026"
+  "export|MNRO|25.08.2026",
+  "export|PFSA|22.10.2026"
  ],
  "retry": [],
- "rotation_pos": 220,
+ "rotation_pos": 230,
  "schema_v": 1,
  "score_abgleich_abende": [
   "2026-11-17T04:09:37Z",
@@ -54,7 +55,9 @@
   "2026-12-03T21:43:12Z",
   "2026-12-04T10:47:41Z",
   "2026-12-05T00:57:34Z",
-  "2026-12-05T03:01:59Z"
+  "2026-12-05T03:01:59Z",
+  "2026-12-08T05:31:35Z",
+  "2026-12-08T07:16:39Z"
  ],
  "shadow_checked": [
   "exit_shadow|AI|01.07.2026",
@@ -170,6 +173,7 @@
   "exit_shadow|AMC|20.07.2026",
   "exit_shadow|AMC|20.08.2026",
   "exit_shadow|AMC|20.10.2026",
+  "exit_shadow|AMC|20.11.2026",
   "exit_shadow|AMC|21.07.2026",
   "exit_shadow|AMC|21.08.2026",
   "exit_shadow|AMC|21.09.2026",
@@ -574,6 +578,7 @@
   "exit_shadow|WOLF|20.07.2026",
   "exit_shadow|WOLF|20.08.2026",
   "exit_shadow|WOLF|20.10.2026",
+  "exit_shadow|WOLF|20.11.2026",
   "exit_shadow|WOLF|21.07.2026",
   "exit_shadow|WOLF|21.08.2026",
   "exit_shadow|WOLF|21.09.2026",
