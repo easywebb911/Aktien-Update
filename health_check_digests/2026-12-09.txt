@@ -1,0 +1,49 @@
+Health-Check-Digest 2026-12-09 — vollständig (erstellt 2026-12-09 05:33 UTC)
+
+✅ Health-Check OK 2026-12-09
+24h ohne akute Fails. 8 Runs geprüft (Daily-Run + ki_agent).
+↩︎ S16 erholt seit 2026-12-08T18:29:21Z (kein Alarm, 1× im 24h-Fenster)
+🟡 S17: Export-Plausibilität: 1 Zeile(n) mit entry_price ≠ Schluss D (outcome_path), 0 mit Datum an einem Nicht-Handelstag (Preis geprüft 849, mit Kapitalmaßnahme 22, Altbestand Preis 55 / Datum 0) — nur Zählung, keine Werte
+📊 Re-Test-Zähler (§4): n = 342/250 · Export 1557 Zeilen
+🧪 Freeze-Zähler: Setup/Conviction n = 290/250 · Rate 80 Zeilen/8 Handelstage (28T) · KI-Abdeckung (letzter Report-Tag) 10/10
+🔍 Wahrheits-Abgleich: 85 Zeilen · 0 Abweichung · 14 neu-adjustiert · 15 bekannt (geprüft) · 0 unbekannt (Yahoo 0, leer 0) · max |Δ| 261,59 pp · Score-Abgleich 2 Abend(e)/20 Zeilen: 0 mit |Δ| ≥ 0,5, Wechsel 70 0 (Info 0), Rangwechsel max 2
+🏛 Inst-Ownership: läuft · 405 Ticker · 3161 Punkte
+🎯 Options-OI: läuft · 2026-12-08: 9 Ticker mit Kette (von 10) · 247 gesamt · 861 Punkte
+📦 Options-Rohkette: läuft · 332 Ticker-Tage · letzter Tag 2026-12-08: 9 Ticker · Bid&Ask > 0 bei 2 von 25 ATM-nahen Strikes (±10 %)
+📈 Kursverlauf: läuft · 852 Zeilen · jüngster Einstieg 19.11.2026 · letzter Lauf 08.12.2026
+🕐 Minutenkurse: läuft · 370 Einstiege · jüngster Tag 1 07.12.2026 · letzter Lauf 09.12.2026 · 10 ohne Minuten
+🧾 Gewinn-Felder (letzter Bericht 08.12.): Überraschung 9/10 · letzter 8-K-Termin 9/10 · 8-K 14 Tage 10/10
+🕳 Halbzeilen (Kurs-Batch, letzte Zeile ohne Schluss): Postclose 09.12. 05:31 UTC 0,0 % · Premarket 08.12. 18:28 UTC 0,0 % — Hinweis, kein Alarm
+🧩 0 Einträge entfallen: Zeile nicht füllbar (24 h) · 0 in 7 Tagen
+📉 FTD: läuft (no_new_file) · neuestes File cnsfails202611a.zip · 66 Ticker · 437 Punkte · zuletzt verfügbar 2026-11-30
+📋 Reg-SHO: läuft · nasdaq=ok:1 nyse=ok:26 · heute 10 geprüft / 0 none · 861 Punkte
+📰 News-Abdeckung: letzter Lauf Top-10 10/10 · Watchlist 2/2 · Quelle yfinance 0 / RSS 53
+🗣 Reddit-Schatten (ApeWisdom): läuft · 1 Ticker · 5 Punkte
+📡 Abdeckung options_atm: letzter Lauf 5/5
+📡 Abdeckung earnings_date: letzter Lauf 10/10
+📡 Abdeckung earnings_surprise: letzter Lauf 10/10
+ℹ️ reddit_mentions: bekannt tot (siehe open_items: bekannt-tote-quellen-digest)
+ℹ️ fda_calendar: bekannt tot (siehe open_items: bekannt-tote-quellen-digest)
+ℹ️ openinsider: bekannt tot (siehe open_items: bekannt-tote-quellen-digest)
+📡 Abdeckung apewisdom_shadow: letzter Lauf 12/12
+📡 Abdeckungs-Übersicht: 0 von 4 Quellen unter Baseline · 3 bekannt tot (ausgenommen)
+⏰ Überfällig seit 6 Tagen: pr532-or0-sibling-bugs
+⏰ Überfällig seit 6 Tagen: nan-bypass-baseline-70
+⏰ Überfällig seit 6 Tagen: ki-score-edge-freeze
+⏰ Überfällig seit 6 Tagen: options-chain-raw-sammelfeld
+⏰ Überfällig seit 6 Tagen: finra-ssr-utc-cache-key
+⏰ Überfällig seit 1 Tagen: verwaesserung-sammlung
+🧪 Setup-Edge/Conviction ausgewertet: setup_edge_a: Beleg; setup_edge_b: Unklar; setup_edge_conviction_c: Unklar, Details in eval_results.jsonl
+🧪 KI-Score ausgewertet: ki_score_a: Beleg; ki_score_b: Unklar, Details in eval_results.jsonl
+🧪 Exit-B.1 (§4) ausgewertet: exit_b1_a: nicht belegt (Haupt: Unklar, Sensitivität: Unklar); exit_b1_b: nicht belegt (Haupt: Unklar, Sensitivität: Unklar), Details in eval_results.jsonl
+🧪 SUW (Einstiegstage): n = 18/60
+📐 Treffer-Score: 10/10 mit Wert (Stand 08.12., vorläufig)
+🧾 Optionen Handelszeit (08.12.): Kette 5/10 · ATM-Paar 4/5 (80 %)
+🔎 Datenprüfung Short Float (08.12.): 0 von 10 auffällig
+🧾 Verwässerung (08.12.): 1 von 10 mit 424B5 · 2 mit 424B · 0 unbekannt
+🛰 Externer Auslöser: letzter extern ausgelöster Wächter-Lauf vor 0 h (09.12. 05:30 UTC, success)
+🗂 Pool-Schatten: läuft · letzter Tag 08.12. · Zeilen 399 · Kandidaten je Tag (Median) 32,5 · CIK 20/20
+🔎 Sucher-Schatten: läuft · letzter Tag 08.12. (Stichtag 13.11.) · Zeilen 84 · am letzten Tag 42 (A 24 · B 18), davon nicht im Yahoo-Kreis 42
+🤖 Haiku: 12/12 Parse-Fehler (letzter Lauf 20:28 UTC) · 24 h: 51/57 in 5 Läufen
+🗣 ApeWisdom-Schatten: 278/500 Top-10-Einstiege mit Abdeckungs-Angabe (Wiedervorlage bei 500)
+Letzter Run: 2026-12-09T05:32:23Z
