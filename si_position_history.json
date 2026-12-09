@@ -2721,6 +2721,12 @@
       "shares_short": 1264064,
       "short_pct_float": 25.48,
       "pub_date": "2026-10-26"
+    },
+    {
+      "settlement_date": "2026-11-13",
+      "shares_short": 1207627,
+      "short_pct_float": 24.34,
+      "pub_date": "2026-11-24"
     }
   ],
   "CRMT": [
@@ -5304,6 +5310,12 @@
       "shares_short": 38369896,
       "short_pct_float": 19.19,
       "pub_date": "2026-11-10"
+    },
+    {
+      "settlement_date": "2026-11-13",
+      "shares_short": 40376461,
+      "short_pct_float": 20.19,
+      "pub_date": "2026-11-24"
     }
   ],
   "XRX": [
@@ -7473,6 +7485,12 @@
       "shares_short": 9095664,
       "short_pct_float": 17.05,
       "pub_date": "2026-11-10"
+    },
+    {
+      "settlement_date": "2026-11-13",
+      "shares_short": 9798637,
+      "short_pct_float": 18.13,
+      "pub_date": "2026-11-24"
     }
   ],
   "NCNO": [
@@ -11604,6 +11622,12 @@
       "shares_short": 3782194,
       "short_pct_float": 18.17,
       "pub_date": "2026-11-10"
+    },
+    {
+      "settlement_date": "2026-11-13",
+      "shares_short": 3574341,
+      "short_pct_float": 17.1,
+      "pub_date": "2026-11-24"
     }
   ],
   "OI": [
@@ -13368,6 +13392,12 @@
       "shares_short": 6641292,
       "short_pct_float": 24.43,
       "pub_date": "2026-11-10"
+    },
+    {
+      "settlement_date": "2026-11-13",
+      "shares_short": 6291218,
+      "short_pct_float": 22.23,
+      "pub_date": "2026-11-24"
     }
   ],
   "UPST": [
