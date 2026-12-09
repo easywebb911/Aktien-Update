@@ -3675,6 +3675,12 @@
       "shares_short": 5176169,
       "short_pct_float": 34.91,
       "pub_date": "2026-11-10"
+    },
+    {
+      "settlement_date": "2026-11-13",
+      "shares_short": 5596212,
+      "short_pct_float": 37.74,
+      "pub_date": "2026-11-24"
     }
   ],
   "AZTA": [
@@ -12843,6 +12849,12 @@
       "shares_short": 8294322,
       "short_pct_float": 15.46,
       "pub_date": "2026-10-26"
+    },
+    {
+      "settlement_date": "2026-11-13",
+      "shares_short": 8923840,
+      "short_pct_float": 17.1,
+      "pub_date": "2026-11-24"
     }
   ],
   "PRLD": [
@@ -13605,6 +13617,12 @@
       "shares_short": 5796198,
       "short_pct_float": 29.58,
       "pub_date": "2026-11-10"
+    },
+    {
+      "settlement_date": "2026-11-13",
+      "shares_short": 5584743,
+      "short_pct_float": 28.26,
+      "pub_date": "2026-11-24"
     }
   ],
   "NXH": [
@@ -13982,6 +14000,21 @@
       "settlement_date": "2026-11-13",
       "shares_short": 10216297,
       "short_pct_float": 24.69,
+      "pub_date": "2026-11-24"
+    }
+  ],
+  "WNC": [
+    {
+      "settlement_date": "2026-10-15",
+      "shares_short": 4898780,
+      "short_pct_float": null,
+      "pub_date": "2026-10-26",
+      "seeded": true
+    },
+    {
+      "settlement_date": "2026-11-13",
+      "shares_short": 6113065,
+      "short_pct_float": 15.43,
       "pub_date": "2026-11-24"
     }
   ]

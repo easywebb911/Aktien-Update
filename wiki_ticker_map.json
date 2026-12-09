@@ -98,6 +98,15 @@
     "substrate": "none",
     "reason": "no_p249"
   },
+  "ALMU": {
+    "qid": null,
+    "title": null,
+    "resolved_at": "2026-12-09T05:31:49Z",
+    "issuer_verified": false,
+    "company_name_at_resolve": "Aeluma, Inc.",
+    "substrate": "none",
+    "reason": "no_p249"
+  },
   "ALT": {
     "qid": "Q30283539",
     "title": null,
@@ -1331,6 +1340,15 @@
     "substrate": "none",
     "reason": "no_p249"
   },
+  "LEU": {
+    "qid": null,
+    "title": null,
+    "resolved_at": "2026-12-09T05:31:49Z",
+    "issuer_verified": false,
+    "company_name_at_resolve": "Centrus Energy Corp.",
+    "substrate": "none",
+    "reason": "no_p249"
+  },
   "LGIH": {
     "qid": "Q6458324",
     "title": "LGI_Homes",
@@ -2291,6 +2309,15 @@
     "resolved_at": "2026-10-23T00:01:00Z",
     "issuer_verified": true,
     "company_name_at_resolve": "Weis Markets, Inc.",
+    "substrate": "en",
+    "reason": null
+  },
+  "WNC": {
+    "qid": "Q7958645",
+    "title": "Wabash_National",
+    "resolved_at": "2026-12-09T05:31:49Z",
+    "issuer_verified": true,
+    "company_name_at_resolve": "Wabash National Corporation",
     "substrate": "en",
     "reason": null
   },
