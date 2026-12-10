@@ -964,8 +964,14 @@
    "symbol_geprueft": true
   },
   "DFH": {
-   "abgerufen_utc": "2026-11-26T16:55:33+00:00",
+   "abgerufen_utc": "2026-12-10T09:56:35+00:00",
    "records": [
+    {
+     "bestand": 7584354,
+     "revision": null,
+     "settlement_date": "2026-11-30",
+     "split": null
+    },
     {
      "bestand": 7668615,
      "revision": null,
@@ -994,12 +1000,6 @@
      "bestand": 7035351,
      "revision": null,
      "settlement_date": "2026-09-15",
-     "split": null
-    },
-    {
-     "bestand": 6615057,
-     "revision": null,
-     "settlement_date": "2026-08-31",
      "split": null
     }
    ],
