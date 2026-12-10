@@ -1,34 +1,13 @@
 {
-  "updated": "2026-12-10T10:38:41.581239+01:00",
+  "updated": "2026-12-10T10:57:57.152119+01:00",
   "run_info": {
     "tickers_checked": 12,
     "signals_active": 0,
     "alerts_sent": 0,
-    "elapsed_s": 9.6,
+    "elapsed_s": 11.2,
     "market_phase": "Pre-Market"
   },
   "signals": {
-    "ADTN": {
-      "score": 10,
-      "confidence": 17,
-      "drivers": "Spanne 10.1%",
-      "price": 6.08,
-      "chg_pct": -0.0,
-      "rvol_4d": 1.2,
-      "rvol_20d": 2.13,
-      "earnings": "in 76 Tagen (24.02.2027)",
-      "fda_date": null,
-      "upcoming_event": null,
-      "insider_buy": false,
-      "stocktwits": null,
-      "combo_mult": 1.0,
-      "active_triggers": 0,
-      "ki_sentiment_source": "keyword",
-      "uoa_score": 0,
-      "uoa_drivers": [],
-      "uoa_atm_ratio": 1.650574712643678,
-      "uoa_cp_ratio": 0.5578893442622951
-    },
     "AMC": {
       "score": 20,
       "confidence": 33,
@@ -96,15 +75,38 @@
       "uoa_atm_ratio": 0.45034503450345037,
       "uoa_cp_ratio": 5.077366255144033
     },
-    "CSIQ": {
+    "CCCC": {
+      "score": 25,
+      "confidence": 17,
+      "drivers": "News: short interest + UOA Call/Put 4.0×",
+      "price": 3.45,
+      "chg_pct": 0.0,
+      "rvol_4d": 0.0,
+      "rvol_20d": null,
+      "earnings": "in 77 Tagen (25.02.2027)",
+      "fda_date": null,
+      "upcoming_event": null,
+      "insider_buy": false,
+      "stocktwits": null,
+      "combo_mult": 1.0,
+      "active_triggers": 1,
+      "ki_sentiment_source": "keyword",
+      "uoa_score": 10,
+      "uoa_drivers": [
+        "UOA Call/Put 4.0×"
+      ],
+      "uoa_atm_ratio": null,
+      "uoa_cp_ratio": 4.0
+    },
+    "DFH": {
       "score": 28,
       "confidence": 33,
-      "drivers": "Spanne 16.1% + News-KI 8/30: Negative price action with multi-year lows suggests weak momentum and unlikely short-squeeze candidate; earnings updates + UOA Call/Put 3.2×",
-      "price": 3.84,
+      "drivers": "Spanne 8.6% + News-KI 8/30: Homebuilder platform launch and inventory management news lack short-squeeze indicators like high short interest, signif + UOA Call/Put 98.9×",
+      "price": 10.11,
       "chg_pct": -0.0,
-      "rvol_4d": 0.8,
-      "rvol_20d": 1.27,
-      "earnings": "in 98 Tagen (18.03.2027)",
+      "rvol_4d": 0.99,
+      "rvol_20d": 0.85,
+      "earnings": "in 74 Tagen (22.02.2027)",
       "fda_date": null,
       "upcoming_event": null,
       "insider_buy": false,
@@ -114,10 +116,10 @@
       "ki_sentiment_source": "llm",
       "uoa_score": 10,
       "uoa_drivers": [
-        "UOA Call/Put 3.2×"
+        "UOA Call/Put 98.9×"
       ],
-      "uoa_atm_ratio": 0.5354477611940298,
-      "uoa_cp_ratio": 3.2327586206896552
+      "uoa_atm_ratio": 1.7045454545454546,
+      "uoa_cp_ratio": 98.9
     },
     "INDI": {
       "score": 45,
@@ -143,13 +145,13 @@
       "uoa_cp_ratio": 16.0
     },
     "LCID": {
-      "score": 20,
-      "confidence": 33,
-      "drivers": "SEC Form 4 + UOA Call/Put 3.2×",
+      "score": 45,
+      "confidence": 70,
+      "drivers": "Volumen 1.7× + Spanne 16.7% + SEC Form 4 + UOA Call/Put 3.2×",
       "price": 2.57,
-      "chg_pct": 0.0,
-      "rvol_4d": 0.0,
-      "rvol_20d": null,
+      "chg_pct": -0.0,
+      "rvol_4d": 1.72,
+      "rvol_20d": 1.56,
       "earnings": "in 75 Tagen (23.02.2027)",
       "fda_date": null,
       "upcoming_event": null,
@@ -235,9 +237,9 @@
       "uoa_cp_ratio": 2.220657276995305
     },
     "VEEA": {
-      "score": 18,
+      "score": 25,
       "confidence": 33,
-      "drivers": "Spanne 12.0% + News-KI 8/30: Merger announcement with definitive agreement shows fundamental catalysts but lacks short squeeze indicators like high s",
+      "drivers": "Spanne 12.0% + News: merger",
       "price": 3.69,
       "chg_pct": 0.0,
       "rvol_4d": 0.07,
@@ -248,8 +250,8 @@
       "insider_buy": false,
       "stocktwits": null,
       "combo_mult": 1.0,
-      "active_triggers": 0,
-      "ki_sentiment_source": "llm",
+      "active_triggers": 1,
+      "ki_sentiment_source": "keyword",
       "uoa_score": 0,
       "uoa_drivers": [],
       "uoa_atm_ratio": null,
