@@ -1,5 +1,5 @@
 {
-  "last_run": "2026-12-10T10:58:03.134781+01:00",
+  "last_run": "2026-12-10T23:47:48.337232+01:00",
   "cooldowns": {
     "anomaly_score_jump_XRX": "2026-05-03T18:47:15.315486+02:00",
     "anomaly_uoa_extreme_TDOC": "2026-05-04T13:47:00.365949+02:00",
@@ -112,54 +112,6 @@
     "earnings_immediate_PLCE_04.09.2026": "2026-09-04T01:21:25.342435+02:00"
   },
   "push_history": [
-    {
-      "ts": "2026-11-05T21:40:40.489660+01:00",
-      "ticker": "WOLF",
-      "kind": "exit_p2",
-      "severity": "trigger",
-      "trigger": "profit_lock,trend_break",
-      "body": "🔻 Exit-Signale WOLF: profit_lock, trend_break crit · Warnung pressure 61/100",
-      "success": false,
-      "suppressed": false,
-      "suppress_reason": null,
-      "conviction_score": null
-    },
-    {
-      "ts": "2026-11-06T02:33:44.822695+01:00",
-      "ticker": "WOLF",
-      "kind": "exit_p2",
-      "severity": "trigger",
-      "trigger": "profit_lock,trend_break",
-      "body": "🔻 Exit-Signale WOLF: profit_lock, trend_break crit · Warnung pressure 61/100",
-      "success": false,
-      "suppressed": false,
-      "suppress_reason": null,
-      "conviction_score": null
-    },
-    {
-      "ts": "2026-11-06T02:49:43.513260+01:00",
-      "ticker": "WOLF",
-      "kind": "exit_p2",
-      "severity": "trigger",
-      "trigger": "profit_lock,trend_break",
-      "body": "🔻 Exit-Signale WOLF: profit_lock, trend_break crit · Warnung pressure 65/100",
-      "success": false,
-      "suppressed": false,
-      "suppress_reason": null,
-      "conviction_score": null
-    },
-    {
-      "ts": "2026-11-06T10:25:31.888240+01:00",
-      "ticker": "WOLF",
-      "kind": "exit_p2",
-      "severity": "trigger",
-      "trigger": "profit_lock,trend_break",
-      "body": "🔻 Exit-Signale WOLF: profit_lock, trend_break crit · Warnung pressure 65/100",
-      "success": false,
-      "suppressed": false,
-      "suppress_reason": null,
-      "conviction_score": null
-    },
     {
       "ts": "2026-11-06T15:18:39.278764+01:00",
       "ticker": "WOLF",
@@ -1311,21 +1263,69 @@
       "suppressed": false,
       "suppress_reason": null,
       "conviction_score": 75
+    },
+    {
+      "ts": "2026-12-10T23:47:43.053804+01:00",
+      "ticker": "GLUE",
+      "kind": "anomaly",
+      "severity": "medium",
+      "trigger": "score_jump",
+      "body": "⚠️ VIX 26.2 | GLUE 🚀 Setup 90 ↑ (gestern 66) | Volumen 4.5× + ⚡ Extremes Volumen 4.5×+ + Spanne 15.8% + New…",
+      "success": false,
+      "suppressed": false,
+      "suppress_reason": null,
+      "conviction_score": 83
+    },
+    {
+      "ts": "2026-12-10T23:47:43.053830+01:00",
+      "ticker": "GLUE",
+      "kind": "anomaly",
+      "severity": "medium",
+      "trigger": "gap_combo",
+      "body": "⚠️ VIX 26.2 | GLUE 💥 Gap +5.2% Strong Hold + RVOL 4.5× | Setup 90",
+      "success": false,
+      "suppressed": false,
+      "suppress_reason": null,
+      "conviction_score": 83
+    },
+    {
+      "ts": "2026-12-10T23:47:43.053838+01:00",
+      "ticker": "GLUE",
+      "kind": "anomaly",
+      "severity": "high",
+      "trigger": "conviction_high",
+      "body": "⚠️ VIX 26.2 | GLUE 🎯 KAUFSIGNAL — Conviction 83/100 (high) | Conviction hoch — Setup, Earliness und Timing konvergieren. Aggregations-Anzeige…",
+      "success": false,
+      "suppressed": false,
+      "suppress_reason": null,
+      "conviction_score": 83
+    },
+    {
+      "ts": "2026-12-10T23:47:43.054026+01:00",
+      "ticker": "OXM",
+      "kind": "anomaly",
+      "severity": "high",
+      "trigger": "conviction_high",
+      "body": "⚠️ VIX 26.2 | OXM 🎯 KAUFSIGNAL — Conviction 79/100 (high) | Conviction hoch — Setup, Earliness und Timing konvergieren. Aggregations-Anzeige…",
+      "success": false,
+      "suppressed": false,
+      "suppress_reason": null,
+      "conviction_score": 79
     }
   ],
   "prev_conviction_scores": {
-    "PLAY": 67.0,
-    "LCID": 79.0,
-    "BYND": 64.0,
-    "METC": 64.0,
-    "DFH": 64.0,
-    "WOLF": 70.0,
-    "PCT": 61.0,
-    "BKKT": 61.0,
-    "INDI": 67.0,
-    "CCCC": 72.0,
-    "AMC": 20.0,
-    "VEEA": 11.0
+    "OXM": 79.0,
+    "GLUE": 83.0,
+    "JACK": 72.0,
+    "GRPN": 72.0,
+    "MATW": 71.0,
+    "BYND": 48.0,
+    "LCID": 46.0,
+    "NRXP": 59.0,
+    "SHOE": 66.0,
+    "CBRL": 58.0,
+    "AMC": 21.0,
+    "VEEA": 12.0
   },
   "exit_cooldowns": {
     "exitp2_warning_AMC": "2026-05-18T14:48:43.872687+02:00",
