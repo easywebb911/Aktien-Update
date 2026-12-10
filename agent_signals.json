@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-10T06:34:11.801237+01:00",
+  "updated": "2026-12-10T10:38:41.581239+01:00",
   "run_info": {
     "tickers_checked": 12,
     "signals_active": 0,
     "alerts_sent": 0,
-    "elapsed_s": 11.7,
-    "market_phase": "Geschlossen"
+    "elapsed_s": 9.6,
+    "market_phase": "Pre-Market"
   },
   "signals": {
     "ADTN": {
@@ -97,9 +97,9 @@
       "uoa_cp_ratio": 5.077366255144033
     },
     "CSIQ": {
-      "score": 20,
+      "score": 28,
       "confidence": 33,
-      "drivers": "Spanne 16.1% + UOA Call/Put 3.2×",
+      "drivers": "Spanne 16.1% + News-KI 8/30: Negative price action with multi-year lows suggests weak momentum and unlikely short-squeeze candidate; earnings updates + UOA Call/Put 3.2×",
       "price": 3.84,
       "chg_pct": -0.0,
       "rvol_4d": 0.8,
@@ -111,7 +111,7 @@
       "stocktwits": null,
       "combo_mult": 1.0,
       "active_triggers": 0,
-      "ki_sentiment_source": "keyword",
+      "ki_sentiment_source": "llm",
       "uoa_score": 10,
       "uoa_drivers": [
         "UOA Call/Put 3.2×"
@@ -143,13 +143,13 @@
       "uoa_cp_ratio": 16.0
     },
     "LCID": {
-      "score": 45,
-      "confidence": 70,
-      "drivers": "Volumen 1.7× + Spanne 16.7% + SEC Form 4 + UOA Call/Put 3.2×",
+      "score": 20,
+      "confidence": 33,
+      "drivers": "SEC Form 4 + UOA Call/Put 3.2×",
       "price": 2.57,
-      "chg_pct": -0.0,
-      "rvol_4d": 1.72,
-      "rvol_20d": 1.56,
+      "chg_pct": 0.0,
+      "rvol_4d": 0.0,
+      "rvol_20d": null,
       "earnings": "in 75 Tagen (23.02.2027)",
       "fda_date": null,
       "upcoming_event": null,
@@ -237,7 +237,7 @@
     "VEEA": {
       "score": 18,
       "confidence": 33,
-      "drivers": "Spanne 12.0% + News-KI 8/30: Merger announcement with dilutive share exchange reduces squeeze potential; large capital raise indicates insider confid",
+      "drivers": "Spanne 12.0% + News-KI 8/30: Merger announcement with definitive agreement shows fundamental catalysts but lacks short squeeze indicators like high s",
       "price": 3.69,
       "chg_pct": 0.0,
       "rvol_4d": 0.07,
