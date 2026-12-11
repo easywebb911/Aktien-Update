@@ -155,6 +155,10 @@ Anker.
 
 *(Einträge ab 17.11.2026 kommen aus `handover_eintraege/` (eine Datei je PR), neueste zuerst; ältere Einträge stehen darunter.)*
 
+### 11.12.2026 — Vermerk Doppelläufe 07.12. und 09.12.2026 (open_items, nichts gelöscht)
+- `#787` (Branch `claude/vermerk-doppellauf-k4p9`): open_item `doppellauf-0712-fubo` umbenannt auf „Doppelläufe 07.12. und 09.12.2026“ und ergänzt um CCCC und DFH (09.12.2026, Zeitplan-Lauf 10.12. 09:55 UTC nach dem Wächter-Lauf (gestartet 05:31 UTC), vor dem Merge von #784). Regel: je Berichtstag zählen nur Einträge des ersten gültigen Postclose-Laufs; die Zusatz-Einträge in `backtest_history.json`, `suw_daily.jsonl`, `options_chain_raw.jsonl`, `options_oi_history.json` und später `outcome_path.jsonl` überspringt jede Auswertung. Nachtrag gleichen Inhalts in `auswertungs-skripte-frist`.
+- Geprüft: seit 05.11.2026 haben nur 07.12. (11) und 09.12. (12) mehr als 10 Nicht-Bootstrap-Einträge. Pool-Schatten und Sucher-Schatten sauber. Freeze-Blöcke unverändert (Wortlaut nur vorgeschlagen).
+
 ### 08.12.2026 — Schilder „Teilbeleg: 5-Tage-Treffer“ und Methodik-Text (Easy-Entscheid 06.12.)
 - `#786` (Branch `claude/badges-teilbeleg-q8w3`): `config.SCORE_STATUS_LABELS` nach der Auswertung vom 03.12.2026 (n = 250, Protokolleinträge 04.12.). Setup „Teilbeleg: 5-Tage-Treffer“ (blau), KI „Teilbeleg: 5-Tage-Treffer (Stichwort-Weg)“ (grau), Conviction „Kein Mehrwert belegt“ (blau); Farben unverändert, GRÜN bleibt unvergeben. Karten zeigen die Schilder in Großbuchstaben (CSS), Wasserzeichen bleibt gedimmt.
 - Panel-Text je Score: was getestet wurde (nach 5 Handelstagen mindestens 5 % im Plus), AUC mit Intervall und n aus `eval_results.jsonl` (0,61 [0,53; 0,69] / 0,64 [0,57; 0,71], Conviction Δ −0,06 [−0,14; +0,03]), Lesehilfe „0,61 heißt …“, beim KI-Score der Satz zum Rechenweg (Tagesbewegung, Volumen, Stichwörter), „Rendite nach 10 Tagen: kein Beleg“, „Kein Kaufsignal.“
