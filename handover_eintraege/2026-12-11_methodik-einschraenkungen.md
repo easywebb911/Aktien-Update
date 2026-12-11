@@ -1,0 +1,3 @@
+### 11.12.2026 — Methodik-Text: fehlende Einschränkungen nachgetragen (Nachtrag zu #786)
+- `#?` (Branch `claude/methodik-einschraenkungen-t2v8`): Laut Auftrag 04.12.2026 nennt der Methodik-Text auch, was nicht belegt ist. #786 nannte nur die 10-Tage-Rendite. Ergänzt in `SCORE_STATUS_LABELS` (`review_cond`): Setup „nach Handelskosten (0,59 [0,49; 0,67]) schließt das Intervall 0,5 ein; in unruhigen Marktphasen (VIX 25–35, n = 20) gegenläufig (0,20)“, KI „in unruhigen Marktphasen (VIX 25–35, n = 20) gegenläufig (0,28)“. Zahlen aus `freeze_zusatzangaben_n250.json` (Zusatzangaben, kein Verdikt). KI nach Kosten 0,66 [0,58; 0,74] schließt 0,5 nicht ein, daher dort kein Kosten-Satz.
+- Schilder, Farben und Golden unverändert. Kein Score-/Filter-/Push-Effekt.
