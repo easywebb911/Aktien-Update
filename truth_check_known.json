@@ -265,6 +265,105 @@
    "grund": "Yahoo-Reihe vermutlich defekt, nicht bestätigt; keine Zeile in laufenden Tests (Neuberechnung liefert für alle KPTI-Zeilen identisch max_gain 275,0 / max_drawdown −60,0)",
    "verweis": "S16-Fund Wahrheits-Abgleich 04.12.2026 (Lauf 2026-12-04T11:29:05Z); Easy-Entscheid 04.12.2026 Variante (b), keine Abfrage",
    "entscheid_datum": "2026-12-04"
+  },
+  {
+   "datei": "export",
+   "ticker": "PLCE",
+   "date": "06.05.2026",
+   "feld": "max_drawdown_pct",
+   "alt": -13.75,
+   "vergleich": -23.92,
+   "grund": "Yahoo-Reihe vermutlich defekt, nicht bestätigt; keine Zeile in laufenden Tests (Einstiege Mai/Juni 2026; Neuberechnung liefert für alle PLCE-Zeilen identisch max_gain 14,94 / max_drawdown −23,92)",
+   "verweis": "S16-Fund Wahrheits-Abgleich 10.12.2026 (Läufe 2026-12-10T11:11:45Z und 2026-12-11T11:58:42Z, je 9 Zeilen, Werte gleich); Easy-Entscheid 11.12.2026, Muster KPTI",
+   "entscheid_datum": "2026-12-11"
+  },
+  {
+   "datei": "export",
+   "ticker": "PLCE",
+   "date": "14.05.2026",
+   "feld": "max_gain_pct",
+   "alt": 74.68,
+   "vergleich": 14.94,
+   "grund": "Yahoo-Reihe vermutlich defekt, nicht bestätigt; keine Zeile in laufenden Tests (Einstiege Mai/Juni 2026; Neuberechnung liefert für alle PLCE-Zeilen identisch max_gain 14,94 / max_drawdown −23,92)",
+   "verweis": "S16-Fund Wahrheits-Abgleich 10.12.2026 (Läufe 2026-12-10T11:11:45Z und 2026-12-11T11:58:42Z, je 9 Zeilen, Werte gleich); Easy-Entscheid 11.12.2026, Muster KPTI",
+   "entscheid_datum": "2026-12-11"
+  },
+  {
+   "datei": "export",
+   "ticker": "PLCE",
+   "date": "14.05.2026",
+   "feld": "max_drawdown_pct",
+   "alt": -28.44,
+   "vergleich": -23.92,
+   "grund": "Yahoo-Reihe vermutlich defekt, nicht bestätigt; keine Zeile in laufenden Tests (Einstiege Mai/Juni 2026; Neuberechnung liefert für alle PLCE-Zeilen identisch max_gain 14,94 / max_drawdown −23,92)",
+   "verweis": "S16-Fund Wahrheits-Abgleich 10.12.2026 (Läufe 2026-12-10T11:11:45Z und 2026-12-11T11:58:42Z, je 9 Zeilen, Werte gleich); Easy-Entscheid 11.12.2026, Muster KPTI",
+   "entscheid_datum": "2026-12-11"
+  },
+  {
+   "datei": "export",
+   "ticker": "PLCE",
+   "date": "15.05.2026",
+   "feld": "max_gain_pct",
+   "alt": 71.34,
+   "vergleich": 14.94,
+   "grund": "Yahoo-Reihe vermutlich defekt, nicht bestätigt; keine Zeile in laufenden Tests (Einstiege Mai/Juni 2026; Neuberechnung liefert für alle PLCE-Zeilen identisch max_gain 14,94 / max_drawdown −23,92)",
+   "verweis": "S16-Fund Wahrheits-Abgleich 10.12.2026 (Läufe 2026-12-10T11:11:45Z und 2026-12-11T11:58:42Z, je 9 Zeilen, Werte gleich); Easy-Entscheid 11.12.2026, Muster KPTI",
+   "entscheid_datum": "2026-12-11"
+  },
+  {
+   "datei": "export",
+   "ticker": "PLCE",
+   "date": "15.05.2026",
+   "feld": "max_drawdown_pct",
+   "alt": -28.44,
+   "vergleich": -23.92,
+   "grund": "Yahoo-Reihe vermutlich defekt, nicht bestätigt; keine Zeile in laufenden Tests (Einstiege Mai/Juni 2026; Neuberechnung liefert für alle PLCE-Zeilen identisch max_gain 14,94 / max_drawdown −23,92)",
+   "verweis": "S16-Fund Wahrheits-Abgleich 10.12.2026 (Läufe 2026-12-10T11:11:45Z und 2026-12-11T11:58:42Z, je 9 Zeilen, Werte gleich); Easy-Entscheid 11.12.2026, Muster KPTI",
+   "entscheid_datum": "2026-12-11"
+  },
+  {
+   "datei": "export",
+   "ticker": "PLCE",
+   "date": "28.05.2026",
+   "feld": "max_gain_pct",
+   "alt": 54.6,
+   "vergleich": 14.94,
+   "grund": "Yahoo-Reihe vermutlich defekt, nicht bestätigt; keine Zeile in laufenden Tests (Einstiege Mai/Juni 2026; Neuberechnung liefert für alle PLCE-Zeilen identisch max_gain 14,94 / max_drawdown −23,92)",
+   "verweis": "S16-Fund Wahrheits-Abgleich 10.12.2026 (Läufe 2026-12-10T11:11:45Z und 2026-12-11T11:58:42Z, je 9 Zeilen, Werte gleich); Easy-Entscheid 11.12.2026, Muster KPTI",
+   "entscheid_datum": "2026-12-11"
+  },
+  {
+   "datei": "export",
+   "ticker": "PLCE",
+   "date": "28.05.2026",
+   "feld": "max_drawdown_pct",
+   "alt": -36.43,
+   "vergleich": -23.92,
+   "grund": "Yahoo-Reihe vermutlich defekt, nicht bestätigt; keine Zeile in laufenden Tests (Einstiege Mai/Juni 2026; Neuberechnung liefert für alle PLCE-Zeilen identisch max_gain 14,94 / max_drawdown −23,92)",
+   "verweis": "S16-Fund Wahrheits-Abgleich 10.12.2026 (Läufe 2026-12-10T11:11:45Z und 2026-12-11T11:58:42Z, je 9 Zeilen, Werte gleich); Easy-Entscheid 11.12.2026, Muster KPTI",
+   "entscheid_datum": "2026-12-11"
+  },
+  {
+   "datei": "export",
+   "ticker": "PLCE",
+   "date": "01.06.2026",
+   "feld": "max_gain_pct",
+   "alt": 20.5,
+   "vergleich": 14.94,
+   "grund": "Yahoo-Reihe vermutlich defekt, nicht bestätigt; keine Zeile in laufenden Tests (Einstiege Mai/Juni 2026; Neuberechnung liefert für alle PLCE-Zeilen identisch max_gain 14,94 / max_drawdown −23,92)",
+   "verweis": "S16-Fund Wahrheits-Abgleich 10.12.2026 (Läufe 2026-12-10T11:11:45Z und 2026-12-11T11:58:42Z, je 9 Zeilen, Werte gleich); Easy-Entscheid 11.12.2026, Muster KPTI",
+   "entscheid_datum": "2026-12-11"
+  },
+  {
+   "datei": "export",
+   "ticker": "PLCE",
+   "date": "01.06.2026",
+   "feld": "max_drawdown_pct",
+   "alt": -26.62,
+   "vergleich": -23.92,
+   "grund": "Yahoo-Reihe vermutlich defekt, nicht bestätigt; keine Zeile in laufenden Tests (Einstiege Mai/Juni 2026; Neuberechnung liefert für alle PLCE-Zeilen identisch max_gain 14,94 / max_drawdown −23,92)",
+   "verweis": "S16-Fund Wahrheits-Abgleich 10.12.2026 (Läufe 2026-12-10T11:11:45Z und 2026-12-11T11:58:42Z, je 9 Zeilen, Werte gleich); Easy-Entscheid 11.12.2026, Muster KPTI",
+   "entscheid_datum": "2026-12-11"
   }
  ]
 }
