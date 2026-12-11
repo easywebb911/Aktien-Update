@@ -155,6 +155,12 @@ Anker.
 
 *(Einträge ab 17.11.2026 kommen aus `handover_eintraege/` (eine Datei je PR), neueste zuerst; ältere Einträge stehen darunter.)*
 
+### 11.12.2026 — Paper C Replikation: Auswertungs-Skript, Riegel §7·0b und Lint (PR A)
+- `#790` (Branch `claude/paper-c-replikation-skript-r5t2`): `scripts/paper_c_replikation_eval.py` setzt den Block „VORABREGISTRIERUNG — Paper C Replikation (Gipfel)“ um (MD5-Pin nach der Notiz #789). Automatischer, einmaliger Lauf im Health-Check-Digest bei n ≥ 300 (Easy-Entscheid 11.12.2026, Schalter `EVAL_AUTORUN_ENABLED`, nie im dry_run), Sperre `family = paper_c_replikation`, Doppellauf-Einträge FUBO 07.12./CCCC+DFH 09.12. ausgeschlossen, Naht Fix B (14.11.) nur berichtet. Vorher nur die Zählzeile im Digest.
+- Riegel `fenster_riegel.folgekurse_erlaubt` + `config.FENSTER_STICHTAG_1 = None`; Lint `scripts/lint_fenster_riegel.py` in pr-checks (35 begründete Ausnahmen, Bestand 11.12.).
+- `paper_c_eval.py` byte-gleich (SHA-256-Pin); der erste Paper-C-Lauf (07.11.) wird aus der Fixture `tests/fixtures/paper_c_erstlauf/` byte-gleich nachgerechnet.
+- Tests `mock_test_paper_c_replikation_eval.py` (Lauf bei 300, kein Lauf bei 299) und `mock_test_fenster_riegel.py` (Wahrheitstabelle, Lint rot auf künstlicher Datei); beide in der CI-Allowlist.
+
 ### 11.12.2026 — Technische Notiz „Doppellauf-Einträge ausgeschlossen“ in den laufenden Freeze-Blöcken
 - `#789` (Branch `claude/notiz-doppellauf-n4x8`): datierte Notiz (Easy-Entscheid 11.12.2026, protected-ok genau für diese Notiz): Einträge aus einem zweiten Postclose-Lauf desselben Berichtstags (FUBO 07.12.2026, CCCC und DFH 09.12.2026) werden von jeder Auswertung ausgeschlossen; Kriterium nur Schreibzeitpunkt.
 - Angehängt am Ende der ungepinnten Blöcke Exit-B.1-Nachfolger, Paper C Replikation, H-I Rendite, Landkarte K1/K2 und H5.
