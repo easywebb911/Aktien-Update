@@ -155,6 +155,12 @@ Anker.
 
 *(Einträge ab 17.11.2026 kommen aus `handover_eintraege/` (eine Datei je PR), neueste zuerst; ältere Einträge stehen darunter.)*
 
+### 08.12.2026 — Schilder „Teilbeleg: 5-Tage-Treffer“ und Methodik-Text (Easy-Entscheid 06.12.)
+- `#786` (Branch `claude/badges-teilbeleg-q8w3`): `config.SCORE_STATUS_LABELS` nach der Auswertung vom 03.12.2026 (n = 250, Protokolleinträge 04.12.). Setup „Teilbeleg: 5-Tage-Treffer“ (blau), KI „Teilbeleg: 5-Tage-Treffer (Stichwort-Weg)“ (grau), Conviction „Kein Mehrwert belegt“ (blau); Farben unverändert, GRÜN bleibt unvergeben. Karten zeigen die Schilder in Großbuchstaben (CSS), Wasserzeichen bleibt gedimmt.
+- Panel-Text je Score: was getestet wurde (nach 5 Handelstagen mindestens 5 % im Plus), AUC mit Intervall und n aus `eval_results.jsonl` (0,61 [0,53; 0,69] / 0,64 [0,57; 0,71], Conviction Δ −0,06 [−0,14; +0,03]), Lesehilfe „0,61 heißt …“, beim KI-Score der Satz zum Rechenweg (Tagesbewegung, Volumen, Stichwörter), „Rendite nach 10 Tagen: kein Beleg“, „Kein Kaufsignal.“
+- Kopfzeile (`VALIDATION_SUMMARY_TEXT`) korrigiert: sie behauptete seit dem 03.12. noch „nur für Gipfel-Ziele … kein Beleg für eine Rendite“, obwohl 4 Belege gezählt wurden. Tests (`mock_test_display_teil_b`, `mock_test_paper_c_marker`, `mock_test_score_confidence`) an den neuen Wortlaut angepasst; Golden neu (nur Schilder, Tooltips, Befund-Datum).
+- Kein Score-/Filter-/Push-Effekt. Rückweg: Revert.
+
 ### 08.12.2026 — Score-Abgleich (S16) prüft keine vom Vintage-Guard verworfenen Läufe mehr
 - `#785` (Branch `claude/scoreabgleich-verworfen-m3t6`): `scripts/score_check.py` überspringt Postclose-Läufe, die der Vintage-Guard zum Laufzeitpunkt verworfen hat (Easy-Entscheid 08.12.2026). Anlass: S16 rot am 08.12. mit 5 Abweichungen vom 03.12.2026, davon 4 aus dem verworfenen Lauf 16:09 ET; die INLF-Abweichung aus dem gültigen Lauf 16:43 ET (vorläufiges Volumen) wird weiter gemeldet.
 - Neuer Zähler `verworfene_laeufe` + `guard_verfuegbar` im Block; Test `scripts/mock_test_score_check_verworfen.py` (inkl. echter Läufe 03.12.); Blindheits-Wächter in `mock_test_fix_b_halbzeile.py` erlaubt genau den Guard-Import.
