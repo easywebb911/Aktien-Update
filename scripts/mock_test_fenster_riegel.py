@@ -99,6 +99,12 @@ def test_05_06_kuenstlich():
         f.write_text('import fenster_riegel\nok = fenster_riegel.folgekurse_erlaubt(d, quelle="top10")\n'
                      'rows = open("outcome_path.jsonl").read()\n', encoding="utf-8")
         check("05 Lint grün mit Riegel-Aufruf", lint.pruefe(root, {}) == [])
+        f.write_text('# folgekurse_erlaubt( steht nur im Kommentar\nrows = f"return_{w}d"\n', encoding="utf-8")
+        check("05 Riegel nur im Kommentar + return_{w}d → rot", len(lint.pruefe(root, {})) == 1)
+        f.write_text('x = row["max_drawdown_pct"]\n', encoding="utf-8")
+        check("05 max_drawdown erkannt → rot", len(lint.pruefe(root, {})) == 1)
+        f.write_text('import fenster_riegel\nok = fenster_riegel.folgekurse_erlaubt(d, quelle="top10")\n'
+                     'rows = open("outcome_path.jsonl").read()\n', encoding="utf-8")
         (root / "scripts" / "mock_test_x.py").write_text('open("outcome_path.jsonl")\n', encoding="utf-8")
         check("05 mock_test_* wird nicht gescannt", lint.pruefe(root, {}) == [])
         funde = lint.pruefe(root, {"scripts/gibt_es_nicht.py": "x"})

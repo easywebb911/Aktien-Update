@@ -7,7 +7,9 @@ ODER auf der festen Ausnahmeliste ``AUSNAHMEN`` stehen — mit Grund.
 
 Folgekurs-Quelle = einer der Begriffe in ``MUSTER``: Kursverlauf-/Minuten-
 Dateien, Pool-/Sucher-Schatten, der gereifte Export und die Ergebnis-Felder
-(``max_gain*``, ``return_Nd``, ``forward_Nd``).
+(``max_gain*``, ``max_drawdown*``, ``return_Nd``, ``forward_Nd``, auch
+zusammengesetzt ``return_{…}``/``forward_{…}``). Der Riegel-Aufruf zählt nur
+als echter Aufruf im Code (AST), nicht in Kommentar oder String.
 
 Grenzen (ehrlich): Der Lint prüft nur, OB eine Datei eine Quelle anfasst und
 ob sie den Riegel aufruft — nicht, WAS sie mit erlaubten Zeilen tut. Dateien
@@ -20,6 +22,7 @@ Datei fehlt oder fasst keine Quelle mehr an).
 """
 from __future__ import annotations
 
+import ast
 import pathlib
 import re
 import sys
@@ -28,9 +31,25 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 MUSTER = re.compile(
     r"outcome_path|minute_bars|pool_schatten|sucher_schatten|OUTCOME_PATH_FILE|MINUTE_BARS"
-    r"|max_gain_pct|max_gain_from_entry|return_\d+d|forward_\d+d"
+    r"|max_gain_pct|max_gain_from_entry|max_drawdown|return_\d+d|forward_\d+d"
+    r"|return_\{|forward_\{"
     r"|matured_backtest_export|MATURED_EXPORT_FILE")
-RIEGEL_AUFRUF = re.compile(r"\bfolgekurse_erlaubt\(")
+RIEGEL_NAME = "folgekurse_erlaubt"
+
+
+def _ruft_riegel(text: str) -> bool:
+    """Echter Aufruf im Code (AST), nicht nur ein Treffer in Kommentar/String."""
+    try:
+        tree = ast.parse(text)
+    except SyntaxError:
+        return False
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Call):
+            f = node.func
+            name = f.attr if isinstance(f, ast.Attribute) else getattr(f, "id", None)
+            if name == RIEGEL_NAME:
+                return True
+    return False
 
 # Bestand beim Bau des Riegels (11.12.2026). Jede Zeile: Datei → Grund.
 AUSNAHMEN: dict[str, str] = {
@@ -50,8 +69,10 @@ AUSNAHMEN: dict[str, str] = {
     "scripts/purge_material_8k_events.py": "Wartung: entfernt Feld, liest keine Ergebnisse aus",
     # Konfiguration / Hilfen (nur Namen, Pfade, Kalender)
     "config.py": "Konstanten und Dateinamen",
+    "fenster_riegel.py": "Riegel selbst: nennt die Quellen nur als Sperrliste",
     "trading_date.py": "Kalender; erwähnt Felder nur in Kommentaren",
-    "generate_report.py": "Report: Pfade/Kommentare, liest keine Folgekurse für Anzeige",
+    "generate_report.py": ("Report/Frontend: Backtest-Panel und Knaller-Label zeigen return_*; "
+                           "Altlast, Prüfung Blindfenster-Anzeige an Easy gemeldet (11.12.2026)"),
     "material_8k.py": "Kommentar zur Look-ahead-Konvention",
     "ssr_restriction.py": "Kommentar/Feldname, keine Auswertung",
     "wiki_attention.py": "Kommentar/Feldname, keine Auswertung",
@@ -72,6 +93,7 @@ AUSNAHMEN: dict[str, str] = {
     "scripts/expectancy_diagnose.py": "Diagnose altes Fenster",
     "scripts/erkundungsfeld.py": "Erkundungsfeld (geschlossen 18.11.2026), Kurse nur bis 23.10.2026",
     "scripts/run_ci_mock_tests.py": "Test-Runner: nur Testnamen",
+    "scripts/settled_close_measure.py": "Messlauf endgültiger Schlusskurs (read-only, nur Abweichungszählung)",
 }
 
 
@@ -93,7 +115,7 @@ def pruefe(root: pathlib.Path = ROOT, ausnahmen: dict[str, str] | None = None) -
         gesehen[rel] = bool(MUSTER.search(text))
         if not gesehen[rel]:
             continue
-        if RIEGEL_AUFRUF.search(text) or rel in ausnahmen:
+        if _ruft_riegel(text) or rel in ausnahmen:
             continue
         funde.append(f"{rel}: fasst eine Folgekurs-Quelle an, ruft folgekurse_erlaubt() "
                      "nicht auf und steht nicht auf der Ausnahmeliste")

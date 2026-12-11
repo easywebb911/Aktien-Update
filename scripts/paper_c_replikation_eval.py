@@ -12,9 +12,9 @@ Ergebnis wird in ``eval_results.jsonl`` festgeschrieben. Kein Hand-Start.
 
 Ablauf von ``run_if_due`` — die Reihenfolge IST die Schutz-Mechanik:
 
-  1. Freeze-Check (Block finden, MD5-Pin, Werte lesen, Doppellauf-Notiz da).
-  2. Sperre: steht schon eine ``paper_c_replikation``-Zeile in
-     ``eval_results.jsonl`` → Status „gesperrt“, nichts weiter.
+  1. Sperre: steht schon eine ``paper_c_replikation``-Zeile in
+     ``eval_results.jsonl`` → Status „gesperrt“ mit dem Verdikt, nichts weiter.
+  2. Freeze-Check (Block finden, MD5-Pin, Werte lesen, Doppellauf-Notiz da).
   3. Stichprobe zählen (Export, forward, Einstieg ≥ 24.10.2026, Dedup,
      Doppellauf-Ausschluss, Prädiktor endlich). Vor jedem Blick auf das
      Zielfeld fragt das Skript je Zeile den Riegel §7·0b
@@ -342,11 +342,14 @@ def run_if_due(*, handover_path, results_path, export_path, auswerten: bool,
     """Status-Dict: ``status`` ∈ {"gesperrt", "nicht_faellig", "faellig",
     "ausgewertet"}; dazu ``n``/``n_trigger`` bzw. ``verdict``.
     ``faellig`` = Auslöser erreicht, aber ``auswerten=False`` (nur Zählung)."""
-    params = read_freeze(handover_path)
+    # Sperre zuerst: nach dem Lauf zeigt der Digest das Verdikt auch dann, wenn
+    # der Block später einen Protokoll-Nachtrag (neue MD5) bekommt. Gelesen wird
+    # dabei nur eval_results.jsonl, nie der Export.
     locked, tests_before, own = lock_state(results_path)
     if locked:
         return {"status": "gesperrt", "verdict": own[0].get("verdict"),
-                "n": own[0].get("n_used"), "n_trigger": params["n_trigger"]}
+                "n": own[0].get("n_used"), "n_trigger": own[0].get("n_trigger")}
+    params = read_freeze(handover_path)
     sample = load_sample(export_path, params)
     n = len(sample["used"])
     if n < params["n_trigger"]:

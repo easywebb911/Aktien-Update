@@ -145,6 +145,12 @@ def test_02_03_trigger():
         check("03 zweiter Aufruf → gesperrt, nichts geschrieben",
               st2["status"] == "gesperrt" and p["results_path"].read_bytes() == after
               and len(pushes) == 1, st2)
+        h = p["handover_path"]
+        h.write_text(h.read_text(encoding="utf-8").replace("n ≥ 300", "n ≥ 301"), encoding="utf-8")
+        st3 = pcr.run_if_due(**p, auswerten=True, now=NOW, env=ENV_OK)
+        check("03 nach Block-Nachtrag zeigt der Status weiter das Verdikt",
+              st3["status"] == "gesperrt" and st3["verdict"] == own[0]["verdict"]
+              and p["results_path"].read_bytes() == after, st3)
 
 
 def test_04_05_ausschluesse():
