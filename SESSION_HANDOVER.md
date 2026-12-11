@@ -159,6 +159,11 @@ Anker.
 - `#785` (Branch `claude/scoreabgleich-verworfen-m3t6`): `scripts/score_check.py` überspringt Postclose-Läufe, die der Vintage-Guard zum Laufzeitpunkt verworfen hat (Easy-Entscheid 08.12.2026). Anlass: S16 rot am 08.12. mit 5 Abweichungen vom 03.12.2026, davon 4 aus dem verworfenen Lauf 16:09 ET; die INLF-Abweichung aus dem gültigen Lauf 16:43 ET (vorläufiges Volumen) wird weiter gemeldet.
 - Neuer Zähler `verworfene_laeufe` + `guard_verfuegbar` im Block; Test `scripts/mock_test_score_check_verworfen.py` (inkl. echter Läufe 03.12.); Blindheits-Wächter in `mock_test_fix_b_halbzeile.py` erlaubt genau den Guard-Import.
 
+### 08.12.2026 — Tagesschutz Postclose: zweiter Lauf hängt für denselben Tag nichts mehr an
+- `#784` (Branch `claude/tagesschutz-postclose-r7k2`): `_append_backtest_entries` und `treffer_score.append_daily` schreiben für einen Berichtstag nichts mehr, wenn er schon gültige Einträge hat (Easy-Entscheid 08.12.2026, Rat aus der #779-Nachprüfung). Anlass: am 07.12.2026 hängte der verspätete Zeitplan-Lauf (07:16 UTC) nach dem Nachhol-Lauf (05:31 UTC) FUBO als 11. Eintrag an (backtest_history, suw_daily, options_chain_raw).
+- FUBO-Eintrag bleibt mit Vermerk (open_item `doppellauf-0712-fubo`); nichts gelöscht. `options_chain_raw` weiter nur über (ticker, Datum) geschützt — offen.
+- Test `scripts/mock_test_tagesschutz.py` (ohne Fix rot, mit Fix grün); geschützte Zone `_append_backtest_entries` → protected-ok durch Easy, manueller Merge.
+
 ### 06.12.2026 — Protokollnotiz „Kandidatenkreis seit 26.05.2026 nur Yahoo“ in den laufenden Freeze-Blöcken
 - `#783` (Branch `claude/protokollnotiz-yahoo-q3n5`): datierte Notiz (Easy-Entscheid 06.12.2026, protected-ok genau für diese Notiz), Wortlaut aus PR #782. Angehängt am Ende der ungepinnten Blöcke Setup-Edge-Re-Test, KI-Score-Edge-Test, Paper C Replikation, H-I Rendite, Landkarte K1/K2.
 - Für die per MD5 gepinnten Blöcke (Paper C handelbar: `mock_test_outcome_path`; Hypothesen-Runde November 2026: `hypothesen_nov26_eval`; SUW: `suw_eval`) je ein eigener Abschnitt „ERRATUM 06.12.2026 — Protokollnotiz …“ dahinter (Muster ERRATUM 30.11.2026); diese drei Blöcke byte-gleich, Pins geprüft.
