@@ -2326,7 +2326,11 @@ SCORE_STATUS_LABELS = {
                        "(131 Aktien, 1 Fenster). 0,61 heißt: Von einer "
                        "Treffer-Aktie und einer Nicht-Treffer-Aktie hat in 61 "
                        "von 100 Fällen die Treffer-Aktie den höheren Score. "
-                       "Rendite nach 10 Tagen: kein Beleg. Kein Kaufsignal.",
+                       "Nicht belegt: Rendite nach 10 Tagen; nach Handelskosten "
+                       "schließt das Intervall 0,5 ein (0,59 [0,49; 0,67]). "
+                       "Hinweis ohne Prüfurteil (n = 20): in unruhigen "
+                       "Marktphasen (VIX 25–35) zeigte der Score in die "
+                       "Gegenrichtung (0,20 [0,03; 0,43]). Kein Kaufsignal.",
     },
     "monster": {
         "status":      "OoS-kollabiert",
@@ -2351,8 +2355,10 @@ SCORE_STATUS_LABELS = {
                        "von 100 Fällen die Treffer-Aktie den höheren Score. Er "
                        "rechnet derzeit vor allem mit Tagesbewegung und Volumen, "
                        "dazu Stichwörtern in den Nachrichten; die KI-Bewertung "
-                       "fließt praktisch nicht ein. Rendite nach 10 Tagen: kein "
-                       "Beleg. Kein Kaufsignal.",
+                       "fließt praktisch nicht ein. Nicht belegt: Rendite nach "
+                       "10 Tagen. Hinweis ohne Prüfurteil (n = 20): in unruhigen "
+                       "Marktphasen (VIX 25–35) eher Gegenrichtung (0,28 "
+                       "[0,07; 0,53], unsicher). Kein Kaufsignal.",
     },
     "conviction": {
         # 08.12.2026 (Easy-Entscheid 06.12.): Test c ausgewertet 03.12.2026
