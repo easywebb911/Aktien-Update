@@ -258,6 +258,15 @@ EVAL_BOOTSTRAP_CI_LO      = 2.5    # Erratum 22.10.2026 Punkt 2 (95% zweiseitig)
 EVAL_BOOTSTRAP_CI_HI      = 97.5
 EVAL_RESULTS_FILE         = "eval_results.jsonl"   # append-only, Repo-Root
 
+# ── Fenster-Rollregel §7·0b: technischer Riegel (seit 11.12.2026, PR A) ──────
+# Stichtag 1 ist ein EREIGNIS (alle Tests mit Blindheits-Wortlaut ausgewertet,
+# Easy bestätigt das Datum). Bis dahin bleibt der Wert None; fenster_riegel.
+# folgekurse_erlaubt() verweigert dann Folgekurse für Blindfenster-1-Einstiege
+# (außer für eingefrorene Tests nach MD5-Prüfung) und für Pool-/Sucher-
+# Schatten-Zeilen ganz. Ein gesetzter Wert lässt den Riegel ABBRECHEN, bis die
+# Regeln ab Stichtag 1 per eigenem PR gebaut sind (kein stiller Übergang).
+FENSTER_STICHTAG_1        = None
+
 # ── Sub-Scores (Struktur / Katalysator / Timing) ────────────────────────────
 # Informative Aufspaltung des Gesamt-Scores in drei Themen-Komponenten.
 # Der Gesamt-Score bleibt unverändert (score()-Funktion nicht angepasst);

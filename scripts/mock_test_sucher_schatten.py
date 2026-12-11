@@ -273,7 +273,11 @@ wf = (ROOT / ".github/workflows/daily-squeeze-report.yml").read_text(encoding="u
 check("git add sucher_schatten/" in wf, "Tageslauf committet sucher_schatten/")
 users = []
 for p in ROOT.rglob("*.py"):
-    if ".git" in p.parts or p.name.startswith("mock_test_") or p.name in ("sucher_schatten.py", "run_ci_mock_tests.py"):
+    # fenster_riegel.py / lint_fenster_riegel.py (11.12.2026): nennen den Namen nur
+    # als gesperrte Quelle des Riegels §7·0b, lesen keine Datei.
+    if ".git" in p.parts or p.name.startswith("mock_test_") or p.name in (
+            "sucher_schatten.py", "run_ci_mock_tests.py", "fenster_riegel.py",
+            "lint_fenster_riegel.py"):
         continue
     if "sucher_schatten" in p.read_text(encoding="utf-8", errors="ignore"):
         users.append(str(p.relative_to(ROOT)))

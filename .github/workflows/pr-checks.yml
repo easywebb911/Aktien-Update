@@ -79,6 +79,9 @@ jobs:
       - name: Lint token-crypto invariants
         run: python scripts/lint_token_crypto.py
 
+      - name: Lint Fenster-Riegel §7·0b
+        run: python scripts/lint_fenster_riegel.py
+
       - name: Lint NaN-bypass fields
         # 4. Lint (22.09.2026) — .get("feld") or 0 bei bekannten NaN-fähigen
         # Marktfeldern (short_float/rel_volume/score/etc.), Feldnamen-

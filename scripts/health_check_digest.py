@@ -703,6 +703,16 @@ def main(*, now_ts: datetime | None = None,
     except Exception as _eval_exc:  # pragma: no cover — äußerster Fail-Soft-Guard
         log.warning("Freeze-Eval-Autorun unerwartet: %r", _eval_exc)
         eval_lines = []
+    # Paper C Replikation (Easy-Entscheid 11.12.2026): automatischer, einmaliger
+    # Lauf beim Erreichen des Auslösers (n ≥ 300 nach Block Punkt 2–3), sonst nur
+    # die Zählzeile. Gleicher Schalter wie freeze_eval; im dry_run nie auswerten.
+    # Eigener Fail-soft-Guard (digest_hook ist raise-frei).
+    try:
+        import paper_c_replikation_eval as pcr  # noqa: E402  (lazy, scripts/ im sys.path)
+        eval_lines.append(pcr.digest_hook(
+            ROOT, auswerten=bool(EVAL_AUTORUN_ENABLED) and not dry_run, now=now_ts, log=log))
+    except Exception as _pcr_exc:  # pragma: no cover — äußerster Fail-Soft-Guard
+        log.warning("Paper-C-Replikation-Zeile unerwartet: %r", _pcr_exc)
     # Zähler für die Push-Kurzfassung (17.11.2026) — None, falls die Zeile
     # unten scheitert.
     suw_line = treffer_line = ab_line = None
