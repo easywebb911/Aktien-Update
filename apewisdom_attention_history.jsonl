@@ -587,3 +587,15 @@
 {"date":"2026-12-10","ticker":"EROC","ts_utc":"2026-12-11T11:07:21.931663+00:00","found":false,"mentions":null,"mentions_24h_ago":null,"rank":null,"rank_24h_ago":null,"upvotes":null,"quelle":"apewisdom"}
 {"date":"2026-12-10","ticker":"SERV","ts_utc":"2026-12-11T11:07:21.931753+00:00","found":false,"mentions":null,"mentions_24h_ago":null,"rank":null,"rank_24h_ago":null,"upvotes":null,"quelle":"apewisdom"}
 {"date":"2026-12-10","ticker":"TRIP","ts_utc":"2026-12-11T11:07:21.931766+00:00","found":false,"mentions":null,"mentions_24h_ago":null,"rank":null,"rank_24h_ago":null,"upvotes":null,"quelle":"apewisdom"}
+{"date":"2026-12-11","ticker":"ALMS","ts_utc":"2026-12-11T23:31:58.706491+00:00","found":false,"mentions":null,"mentions_24h_ago":null,"rank":null,"rank_24h_ago":null,"upvotes":null,"quelle":"apewisdom"}
+{"date":"2026-12-11","ticker":"AMC","ts_utc":"2026-12-11T23:31:58.706533+00:00","found":true,"mentions":11,"mentions_24h_ago":15,"rank":44,"rank_24h_ago":45,"upvotes":21,"quelle":"apewisdom"}
+{"date":"2026-12-11","ticker":"ANNX","ts_utc":"2026-12-11T23:31:58.706543+00:00","found":false,"mentions":null,"mentions_24h_ago":null,"rank":null,"rank_24h_ago":null,"upvotes":null,"quelle":"apewisdom"}
+{"date":"2026-12-11","ticker":"CABO","ts_utc":"2026-12-11T23:31:58.706549+00:00","found":true,"mentions":1,"mentions_24h_ago":null,"rank":344,"rank_24h_ago":0,"upvotes":3,"quelle":"apewisdom"}
+{"date":"2026-12-11","ticker":"FNKO","ts_utc":"2026-12-11T23:31:58.706555+00:00","found":false,"mentions":null,"mentions_24h_ago":null,"rank":null,"rank_24h_ago":null,"upvotes":null,"quelle":"apewisdom"}
+{"date":"2026-12-11","ticker":"GRPN","ts_utc":"2026-12-11T23:31:58.706560+00:00","found":true,"mentions":2,"mentions_24h_ago":null,"rank":158,"rank_24h_ago":0,"upvotes":2,"quelle":"apewisdom"}
+{"date":"2026-12-11","ticker":"JBLU","ts_utc":"2026-12-11T23:31:58.706565+00:00","found":true,"mentions":1,"mentions_24h_ago":null,"rank":313,"rank_24h_ago":0,"upvotes":1,"quelle":"apewisdom"}
+{"date":"2026-12-11","ticker":"MNRO","ts_utc":"2026-12-11T23:31:58.706569+00:00","found":true,"mentions":1,"mentions_24h_ago":1,"rank":304,"rank_24h_ago":313,"upvotes":1,"quelle":"apewisdom"}
+{"date":"2026-12-11","ticker":"OXM","ts_utc":"2026-12-11T23:31:58.706574+00:00","found":false,"mentions":null,"mentions_24h_ago":null,"rank":null,"rank_24h_ago":null,"upvotes":null,"quelle":"apewisdom"}
+{"date":"2026-12-11","ticker":"SFIX","ts_utc":"2026-12-11T23:31:58.706579+00:00","found":false,"mentions":null,"mentions_24h_ago":null,"rank":null,"rank_24h_ago":null,"upvotes":null,"quelle":"apewisdom"}
+{"date":"2026-12-11","ticker":"VEEA","ts_utc":"2026-12-11T23:31:58.706583+00:00","found":false,"mentions":null,"mentions_24h_ago":null,"rank":null,"rank_24h_ago":null,"upvotes":null,"quelle":"apewisdom"}
+{"date":"2026-12-11","ticker":"XPOF","ts_utc":"2026-12-11T23:31:58.706588+00:00","found":false,"mentions":null,"mentions_24h_ago":null,"rank":null,"rank_24h_ago":null,"upvotes":null,"quelle":"apewisdom"}
