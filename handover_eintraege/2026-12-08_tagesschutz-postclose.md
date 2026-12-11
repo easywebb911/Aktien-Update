@@ -1,0 +1,4 @@
+### 08.12.2026 — Tagesschutz Postclose: zweiter Lauf hängt für denselben Tag nichts mehr an
+- `#784` (Branch `claude/tagesschutz-postclose-r7k2`): `_append_backtest_entries` und `treffer_score.append_daily` schreiben für einen Berichtstag nichts mehr, wenn er schon gültige Einträge hat (Easy-Entscheid 08.12.2026, Rat aus der #779-Nachprüfung). Anlass: am 07.12.2026 hängte der verspätete Zeitplan-Lauf (07:16 UTC) nach dem Nachhol-Lauf (05:31 UTC) FUBO als 11. Eintrag an (backtest_history, suw_daily, options_chain_raw).
+- FUBO-Eintrag bleibt mit Vermerk (open_item `doppellauf-0712-fubo`); nichts gelöscht. `options_chain_raw` weiter nur über (ticker, Datum) geschützt — offen.
+- Test `scripts/mock_test_tagesschutz.py` (ohne Fix rot, mit Fix grün); geschützte Zone `_append_backtest_entries` → protected-ok durch Easy, manueller Merge.

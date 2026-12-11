@@ -5148,7 +5148,15 @@ noch (Umstellung erst nach Entscheid). **Rückweg:** Revert (Workflow-Block, Skr
   17:01 UTC und 03.12. 21:09 UTC (before_close) blockieren keinen späteren gültigen Lauf.
   Auch die Leser (`load_last_postclose`, `load_last_value_per_ticker`: Anzeige-Rückfall,
   Digest-Zeile) überspringen ungültige Zeilen; der Digest-Workflow installiert dafür
-  yfinance (der Guard liegt in `backtest_history`). Backtest-Append, Pool-Schatten und
+  yfinance (der Guard liegt in `backtest_history`). **Tagesschutz (seit 08.12.2026,
+  Easy-Entscheid):** der Schlüssel (datum, ticker) allein ließ eine abweichende Top-10 des
+  zweiten Laufs durch (07.12.2026: FUBO als 11. Eintrag in `backtest_history` und
+  `suw_daily`, Zeile bleibt mit Vermerk, open_item `doppellauf-0712-fubo`). Jetzt hängen
+  `_append_backtest_entries` (Nicht-Bootstrap-Einträge für den Berichtstag vorhanden) und
+  `append_daily` (gültige Zeilen für `datum` vorhanden) für diesen Tag nichts mehr an; Rolling-
+  Updates laufen weiter. Noch nur über (ticker, Datum) geschützt: `options_chain_raw`
+  (07.12. ebenfalls FUBO aus dem zweiten Lauf). Test `scripts/mock_test_tagesschutz.py`.
+  Backtest-Append, Pool-Schatten und
   `suw_daily` entscheiden mit EINER Uhrzeit (`_vg_now_et`, gemessen nach der KI-Berechnung). Lauf-Logs (`score_inflation_log`,
   `coverage_history`, `provider_health`, `health_check_log`, `vintage_guard_log`) bekommen
   je Lauf eigene Zeilen mit Zeitstempel — ein zweiter Lauf erzeugt dort eine zweite

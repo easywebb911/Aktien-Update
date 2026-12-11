@@ -358,6 +358,8 @@ def append_daily(items: Sequence[dict], path=DAILY_FILE, *, now: datetime | None
                  gate_fn=None) -> int:
     """Hängt je Eintrag eine Zeile an ``suw_daily.jsonl`` (nur anhängen).
 
+    Seit 08.12.2026 (Tagesschutz): hat ``datum`` schon Zeilen eines gültigen
+    Laufs, wird für diesen Tag gar nichts mehr geschrieben.
     Seit 02.12.2026 (Nachhol-Wächter, A2): keine Doppelzeile über (datum, ticker)
     — gezählt werden dabei nur Zeilen eines GÜLTIGEN Laufs (``_row_valid``;
     ``gate_fn`` = Vintage-Guard, vom Aufrufer übergeben). Und kein Schreiben für
@@ -367,6 +369,7 @@ def append_daily(items: Sequence[dict], path=DAILY_FILE, *, now: datetime | None
     Rückgabe: Zahl der geschriebenen Zeilen."""
     ts = (now or datetime.now(timezone.utc)).isoformat(timespec="seconds")
     seen: set[tuple] = set()
+    days_present: set = set()   # Tagesschutz (08.12.2026): Tag mit gültigen Zeilen
     try:
         with open(path, encoding="utf-8") as fh:
             for ln in fh:
@@ -376,12 +379,16 @@ def append_daily(items: Sequence[dict], path=DAILY_FILE, *, now: datetime | None
                     continue
                 if isinstance(o, dict) and _row_valid(o, gate_fn):
                     seen.add((o.get("datum"), o.get("ticker")))
+                    days_present.add(o.get("datum"))
     except OSError:
         pass
     lines = []
     for it in items:
         key = (it.get("datum"), it.get("ticker"))
-        if key in seen:
+        # Tagesschutz (Easy-Entscheid 08.12.2026): hat der Tag schon Zeilen eines
+        # gültigen Laufs, schreibt ein weiterer Lauf nichts — auch nicht für
+        # Ticker nur seiner abweichenden Top-10 (07.12.2026: FUBO als 11. Zeile).
+        if key in seen or it.get("datum") in days_present:
             continue
         try:
             if not suw_eval.is_trading_day(date.fromisoformat(str(it.get("datum")))):

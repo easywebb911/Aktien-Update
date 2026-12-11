@@ -1464,6 +1464,27 @@ def _append_backtest_entries(top10: list[dict], report_date: str,
 
     history = _load_backtest_history()
     existing_keys = {(e.get("ticker"), e.get("date")) for e in history}
+    # Tagesschutz (Easy-Entscheid 08.12.2026): hat der Berichtstag schon
+    # Nicht-Bootstrap-Einträge (ein früherer gültiger Postclose desselben Tags),
+    # hängt dieser Lauf KEINE weiteren an — auch nicht für Ticker, die nur in
+    # seiner (abweichenden) Top-10 stehen. Anlass 07.12.2026: Nachhol-Lauf
+    # 05:31 UTC (10 Einträge) + verspäteter Zeitplan-Lauf 07:16 UTC hängte FUBO
+    # als 11. Eintrag an. Alle Top-10-Ticker gelten dann als „schon vorhanden“
+    # (dieselbe Schleife, keine Abrufe für neue Einträge); Rolling-Updates und
+    # Speichern laufen unverändert weiter.
+    _day_present = any(isinstance(e, dict) and e.get("date") == report_date
+                       and e.get("source") != "bootstrap" for e in history)
+    if _day_present:
+        _blocked = [s["ticker"] for s in top10
+                    if (s["ticker"], report_date) not in existing_keys]
+        existing_keys |= {(s["ticker"], report_date) for s in top10}
+        # Bewusst in Kauf genommen (Guardian #784): fehlten dem ersten Lauf
+        # einzelne Einträge (Einzel-Guard, z. B. zeile_nicht_fuellbar), trägt
+        # auch ein späterer gültiger Lauf sie nicht mehr nach — daher warning.
+        (log.warning if _blocked else log.info)(
+            "Tagesschutz: %s hat schon Einträge — keine neuen angehängt "
+            "(gesperrt: %s)", report_date,
+            ", ".join(_blocked) if _blocked else "keine")
     # Vintage-Guard per-entry Bar-Datums-Tally (gesammelt, EIN Log nach Loop).
     _vg_skip_prior: list[tuple[str, str]] = []
     # Fix B (14.11.2026): Einträge, deren letzte Tageszeile im Postclose weder
