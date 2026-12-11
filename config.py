@@ -1887,8 +1887,9 @@ NTFY_ENABLED = True
 
 # ── Push-Gating: unvalidierte Trading-Signal-Pushes (Easy-Entscheid 06.09.2026) ──
 # Solange keine der zugrundeliegenden Scores/Trigger eine bewiesene Edge hat
-# (siehe SCORE_STATUS_LABELS — durchgängig "unvalidiert" / "heuristisch" /
-# "OoS-kollabiert" / "OoS falsifiziert"), soll nichts davon als Handlungs-
+# (siehe SCORE_STATUS_LABELS — "OoS-kollabiert" / "OoS falsifiziert" / seit
+# 08.12.2026 Setup/KI nur „Teilbeleg: 5-Tage-Treffer“, 1 Fenster, kein
+# Kaufsignal), soll nichts davon als Handlungs-
 # aufforderung aufs Handy kommen. Reine SENDE-Gates — jeder Sender prüft sein
 # Flag als ALLERERSTES und returnt dann ohne HTTP-Call. Die zugrundeliegende
 # Berechnung/Persistierung (push_history, agent_signals, exit_state,
@@ -2180,7 +2181,8 @@ COLLECT_STATUS_FIELDS = [
      # SCORE_STATUS_LABELS["conviction"] (seit #487 korrekt). Diese Sammel-Zeile
      # behauptet KEINE Reife-Schwelle/Bereitschaft mehr — die live „N gereift"
      # (aus _btData) überschritt die alte 100er-Schwelle und las sich fälschlich
-     # als „bereit", während die Status-Zeile „unvalidiert" sagt. Sie zählt nur.
+     # als „bereit", während die Status-Zeile (seit 08.12.2026 „Kein Mehrwert
+     # belegt") nichts davon sagt. Sie zählt nur.
      # Anti-Drift (#488): kein hartkodiertes Datum.
      "zählt nur, wie viel gesammelt und wie viel davon fertig ist — ein "
      "Eintrag wird erst rund 2 Wochen nach dem Kauftag fertig"),
@@ -2310,13 +2312,21 @@ WIKI_ATTENTION_STATUS_ROW = (
 # leben NUR im Eintrag, nicht als Datums-Literal in diesem Kommentar (Drift-Falle).
 SCORE_STATUS_LABELS = {
     "setup": {
-        "status":      "unvalidiert · Test läuft",
+        # 08.12.2026 (Easy-Entscheid 06.12.): Setup-Edge-Freeze ausgewertet
+        # 03.12.2026 (eval_results setup_edge_a „Beleg“, setup_edge_b
+        # „Unklar“). Farbe unverändert blau — GRÜN bleibt unvergeben (nur Teil-
+        # beleg: 1 Fenster, nur Ziel a, nach Kosten schließt das CI 0,5 ein).
+        # Zahlen aus eval_results.jsonl / Protokolleintrag 04.12.2026.
+        "status":      "Teilbeleg: 5-Tage-Treffer",
         "status_kind": "pending",
-        "status_date": "2026-06-30",
+        "status_date": "2026-12-03",
         "review_by":   None,
-        "review_cond": "Setup-Edge-Re-Test eingefroren 10.10.2026 — Auswertung "
-                       "automatisch, sobald n ≥ 250 bestätigende Zeilen vorliegen "
-                       "(kein Kalendertermin, siehe SESSION_HANDOVER.md)",
+        "review_cond": "Getestet, ob eine Aktie nach 5 Handelstagen mindestens "
+                       "5 % im Plus steht: AUC 0,61 [0,53; 0,69], n = 250 "
+                       "(131 Aktien, 1 Fenster). 0,61 heißt: Von einer "
+                       "Treffer-Aktie und einer Nicht-Treffer-Aktie hat in 61 "
+                       "von 100 Fällen die Treffer-Aktie den höheren Score. "
+                       "Rendite nach 10 Tagen: kein Beleg. Kein Kaufsignal.",
     },
     "monster": {
         "status":      "OoS-kollabiert",
@@ -2326,23 +2336,35 @@ SCORE_STATUS_LABELS = {
         "review_cond": "falsifiziert (AUC-Kollaps 0.76→0.51) — kein Re-Test geplant",
     },
     "ki": {
-        "status":      "heuristisch · Test läuft",
+        # 08.12.2026 (Easy-Entscheid 06.12.): KI-Score-Freeze ausgewertet
+        # 03.12.2026 (ki_score_a „Beleg“, ki_score_b „Unklar“). Alle 250 Zeilen
+        # über den Stichwort-Weg (ki_sentiment_source = keyword) — daher der
+        # Zusatz im Schild. Farbe unverändert grau.
+        "status":      "Teilbeleg: 5-Tage-Treffer (Stichwort-Weg)",
         "status_kind": "heuristic",
-        "status_date": "2026-07-15",
+        "status_date": "2026-12-03",
         "review_by":   None,
-        "review_cond": "KI-Score-Edge-Test eingefroren 13.10.2026 (Erratum "
-                       "16.10.) — Auswertung automatisch, sobald n ≥ 250 "
-                       "bestätigende Zeilen vorliegen (kein Kalendertermin)",
+        "review_cond": "Getestet, ob eine Aktie nach 5 Handelstagen mindestens "
+                       "5 % im Plus steht: AUC 0,64 [0,57; 0,71], n = 250 "
+                       "(131 Aktien, 1 Fenster). 0,64 heißt: Von einer "
+                       "Treffer-Aktie und einer Nicht-Treffer-Aktie hat in 64 "
+                       "von 100 Fällen die Treffer-Aktie den höheren Score. Er "
+                       "rechnet derzeit vor allem mit Tagesbewegung und Volumen, "
+                       "dazu Stichwörtern in den Nachrichten; die KI-Bewertung "
+                       "fließt praktisch nicht ein. Rendite nach 10 Tagen: kein "
+                       "Beleg. Kein Kaufsignal.",
     },
     "conviction": {
-        "status":      "Aggregat · Test läuft",
+        # 08.12.2026 (Easy-Entscheid 06.12.): Test c ausgewertet 03.12.2026
+        # (setup_edge_conviction_c „Unklar“). Farbe unverändert blau.
+        "status":      "Kein Mehrwert belegt",
         "status_kind": "pending",
-        "status_date": "2026-07-28",
+        "status_date": "2026-12-03",
         "review_by":   None,
-        "review_cond": "Test c (Conviction-Zusatznutzen) im Setup-Edge-"
-                       "Freeze, Erratum 10.10.2026 — Auswertung automatisch "
-                       "gemeinsam mit dem Setup-Edge-Re-Test, sobald n ≥ 250 "
-                       "bestätigende Zeilen vorliegen",
+        "review_cond": "Getestet, ob Conviction 5-Tage-Treffer besser trennt "
+                       "als der Setup-Score: Unterschied −0,06 [−0,14; +0,03], "
+                       "n = 250 (1 Fenster) — kein belegter Zusatznutzen. Kein "
+                       "Kaufsignal.",
     },
     "earliness": {
         "status":      "OoS falsifiziert (AUC 0.77 → 0.47–0.52)",
@@ -2502,18 +2524,19 @@ PAPER_C_BADGE = {
 # Platzhalter {n_tests} / {belege} / {stand} füllt der Renderer aus
 # eval_results.jsonl (Zeilen = ausgewertete Bestätigungstests, verdict
 # „Beleg“, jüngstes evaluated_at) — Teil B 13.11.2026, statt fester „4“.
-# PFLEGE: Der feste Satzteil „nur für Gipfel-Ziele …, je 1 Fenster; kein Beleg
-# für eine Rendite“ stimmt nur, solange jeder „Beleg“ in eval_results ein
-# Gipfel-Ziel aus 1 Fenster ist (Stand 13.11.: paper_c_gipfel, hi_s1). Kommt
-# ein Rendite-Beleg oder eine Replikation dazu, diesen Text mit anpassen.
+# PFLEGE: Der feste Satzteil nennt die Ziele der „Beleg“-Zeilen in
+# eval_results (Stand 08.12.2026: Gipfel-Ziele paper_c_gipfel, hi_s1;
+# 5-Tage-Treffer setup_edge_a, ki_score_a; je 1 Fenster; 10-Tage-Rendite
+# „Unklar“). Kommt ein neuer Beleg oder eine Replikation dazu, Text anpassen.
 VALIDATION_SUMMARY_TEXT = (
     "Stand {stand}: {n_tests} Bestätigungstests ausgewertet, {belege} "
-    "— nur für Gipfel-Ziele (Hoch ≥ 30 %), je 1 Fenster; kein Beleg für "
-    "eine Rendite. Paper C: Replikation der Spanne Schätzung ~Dez. 2026, "
-    "handelbare Variante (ab Einstiegskurs) Schätzung ~Ende Jan. 2027. H-I: "
-    "Bestätigung und Rendite-Test laufen. Exit-B.1 „Unklar“ — Nachfolger-Test "
-    "läuft (n=500, Schätzung ~Mitte 2027). Setup/Conviction und KI: Tests "
-    "laufen, Auswertung automatisch bei n ≥ 250."
+    "— je 1 Fenster: Gipfel-Ziele (Hoch ≥ 30 %) und 5-Tage-Treffer "
+    "(Setup, KI: nach 5 Handelstagen mindestens 5 % im Plus); kein Beleg für "
+    "die Rendite nach 10 Tagen, Conviction ohne belegten Mehrwert. Paper C: "
+    "Replikation der Spanne Schätzung ~Dez. 2026, handelbare Variante (ab "
+    "Einstiegskurs) Schätzung ~Ende Jan. 2027. H-I: Bestätigung und "
+    "Rendite-Test laufen. Exit-B.1 „Unklar“ — Nachfolger-Test läuft (n=500, "
+    "Schätzung ~Mitte 2027). Kein Kaufsignal."
 )
 
 # Status-Drift-Wecker (Teil 2): der TÄGLICHE Daily-Run (generate_report.main)

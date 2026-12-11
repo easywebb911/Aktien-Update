@@ -106,8 +106,10 @@ def test_05_reflects_validation_not_data() -> None:
     cc = _conf_class_with(REAL)
     css, title, _ = cc("setup")
     assert css == "sb-conf-heur", \
-        "Setup muss unter der echten config gedimmt sein (unvalidiert)"
-    assert "unvalidiert" in title
+        "Setup muss unter der echten config gedimmt sein (nicht validiert)"
+    # Seit 08.12.2026 „Teilbeleg: 5-Tage-Treffer“ — weiterhin nicht validated.
+    assert REAL["setup"]["status_kind"] != "validated"
+    assert REAL["setup"]["status"] in title
 
 
 def test_06_single_source_not_score_confidence() -> None:

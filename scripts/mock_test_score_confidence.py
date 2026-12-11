@@ -178,17 +178,17 @@ def test_entry_fields_data_dimension_only():
 def test_html_two_dimensions_separated():
     res = compute_score_confidence(_bh(600))
     rows_html, computed_at = _score_confidence_rows_html(res)
-    # Validierungs-Status aus config (Single-Source) — Setup = unvalidiert ·
-    # Test läuft (Freeze-Auswertung automatisch bei n≥250, 23.10.2026-Refresh).
+    # Validierungs-Status aus config (Single-Source) — Setup = Teilbeleg
+    # 5-Tage-Treffer (Freeze ausgewertet 03.12.2026, Schild seit 08.12.2026).
     # Farbpunkt (aus status_kind, CSS-Klasse — Setup=pending=blau) + Status
     # (fett, vollbreit) in getrennten Spans. KEIN Emoji mehr.
     assert "conf-status-dot conf-kind-pending" in rows_html, rows_html
-    assert "<strong>unvalidiert · Test läuft</strong>" in rows_html, rows_html
+    assert "<strong>Teilbeleg: 5-Tage-Treffer</strong>" in rows_html, rows_html
     assert "🔴" not in rows_html and "🟢" not in rows_html, "Emoji-Punkt sollte weg sein"
     # Daten-Dimension getrennt, mit n + tier.
     assert "Datenbasis: n=600 gereift (groß)" in rows_html, rows_html
     # Befund-Datum aus config (DE-formatiert) — nicht Render-Zeit.
-    assert "Befund 30.06.2026" in rows_html, rows_html
+    assert "Befund 03.12.2026" in rows_html, rows_html
     # Panel darf das alte „robust"-Wort NICHT mehr zeigen.
     assert "robust" not in rows_html, "verbranntes Wort 'robust' im Panel"
     assert computed_at == res["computed_at"]

@@ -129,8 +129,12 @@ def _test_display():
            f"got css={m_css!r} title={m_title!r}")
     # A3b: Setup ist unter Single-Source EBENFALLS gedimmt (kein Schein-„robust"
     # mehr); Monster bleibt via Status-Text + Neutral-Farbe differenziert.
-    _check("A3b _conf_class('setup') gedimmt (unvalidiert, kein Schein-robust)",
-           s_css == "sb-conf-heur" and "unvalidiert" in s_title,
+    # Seit 08.12.2026 trägt Setup das Schild „Teilbeleg: 5-Tage-Treffer“ —
+    # weiterhin NICHT validated, also gedimmt; der Tooltip nennt den Status.
+    _s_lbl = config.SCORE_STATUS_LABELS["setup"]
+    _check("A3b _conf_class('setup') gedimmt (nicht validiert, kein Schein-robust)",
+           s_css == "sb-conf-heur" and _s_lbl["status_kind"] != "validated"
+           and _s_lbl["status"] in s_title,
            f"got css={s_css!r} title={s_title!r}")
     _check("A3c Monster-Status ≠ Setup-Status (eigenständige Neutralisierung)",
            config.SCORE_STATUS_LABELS["monster"]["status"]
