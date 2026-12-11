@@ -1,0 +1,52 @@
+Health-Check-Digest 2026-12-11 — vollständig (erstellt 2026-12-11 01:59 UTC)
+
+⚠️ Health-Check-Digest 2026-12-11
+🔴 1 crit · 🟡 1 warn · ✅ 5 ok
+
+State-Fails:
+  • S16: Wahrheits-Abgleich: 8 Zeilen weichen ab (PLCE 06.05.2026 max_drawdown_pct -13.75→-23.92, PLCE 14.05.2026 max_gain_pct 74.68→14.94, PLCE 14.05.2026 max_drawdown_pct -28.44→-23.92)
+  • S17: Export-Plausibilität: 1 Zeile(n) mit entry_price ≠ Schluss D (outcome_path), 0 mit Datum an einem Nicht-Handelstag (Preis geprüft 869, mit Kapitalmaßnahme 22, Altbestand Preis 55 / Datum 0) — nur Zählung, keine Werte (3× im 24h-Fenster)
+
+📊 Re-Test-Zähler (§4): n = 342/250 · Export 1567 Zeilen
+🧪 Freeze-Zähler: Setup/Conviction n = 300/250 · Rate 70 Zeilen/7 Handelstage (28T) · KI-Abdeckung (letzter Report-Tag) 12/12
+🔍 Wahrheits-Abgleich: 81 Zeilen · 8 Abweichung · 15 neu-adjustiert · 15 bekannt (geprüft) · 0 unbekannt (Yahoo 0, leer 0) · max |Δ| 261,59 pp · Score-Abgleich 2 Abend(e)/20 Zeilen: 0 mit |Δ| ≥ 0,5, Wechsel 70 0 (Info 0), Rangwechsel max 0
+🏛 Inst-Ownership: läuft · 407 Ticker · 3231 Punkte
+🎯 Options-OI: läuft · 2026-12-09: 12 Ticker mit Kette (von 12) · 247 gesamt · 873 Punkte
+📦 Options-Rohkette: läuft · 344 Ticker-Tage · letzter Tag 2026-12-09: 12 Ticker · Bid&Ask > 0 bei 2 von 40 ATM-nahen Strikes (±10 %)
+📈 Kursverlauf: läuft · 872 Zeilen · jüngster Einstieg 23.11.2026 · letzter Lauf 10.12.2026
+🕐 Minutenkurse: läuft · 381 Einstiege · jüngster Tag 1 08.12.2026 · letzter Lauf 10.12.2026 · 10 ohne Minuten
+🧾 Gewinn-Felder (letzter Bericht 09.12.): Überraschung 12/12 · letzter 8-K-Termin 11/12 · 8-K 14 Tage 12/12
+🕳 Halbzeilen (Kurs-Batch, letzte Zeile ohne Schluss): Postclose 10.12. 09:56 UTC 0,0 % · Premarket 10.12. 22:46 UTC 1,3 % — Hinweis, kein Alarm
+🧩 0 Einträge entfallen: Zeile nicht füllbar (24 h) · 0 in 7 Tagen
+📉 FTD: läuft (no_new_file) · neuestes File cnsfails202611a.zip · 66 Ticker · 437 Punkte · zuletzt verfügbar 2026-11-30
+📋 Reg-SHO: läuft · nasdaq=ok:1 nyse=ok:27 · heute 2 geprüft / 0 none · 873 Punkte
+📰 News-Abdeckung: letzter Lauf Top-10 10/10 · Watchlist 2/2 · Quelle yfinance 0 / RSS 56
+🗣 Reddit-Schatten (ApeWisdom): läuft · 4 Ticker · 60 Punkte
+📡 Abdeckung options_atm: letzter Lauf 5/5
+📡 Abdeckung earnings_date: letzter Lauf 10/10
+📡 Abdeckung earnings_surprise: letzter Lauf 10/10
+ℹ️ reddit_mentions: bekannt tot (siehe open_items: bekannt-tote-quellen-digest)
+ℹ️ fda_calendar: bekannt tot (siehe open_items: bekannt-tote-quellen-digest)
+ℹ️ openinsider: bekannt tot (siehe open_items: bekannt-tote-quellen-digest)
+📡 Abdeckung apewisdom_shadow: letzter Lauf 12/12
+📡 Abdeckungs-Übersicht: 0 von 4 Quellen unter Baseline · 3 bekannt tot (ausgenommen)
+⏰ Überfällig seit 8 Tagen: pr532-or0-sibling-bugs
+⏰ Überfällig seit 8 Tagen: nan-bypass-baseline-70
+⏰ Überfällig seit 8 Tagen: ki-score-edge-freeze
+⏰ Überfällig seit 8 Tagen: options-chain-raw-sammelfeld
+⏰ Überfällig seit 8 Tagen: finra-ssr-utc-cache-key
+⏰ Überfällig seit 3 Tagen: verwaesserung-sammlung
+🧪 Setup-Edge/Conviction ausgewertet: setup_edge_a: Beleg; setup_edge_b: Unklar; setup_edge_conviction_c: Unklar, Details in eval_results.jsonl
+🧪 KI-Score ausgewertet: ki_score_a: Beleg; ki_score_b: Unklar, Details in eval_results.jsonl
+🧪 Exit-B.1 (§4) ausgewertet: exit_b1_a: nicht belegt (Haupt: Unklar, Sensitivität: Unklar); exit_b1_b: nicht belegt (Haupt: Unklar, Sensitivität: Unklar), Details in eval_results.jsonl
+🧪 SUW (Einstiegstage): n = 20/60
+📐 Treffer-Score: 12/12 mit Wert (Stand 09.12., vorläufig)
+🧾 Optionen Handelszeit (08.12.): Kette 5/10 · ATM-Paar 4/5 (80 %)
+🟡 Datenprüfung Short Float (09.12.): 1 von 12 auffällig (METC)
+🧾 Verwässerung (09.12.): 0 von 12 mit 424B5 · 2 mit 424B · 0 unbekannt
+🛰 Externer Auslöser: letzter extern ausgelöster Wächter-Lauf vor 13 h (10.12. 12:30 UTC, success)
+🗂 Pool-Schatten: läuft · letzter Tag 09.12. · Zeilen 438 · Kandidaten je Tag (Median) 33 · CIK 39/39
+🔎 Sucher-Schatten: läuft · letzter Tag 09.12. (Stichtag 30.11.) · Zeilen 152 · am letzten Tag 68 (A 19 · B 49), davon nicht im Yahoo-Kreis 68
+🤖 Haiku: 7/12 Parse-Fehler (letzter Lauf 22:47 UTC) · 24 h: 39/48 in 4 Läufen
+🗣 ApeWisdom-Schatten: 290/500 Top-10-Einstiege mit Abdeckungs-Angabe (Wiedervorlage bei 500)
+Letzter erfolgreicher Run: 2026-12-10T22:47:48Z
