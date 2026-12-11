@@ -1403,6 +1403,15 @@
     "substrate": "none",
     "reason": "no_p249"
   },
+  "MATW": {
+    "qid": "Q110220617",
+    "title": null,
+    "resolved_at": "2026-12-11T05:31:43Z",
+    "issuer_verified": false,
+    "company_name_at_resolve": "Matthews International Corporation",
+    "substrate": "none",
+    "reason": "no_article"
+  },
   "METC": {
     "qid": null,
     "title": null,
@@ -2104,6 +2113,15 @@
     "company_name_at_resolve": "Tyra Biosciences, Inc.",
     "substrate": "none",
     "reason": "no_p249"
+  },
+  "UAA": {
+    "qid": "Q2031485",
+    "title": "Under_Armour",
+    "resolved_at": "2026-12-11T05:31:43Z",
+    "issuer_verified": true,
+    "company_name_at_resolve": "Under Armour, Inc.",
+    "substrate": "en",
+    "reason": null
   },
   "UAMY": {
     "qid": null,

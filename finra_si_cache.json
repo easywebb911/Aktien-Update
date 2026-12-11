@@ -126,6 +126,48 @@
    ],
    "symbol_geprueft": true
   },
+  "AESI": {
+   "abgerufen_utc": "2026-12-11T05:31:36+00:00",
+   "records": [
+    {
+     "bestand": 30973890,
+     "revision": null,
+     "settlement_date": "2026-11-30",
+     "split": null
+    },
+    {
+     "bestand": 27264496,
+     "revision": null,
+     "settlement_date": "2026-11-13",
+     "split": null
+    },
+    {
+     "bestand": 23117030,
+     "revision": null,
+     "settlement_date": "2026-10-30",
+     "split": null
+    },
+    {
+     "bestand": 22757413,
+     "revision": null,
+     "settlement_date": "2026-10-15",
+     "split": null
+    },
+    {
+     "bestand": 23715292,
+     "revision": null,
+     "settlement_date": "2026-09-30",
+     "split": null
+    },
+    {
+     "bestand": 24004387,
+     "revision": null,
+     "settlement_date": "2026-09-15",
+     "split": null
+    }
+   ],
+   "symbol_geprueft": true
+  },
   "AFYA": {
    "abgerufen_utc": "2026-11-28T03:29:48+00:00",
    "records": [
@@ -3766,6 +3808,48 @@
      "bestand": 9440216,
      "revision": null,
      "settlement_date": "2026-08-31",
+     "split": null
+    }
+   ],
+   "symbol_geprueft": true
+  },
+  "UAA": {
+   "abgerufen_utc": "2026-12-11T05:31:36+00:00",
+   "records": [
+    {
+     "bestand": 64593869,
+     "revision": null,
+     "settlement_date": "2026-11-30",
+     "split": null
+    },
+    {
+     "bestand": 59425469,
+     "revision": null,
+     "settlement_date": "2026-11-13",
+     "split": null
+    },
+    {
+     "bestand": 64052429,
+     "revision": null,
+     "settlement_date": "2026-10-30",
+     "split": null
+    },
+    {
+     "bestand": 61744012,
+     "revision": null,
+     "settlement_date": "2026-10-15",
+     "split": null
+    },
+    {
+     "bestand": 65144528,
+     "revision": null,
+     "settlement_date": "2026-09-30",
+     "split": null
+    },
+    {
+     "bestand": 53494344,
+     "revision": null,
+     "settlement_date": "2026-09-15",
      "split": null
     }
    ],

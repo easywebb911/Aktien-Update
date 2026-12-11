@@ -7026,6 +7026,12 @@
       "shares_short": 109185178,
       "short_pct_float": 33.54,
       "pub_date": "2026-11-24"
+    },
+    {
+      "settlement_date": "2026-11-30",
+      "shares_short": 105800356,
+      "short_pct_float": 32.5,
+      "pub_date": "2026-12-09"
     }
   ],
   "GO": [
@@ -9666,6 +9672,12 @@
       "shares_short": 27264496,
       "short_pct_float": 30.32,
       "pub_date": "2026-11-24"
+    },
+    {
+      "settlement_date": "2026-11-30",
+      "shares_short": 30973890,
+      "short_pct_float": 34.44,
+      "pub_date": "2026-12-09"
     }
   ],
   "HIVE": [
@@ -10470,6 +10482,12 @@
       "shares_short": 41847810,
       "short_pct_float": 26.27,
       "pub_date": "2026-11-24"
+    },
+    {
+      "settlement_date": "2026-11-30",
+      "shares_short": 39421002,
+      "short_pct_float": 24.81,
+      "pub_date": "2026-12-09"
     }
   ],
   "OPTU": [
@@ -11781,6 +11799,12 @@
       "shares_short": 43454090,
       "short_pct_float": 17.76,
       "pub_date": "2026-11-24"
+    },
+    {
+      "settlement_date": "2026-11-30",
+      "shares_short": 46097229,
+      "short_pct_float": 18.84,
+      "pub_date": "2026-12-09"
     }
   ],
   "NFE": [
@@ -12564,6 +12588,12 @@
       "shares_short": 39178754,
       "short_pct_float": 19.98,
       "pub_date": "2026-11-10"
+    },
+    {
+      "settlement_date": "2026-11-30",
+      "shares_short": 42154415,
+      "short_pct_float": 21.5,
+      "pub_date": "2026-12-09"
     }
   ],
   "BKYI": [
@@ -12834,6 +12864,12 @@
       "shares_short": 8346143,
       "short_pct_float": 16.79,
       "pub_date": "2026-11-10"
+    },
+    {
+      "settlement_date": "2026-11-30",
+      "shares_short": 8177888,
+      "short_pct_float": 16.45,
+      "pub_date": "2026-12-09"
     }
   ],
   "REF": [
@@ -13767,6 +13803,12 @@
       "shares_short": 28231262,
       "short_pct_float": 32.58,
       "pub_date": "2026-11-24"
+    },
+    {
+      "settlement_date": "2026-11-30",
+      "shares_short": 26798800,
+      "short_pct_float": 30.92,
+      "pub_date": "2026-12-09"
     }
   ],
   "SXTC": [
@@ -13962,6 +14004,12 @@
       "shares_short": 64052429,
       "short_pct_float": 44.78,
       "pub_date": "2026-11-10"
+    },
+    {
+      "settlement_date": "2026-11-30",
+      "shares_short": 64593869,
+      "short_pct_float": 45.16,
+      "pub_date": "2026-12-09"
     }
   ],
   "WGO": [
@@ -14415,6 +14463,12 @@
       "shares_short": 10216297,
       "short_pct_float": 24.69,
       "pub_date": "2026-11-24"
+    },
+    {
+      "settlement_date": "2026-11-30",
+      "shares_short": 11129634,
+      "short_pct_float": 26.9,
+      "pub_date": "2026-12-09"
     }
   ],
   "WNC": [
