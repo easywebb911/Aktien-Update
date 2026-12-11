@@ -155,6 +155,10 @@ Anker.
 
 *(Einträge ab 17.11.2026 kommen aus `handover_eintraege/` (eine Datei je PR), neueste zuerst; ältere Einträge stehen darunter.)*
 
+### 11.12.2026 — Methodik-Text: fehlende Einschränkungen nachgetragen (Nachtrag zu #786)
+- `#788` (Branch `claude/methodik-einschraenkungen-t2v8`): Laut Auftrag 04.12.2026 nennt der Methodik-Text auch, was nicht belegt ist. #786 nannte nur die 10-Tage-Rendite. Ergänzt in `SCORE_STATUS_LABELS` (`review_cond`): Setup „nach Handelskosten schließt das Intervall 0,5 ein (0,59 [0,49; 0,67])“ und „Hinweis ohne Prüfurteil (n = 20): in unruhigen Marktphasen (VIX 25–35) zeigte der Score in die Gegenrichtung (0,20 [0,03; 0,43])“, KI „Hinweis ohne Prüfurteil (n = 20): … eher Gegenrichtung (0,28 [0,07; 0,53], unsicher)“ (Guardian: KI-Intervall schließt 0,5 ein, daher nicht „gegenläufig“). Zahlen aus `freeze_zusatzangaben_n250.json` (Zusatzangaben, kein Verdikt). KI nach Kosten 0,66 [0,58; 0,74] schließt 0,5 nicht ein, daher dort kein Kosten-Satz.
+- Schilder, Farben und Golden unverändert. Kein Score-/Filter-/Push-Effekt.
+
 ### 11.12.2026 — Vermerk Doppelläufe 07.12. und 09.12.2026 (open_items, nichts gelöscht)
 - `#787` (Branch `claude/vermerk-doppellauf-k4p9`): open_item `doppellauf-0712-fubo` umbenannt auf „Doppelläufe 07.12. und 09.12.2026“ und ergänzt um CCCC und DFH (09.12.2026, Zeitplan-Lauf 10.12. 09:55 UTC nach dem Wächter-Lauf (gestartet 05:31 UTC), vor dem Merge von #784). Regel: je Berichtstag zählen nur Einträge des ersten gültigen Postclose-Laufs; die Zusatz-Einträge in `backtest_history.json`, `suw_daily.jsonl`, `options_chain_raw.jsonl`, `options_oi_history.json` und später `outcome_path.jsonl` überspringt jede Auswertung. Nachtrag gleichen Inhalts in `auswertungs-skripte-frist`.
 - Geprüft: seit 05.11.2026 haben nur 07.12. (11) und 09.12. (12) mehr als 10 Nicht-Bootstrap-Einträge. Pool-Schatten und Sucher-Schatten sauber. Freeze-Blöcke unverändert (Wortlaut nur vorgeschlagen).
