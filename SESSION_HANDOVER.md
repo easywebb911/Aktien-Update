@@ -155,6 +155,12 @@ Anker.
 
 *(Einträge ab 17.11.2026 kommen aus `handover_eintraege/` (eine Datei je PR), neueste zuerst; ältere Einträge stehen darunter.)*
 
+### 11.12.2026 — Technische Notiz „Doppellauf-Einträge ausgeschlossen“ in den laufenden Freeze-Blöcken
+- `#789` (Branch `claude/notiz-doppellauf-n4x8`): datierte Notiz (Easy-Entscheid 11.12.2026, protected-ok genau für diese Notiz): Einträge aus einem zweiten Postclose-Lauf desselben Berichtstags (FUBO 07.12.2026, CCCC und DFH 09.12.2026) werden von jeder Auswertung ausgeschlossen; Kriterium nur Schreibzeitpunkt.
+- Angehängt am Ende der ungepinnten Blöcke Exit-B.1-Nachfolger, Paper C Replikation, H-I Rendite, Landkarte K1/K2 und H5.
+- Für die per MD5 gepinnten Blöcke (Paper C handelbar, Hypothesen-Runde November 2026, SUW) je ein eigener Abschnitt „ERRATUM 11.12.2026 — Technische Notiz …“ dahinter; die Blöcke bleiben byte-gleich, alle vier Pins geprüft.
+- Nicht berührt: bereits ausgewertete Blöcke (§4 05.08., Setup-Edge, KI-Score, Paper C 07.11.) und Holm-Familie November (keine eigene Population). `freeze_eval.py` unverändert: alle drei Familien dort sind ausgewertet.
+
 ### 11.12.2026 — Methodik-Text: fehlende Einschränkungen nachgetragen (Nachtrag zu #786)
 - `#788` (Branch `claude/methodik-einschraenkungen-t2v8`): Laut Auftrag 04.12.2026 nennt der Methodik-Text auch, was nicht belegt ist. #786 nannte nur die 10-Tage-Rendite. Ergänzt in `SCORE_STATUS_LABELS` (`review_cond`): Setup „nach Handelskosten schließt das Intervall 0,5 ein (0,59 [0,49; 0,67])“ und „Hinweis ohne Prüfurteil (n = 20): in unruhigen Marktphasen (VIX 25–35) zeigte der Score in die Gegenrichtung (0,20 [0,03; 0,43])“, KI „Hinweis ohne Prüfurteil (n = 20): … eher Gegenrichtung (0,28 [0,07; 0,53], unsicher)“ (Guardian: KI-Intervall schließt 0,5 ein, daher nicht „gegenläufig“). Zahlen aus `freeze_zusatzangaben_n250.json` (Zusatzangaben, kein Verdikt). KI nach Kosten 0,66 [0,58; 0,74] schließt 0,5 nicht ein, daher dort kein Kosten-Satz.
 - Schilder, Farben und Golden unverändert. Kein Score-/Filter-/Push-Effekt.
