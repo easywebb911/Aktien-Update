@@ -2,11 +2,11 @@
   "abruf_fehler_ticker": {},
   "davon_null_nach_grund": {},
   "erneut_versuchen": 0,
-  "geschrieben": 10,
+  "geschrieben": 20,
   "gesperrt_ohne_freeze": 0,
-  "last_run_utc": "2026-12-10T11:36:53+00:00",
-  "nicht_reif": 113,
+  "last_run_utc": "2026-12-11T12:22:24+00:00",
+  "nicht_reif": 103,
   "rate_limit_abbruch": false,
   "schema_v": 1,
-  "zeilen_gesamt": 872
+  "zeilen_gesamt": 892
 }
