@@ -342,7 +342,11 @@ allowed = {"pool_schatten.py", "generate_report.py", "scripts/health_check_diges
            "scripts/mock_test_verwaesserung.py",
            # Sucher-Schatten (06.12.2026): Test prüft nur die Hook-Reihenfolge
            "scripts/mock_test_sucher_schatten.py",
-           ".github/workflows/daily-squeeze-report.yml"}
+           ".github/workflows/daily-squeeze-report.yml",
+           # Riegel §7·0b (11.12.2026): nennen den Namen nur als gesperrte Quelle,
+           # lesen keine Datei (fenster_riegel verweigert Pool-Schatten immer)
+           "fenster_riegel.py", "scripts/lint_fenster_riegel.py",
+           "scripts/mock_test_fenster_riegel.py"}
 check(set(users) <= allowed, f"Konsumenten nur Digest/Writer/Workflow/Tests: {sorted(set(users) - allowed)}")
 gr_uses = re.findall(r"_pool_schatten\.(\w+)", src)
 check(set(gr_uses) <= {"run", "log_line", "is_warning"}, f"Daily-Run ruft nur run/log_line/is_warning: {set(gr_uses)}")

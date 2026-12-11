@@ -5093,6 +5093,28 @@ Wiedervorlage im open_item `fenster-rollregel`. Kurz:
   sofort erlaubt, werden im open_item `fenster-rollregel` vermerkt und zählen nicht gegen das Suchbudget.
 - Freeze-Blöcke bleiben unverändert („blind“ dort = Blindfenster 1).
 
+### Technischer Riegel §7·0b und Paper C Replikation (seit 11.12.2026, PR A)
+
+- **Riegel** `fenster_riegel.folgekurse_erlaubt(einstieg, quelle=, freeze_family=, block_md5_geprueft=)`:
+  solange `config.FENSTER_STICHTAG_1 = None` gilt: Pool-/Sucher-Schatten **nie**; Top-10 vor
+  24.10.2026 ja; Top-10 ab 24.10.2026 nur für eine eingetragene Freeze-Familie
+  (`FREEZE_FAMILIEN_BLINDFENSTER_1`) nach geprüfter Block-MD5. Ist der Stichtag gesetzt, bricht der
+  Riegel ab, bis die Regeln danach per eigenem PR gebaut sind. Er rechnet nichts und ändert nichts.
+- **Lint** `scripts/lint_fenster_riegel.py` (pr-checks): jede `.py` im Root/`scripts/`, die eine
+  Folgekurs-Quelle anfasst (`outcome_path`, `minute_bars`, Pool-/Sucher-Schatten, gereifter Export,
+  `max_gain*`, `return_Nd`, `forward_Nd`), muss den Riegel aufrufen oder mit Grund auf `AUSNAHMEN`
+  stehen (Bestand 11.12.2026). Veraltete Ausnahmen sind ebenfalls rot. Grenze: prüft nicht, was eine
+  Datei mit erlaubten Zeilen tut; `mock_test_*`, `lint_*` und Workflow-Inline-Python nicht gescannt.
+- **Paper C Replikation** `scripts/paper_c_replikation_eval.py`: läuft **automatisch** im
+  Health-Check-Digest (Easy-Entscheid 11.12.2026, Schalter `EVAL_AUTORUN_ENABLED`, nie im dry_run),
+  sobald n ≥ 300 nach Block Punkt 2–3 (Export, forward, Einstieg ≥ 24.10.2026, Dedup, ohne die
+  Doppellauf-Einträge FUBO 07.12./CCCC+DFH 09.12., Prädiktor und `max_gain_pct` endlich). Genau ein
+  Lauf: Sperre über `family = paper_c_replikation` in `eval_results.jsonl`; MD5-Pin des Blocks;
+  Lauf-Ort-Guard (Actions, main). Vorher nur die Zählzeile „🧪 Paper C Replikation: n = x/300“ —
+  „max_gain endlich“ ist reine Zählung, kein Wert in Log oder Ausgabe. `paper_c_eval.py` bleibt
+  byte-gleich (SHA-256-Pin im Test; der erste Lauf wird aus einer Fixture byte-gleich nachgerechnet).
+  Tests `scripts/mock_test_paper_c_replikation_eval.py`, `scripts/mock_test_fenster_riegel.py`.
+
 ## Push des Tageslaufs: Wiederholung und Notnetz (seit 01.12.2026, Kurzplan B PR 1)
 
 `scripts/commit_and_push.py` übernimmt im Schritt „Commit and publish report“ Rebase und Push

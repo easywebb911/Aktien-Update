@@ -604,9 +604,9 @@
       "id": "paper-c-replikations-skript",
       "title": "scripts/paper_c_eval.py fuer die Replikation parametrisieren (Block-Name, Fenster)",
       "opened": "2026-11-07",
-      "description": "Das Paper-C-Skript (#661) ist fest auf den ersten Block (MD5-Pin 51e187ad...), das Fenster 21.07.-23.10.2026, zwei Ziele und die Familie 'Runde November 2026' (2alpha/3, Holm innen) gebaut. Fuer die Replikation (Block 'VORABREGISTRIERUNG -- Paper C Replikation (Gipfel)') per Parameter wiederverwendbar machen: Block-Name + eigener MD5-Pin, Fenster ab 24.10.2026 ohne Obergrenze, ein Ziel, alpha=0,05 ohne Holm, Ausloeser n>=300 statt Freeze-Zaehlung 672/4, eigene Sperre (family paper_c_replikation). Bedingung: der erste Lauf darf sich in Verhalten und Ausgabe nicht aendern (Mock-Test des ersten Laufs bleibt unveraendert gruen). Mock-Tests nur mit synthetischen Daten. Ausloeser-Mechanik (Workflow-Input oder Digest-Autorun) dabei entscheiden. Bauen spaetestens, bevor n=300 erreicht ist.",
-      "status": "offen",
-      "status_date": "2026-11-07"
+      "description": "Das Paper-C-Skript (#661) ist fest auf den ersten Block (MD5-Pin 51e187ad...), das Fenster 21.07.-23.10.2026, zwei Ziele und die Familie 'Runde November 2026' (2alpha/3, Holm innen) gebaut. Fuer die Replikation (Block 'VORABREGISTRIERUNG -- Paper C Replikation (Gipfel)') per Parameter wiederverwendbar machen: Block-Name + eigener MD5-Pin, Fenster ab 24.10.2026 ohne Obergrenze, ein Ziel, alpha=0,05 ohne Holm, Ausloeser n>=300 statt Freeze-Zaehlung 672/4, eigene Sperre (family paper_c_replikation). Bedingung: der erste Lauf darf sich in Verhalten und Ausgabe nicht aendern (Mock-Test des ersten Laufs bleibt unveraendert gruen). Mock-Tests nur mit synthetischen Daten. Ausloeser-Mechanik (Workflow-Input oder Digest-Autorun) dabei entscheiden. Bauen spaetestens, bevor n=300 erreicht ist. NACHTRAG 11.12.2026 (PR A, Easy-Entscheid 11.12.): gebaut als eigenes Skript scripts/paper_c_replikation_eval.py (paper_c_eval.py byte-gleich, Funktionen wiederverwendet); Auslöser-Mechanik: automatischer Lauf im Health-Check-Digest (EVAL_AUTORUN_ENABLED), genau ein Lauf, Sperre family paper_c_replikation; Doppellauf-Einträge ausgeschlossen (technische Notiz 11.12.2026, #789); Riegel §7·0b (fenster_riegel.py) + Lint. Offen bis zum Lauf (Schätzung 22.–29.12.2026); danach erledigt.",
+      "status": "beobachtet",
+      "status_date": "2026-12-11"
     },
     {
       "id": "momentum-marker-karte",
