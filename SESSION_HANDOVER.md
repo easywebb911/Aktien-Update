@@ -155,6 +155,12 @@ Anker.
 
 *(Einträge ab 17.11.2026 kommen aus `handover_eintraege/` (eine Datei je PR), neueste zuerst; ältere Einträge stehen darunter.)*
 
+### 11.12.2026 — PLCE als „bekannt (geprüft)“ im Wahrheits-Abgleich
+- `#791` (Branch `claude/plce-bekannt-k7q2`): 9 Einträge PLCE in `truth_check_known.json` (Export, `max_gain_pct`/`max_drawdown_pct`, Einstiege 06.05., 14.05., 15.05., 28.05., 01.06.2026). Neuberechnung liefert für alle Zeilen identisch 14,94 / −23,92 — Yahoo-Reihe vermutlich defekt, nicht bestätigt (Muster KPTI, 04.12.2026). Werte in den Läufen 10.12. und 11.12.2026 gleich.
+- Easy-Entscheid 11.12.2026, Self-Merge nach Regel. Keine Datendatei geändert; ein Eintrag greift nur bei gleichem gespeichertem UND neu berechnetem Wert (Toleranz 0,02), sonst wieder Alarm.
+- Test `scripts/mock_test_truth_check_known.py`: 24 → 33 Einträge, neuer Block 3c PLCE (alle → bekannt, anderer Neuwert/Tag → Abweichung, alle vor 24.10.2026).
+- Rückweg: Revert.
+
 ### 11.12.2026 — Paper C Replikation: Auswertungs-Skript, Riegel §7·0b und Lint (PR A)
 - `#790` (Branch `claude/paper-c-replikation-skript-r5t2`): `scripts/paper_c_replikation_eval.py` setzt den Block „VORABREGISTRIERUNG — Paper C Replikation (Gipfel)“ um (MD5-Pin nach der Notiz #789). Automatischer, einmaliger Lauf im Health-Check-Digest bei n ≥ 300 (Easy-Entscheid 11.12.2026, Schalter `EVAL_AUTORUN_ENABLED`, nie im dry_run), Sperre `family = paper_c_replikation`, Doppellauf-Einträge FUBO 07.12./CCCC+DFH 09.12. ausgeschlossen, Naht Fix B (14.11.) nur berichtet. Vorher nur die Zählzeile im Digest.
 - Riegel `fenster_riegel.folgekurse_erlaubt` + `config.FENSTER_STICHTAG_1 = None`; Lint `scripts/lint_fenster_riegel.py` in pr-checks (35 begründete Ausnahmen, Bestand 11.12.).
