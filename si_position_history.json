@@ -8565,6 +8565,12 @@
       "shares_short": 35280180,
       "short_pct_float": 25.52,
       "pub_date": "2026-11-24"
+    },
+    {
+      "settlement_date": "2026-11-30",
+      "shares_short": 40303779,
+      "short_pct_float": 29.15,
+      "pub_date": "2026-12-09"
     }
   ],
   "LUNR": [
@@ -12468,6 +12474,12 @@
       "shares_short": 13342175,
       "short_pct_float": 280.89,
       "pub_date": "2026-11-24"
+    },
+    {
+      "settlement_date": "2026-11-30",
+      "shares_short": 13837672,
+      "short_pct_float": 280.89,
+      "pub_date": "2026-12-09"
     }
   ],
   "NVVE": [

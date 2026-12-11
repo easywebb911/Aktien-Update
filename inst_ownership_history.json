@@ -838,6 +838,11 @@
       "date": "2026-12-09",
       "inst_ownership": 1.35636,
       "insider_ownership": 0.00939
+    },
+    {
+      "date": "2026-12-10",
+      "inst_ownership": 1.35708,
+      "insider_ownership": 0.00939
     }
   ],
   "RES": [
@@ -2091,6 +2096,11 @@
     {
       "date": "2026-12-03",
       "inst_ownership": 0.85173,
+      "insider_ownership": 0.02911
+    },
+    {
+      "date": "2026-12-10",
+      "inst_ownership": 0.85172,
       "insider_ownership": 0.02911
     }
   ],
@@ -3687,6 +3697,11 @@
     {
       "date": "2026-12-07",
       "inst_ownership": 0.44662,
+      "insider_ownership": 0.18792999
+    },
+    {
+      "date": "2026-12-10",
+      "inst_ownership": 0.44614,
       "insider_ownership": 0.18792999
     }
   ],
@@ -5914,6 +5929,11 @@
       "date": "2026-12-03",
       "inst_ownership": 0.26569,
       "insider_ownership": 0.040700004
+    },
+    {
+      "date": "2026-12-10",
+      "inst_ownership": 0.26568002,
+      "insider_ownership": 0.040700004
     }
   ],
   "CABA": [
@@ -6614,6 +6634,11 @@
     {
       "date": "2026-12-09",
       "inst_ownership": 0.93166,
+      "insider_ownership": 0.03967
+    },
+    {
+      "date": "2026-12-10",
+      "inst_ownership": 0.93191004,
       "insider_ownership": 0.03967
     }
   ],
@@ -13381,6 +13406,11 @@
       "date": "2026-12-09",
       "inst_ownership": 0.69246,
       "insider_ownership": 0.15394
+    },
+    {
+      "date": "2026-12-10",
+      "inst_ownership": 0.69227,
+      "insider_ownership": 0.15394
     }
   ],
   "UP": [
@@ -14807,6 +14837,11 @@
       "date": "2026-12-01",
       "inst_ownership": 1.12652,
       "insider_ownership": 0.20216998
+    },
+    {
+      "date": "2026-12-10",
+      "inst_ownership": 1.12699,
+      "insider_ownership": 0.20216998
     }
   ],
   "NVVE": [
@@ -16199,6 +16234,11 @@
     {
       "date": "2026-12-09",
       "inst_ownership": 1.02391,
+      "insider_ownership": 0.04156
+    },
+    {
+      "date": "2026-12-10",
+      "inst_ownership": 1.02555,
       "insider_ownership": 0.04156
     }
   ],
