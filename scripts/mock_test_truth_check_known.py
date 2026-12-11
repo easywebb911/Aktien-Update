@@ -69,7 +69,7 @@ def test_list():
     print("1 Liste")
     raw = json.loads((ROOT / tc.KNOWN_FILE).read_text(encoding="utf-8"))
     items = raw.get("eintraege") or []
-    check("Datei hat Einträge", len(items) == 24, len(items))
+    check("Datei hat Einträge", len(items) == 33, len(items))
     for e in items:
         miss = [k for k in tc.KNOWN_REQUIRED if e.get(k) in (None, "")]
         check(f"Eintrag {e.get('ticker')} {e.get('date')} {e.get('feld')}: Pflichtfelder", not miss, miss)
@@ -167,6 +167,24 @@ def test_kpti():
     check("anderer Tag → abweichung", tc.apply_known(other, k, TOL)[0]["klasse"] == "abweichung")
 
 
+def test_plce():
+    print("3c PLCE (S16-Fund 10.12.2026, Easy-Entscheid 11.12.2026, Muster KPTI)")
+    k = _known()
+    rows = [e for e in json.loads((ROOT / tc.KNOWN_FILE).read_text(encoding="utf-8"))["eintraege"]
+            if e["ticker"] == "PLCE"]
+    check("9 PLCE-Einträge an 5 Tagen", len(rows) == 9 and len({e["date"] for e in rows}) == 5, len(rows))
+    check("nur max_gain_pct / max_drawdown_pct", {e["feld"] for e in rows} == {"max_gain_pct", "max_drawdown_pct"})
+    check("alle Einstiege vor 24.10.2026 (kein Blindfenster)",
+          all(tuple(map(int, e["date"].split(".")))[::-1] < (2026, 10, 24) for e in rows))
+    devs = [{"datei": e["datei"], "ticker": "PLCE", "date": e["date"], "feld": e["feld"],
+             "alt": e["alt"], "neu": e["vergleich"], "klasse": "abweichung"} for e in rows]
+    check("alle 9 → bekannt", all(d["klasse"] == "bekannt" for d in tc.apply_known(devs, k, TOL)))
+    moved = [dict(devs[1], neu=20.0)]
+    check("anderer Neuwert (20,0) → wieder abweichung", tc.apply_known(moved, k, TOL)[0]["klasse"] == "abweichung")
+    other = [dict(devs[1], date="17.09.2026")]
+    check("anderer Tag → abweichung", tc.apply_known(other, k, TOL)[0]["klasse"] == "abweichung")
+
+
 def test_end_to_end():
     print("4 End-to-end truth_check.run")
     good = mt.expected_row("AAA", mt.ENTRY)
@@ -201,7 +219,7 @@ def test_end_to_end():
 
 
 def main() -> int:
-    for fn in (test_list, test_apply, test_real_8, test_kpti, test_end_to_end):
+    for fn in (test_list, test_apply, test_real_8, test_kpti, test_plce, test_end_to_end):
         fn()
     print()
     if _fails:
