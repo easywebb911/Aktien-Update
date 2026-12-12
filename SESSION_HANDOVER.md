@@ -155,6 +155,10 @@ Anker.
 
 *(Einträge ab 17.11.2026 kommen aus `handover_eintraege/` (eine Datei je PR), neueste zuerst; ältere Einträge stehen darunter.)*
 
+### 12.12.2026 — Options-Messung: Hand-Starts statt Umbau, Bauplan abgelegt
+
+- `#792` (Branch `claude/options-messung-plan-q8r3`): reine Doku. open_item `options-intraday-erster-lauf` um den Easy-Entscheid 12.12.2026 ergänzt: kein Umbau; Claude startet `options_intraday.yml` an den nächsten Handelstagen um ~15:30 UTC per Hand bis 11 Messtage (Stand 12.12.: 8), danach Wiedervorlage Spanne Geld/Brief (nur Messdaten). Bauplan für „behalten“ (Cron „30 5,8,12,15 * * *“ im Worker „waechter-trichter“, Zweig im Nachhol-Wächter, Eingang `quelle`) im open_item abgelegt.
+
 ### 11.12.2026 — PLCE als „bekannt (geprüft)“ im Wahrheits-Abgleich
 - `#791` (Branch `claude/plce-bekannt-k7q2`): 9 Einträge PLCE in `truth_check_known.json` (Export, `max_gain_pct`/`max_drawdown_pct`, Einstiege 06.05., 14.05., 15.05., 28.05., 01.06.2026). Neuberechnung liefert für alle Zeilen identisch 14,94 / −23,92 — Yahoo-Reihe vermutlich defekt, nicht bestätigt (Muster KPTI, 04.12.2026). Werte in den Läufen 10.12. und 11.12.2026 gleich.
 - Easy-Entscheid 11.12.2026, Self-Merge nach Regel. Keine Datendatei geändert; ein Eintrag greift nur bei gleichem gespeichertem UND neu berechnetem Wert (Toleranz 0,02), sonst wieder Alarm.
