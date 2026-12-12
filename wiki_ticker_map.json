@@ -98,6 +98,15 @@
     "substrate": "none",
     "reason": "no_p249"
   },
+  "ALMS": {
+    "qid": null,
+    "title": null,
+    "resolved_at": "2026-12-12T05:31:50Z",
+    "issuer_verified": false,
+    "company_name_at_resolve": "Alumis Inc.",
+    "substrate": "none",
+    "reason": "no_p249"
+  },
   "ALMU": {
     "qid": null,
     "title": null,
@@ -962,6 +971,15 @@
     "substrate": "en",
     "reason": null
   },
+  "FNKO": {
+    "qid": "Q5509271",
+    "title": "Funko",
+    "resolved_at": "2026-12-12T05:31:50Z",
+    "issuer_verified": true,
+    "company_name_at_resolve": "Funko, Inc.",
+    "substrate": "en",
+    "reason": null
+  },
   "FRGT": {
     "qid": null,
     "title": null,
@@ -1265,6 +1283,15 @@
     "resolved_at": "2026-10-23T23:53:04Z",
     "issuer_verified": true,
     "company_name_at_resolve": "JBG SMITH Properties",
+    "substrate": "en",
+    "reason": null
+  },
+  "JBLU": {
+    "qid": "Q161086",
+    "title": "JetBlue",
+    "resolved_at": "2026-12-12T05:31:50Z",
+    "issuer_verified": true,
+    "company_name_at_resolve": "JetBlue Airways Corporation",
     "substrate": "en",
     "reason": null
   },
