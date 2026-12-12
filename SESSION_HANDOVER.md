@@ -155,6 +155,10 @@ Anker.
 
 *(Einträge ab 17.11.2026 kommen aus `handover_eintraege/` (eine Datei je PR), neueste zuerst; ältere Einträge stehen darunter.)*
 
+### 12.12.2026 — Hygiene: fünf überfällige Wiedervorlagen gesichtet
+
+- `#793` (Branch `claude/wiedervorlagen-hygiene-m4k8`): reine Doku in `open_items.json`. `ki-score-edge-freeze` erledigt (ausgewertet n = 250, `eval_results.jsonl` ki_score_a/b). `pr532-or0-sibling-bugs`, `nan-bypass-baseline-70`, `finra-ssr-utc-cache-key` weiter geparkt bis 01.06.2027 — ein Fix würde `score()` bzw. den KI-Boost ändern und damit die Stichprobe des laufenden Exit-B.1-Nachfolgers (score ≥ 70) und der Blindfenster-1-Tests mischen. `options-chain-raw-sammelfeld` auf 18.12.2026, zusammen mit der Wiedervorlage Options-Messung.
+
 ### 12.12.2026 — Options-Messung: Hand-Starts statt Umbau, Bauplan abgelegt
 
 - `#792` (Branch `claude/options-messung-plan-q8r3`): reine Doku. open_item `options-intraday-erster-lauf` um den Easy-Entscheid 12.12.2026 ergänzt: kein Umbau; Claude startet `options_intraday.yml` an den nächsten Handelstagen um ~15:30 UTC per Hand bis 11 Messtage (Stand 12.12.: 8), danach Wiedervorlage Spanne Geld/Brief (nur Messdaten). Bauplan für „behalten“ (Cron „30 5,8,12,15 * * *“ im Worker „waechter-trichter“, Zweig im Nachhol-Wächter, Eingang `quelle`) im open_item abgelegt.
