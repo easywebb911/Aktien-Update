@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-12T06:33:47.850981+01:00",
+  "updated": "2026-12-12T12:07:18.950320+01:00",
   "run_info": {
     "tickers_checked": 12,
     "signals_active": 2,
     "alerts_sent": 0,
-    "elapsed_s": 8.8,
+    "elapsed_s": 13.0,
     "market_phase": "Geschlossen"
   },
   "signals": {
@@ -72,13 +72,13 @@
       "uoa_drivers": [
         "UOA Call/Put 17.9×"
       ],
-      "uoa_atm_ratio": 0.6916845365737432,
+      "uoa_atm_ratio": 0.7383011190233978,
       "uoa_cp_ratio": 17.860440713536203
     },
     "CABO": {
-      "score": 72,
+      "score": 88,
       "confidence": 70,
-      "drivers": "Volumen 107.4× + 🚀 Massives Volumen 107.4×+ + Spanne 205.2% + SEC 8-K",
+      "drivers": "Volumen 107.4× + 🚀 Massives Volumen 107.4×+ + Spanne 205.2% + SEC 8-K + News: acquisition",
       "price": 3.95,
       "chg_pct": 0.0,
       "rvol_4d": 107.44,
@@ -97,9 +97,9 @@
       "uoa_cp_ratio": null
     },
     "FNKO": {
-      "score": 25,
-      "confidence": 33,
-      "drivers": "Volumen 2.1× + Spanne 10.9%",
+      "score": 47,
+      "confidence": 70,
+      "drivers": "Volumen 2.1× + Spanne 10.9% + News-KI 18/30: Positive momentum and significant price appreciation already occurred, reducing short-squeeze potential as the move has ",
       "price": 6.57,
       "chg_pct": 0.0,
       "rvol_4d": 2.1,
@@ -109,9 +109,9 @@
       "upcoming_event": null,
       "insider_buy": false,
       "stocktwits": null,
-      "combo_mult": 1.0,
-      "active_triggers": 1,
-      "ki_sentiment_source": "keyword",
+      "combo_mult": 1.1,
+      "active_triggers": 2,
+      "ki_sentiment_source": "llm",
       "uoa_score": 0,
       "uoa_drivers": [],
       "uoa_atm_ratio": null,
@@ -230,9 +230,9 @@
       "uoa_cp_ratio": 1.0805722891566265
     },
     "VEEA": {
-      "score": 18,
+      "score": 25,
       "confidence": 33,
-      "drivers": "Spanne 36.2% + News-KI 8/30: Merger announcement with established valuation reduces short-squeeze potential; large financing commitment provides stab",
+      "drivers": "Spanne 36.2% + News: merger",
       "price": 3.26,
       "chg_pct": -0.0,
       "rvol_4d": 0.29,
@@ -243,17 +243,17 @@
       "insider_buy": false,
       "stocktwits": null,
       "combo_mult": 1.0,
-      "active_triggers": 0,
-      "ki_sentiment_source": "llm",
+      "active_triggers": 1,
+      "ki_sentiment_source": "keyword",
       "uoa_score": 0,
       "uoa_drivers": [],
       "uoa_atm_ratio": null,
       "uoa_cp_ratio": null
     },
     "XPOF": {
-      "score": 43,
+      "score": 35,
       "confidence": 70,
-      "drivers": "Volumen 1.6× + Spanne 7.9% + News-KI 8/30: Take-private proposal suggests insider confidence but reduces short-squeeze potential; no signs of high short interest,  + UOA Call/Put 11.9×",
+      "drivers": "Volumen 1.6× + Spanne 7.9% + UOA Call/Put 11.9×",
       "price": 5.19,
       "chg_pct": 0.0,
       "rvol_4d": 1.59,
@@ -265,7 +265,7 @@
       "stocktwits": null,
       "combo_mult": 1.0,
       "active_triggers": 0,
-      "ki_sentiment_source": "llm",
+      "ki_sentiment_source": "keyword",
       "uoa_score": 10,
       "uoa_drivers": [
         "UOA Call/Put 11.9×"
