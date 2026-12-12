@@ -1,5 +1,5 @@
 {
-  "last_run": "2026-12-12T00:33:18.500971+01:00",
+  "last_run": "2026-12-12T06:33:50.872599+01:00",
   "cooldowns": {
     "anomaly_score_jump_XRX": "2026-05-03T18:47:15.315486+02:00",
     "anomaly_uoa_extreme_TDOC": "2026-05-04T13:47:00.365949+02:00",
@@ -1314,15 +1314,15 @@
     }
   ],
   "prev_conviction_scores": {
-    "OXM": 64.0,
     "GRPN": 77.0,
+    "OXM": 63.0,
     "XPOF": 81.0,
-    "CABO": 67.0,
+    "CABO": 68.0,
+    "ALMS": 72.0,
     "MNRO": 64.0,
-    "ALMS": 71.0,
+    "SFIX": 73.0,
     "FNKO": 61.0,
-    "SFIX": 71.0,
-    "JBLU": 52.0,
+    "JBLU": 54.0,
     "ANNX": 57.0,
     "VEEA": 20.0,
     "AMC": 14.0
