@@ -155,6 +155,12 @@ Anker.
 
 *(Einträge ab 17.11.2026 kommen aus `handover_eintraege/` (eine Datei je PR), neueste zuerst; ältere Einträge stehen darunter.)*
 
+### 13.12.2026 — Rohdaten-Regel Blindfenster und Verwässerungs-Regel festgeschrieben (Doku)
+- `#798` (Branch `claude/doku-rohdaten-verwaesserung`): Doku-PR, nur `open_items.json`.
+- `fenster-rollregel`: Daten-Dateien bleiben öffentlich; Regel: niemand liest gezielt Folgekurse/Renditen/Treffer von Einstiegen ab 24.10.2026 aus den Rohdateien; „max |Δ|“ im Digest bleibt (Easy-Entscheid 13.12.).
+- `verwaesserung-sammlung` + `fenster-rollregel`: regal_vorhanden zählt S-3/A, F-3/A und MEF mit; Suchbudget = 1 Rechnung je getestetem Kennzeichen; am Stichtag 1 nur verw_neu_180d testen, die anderen drei bis zu einem eigenen Easy-Entscheid nur beschreibend.
+- Keine Code-Änderung, keine Kurse gelesen.
+
 ### 13.12.2026 — Anzeige: Blindfenster-Renditen verdeckt
 
 - `#797` (Branch `claude/blindfenster-anzeige-verdecken`): Backtest-Panel (Trefferquoten, Mediane, SI-Trend, Tabelle), Knaller-Label-Referenz und die Beispielzeilen des Wahrheits-Abgleichs (Digest S16, truth_check-Log) zeigen für Einstiege ab 24.10.2026 keine Renditen/Folgekurse mehr („verdeckt bis Stichtag 1“), Zählungen bleiben (Easy-Entscheid 13.12.2026). Grenze aus `fenster_riegel.anzeige_verdeckt_ab()` (fragt `folgekurse_erlaubt`, keine zweite Regel), im JS nur Datumsvergleich. Golden aktualisiert, Test `scripts/mock_test_blindfenster_anzeige.py`. Vermerk in open_item `fenster-rollregel` (sichtbar seit ca. 30.10., 280 Zeilen; kein Test hing davon ab). Manual-Merge Easy.
