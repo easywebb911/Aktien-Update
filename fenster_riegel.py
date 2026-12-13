@@ -95,9 +95,9 @@ def anzeige_verdeckt_ab(*, stichtag_1=_UNSET) -> date | None:
     ab welchem Einstiegsdatum Top-10-Folgekurse/Renditen/Treffer verdeckt
     werden (Easy-Entscheid 13.12.2026). Keine eigene Regel — fragt
     ``folgekurse_erlaubt`` ohne Freeze-Familie (eine Anzeige ist kein
-    eingefrorener Test): ist der erste Tag des Blindfensters gesperrt und der
-    Tag davor offen, liefert sie ``BLINDFENSTER_1_AB``; ist beides offen,
-    ``None`` (nichts verdecken). Ist ``FENSTER_STICHTAG_1`` gesetzt
+    eingefrorener Test): ist der erste Tag des Blindfensters gesperrt, liefert
+    sie ``BLINDFENSTER_1_AB`` (frühere Tage sind laut ``folgekurse_erlaubt``
+    offen); ist er offen, ``None`` (nichts verdecken). Ist ``FENSTER_STICHTAG_1`` gesetzt
     (``RiegelNichtDefiniert``), bleibt konservativ ``BLINDFENSTER_1_AB`` —
     die Anzeige ab Stichtag 1 wird mit den Regeln danach gebaut."""
     try:
