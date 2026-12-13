@@ -155,6 +155,10 @@ Anker.
 
 *(Einträge ab 17.11.2026 kommen aus `handover_eintraege/` (eine Datei je PR), neueste zuerst; ältere Einträge stehen darunter.)*
 
+### 13.12.2026 — Anzeige: Blindfenster-Renditen verdeckt
+
+- `#797` (Branch `claude/blindfenster-anzeige-verdecken`): Backtest-Panel (Trefferquoten, Mediane, SI-Trend, Tabelle), Knaller-Label-Referenz und die Beispielzeilen des Wahrheits-Abgleichs (Digest S16, truth_check-Log) zeigen für Einstiege ab 24.10.2026 keine Renditen/Folgekurse mehr („verdeckt bis Stichtag 1“), Zählungen bleiben (Easy-Entscheid 13.12.2026). Grenze aus `fenster_riegel.anzeige_verdeckt_ab()` (fragt `folgekurse_erlaubt`, keine zweite Regel), im JS nur Datumsvergleich. Golden aktualisiert, Test `scripts/mock_test_blindfenster_anzeige.py`. Vermerk in open_item `fenster-rollregel` (sichtbar seit ca. 30.10., 280 Zeilen; kein Test hing davon ab). Manual-Merge Easy.
+
 ### 13.12.2026 — Verwässerung: Formular-Zählung und Regel-Entwurf
 
 - `#796` (Branch `claude/verwaesserung-entwurf-h5`): reine Doku in `open_items.json` (Easy-Entscheid 13.12.2026). `verwaesserung-sammlung`: Formular-Zählung 23.11.–07.12.2026 (101 Top-10-Einträge, 68 Ticker, keine Kurse) und Regel-Entwurf `verw_neu_180d` / `verw_neu_365d` / `verw_weiterverkauf_180d` / `regal_vorhanden` (Merkmal, kein Filter, Rechnung erst ab Stichtag 1, zählt zum Suchbudget) mit Pflichtvermerk RETO; aus der Rohliste ohne Zusatzabruf nachrechenbar. Wiedervorlage Stichtag 1 (Ausweich 31.03.2027). Regel-Entwurf auch in `fenster-rollregel`.
