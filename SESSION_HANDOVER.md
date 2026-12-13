@@ -155,6 +155,10 @@ Anker.
 
 *(Einträge ab 17.11.2026 kommen aus `handover_eintraege/` (eine Datei je PR), neueste zuerst; ältere Einträge stehen darunter.)*
 
+### 13.12.2026 — Verwässerung: Formular-Zählung und Regel-Entwurf
+
+- `#796` (Branch `claude/verwaesserung-entwurf-h5`): reine Doku in `open_items.json` (Easy-Entscheid 13.12.2026). `verwaesserung-sammlung`: Formular-Zählung 23.11.–07.12.2026 (101 Top-10-Einträge, 68 Ticker, keine Kurse) und Regel-Entwurf `verw_neu_180d` / `verw_neu_365d` / `verw_weiterverkauf_180d` / `regal_vorhanden` (Merkmal, kein Filter, Rechnung erst ab Stichtag 1, zählt zum Suchbudget) mit Pflichtvermerk RETO; aus der Rohliste ohne Zusatzabruf nachrechenbar. Wiedervorlage Stichtag 1 (Ausweich 31.03.2027). Regel-Entwurf auch in `fenster-rollregel`.
+
 ### 13.12.2026 — NaN-Lücke Gruppe 1: Obergrenze gezählt, Ausweich-Datum 31.03.2027
 
 - `#795` (Branch `claude/nan-obergrenze-v7`): reine Doku in `open_items.json` (Easy-Entscheid 13.12.2026). `nan-bypass-baseline-70`: Obergrenze aus dem Repo — 0 von 1005 Top-10-Einträgen seit 21.07.2026 mit null-Eingabefeld der Gruppe 1, auch 0 in laufenden Freeze-Populationen; in `score()` wirkt ein NaN wie 0 (Wirkung 0) → kein früherer Fix. `pr532-or0-sibling-bugs`: Zählung (zwei Szenarien) wird Teil des Reparatur-PR zum Stichtag 1. Ausweich-Datum 31.03.2027 für die drei geparkten Fixes.
