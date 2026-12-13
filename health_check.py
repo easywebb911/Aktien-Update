@@ -745,6 +745,22 @@ def _s16_score_check_reasons(block) -> list[tuple[str, str]]:
     return out
 
 
+def _s16_dev_text(d: dict) -> str:
+    """Beispielzeile „TICKER DATUM FELD alt→neu“ für Digest/Health-Check. Für
+    Einstiege im Blindfenster (fenster_riegel.anzeige_verdeckt, Easy-Entscheid
+    13.12.2026) ohne Werte — die Zählungen bleiben unverändert. Riegel nicht
+    ladbar → Werte verdeckt (lieber verdecken als zeigen)."""
+    head = f"{d.get('ticker')} {d.get('date')} {d.get('feld')}"
+    try:
+        import fenster_riegel as _fr
+        verdeckt = _fr.anzeige_verdeckt(d.get("date"))
+    except Exception:  # noqa: BLE001 — nie den Digest brechen
+        verdeckt = True
+    if verdeckt:
+        return f"{head} (Werte verdeckt bis Stichtag 1)"
+    return f"{head} {d.get('alt')}→{d.get('neu')}"
+
+
 def evaluate_s16_truth_check(path=None, *, now_utc: datetime | None = None) -> list[dict]:
     """S16 — höchstens EIN Fail-Dict (schlimmste Stufe, Gründe verbunden).
     Pure bis auf das Lesen des Logs; fail-soft (nie Exception)."""
@@ -773,13 +789,11 @@ def evaluate_s16_truth_check(path=None, *, now_utc: datetime | None = None) -> l
             prev = {_k(d) for d in (lines[-2].get("abweichungen") or [])
                     if isinstance(d, dict) and d.get("klasse") == "abweichung"}
             repeat = [d for d in devs if _k(d) in prev]
-        sample = ", ".join(f"{d.get('ticker')} {d.get('date')} {d.get('feld')} "
-                           f"{d.get('alt')}→{d.get('neu')}" for d in devs[:3])
+        sample = ", ".join(_s16_dev_text(d) for d in devs[:3])
         if repeat:
             r0 = repeat[0]
             reasons.append(("crit", f"dieselbe Abweichung in 2 Läufen hintereinander "
-                                    f"({len(repeat)}×, z. B. {r0.get('ticker')} {r0.get('date')} "
-                                    f"{r0.get('feld')} {r0.get('alt')}→{r0.get('neu')})"))
+                                    f"({len(repeat)}×, z. B. {_s16_dev_text(r0)})"))
         if n_dev >= HEALTH_CHECK_S16_CRIT_ROWS:
             reasons.append(("crit", f"{n_dev} Zeilen weichen ab ({sample})"))
         elif n_dev >= 1 and not repeat:

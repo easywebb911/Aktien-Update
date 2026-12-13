@@ -88,3 +88,46 @@ def folgekurse_erlaubt(einstieg, *, quelle: str, freeze_family: str | None = Non
     if d < BLINDFENSTER_1_AB:
         return True
     return (freeze_family in FREEZE_FAMILIEN_BLINDFENSTER_1) and block_md5_geprueft is True
+
+
+def anzeige_verdeckt_ab(*, stichtag_1=_UNSET) -> date | None:
+    """Für ANZEIGEN (Backtest-Panel, Knaller-Label, Digest-Beispielzeilen):
+    ab welchem Einstiegsdatum Top-10-Folgekurse/Renditen/Treffer verdeckt
+    werden (Easy-Entscheid 13.12.2026). Keine eigene Regel — fragt
+    ``folgekurse_erlaubt`` ohne Freeze-Familie (eine Anzeige ist kein
+    eingefrorener Test): ist der erste Tag des Blindfensters gesperrt und der
+    Tag davor offen, liefert sie ``BLINDFENSTER_1_AB``; ist beides offen,
+    ``None`` (nichts verdecken). Ist ``FENSTER_STICHTAG_1`` gesetzt
+    (``RiegelNichtDefiniert``), bleibt konservativ ``BLINDFENSTER_1_AB`` —
+    die Anzeige ab Stichtag 1 wird mit den Regeln danach gebaut."""
+    try:
+        erster = folgekurse_erlaubt(BLINDFENSTER_1_AB, quelle=QUELLE_TOP10,
+                                    stichtag_1=stichtag_1)
+    except RiegelNichtDefiniert:
+        return BLINDFENSTER_1_AB
+    if erster:
+        return None
+    return BLINDFENSTER_1_AB
+
+
+def anzeige_verdeckt(einstieg, *, stichtag_1=_UNSET) -> bool:
+    """True, wenn eine Anzeige Folgekurse/Renditen/Treffer dieser Top-10-Zeile
+    verdecken muss (Datum ≥ ``anzeige_verdeckt_ab()``). Unlesbares Datum →
+    True (lieber verdecken)."""
+    ab = anzeige_verdeckt_ab(stichtag_1=stichtag_1)
+    if ab is None:
+        return False
+    d = _as_date(einstieg)
+    if d is None and isinstance(einstieg, str):
+        s = einstieg.strip()
+        try:
+            if "." in s:
+                dd, mm, yy = s.split(".")
+                d = date(int(yy), int(mm), int(dd))
+            else:
+                d = date.fromisoformat(s[:10])
+        except (ValueError, TypeError):
+            d = None
+    if d is None:
+        return True
+    return d >= ab
