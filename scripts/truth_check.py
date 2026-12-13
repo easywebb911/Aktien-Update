@@ -926,7 +926,16 @@ def main(argv=None) -> int:
           f"Rate-Limit {u['rate_limit']} · nicht prüfbar {line['nicht_pruefbar']} · "
           f"max |Δ| {line['max_abs_delta']}")
     for d in line["abweichungen"]:
-        print(f"  {d['klasse']}: {d['ticker']} {d['date']} {d['feld']} alt={d['alt']} neu={d['neu']}")
+        # Blindfenster-Einstiege (Easy-Entscheid 13.12.2026): im Log ohne Werte —
+        # die Datei truth_check_log.jsonl selbst bleibt unverändert (S16 braucht sie).
+        try:
+            import fenster_riegel as _fr
+            _verdeckt = _fr.anzeige_verdeckt(d.get("date"))
+        except Exception:  # noqa: BLE001
+            _verdeckt = True
+        _werte = ("(Werte verdeckt bis Stichtag 1)" if _verdeckt
+                  else f"alt={d['alt']} neu={d['neu']}")
+        print(f"  {d['klasse']}: {d['ticker']} {d['date']} {d['feld']} {_werte}")
     sb = line.get("score_abgleich") or {}
     print(f"Score-Abgleich: {len(sb.get('abende') or [])} Abende · {sb.get('zeilen', 0)} Zeilen · "
           f"|Δ|≥0,5: {sb.get('abw_ab_05', 0)} · |Δ|≥0,05: {sb.get('abw_ab_005', 0)} · "

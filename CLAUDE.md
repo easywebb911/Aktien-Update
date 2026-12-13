@@ -5092,6 +5092,11 @@ Wiedervorlage im open_item `fenster-rollregel`. Kurz:
 - **Kurslose Zählungen** (Häufigkeiten/Verteilungen von Merkmalen in Pool-Schatten und Top-10) sind ab
   sofort erlaubt, werden im open_item `fenster-rollregel` vermerkt und zählen nicht gegen das Suchbudget.
 - Freeze-Blöcke bleiben unverändert („blind“ dort = Blindfenster 1).
+- **Anzeigen verdeckt (seit 13.12.2026):** Backtest-Panel, Knaller-Label-Referenz und die
+  Beispielzeilen des Wahrheits-Abgleichs (Digest S16, truth_check-Log) zeigen für Einstiege ab
+  `fenster_riegel.anzeige_verdeckt_ab()` (24.10.2026) keine Renditen/Folgekurse („verdeckt bis
+  Stichtag 1“); die Grenze fragt `folgekurse_erlaubt` (keine zweite Regel), Zählungen bleiben.
+  Neue Anzeigen von Folgekurs-Feldern nutzen dieselbe Grenze. Test `scripts/mock_test_blindfenster_anzeige.py`.
 
 ### Technischer Riegel §7·0b und Paper C Replikation (seit 11.12.2026, PR A)
 

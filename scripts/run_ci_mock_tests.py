@@ -39,6 +39,7 @@ SCRIPTS = ROOT / "scripts"
 #    Real-State-/Datums-Read, läuft auf stdlib+jinja2+pyyaml. ───────────────
 ALLOWLIST = [
     "truth_check",
+    "blindfenster_anzeige",
     "sparkline_view",
     "score_delta_t1_chrono",
     "outcome_path",

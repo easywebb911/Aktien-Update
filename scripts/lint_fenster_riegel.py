@@ -72,7 +72,8 @@ AUSNAHMEN: dict[str, str] = {
     "fenster_riegel.py": "Riegel selbst: nennt die Quellen nur als Sperrliste",
     "trading_date.py": "Kalender; erwähnt Felder nur in Kommentaren",
     "generate_report.py": ("Report/Frontend: Backtest-Panel und Knaller-Label zeigen return_*; "
-                           "Altlast, Prüfung Blindfenster-Anzeige an Easy gemeldet (11.12.2026)"),
+                           "Einstiege im Blindfenster verdeckt über fenster_riegel."
+                           "anzeige_verdeckt_ab() (13.12.2026)"),
     "material_8k.py": "Kommentar zur Look-ahead-Konvention",
     "ssr_restriction.py": "Kommentar/Feldname, keine Auswertung",
     "wiki_attention.py": "Kommentar/Feldname, keine Auswertung",

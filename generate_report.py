@@ -9648,6 +9648,19 @@ def _build_context(stocks: list[dict], report_date: str,
     market_stress_spx_js = "null" if market_stress_spx is None \
         else repr(round(market_stress_spx, 2))
 
+    # Blindfenster-Verdeckung (Easy-Entscheid 13.12.2026, §7·0b): Grenze kommt
+    # aus fenster_riegel (fragt folgekurse_erlaubt) — keine zweite Logik im JS,
+    # das JS vergleicht nur das Einstiegsdatum mit diesem Wert. Fehler → die
+    # Blindfenster-Grenze selbst (lieber verdecken als zeigen).
+    try:
+        import fenster_riegel as _fr
+        _bt_vab = _fr.anzeige_verdeckt_ab()
+        bt_verdeckt_ab_js = _bt_vab.isoformat() if _bt_vab else ""
+    except Exception as _fr_exc:  # pragma: no cover — Import-/Konfig-Fehler
+        log.warning("fenster_riegel nicht verfügbar (%s) — Anzeige verdeckt ab 24.10.2026",
+                    _fr_exc)
+        bt_verdeckt_ab_js = "2026-10-24"
+
     # Watchlist: embed last known score, sparkline history, and full top10 snapshot.
     # Nutzt _load_score_history() statt direktem JSON-Load, damit beide Disk-Formate
     # (alt dict-per-entry, neu Tuple-per-entry) transparent normalisiert werden.
@@ -9760,6 +9773,7 @@ def _build_context(stocks: list[dict], report_date: str,
         # oder JS-``null`` bei nicht-endlichem/fehlendem Wert) + zwei Schwellen
         # aus config. Reine Anzeige, kein Score-/Push-/Filter-Effekt.
         "market_stress_spx_js": market_stress_spx_js,
+        "bt_verdeckt_ab_js": bt_verdeckt_ab_js,
         "market_stress_strong_pct": MARKET_STRESS_STRONG_PCT,
         "market_stress_mild_pct": MARKET_STRESS_MILD_PCT,
         # Sammel-Felder-Status-Kachel: Feldnamen/Labels/Status als JSON-Array
@@ -9850,6 +9864,8 @@ def generate_html_v1(stocks: list[dict], report_date: str,
     # Markt-Stress-Banner (§6h, 08.08.2026): Defaults defensiv (alter Context
     # ohne Keys → ``null``/Schwellen → Banner bleibt versteckt). Reine Anzeige.
     market_stress_spx_js      = ctx.get("market_stress_spx_js", "null")
+    # Blindfenster-Verdeckung: alter Context ohne Key → konservativ verdecken.
+    bt_verdeckt_ab_js         = ctx.get("bt_verdeckt_ab_js", "2026-10-24")
     market_stress_strong_pct  = ctx.get("market_stress_strong_pct", -3.0)
     market_stress_mild_pct    = ctx.get("market_stress_mild_pct", -2.0)
     chat_ctx_json    = ctx["chat_ctx_json"]
@@ -11531,7 +11547,7 @@ async function _tjBucketRef() {{
       const resp = await fetch('./backtest_history.json?_=' + Date.now());
       if (resp.ok) {{
         const json = await resp.json();
-        data = Array.isArray(json) ? json : [];
+        data = _btVerdecke(Array.isArray(json) ? json : []);
         window._BT_DATA = data;
       }} else {{
         data = [];
@@ -12797,6 +12813,39 @@ function toggleBacktesting(force){{
     sec.hidden = true;
   }}
 }}
+// Blindfenster-Verdeckung: Ergebnis-Felder (Renditen, max_gain/max_drawdown,
+// forward_*, Einstiegskurs T+1) von Einstiegen ab _BT_VERDECKT_AB werden auf
+// null gesetzt, BEVOR irgendein Renderer sie sieht — Trefferquoten, Mediane,
+// SI-Trend, Tabelle und Knaller-Referenz rechnen dann ohne sie. Merkmale
+// (Score, Einstiegskurs, Datum) bleiben. ``_r10_da`` hält nur fest, OB ein
+// 10-Tage-Wert vorlag (Reife-Zählung im Sammel-Status), nicht welcher.
+const _BT_ERGEBNIS_RE = /^(return_|max_gain|max_drawdown|forward_|entry_price_t1$)/;
+function _btIsoKey(ds){{
+  if (typeof ds !== 'string') return null;
+  const p = ds.split('.');
+  if (p.length !== 3) return null;
+  return p[2] + '-' + p[1].padStart(2, '0') + '-' + p[0].padStart(2, '0');
+}}
+function _btVerdeckt(e){{
+  if (!_BT_VERDECKT_AB) return false;
+  if (!e || e.source === 'bootstrap') return false;
+  const k = _btIsoKey(e.date);
+  return k === null ? true : k >= _BT_VERDECKT_AB;
+}}
+function _btVerdecke(data){{
+  if (!Array.isArray(data)) return [];
+  return data.map(e => {{
+    if (!_btVerdeckt(e)) return e;
+    const o = {{}};
+    for (const key in e){{
+      if (_BT_ERGEBNIS_RE.test(key)) continue;
+      o[key] = e[key];
+    }}
+    o._verdeckt = true;
+    o._r10_da = (e.return_10d !== null && e.return_10d !== undefined);
+    return o;
+  }});
+}}
 function _btLoad(){{
   const meta = document.getElementById('bt-meta');
   // Persistierte Filter-Wahl reaktivieren BEVOR der erste Render läuft.
@@ -12810,7 +12859,7 @@ function _btLoad(){{
   fetch('./backtest_history.json?_=' + Date.now())
     .then(r => r.ok ? r.json() : Promise.reject(r.status))
     .then(data => {{
-      _btData = Array.isArray(data) ? data : [];
+      _btData = _btVerdecke(Array.isArray(data) ? data : []);
       // Bridge fuer renderTradeJournal: Knaller-Klassifikation pro Trade
       // braucht dieselbe Backtest-Verteilung. Module-Scope-Variable
       // _btData ist in der Trade-Journal-Funktion nicht direkt sichtbar.
@@ -12903,6 +12952,14 @@ function _btRender(){{
     + 'gereifte Records bleiben dauerhaft prune-immun gesichert (seit 04.08.).</span>'
     + '<em>Bootstrap-Scores sind vereinfachte Schätzungen aus SF + RVOL + Momentum und '
     + 'daher nicht 1:1 mit Live-Scores vergleichbar.</em>';
+  const nVerdeckt = data.filter(e => e._verdeckt).length;
+  if (nVerdeckt > 0){{
+    const _vab = _BT_VERDECKT_AB.split('-');
+    metaHtml += '<span class="bt-hint">' + nVerdeckt + ' Einstiege ab '
+              + _vab[2] + '.' + _vab[1] + '.' + _vab[0]
+              + ': Renditen verdeckt bis Stichtag 1 (Blindfenster) — '
+              + 'Trefferquoten und Mediane ohne diese Einstiege.</span>';
+  }}
   if (_btSrc === 'live' && nBoot > 0){{
     metaHtml += '<span class="bt-hint">Bootstrap-Daten ausgeblendet — '
               + 'vereinfachter Score nicht mit Live-Scores vergleichbar</span>';
@@ -12952,7 +13009,7 @@ function _btCollectStatus(data){{
         // Datenreife-Gate). Damit ist das „gereift"-n exakt die Auswertungs-
         // Population, kein paralleler Alters-Proxy.
         const r10 = rows[j].return_10d;
-        if (r10 !== null && r10 !== undefined) nMat++;
+        if ((r10 !== null && r10 !== undefined) || rows[j]._r10_da === true) nMat++;
       }}
     }}
     html += '<div class="bt-collect-row">'
@@ -13291,7 +13348,8 @@ function _btRenderTable(data){{
              + '<th>Ticker</th><th>Datum</th><th>Score</th><th>Entry</th>'
              + '<th>R 3T</th><th>R 5T</th><th>R 10T</th><th>Quelle</th>'
              + '</tr></thead>';
-  const fmtR = v => {{
+  const fmtR = (v, e) => {{
+    if (e && e._verdeckt) return '<span style="color:var(--txt-dim)" title="Blindfenster: Renditen verdeckt bis Stichtag 1">verdeckt</span>';
     if (v === null || v === undefined) return '<span style="color:var(--txt-dim)">—</span>';
     const col = v > 0 ? '#22c55e' : v < 0 ? '#ef4444' : 'var(--txt-dim)';
     const sign = v > 0 ? '+' : '';
@@ -13308,9 +13366,9 @@ function _btRenderTable(data){{
     + '<td>' + (e.date || '—') + '</td>'
     + '<td>' + ((e.score ?? 0).toFixed(1)) + '</td>'
     + '<td>$' + ((e.entry_price ?? 0).toFixed(2)) + '</td>'
-    + '<td>' + fmtR(e[k.r3]) + '</td>'
-    + '<td>' + fmtR(e[k.r5]) + '</td>'
-    + '<td>' + fmtR(e[k.r10]) + '</td>'
+    + '<td>' + fmtR(e[k.r3], e) + '</td>'
+    + '<td>' + fmtR(e[k.r5], e) + '</td>'
+    + '<td>' + fmtR(e[k.r10], e) + '</td>'
     + '<td>' + fmtSrc(e.source || 'daily') + '</td>'
     + '</tr>'
   ).join('');
@@ -13358,6 +13416,11 @@ const _KI_AGE_STALE_H    = {ki_age_stale_h};
 // float ODER null (nicht-endlich/fehlend → kein Banner). Schwellen aus config.
 // REIN ANZEIGE: kein Filter, kein Push-Gate, keine Score-/Conviction-Logik.
 const _SPX_DAILY_PERF    = {market_stress_spx_js};
+// Blindfenster-Verdeckung (Easy-Entscheid 13.12.2026, §7·0b): ab diesem
+// Einstiegsdatum (ISO) werden Folgekurse/Renditen/Treffer in Backtest-Panel,
+// Tabelle und Knaller-Referenz verdeckt („verdeckt bis Stichtag“). Wert aus
+// fenster_riegel.anzeige_verdeckt_ab() — leer = nichts verdecken.
+const _BT_VERDECKT_AB    = '{bt_verdeckt_ab_js}';
 const _MKT_STRESS_STRONG = {market_stress_strong_pct};
 const _MKT_STRESS_MILD   = {market_stress_mild_pct};
 // Sammel-Felder-Status-Kachel: [ [roh_feldname, label, status], ... ] aus
