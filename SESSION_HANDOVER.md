@@ -155,6 +155,10 @@ Anker.
 
 *(Einträge ab 17.11.2026 kommen aus `handover_eintraege/` (eine Datei je PR), neueste zuerst; ältere Einträge stehen darunter.)*
 
+### 13.12.2026 — NaN-Lücke Gruppe 1: Obergrenze gezählt, Ausweich-Datum 31.03.2027
+
+- `#795` (Branch `claude/nan-obergrenze-v7`): reine Doku in `open_items.json` (Easy-Entscheid 13.12.2026). `nan-bypass-baseline-70`: Obergrenze aus dem Repo — 0 von 1005 Top-10-Einträgen seit 21.07.2026 mit null-Eingabefeld der Gruppe 1, auch 0 in laufenden Freeze-Populationen; in `score()` wirkt ein NaN wie 0 (Wirkung 0) → kein früherer Fix. `pr532-or0-sibling-bugs`: Zählung (zwei Szenarien) wird Teil des Reparatur-PR zum Stichtag 1. Ausweich-Datum 31.03.2027 für die drei geparkten Fixes.
+
 ### 12.12.2026 — Geparkte Score-/KI-Fixes: Wiedervorlage „Stichtag 1“
 
 - `#794` (Branch `claude/wiedervorlage-stichtag1-p3n6`): reine Doku in `open_items.json` (Easy-Entscheid zu #793). `pr532-or0-sibling-bugs`, `nan-bypass-baseline-70` und `finra-ssr-utc-cache-key` haben statt 01.06.2027 die Wiedervorlage „Stichtag 1“ (§7·0b); `faellig_am` bleibt leer, bis der Stichtag feststeht, Verknüpfung im open_item `fenster-rollregel`. Vorab zum Stichtag: betroffene Top-10-Einträge seit 21.07.2026 zählen (nur Zählung).
