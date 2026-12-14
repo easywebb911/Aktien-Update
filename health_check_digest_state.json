@@ -19,14 +19,14 @@
     "ki_sentiment": 0
   },
   "last_seen": {
-    "finra": "2026-12-12T11:29:12Z",
-    "yfinance_singletons": "2026-12-12T11:29:18Z",
+    "finra": "2026-12-13T17:44:08Z",
+    "yfinance_singletons": "2026-12-13T17:44:14Z",
     "stocktwits": "2026-05-18T19:04:11Z",
-    "uoa": "2026-12-12T11:29:26Z",
-    "news_rss": "2026-12-12T11:29:26Z",
-    "edgar_8k": "2026-12-12T11:29:26Z",
-    "edgar_form4": "2026-12-12T11:29:26Z",
-    "edgar_13d_g": "2026-12-12T11:29:26Z",
+    "uoa": "2026-12-13T17:44:15Z",
+    "news_rss": "2026-12-13T17:44:15Z",
+    "edgar_8k": "2026-12-13T17:44:15Z",
+    "edgar_form4": "2026-12-13T17:44:15Z",
+    "edgar_13d_g": "2026-12-13T17:44:15Z",
     "yahoo_screener": "2026-12-12T11:27:45Z",
     "earningswhispers": "2026-05-18T18:58:45Z",
     "yfinance_batch": "2026-12-12T11:27:56Z",
@@ -35,13 +35,13 @@
     "stockanalysis": "2026-06-05T10:18:04Z",
     "quote_proxy": "2026-12-12T11:28:39Z",
     "borrow": "2026-07-31T22:18:32Z",
-    "ki_sentiment": "2026-12-12T11:29:26Z"
+    "ki_sentiment": "2026-12-13T17:44:15Z"
   },
-  "last_digest_sent": "2026-12-13",
-  "last_successful_run": "2026-12-12T11:29:26Z",
+  "last_digest_sent": "2026-12-14",
+  "last_successful_run": "2026-12-13T17:44:15Z",
   "weekly_digest": {
-    "last_monday_iso": "2026-12-07",
-    "retest_n": 329,
+    "last_monday_iso": "2026-12-14",
+    "retest_n": 350,
     "open_items_snapshot": {
       "pr532-or0-sibling-bugs": "beobachtet",
       "s6n-90plus-score-bucket-persistence": "offen",
@@ -57,7 +57,6 @@
       "entry-score-is-not-none-vs-finite-dormant-gap": "beobachtet",
       "setup-edge-retest-freeze": "beobachtet",
       "sr-finra-2026-012-nachfolger-filing": "beobachtet",
-      "ki-score-edge-freeze": "beobachtet",
       "options-chain-raw-sammelfeld": "beobachtet",
       "news-coverage-watchdog": "beobachtet",
       "coverage-waechter-baseline": "beobachtet",
@@ -84,7 +83,7 @@
       "score-smoothing-textsortierung-monatswechsel": "beobachtet",
       "exit-b1-nachfolger-sammelphase": "beobachtet",
       "paper-c-replikation-sammelphase": "beobachtet",
-      "paper-c-replikations-skript": "offen",
+      "paper-c-replikations-skript": "beobachtet",
       "wahrheits-abgleich-einlaufphase": "beobachtet",
       "berichtsdatum-wurzelloesung-nacht-probe": "beobachtet",
       "sparkline-datum-textsortierung": "beobachtet",
@@ -136,7 +135,8 @@
       "fenster-rollregel": "offen",
       "auswertungs-skripte-frist": "offen",
       "finviz-screener-ausfall": "offen",
-      "cloudflare-ausloeser-schluessel": "offen"
+      "cloudflare-ausloeser-schluessel": "offen",
+      "doppellauf-0712-fubo": "beobachtet"
     }
   }
 }
