@@ -303,6 +303,19 @@ _KI_SENTIMENT_ERROR_COUNTS: dict = {
 _KI_SENTIMENT_CALLS: dict = {"versuche": 0, "erfolg": 0, "rohantwort_geloggt": False}
 KI_SENTIMENT_ROH_LOG_CHARS = 80
 
+# KI-Schatten v2 (Variante 0, Easy-Entscheid 06.12./14.12.2026, Weg A) —
+# NUR für den frischen Postclose-Pfad (generate_report.
+# _compute_fresh_ki_signals_for_backtest, shared["with_v2"]). Thread-lokal,
+# weil _process_ticker parallel in Worker-Threads läuft und compute_signal
+# (geschützt, unverändert) claude_sentiment_score selbst aufruft:
+#   override gesetzt → claude_sentiment_score gibt genau diesen Wert zurück,
+#   ohne HTTP-Aufruf und ohne Zähler. v1 im frischen Pfad bekommt (None, "")
+#   = exakt das heutige Ergebnis ohne Key (Stichwort-Weg, byte-gleich); v2
+#   bekommt die Zahl aus claude_sentiment_score_v2.
+# Im stündlichen KI-Lauf ist override nie gesetzt → Verhalten unverändert.
+_KI_SENT_TLS = threading.local()
+_KI_SENT_KEIN_OVERRIDE = object()
+
 
 def _sec_note_error(acct: dict, ticker: str, resp=None, exc=None) -> str:
     """EDGAR Fix (a), Easy-Entscheid 17./18.11.2026: Fehlergrund eines
@@ -1707,6 +1720,10 @@ def claude_sentiment_score(ticker: str, news: list[str]) -> tuple[int | None, st
     praktisch unsichtbar, weil alle Fehlerarten ununterscheidbar auf
     ``log.debug`` liefen. Ändert NICHTS am Rückgabewert/Fallback-Verhalten.
     """
+    _ov = getattr(_KI_SENT_TLS, "override", _KI_SENT_KEIN_OVERRIDE)
+    if _ov is not _KI_SENT_KEIN_OVERRIDE:
+        # KI-Schatten v2: nur im frischen Postclose-Pfad gesetzt (siehe oben).
+        return _ov
     if not KI_SENTIMENT_ENABLED:
         return None, ""
     api_key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
@@ -1785,6 +1802,111 @@ def claude_sentiment_score(ticker: str, news: list[str]) -> tuple[int | None, st
                         min(len(roh), KI_SENTIMENT_ROH_LOG_CHARS), len(roh),
                         roh[:KI_SENTIMENT_ROH_LOG_CHARS])
         return None, ""
+
+
+_KI_V2_SCORE_RE = re.compile(r'"score"\s*:\s*(-?\d+)')
+
+
+def claude_sentiment_score_v2(ticker: str, news: list[str]) -> dict:
+    """KI-Schatten v2 (Variante 0): derselbe Haiku-Aufruf wie
+    ``claude_sentiment_score`` (gleiches Modell, gleicher Prompt, gleiche
+    ``max_tokens``), aber die Score-Zahl wird auch aus einer abgeschnittenen
+    Antwort gelesen (Befund 11.12.2026: alle Parse-Fehler brechen erst nach
+    der Score-Zeile ab). NUR für den frischen Postclose-Pfad; kein Score-,
+    Boost-, Auswahl-, Anzeige- oder Push-Leser.
+
+    Rückgabe ``{"score": int|None, "reason": str, "quelle": str|None,
+    "grund": str|None}``: quelle ``haiku_json`` (ganze Antwort lesbar) oder
+    ``haiku_teilantwort`` (nur die Score-Zeile lesbar); bei ``score=None``
+    nennt ``grund`` die Ursache (kein_api_key, keine_headlines, aus,
+    http_<code>, timeout, netzwerk, nicht_lesbar, fehler_<Typ>). Wirft nie.
+    Der Schlüssel wird nie geloggt oder zurückgegeben.
+    """
+    leer = {"score": None, "reason": "", "quelle": None, "grund": None}
+    if not KI_SENTIMENT_ENABLED:
+        return {**leer, "grund": "aus"}
+    api_key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
+    if not api_key:
+        return {**leer, "grund": "kein_api_key"}
+    headlines = [h for h in (news or []) if h][:KI_SENTIMENT_HEADLINES]
+    if not headlines:
+        return {**leer, "grund": "keine_headlines"}
+    try:
+        resp = requests.post(
+            "https://api.anthropic.com/v1/messages",
+            headers={
+                "x-api-key":          api_key,
+                "anthropic-version":  "2023-06-01",
+                "content-type":       "application/json",
+            },
+            json={
+                "model":      KI_SENTIMENT_MODEL,
+                "max_tokens": KI_SENTIMENT_MAX_TOKENS,
+                "system":     ("Bewerte diese Schlagzeilen für einen "
+                               f"Short-Squeeze-Kandidaten. Antworte NUR mit "
+                               f"JSON: {{\"score\": 0-{KI_SENTIMENT_MAX_SCORE}, "
+                               "\"reason\": \"ein Satz\"}}"),
+                "messages": [{
+                    "role":    "user",
+                    "content": f"Ticker {ticker}\n" + "\n".join(
+                        f"- {h}" for h in headlines),
+                }],
+            },
+            timeout=8,
+        )
+        if resp.status_code != 200:
+            return {**leer, "grund": f"http_{resp.status_code}"}
+        data = resp.json()
+        blocks = data.get("content") or []
+        text = next((b.get("text", "") for b in blocks
+                     if b.get("type") == "text"), "")
+        text = text if isinstance(text, str) else ""
+        clean = re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip(),
+                       flags=re.MULTILINE)
+        try:
+            parsed = json.loads(clean)
+            score = int(parsed.get("score", 0))
+            reason = str(parsed.get("reason", ""))[:120]
+            quelle = "haiku_json"
+        except (json.JSONDecodeError, ValueError, TypeError, AttributeError):
+            m = _KI_V2_SCORE_RE.search(clean)
+            if not m:
+                return {**leer, "grund": "nicht_lesbar"}
+            score = int(m.group(1))
+            reason = ""
+            quelle = "haiku_teilantwort"
+        score = max(0, min(score, KI_SENTIMENT_MAX_SCORE))
+        return {"score": score, "reason": reason, "quelle": quelle,
+                "grund": None}
+    except requests.Timeout:
+        return {**leer, "grund": "timeout"}
+    except requests.RequestException:
+        return {**leer, "grund": "netzwerk"}
+    except Exception as exc:   # nie werfen — v2 ist ein stilles Feld
+        return {**leer, "grund": f"fehler_{type(exc).__name__}"}
+
+
+def _with_sentiment_override(value, fn, *args, **kwargs):
+    """Ruft ``fn`` mit gesetztem thread-lokalem Override für
+    ``claude_sentiment_score`` auf und setzt ihn danach immer zurück."""
+    prev = getattr(_KI_SENT_TLS, "override", _KI_SENT_KEIN_OVERRIDE)
+    _KI_SENT_TLS.override = value
+    try:
+        return fn(*args, **kwargs)
+    finally:
+        if prev is _KI_SENT_KEIN_OVERRIDE:
+            try:
+                del _KI_SENT_TLS.override
+            except AttributeError:
+                pass
+        else:
+            _KI_SENT_TLS.override = prev
+
+
+def _form4_ohne_425(has_form4: bool, form4_title: str) -> bool:
+    """Form-425-Korrektur für v2 (open_item ki-score-schwaechen (d)): die
+    Präfix-Suche type=4 zählt Form 425 (Fusions-Prospekt) als Form 4."""
+    return bool(has_form4) and not str(form4_title or "").lstrip().startswith("425")
 
 
 def _ki_sentiment_provider_kwargs() -> dict | None:
@@ -3416,9 +3538,9 @@ def _process_ticker(ticker: str, shared: dict) -> dict:
                  ticker, uoa_score, uoa_drivers,
                  uoa_meta.get("atm_ratio"), uoa_meta.get("cp_ratio"))
 
-    score, drivers, confidence, _meta = compute_signal(
-        ticker, yfd, news, reddit, has_8k, sec_title,
-        earnings_days, fda_days,
+    _cs_args = (ticker, yfd, news, reddit, has_8k, sec_title,
+                earnings_days, fda_days)
+    _cs_kwargs = dict(
         insider=insider, finra_ssr_ratio=finra_ssr_ratio,
         has_form4=has_form4, form4_title=form4_title,
         stocktwits=stocktwits_data,
@@ -3426,6 +3548,40 @@ def _process_ticker(ticker: str, shared: dict) -> dict:
         uoa_score=uoa_score,
         uoa_drivers=uoa_drivers,
     )
+    if shared.get("haiku_v1_aus"):
+        # KI-Schatten v2 (Weg A, Easy 14.12.2026): im frischen Postclose-Pfad
+        # ruft v1 KEIN Haiku auf — Ergebnis wie heute ohne Key (Stichwort-Weg).
+        score, drivers, confidence, _meta = _with_sentiment_override(
+            (None, ""), compute_signal, *_cs_args, **_cs_kwargs)
+    else:
+        score, drivers, confidence, _meta = compute_signal(
+            *_cs_args, **_cs_kwargs)
+
+    # KI-Schatten v2 (Variante 0): NUR auf Anforderung des frischen
+    # Postclose-Pfads. Zweiter Aufruf von compute_signal (unverändert) mit der
+    # Haiku-Zahl aus claude_sentiment_score_v2 und der Form-425-Korrektur.
+    # Schreibt nichts in signal/score/drivers — nur in den Schlüssel "ki_v2".
+    ki_v2 = None
+    if shared.get("with_v2"):
+        try:
+            _h = claude_sentiment_score_v2(ticker, news)
+            _ov = ((_h["score"], _h["reason"]) if _h["score"] is not None
+                   else (None, ""))
+            _kw2 = dict(_cs_kwargs,
+                        has_form4=_form4_ohne_425(has_form4, form4_title))
+            _s2, _d2, _c2, _m2 = _with_sentiment_override(
+                _ov, compute_signal, *_cs_args, **_kw2)
+            ki_v2 = {
+                "score_v2":  _s2,
+                "v2_quelle": (_h["quelle"] if _h["score"] is not None
+                              else _m2.get("ki_sentiment_source")),
+                "v2_grund":  _h["grund"],
+            }
+        except Exception as exc:
+            log.warning("KI-Schatten v2 %s fehlgeschlagen: %s",
+                        ticker, type(exc).__name__)
+            ki_v2 = {"score_v2": None, "v2_quelle": None,
+                     "v2_grund": f"fehler_{type(exc).__name__}"}
     n_active_types = sum([
         any(d.startswith("Kurs") for d in drivers),
         any(d.startswith("Volumen") for d in drivers),
@@ -3497,7 +3653,7 @@ def _process_ticker(ticker: str, shared: dict) -> dict:
         "form4_hit":     has_form4,
     }
 
-    return {
+    _ret = {
         "ticker":         ticker,
         "signal":         signal,
         "score":          score,
@@ -3518,6 +3674,11 @@ def _process_ticker(ticker: str, shared: dict) -> dict:
         "upcoming_event": upcoming_event,
         "flags":          flags,
     }
+    if ki_v2 is not None:
+        # Nur im frischen Postclose-Pfad vorhanden; der KI-Lauf sieht den
+        # Schlüssel nie (agent_signals.json unverändert).
+        _ret["ki_v2"] = ki_v2
+    return _ret
 
 
 def _test_process_ticker_isolation() -> None:

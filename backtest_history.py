@@ -924,6 +924,16 @@ def _build_backtest_extension(s: dict, pool_position: int, pool_size: int,
         # der diese Funktion nie mit fresh_ki aufruft). Populations-Marker
         # für einen späteren KI-Freeze (siehe SESSION_HANDOVER.md).
         "ki_signal_ts":            fresh_ki.get("ts") if fresh_ki else None,
+        # KI-Schatten v2 (Variante 0, Easy-Entscheid 06.12.2026): stilles Feld,
+        # nur aus fresh_ki (Postclose). Kein Score/Boost/Auswahl/Anzeige/Push.
+        # v1_agent und v2 stammen aus DEMSELBEN fresh_ki-Eintrag (derselbe
+        # frische Postclose-Lauf, Zeitstempel = ki_signal_ts; v1 Stichwort-Weg
+        # ohne Haiku, nur v2 mit Haiku, Weg A 14.12.); kein Rückfall auf agent_signals.
+        "ki_signal_score_v1_agent": (fresh_ki.get("score") if fresh_ki else None),
+        "ki_signal_score_v2":      (fresh_ki.get("score_v2") if fresh_ki else None),
+        "ki_v2_quelle":            (fresh_ki.get("v2_quelle") if fresh_ki else None),
+        "ki_v2_grund":             (fresh_ki.get("v2_grund") if fresh_ki
+                                    else "kein_fresh_ki"),
         # Conviction-Edge-Persistenz (28.06.2026, VORWÄRTS-ERHEBUNG):
         # additive zwei Felder für die spätere Edge-Validierung der
         # Conviction-Achse (Cockpit-Donut, ≥75-Push-Gating). Setzt voraus,

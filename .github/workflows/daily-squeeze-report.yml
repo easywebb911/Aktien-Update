@@ -144,6 +144,12 @@ jobs:
           # → Frontend-Polling no-op, eingebrannte Werte bleiben sichtbar.
           # Setup: cloudflare/quote-proxy/README.md.
           QUOTE_PROXY_URL:  ${{ secrets.QUOTE_PROXY_URL }}
+          # KI-Schatten v2 (Weg A, Easy-Entscheid 14.12.2026): NUR hier, nicht
+          # job-weit. Genutzt allein von ki_agent.claude_sentiment_score_v2 im
+          # frischen Postclose-Pfad (~10 Haiku-Aufrufe je Postclose); v1 ruft
+          # dort bewusst kein Haiku. Rückweg: diese Zeile entfernen → v2 = null
+          # mit Grund kein_api_key, sonst nichts geändert.
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           # RUN_PHASE wird vom vorherigen Step `Resolve run phase` in
           # $GITHUB_ENV geschrieben — Resolution-Logik siehe
           # scripts/resolve_run_phase.py.
@@ -157,6 +163,15 @@ jobs:
         continue-on-error: true
         timeout-minutes: 3
         run: python scripts/finra_split_liste.py
+
+      # Leck-Sperre (Easy-Entscheid 14.12.2026, Auflage 2 zu Weg A): prüft vor
+      # Commit und Push jede geänderte/neue Datei auf Schlüssel-Muster. Treffer
+      # → Lauf rot, nichts committet/gepusht, ntfy. Gibt nie den Treffer-Inhalt
+      # aus (nur Dateinamen). Kein continue-on-error — rot ist hier gewollt.
+      - name: Leck-Sperre (Schlüssel-Muster vor dem Commit)
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python scripts/leak_check.py
 
       - name: Commit and publish report
         id: commit_report

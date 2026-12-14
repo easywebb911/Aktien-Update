@@ -9391,6 +9391,64 @@ Seed, gegen die reale Datei. Umgesetzt exakt nach Plan: separater client-Fetch
 in `config.SI_POSITION_STATUS_ROW` (Weg-A, kein Frontend-Literal), rein anzeigend
 (keine Serien-Werte), Golden + Panel-Tests (D/E) grün. Live: **n=28**. Details in
 §1 (PR #430). Live-Sicht-Check nach Deploy in §3 (AKUT).
+### VORABREGISTRIERUNG — KI-Schatten v2 (Haiku-Zahl lesbar, Form 425), eingefroren mit dem Merge
+
+**Anlass und Bau (Easy-Entscheide 06.12. und 14.12.2026, Variante 0, Weg A).** Der KI-Score (`ki_signal_score`)
+rechnet im Postclose heute nur über den Stichwort-Weg: Der Tageslauf hatte keinen API-Schlüssel (433 von 433
+frischen Werten `keyword`), und im stündlichen KI-Lauf scheitert das Lesen der Haiku-Antwort meist, weil sie bei
+`max_tokens` 50 abgeschnitten wird (open_item `ki-score-schwaechen`). Seit diesem PR schreibt jeder neue
+Postclose-Backtest-Eintrag vier stille Felder: `ki_signal_score_v1_agent`, `ki_signal_score_v2`, `ki_v2_quelle`,
+`ki_v2_grund`. Kein Score-, Boost-, Auswahl-, Anzeige- oder Push-Leser (Verbotslisten-Test
+`scripts/mock_test_ki_schatten_v2.py`).
+
+**EINGEFRORENE VORGABEN**
+
+1. **Frage:** Trennt v2 die Top-10-Aktien nach dem Ziel unten besser als v1?
+2. **Die beiden Werte (je Zeile aus DEMSELBEN frischen Postclose-Lauf, Zeitstempel `ki_signal_ts`):**
+   - `ki_signal_score_v1_agent` = **„v1 aus demselben frischen Postclose-Lauf (Stichwort-Weg)“**; gleich
+     `ki_signal_score` dieser Zeile, wenn `ki_signal_ts` gesetzt ist.
+   - `ki_signal_score_v2` = dieselbe Rechnung (`compute_signal`, unverändert), aber (i) mit der Score-Zahl aus
+     einer eigenen Haiku-Antwort (gleiches Modell, gleicher Prompt, gleiche `max_tokens`) statt des
+     Stichwort-Wegs, auch wenn nur die Score-Zeile lesbar ist, und (ii) Form 425 zählt nicht als Form 4. Ist
+     keine Haiku-Zahl lesbar, rechnet v2 wie v1 mit dem Stichwort-Weg (nur mit Form-425-Korrektur).
+   - `ki_v2_quelle`: `haiku_json` / `haiku_teilantwort` (Zahl aus Haiku) oder `keyword` / `none`
+     (Stichwort-Weg); `ki_v2_grund` nennt die Ursache, wenn keine Haiku-Zahl vorliegt.
+3. **Ziel (wörtlich wie Zielgröße (a) des KI-Score-Freeze vom 13.10.2026):** „Treffer = return_5d ≥ +5 %
+   (Rendite nach 5 Handelstagen gegenüber dem Einstiegskurs)“. Genau: `return_5d` = Schlusskurs am 5.
+   Handelstag nach dem Einstiegstag D ÷ Schlusskurs am Tag D − 1, in Prozent; beide Kurse aus EINEM
+   yfinance-Abruf mit `auto_adjust=True` (`ki_agent.update_backtest_returns`), Referenzkurs = Schlusskurs D
+   aus derselben Reihe; das Feld wird erst geschrieben, wenn der Schlusskurs endgültig ist (Folgetag ab 07:00
+   ET). Bindend ist brutto (wie Punkt 7 des KI-Score-Freeze).
+4. **Population:** `matured_backtest_export.jsonl`, `provenance == "forward"`, Schlüssel `ki_signal_ts`
+   vorhanden, `ki_signal_score_v1_agent` UND `ki_signal_score_v2` endliche Zahlen, `return_5d` gefüllt,
+   Einstiegsdatum **nach Stichtag 1** (= Blindfenster 2, §7·0b). Eine Zeile je (Ticker, Einstiegstag);
+   ausgeschlossen wie in den übrigen Blöcken: Bootstrap, Einträge aus einem zweiten Postclose-Lauf desselben
+   Berichtstags, Einträge an Nicht-Handelstagen und vom Vintage-Guard verworfene Läufe.
+5. **Haiku-Anteil (Bedingung vor jedem Urteil):** Anteil der Populationszeilen mit `ki_v2_quelle` =
+   `haiku_json` oder `haiku_teilantwort`. Liegt er **unter 70 %**, lautet das Ergebnis **„nicht
+   auswertbar“** — keine AUC-Aussage. Die Quelle wird je Zeile gespeichert und im Bericht ausgewiesen.
+6. **Rechnung:** AUC je Score für „Treffer“ (`mann_whitney_u_auc`, Gleichstand = 0,5) auf denselben Zeilen;
+   ΔAUC = AUC(v2) − AUC(v1). Intervall: gepaarter **Cluster-Bootstrap je Ticker** (Ticker mit Zurücklegen
+   ziehen, alle Zeilen eines Tickers zusammen, auf jeder Ziehung beide AUC neu), 2000 Ziehungen, Seed
+   **20261205**, 95-%-Perzentil-Intervall (2,5 % / 97,5 %).
+7. **Drei Ausgänge:**
+   - **„Beleg“:** ΔAUC ≥ **+0,03** UND untere Intervallgrenze > 0.
+   - **„schlechter“:** obere Intervallgrenze < 0.
+   - sonst **„kein Beleg“**.
+   Nur bei „Beleg“ darf Easy v2 zum KI-Score machen (eigene Score-Änderung, eigener Freeze). Sonst bleibt v1,
+   v2 wird entfernt, und Easy entscheidet, ob die Haiku-Aufrufe abgeschaltet werden.
+8. **Auslöser:** n ≥ 250 Populationszeilen ODER 12 Monate nach Stichtag 1, was zuerst eintritt; bei der Frist
+   mit n < 250 läuft der Test mit dem erreichten n (n im Bericht). Genau ein Lauf, kein Ermessen beim Lauf
+   (§7·0b Punkt 7b). Das Auswertungs-Skript wird vor dem Auslöser gebaut und mit künstlichen Daten geprüft
+   (MD5-Pin dieses Blocks).
+9. **Mehrfachtest:** Dieser Test zählt als weiterer Test auf Blindfenster 2 (Zählung im open_item
+   `fenster-rollregel`). v2-Werte vor Stichtag 1 gehören zu Suchfeld 1; ein Blick auf sie (gegen Kurse oder
+   Treffer) zählt gegen das Suchbudget von Suchfeld 1.
+10. **Grenzen, offen benannt:** Haiku antwortet nicht deterministisch; `max_tokens` bleibt 50 (die Antwort
+    bleibt oft abgeschnitten, gelesen wird nur die Score-Zeile); die nie greifenden Titel-Boni bleiben in
+    beiden Werten; v1 und v2 unterscheiden sich nur im News-Teil und bei Form 425; ein Haiku-Ausfall macht
+    v2 zum Stichwort-Weg (Punkt 5 fängt das ab).
+
 ### ✅ BOOTSTRAP-SHELL PHASE 0 + 1 — ERLEDIGT (#434 + #436, 14.–15.07.)
 
 Beide Phasen live. **Phase 0** (#434): `app.html` = kanonischer Content-Pfad, alle

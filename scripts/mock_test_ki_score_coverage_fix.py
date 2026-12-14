@@ -250,8 +250,13 @@ def test_c1_disabled_flag_short_circuits():
         result = gr._compute_fresh_ki_signals_for_backtest(top10)
     finally:
         gr.FRESH_KI_SIGNAL_ENABLED = orig
-    assert result["AAA"] == {"score": None, "ts": None, "sentiment_source": None}
-    assert result["BBB"] == {"score": None, "ts": None, "sentiment_source": None}
+    # v1-Felder unverändert; seit KI-Schatten v2 (14.12.2026) zusätzlich die
+    # drei v2-Schlüssel mit Grund (Prüfung in mock_test_ki_schatten_v2.py).
+    _v1 = ("score", "ts", "sentiment_source")
+    for _t in ("AAA", "BBB"):
+        assert {k: result[_t][k] for k in _v1} == \
+            {"score": None, "ts": None, "sentiment_source": None}
+        assert result[_t].get("v2_grund") == "fresh_aus"
 
 
 # ── (D) _build_backtest_extension: fresh_ki-Priorität + Regression ─────────
