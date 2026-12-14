@@ -10217,6 +10217,17 @@ bewusst, da reine Bestandsaufnahme. Brutto-vs-Netto-Vergleich (`max_gain_pct`
 vs. `max_gain_pct_net`) aktuell nicht belastbar (nur 70/352 Records mit
 Netto-Feld, Reifegrenze aus PR #549 noch nicht erreicht).
 
+### 6r. Bootstrap-Filter falsch (Befund 14.12.2026, #800, offen)
+**Status: OFFEN (Hygiene, heute wirkungslos).** `scripts/nachhol_waechter.py`, `verwaesserung.py`,
+`pool_schatten.py`, `sucher_schatten.py`, `aktienbasis_check.py`, `scripts/outcome_path_update.py`
+prüfen `e.get('bootstrap')` — das Feld existiert nicht; richtig ist `source == 'bootstrap'`
+(wie `backtest_history.py` / `scripts/ki_schatten_digest.py`). Heute wirkungslos: alle 1012
+Bootstrap-Einträge liegen 22.04.2025–23.04.2026, keine Überschneidung mit Forward-Tagen (ab
+14.09.2026; gegengezählt 14.12.2026 auf `origin/main`: 1012 × `source == 'bootstrap'`, 0 Einträge
+mit Feld `bootstrap`, 633 Forward-Einträge 14.09.–11.12.2026). Fix (beide Marker prüfen) beim
+nächsten PR, der eine dieser Dateien ohnehin anfasst; SOFORT nötig, falls je neue
+Bootstrap-Einträge für aktuelle Tage entstehen (Wächter würde sonst fehlenden Abend übersehen).
+
 ---
 
 ## 7) ARCHITEKTUR-ANKER
