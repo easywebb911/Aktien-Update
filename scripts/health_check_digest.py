@@ -776,6 +776,16 @@ def main(*, now_ts: datetime | None = None,
         _vw_warn = verwaesserung.warn_line(ROOT / hc.BACKTEST_FILE)
     except Exception as _vw_exc:  # pragma: no cover — äußerster Fail-Soft-Guard
         log.warning("Verwässerung-Digest unerwartet: %r", _vw_exc)
+    # KI-Schatten v2 (Easy-Entscheid 14.12.2026): „x/n aus Haiku“ des letzten
+    # Postclose-Abends; liest NUR ki_v2_quelle/ki_v2_grund (§7·0b). 🟡/🔴 auch
+    # als Alarmzeile, „kein Postclose-Eintrag“ nur als Hinweis. Raise-frei.
+    _kis_warn = None
+    try:
+        import ki_schatten_digest  # noqa: E402  (lazy, scripts/ im sys.path)
+        _kis_line, _kis_warn = ki_schatten_digest.lines(ROOT / hc.BACKTEST_FILE, now_ts)
+        eval_lines.append(_kis_line)
+    except Exception as _kis_exc:  # pragma: no cover — äußerster Fail-Soft-Guard
+        log.warning("KI-Schatten-v2-Digest unerwartet: %r", _kis_exc)
     # Externer Auslöser (Cloudflare-Worker → nachhol_waechter.yml, 04.12.2026):
     # „letzter extern ausgelöster Wächter-Lauf vor X h“, rot ab 26 h (Alarmzeile).
     # Liest die Lauf-Liste per gh api — nur im Digest-Workflow
@@ -883,6 +893,8 @@ def main(*, now_ts: datetime | None = None,
         watchdog_lines = list(watchdog_lines or []) + list(_oi_warn)
     if _ext_warn:
         watchdog_lines = list(watchdog_lines or []) + [_ext_warn]
+    if _kis_warn:
+        watchdog_lines = list(watchdog_lines or []) + [_kis_warn]
 
     body, title, priority, tags = hc.format_digest_body(
         state_fails, prov_fails,
