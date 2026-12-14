@@ -155,6 +155,12 @@ Anker.
 
 *(Einträge ab 17.11.2026 kommen aus `handover_eintraege/` (eine Datei je PR), neueste zuerst; ältere Einträge stehen darunter.)*
 
+### 14.12.2026 — Digest-Zeile „KI-Schatten v2“ (Haiku-Anteil des letzten Postclose-Abends)
+- `#800` (Branch `claude/digest-ki-schatten-v2`): neue Zeile im Health-Check-Digest „KI-Schatten v2 (Abend TT.MM.): x/n aus Haiku“ + häufigster Grund (`scripts/ki_schatten_digest.py`, Easy-Entscheid 14.12.2026).
+- Quelle `backtest_history.json`, nur Einträge des letzten Berichtstags (letzter Handelstag mit endgültigem Schluss) mit `ki_signal_ts`, ohne Bootstrap; gelesen nur `ki_v2_quelle`/`ki_v2_grund` (§7·0b), nie v1/v2-Werte, Kurse oder Renditen.
+- ✅ ab 70 %, 🟡 darunter, 🔴 bei 0 Haiku oder ohne frischen KI-Lauf (beide auch als Alarmzeile); „kein Postclose-Eintrag“ nur als 🟡-Hinweis (Ausfall meldet S15/S12); vor dem 14.12. nur Hinweis. Kein eigener Push.
+- Test `scripts/mock_test_ki_schatten_digest.py` (Status, Auswahl, Verbotsliste mit Gegenprobe, Laufzeit-Wache). Keine Änderung an generate_report/ki_agent/backtest_history/Workflows. Rückweg: Revert.
+
 ### 14.12.2026 — KI-Schatten v2 (Variante 0, Weg A): stilles Vergleichsfeld + Vorabregistrierung
 - `#799` (Branch `claude/ki-schatten-v2`): vier neue Backtest-Felder je Postclose-Eintrag (`ki_signal_score_v1_agent`, `ki_signal_score_v2`, `ki_v2_quelle`, `ki_v2_grund`), nur aus dem frischen KI-Pfad; protected-ok von Easy genau für diese vier Zeilen in `_build_backtest_extension`.
 - v2 = `compute_signal` (unverändert) mit Haiku-Zahl (auch aus abgeschnittener Antwort, `claude_sentiment_score_v2`) und Form-425-Korrektur; v1 im frischen Pfad ruft kein Haiku (thread-lokaler Override, byte-gleich). Stündlicher KI-Lauf und `agent_signals.json` unverändert.
