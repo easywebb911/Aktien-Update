@@ -155,6 +155,13 @@ Anker.
 
 *(Einträge ab 17.11.2026 kommen aus `handover_eintraege/` (eine Datei je PR), neueste zuerst; ältere Einträge stehen darunter.)*
 
+### 14.12.2026 — KI-Schatten v2 (Variante 0, Weg A): stilles Vergleichsfeld + Vorabregistrierung
+- `#799` (Branch `claude/ki-schatten-v2`): vier neue Backtest-Felder je Postclose-Eintrag (`ki_signal_score_v1_agent`, `ki_signal_score_v2`, `ki_v2_quelle`, `ki_v2_grund`), nur aus dem frischen KI-Pfad; protected-ok von Easy genau für diese vier Zeilen in `_build_backtest_extension`.
+- v2 = `compute_signal` (unverändert) mit Haiku-Zahl (auch aus abgeschnittener Antwort, `claude_sentiment_score_v2`) und Form-425-Korrektur; v1 im frischen Pfad ruft kein Haiku (thread-lokaler Override, byte-gleich). Stündlicher KI-Lauf und `agent_signals.json` unverändert.
+- `ANTHROPIC_API_KEY` nur im Schritt „Generate squeeze report“ (~10 Haiku-Aufrufe je Postclose); neuer Schritt „Leck-Sperre“ (`scripts/leak_check.py`) vor dem Commit: Schlüssel-Muster → rot, nichts gepusht, ntfy.
+- Vorabregistrierung „KI-Schatten v2“ im Handover (Population nach Stichtag 1, Haiku-Anteil ≥ 70 %, Cluster-Bootstrap je Ticker, Seed 20261205, drei Ausgänge). open_items `ki-schatten-v2` (5-Abende-Quote, Auswertungs-Skript) und `fenster-rollregel` (Mehrfachtest Blindfenster 2).
+- Test `scripts/mock_test_ki_schatten_v2.py` (v1 alt == neu, Verbotsliste mit Gegenprobe, Leck-Sperre rot/grün). Rückweg: Key-Zeile entfernen. Manual-Merge Easy.
+
 ### 13.12.2026 — Rohdaten-Regel Blindfenster und Verwässerungs-Regel festgeschrieben (Doku)
 - `#798` (Branch `claude/doku-rohdaten-verwaesserung`): Doku-PR, nur `open_items.json`.
 - `fenster-rollregel`: Daten-Dateien bleiben öffentlich; Regel: niemand liest gezielt Folgekurse/Renditen/Treffer von Einstiegen ab 24.10.2026 aus den Rohdateien; „max |Δ|“ im Digest bleibt (Easy-Entscheid 13.12.).
