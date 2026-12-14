@@ -6095,7 +6095,8 @@ def _compute_fresh_ki_signals_for_backtest(top10: list[dict]) -> dict[str, dict]
     if not tickers:
         return {}
     if not FRESH_KI_SIGNAL_ENABLED:
-        return {t: {"score": None, "ts": None, "sentiment_source": None}
+        return {t: {"score": None, "ts": None, "sentiment_source": None,
+                    **_ki_v2_leer("fresh_aus")}
                 for t in tickers}
 
     try:
@@ -6104,7 +6105,8 @@ def _compute_fresh_ki_signals_for_backtest(top10: list[dict]) -> dict[str, dict]
         log.warning(
             "Fresh-KI-Signal: ki_agent-Import fehlgeschlagen (%s) — "
             "alle %d Ticker fallen auf None zurück.", exc, len(tickers))
-        return {t: {"score": None, "ts": ts_now, "sentiment_source": None}
+        return {t: {"score": None, "ts": ts_now, "sentiment_source": None,
+                    **_ki_v2_leer("ki_agent_import")}
                 for t in tickers}
 
     try:
@@ -6136,10 +6138,16 @@ def _compute_fresh_ki_signals_for_backtest(top10: list[dict]) -> dict[str, dict]
         "old_sigs":        {},
         "phase":           "n/a",
         "alert_threshold": 10**9,   # nie relevant — diese Funktion versendet keine Alerts
+        # KI-Schatten v2 (Weg A, Easy-Entscheid 14.12.2026): v1 ruft hier KEIN
+        # Haiku auf (Stichwort-Weg wie heute, byte-gleich); nur v2 ruft Haiku
+        # (claude_sentiment_score_v2). Beide Schalter wirken nur in diesem Pfad.
+        "haiku_v1_aus":    True,
+        "with_v2":         True,
     }
 
     results: dict[str, dict] = {
-        t: {"score": None, "ts": ts_now, "sentiment_source": None}
+        t: {"score": None, "ts": ts_now, "sentiment_source": None,
+            **_ki_v2_leer("nicht_berechnet")}
         for t in tickers
     }
     with ThreadPoolExecutor(max_workers=FRESH_KI_SIGNAL_MAX_WORKERS) as executor:
@@ -6150,17 +6158,52 @@ def _compute_fresh_ki_signals_for_backtest(top10: list[dict]) -> dict[str, dict]
             try:
                 r = future.result(timeout=FRESH_KI_SIGNAL_TIMEOUT_S)
                 sig = (r or {}).get("signal") or {}
+                _v2 = (r or {}).get("ki_v2") or _ki_v2_leer("nicht_berechnet")
                 results[t] = {
                     "score":            sig.get("score"),
                     "ts":               ts_now,
                     "sentiment_source": sig.get("ki_sentiment_source"),
+                    # KI-Schatten v2 — nur für _build_backtest_extension.
+                    "score_v2":         _v2.get("score_v2"),
+                    "v2_quelle":        _v2.get("v2_quelle"),
+                    "v2_grund":         _v2.get("v2_grund"),
                 }
             except Exception as exc:
                 log.warning("Fresh-KI-Signal %s fehlgeschlagen: %s", t, exc)
                 # results[t] bleibt beim vorbelegten {"score": None, ...} —
                 # ts_now ist bereits gesetzt (ehrliches "versucht, aber None").
+                results[t].update(_ki_v2_leer("fehler"))
 
+    _ki_v2_log_summary(results)
     return results
+
+
+def _ki_v2_leer(grund: str) -> dict:
+    """Leere KI-Schatten-v2-Felder mit Grund (nie 0)."""
+    return {"score_v2": None, "v2_quelle": None, "v2_grund": grund}
+
+
+def _ki_v2_log_summary(results: dict) -> None:
+    """Eine Log-Zeile je Postclose: Quelle der v2-Werte (nur Zählungen, keine
+    Werte). Grundlage für die Quote „v2 aus gelesener Haiku-Antwort“
+    (Vorabregistrierung KI-Schatten v2, Schwelle 70 %)."""
+    try:
+        n = len(results)
+        quellen: dict = {}
+        gruende: dict = {}
+        for r in results.values():
+            q = r.get("v2_quelle") or "keine"
+            quellen[q] = quellen.get(q, 0) + 1
+            g = r.get("v2_grund")
+            if g:
+                gruende[g] = gruende.get(g, 0) + 1
+        haiku = sum(v for k, v in quellen.items() if str(k).startswith("haiku"))
+        log.info("[ki_schatten_v2] %d/%d aus Haiku-Antwort · Quellen %s · Gründe %s",
+                 haiku, n, dict(sorted(quellen.items())),
+                 dict(sorted(gruende.items())))
+    except Exception as exc:   # reine Logzeile, nie werfen
+        log.warning("[ki_schatten_v2] Zusammenfassung fehlgeschlagen: %s",
+                    type(exc).__name__)
 
 
 def risk_assessment(stock: dict) -> tuple[str, str, str]:

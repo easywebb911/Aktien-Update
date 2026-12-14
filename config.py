@@ -2827,6 +2827,14 @@ S10_OBSERVED_FIELDS = frozenset({
     # die Population für einen späteren KI-Freeze, Records ohne bleiben
     # explorativ (siehe SESSION_HANDOVER.md).
     "ki_signal_ts",
+    # KI-Schatten v2 (Variante 0, Easy-Entscheid 06.12./14.12.2026, Weg A):
+    # stilles Vergleichsfeld nur aus dem frischen Postclose-Pfad. v1_agent =
+    # v1 aus demselben Lauf (Stichwort-Weg), v2 = Haiku-Zahl (auch aus
+    # abgeschnittener Antwort) + Form-425-Korrektur. LEGITIM None (premarket,
+    # alte Records, Haiku-Ausfall) → nur OBSERVED. NIEMALS Score-/Boost-/
+    # Auswahl-/Anzeige-/Push-Leser. Schema bleibt v4 (additiv).
+    "ki_signal_score_v1_agent", "ki_signal_score_v2",
+    "ki_v2_quelle", "ki_v2_grund",
     # Gewinn-Felder (Easy-Entscheid 14.11.2026, forward-only, additiv): die
     # Gewinn-Überraschung so, wie sie zum Laufzeitpunkt vorliegt (+ Quelle,
     # Quartalsende, Abrufzeit, letztes 8-K Item 2.02) und ein zweites 8-K-

@@ -40,6 +40,7 @@ SCRIPTS = ROOT / "scripts"
 ALLOWLIST = [
     "truth_check",
     "blindfenster_anzeige",
+    "ki_schatten_v2",
     "sparkline_view",
     "score_delta_t1_chrono",
     "outcome_path",
