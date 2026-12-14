@@ -155,6 +155,9 @@ Anker.
 
 *(Einträge ab 17.11.2026 kommen aus `handover_eintraege/` (eine Datei je PR), neueste zuerst; ältere Einträge stehen darunter.)*
 
+### 14.12.2026 — Hygiene-Backlog: Bootstrap-Filter falsch (Befund aus #800)
+- `#801` (Branch `claude/doku-bootstrap-filter`): reine Doku. Neuer Punkt 6r im Hygiene-Backlog von `SESSION_HANDOVER.md`: sechs Dateien filtern Bootstrap-Einträge über das nicht vorhandene Feld `bootstrap` statt `source == 'bootstrap'`. Heute wirkungslos (Bootstrap 22.04.2025–23.04.2026, Forward ab 14.09.2026, gegengezählt). Fix beim nächsten PR an einer dieser Dateien, sofort bei neuen Bootstrap-Einträgen für aktuelle Tage.
+
 ### 14.12.2026 — Digest-Zeile „KI-Schatten v2“ (Haiku-Anteil des letzten Postclose-Abends)
 - `#800` (Branch `claude/digest-ki-schatten-v2`): neue Zeile im Health-Check-Digest „KI-Schatten v2 (Abend TT.MM.): x/n aus Haiku“ + häufigster Grund (`scripts/ki_schatten_digest.py`, Easy-Entscheid 14.12.2026).
 - Quelle `backtest_history.json`, nur Einträge des letzten Berichtstags (letzter Handelstag mit endgültigem Schluss) mit `ki_signal_ts`, ohne Bootstrap; gelesen nur `ki_v2_quelle`/`ki_v2_grund` (§7·0b), nie v1/v2-Werte, Kurse oder Renditen.
