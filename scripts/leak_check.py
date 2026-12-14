@@ -27,7 +27,11 @@ import urllib.request
 
 _PREFIX = "sk" + "-ant-"
 PATTERNS: tuple[re.Pattern[bytes], ...] = (
-    re.compile(re.escape(_PREFIX).encode() + rb"[A-Za-z0-9_\-]{8,}"),
+    # Form echter Schlüssel: Präfix + Art + zwei Ziffern + "-" + langer Rest
+    # (z. B. api03-…). Kein Buchstabe/Ziffer direkt davor (keine Wortmitte).
+    # Der Platzhalter mit „…“ im Hilfetext von index.html trifft nicht.
+    re.compile(rb"(?<![A-Za-z0-9])" + re.escape(_PREFIX).encode()
+               + rb"[a-z]+[0-9]{2}-[A-Za-z0-9_\-]{20,}"),
 )
 GZ_MAX_BYTES = 200 * 1024 * 1024   # Schutz gegen sehr große Archive
 

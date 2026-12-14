@@ -434,6 +434,18 @@ rc, out, _ = _leak({"neu.txt": FAKE.encode()})
 check("F8 Muster in neuer, nicht verfolgter Datei → rot", rc == 1, out)
 rc, out, _ = _leak({"d.jsonl.gz": gzip.compress(FAKE.encode())})
 check("F9 Muster in .gz → rot", rc == 1, out)
+_ph = ("sk" + "-ant-").encode()
+_gold = (ROOT / "tests/golden/report_outer_page.html").read_bytes()
+check("F11 Golden (enthält den Hilfetext-Platzhalter) → kein Treffer",
+      _ph in _gold and not any(p.search(_gold) for p in leak_check.PATTERNS))
+_srcs = b"".join((ROOT / f).read_bytes() for f in ("generate_report.py", "ki_agent.py"))
+check("F12 generate_report.py/ki_agent.py → kein Treffer",
+      not any(p.search(_srcs) for p in leak_check.PATTERNS))
+for _txt, _soll in ((b"x" + _ph + b"abcdefgh12345678901234567890", False),
+                    (_ph + b"xxxxxxxxxxxxxxxxxxxxxxxx", False),
+                    (b'"' + _ph + b"admin01-" + b"Y" * 40 + b'"', True)):
+    check(f"F13 Muster-Form: {'Treffer' if _soll else 'kein Treffer'}",
+          bool(any(p.search(_txt) for p in leak_check.PATTERNS)) == _soll)
 check("F10 Präfix steht im Skript nicht am Stück",
       ("sk" + "-ant-") not in (ROOT / "scripts/leak_check.py").read_text(encoding="utf-8"))
 

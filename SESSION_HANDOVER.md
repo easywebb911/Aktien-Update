@@ -9391,6 +9391,7 @@ Seed, gegen die reale Datei. Umgesetzt exakt nach Plan: separater client-Fetch
 in `config.SI_POSITION_STATUS_ROW` (Weg-A, kein Frontend-Literal), rein anzeigend
 (keine Serien-Werte), Golden + Panel-Tests (D/E) grün. Live: **n=28**. Details in
 §1 (PR #430). Live-Sicht-Check nach Deploy in §3 (AKUT).
+
 ### VORABREGISTRIERUNG — KI-Schatten v2 (Haiku-Zahl lesbar, Form 425), eingefroren mit dem Merge
 
 **Anlass und Bau (Easy-Entscheide 06.12. und 14.12.2026, Variante 0, Weg A).** Der KI-Score (`ki_signal_score`)
@@ -9406,7 +9407,8 @@ Postclose-Backtest-Eintrag vier stille Felder: `ki_signal_score_v1_agent`, `ki_s
 1. **Frage:** Trennt v2 die Top-10-Aktien nach dem Ziel unten besser als v1?
 2. **Die beiden Werte (je Zeile aus DEMSELBEN frischen Postclose-Lauf, Zeitstempel `ki_signal_ts`):**
    - `ki_signal_score_v1_agent` = **„v1 aus demselben frischen Postclose-Lauf (Stichwort-Weg)“**; gleich
-     `ki_signal_score` dieser Zeile, wenn `ki_signal_ts` gesetzt ist.
+     `ki_signal_score` dieser Zeile, wenn `ki_signal_ts` gesetzt ist (dort auf 2 Nachkommastellen gerundet,
+     hier ungerundet; für die AUC ohne Wirkung).
    - `ki_signal_score_v2` = dieselbe Rechnung (`compute_signal`, unverändert), aber (i) mit der Score-Zahl aus
      einer eigenen Haiku-Antwort (gleiches Modell, gleicher Prompt, gleiche `max_tokens`) statt des
      Stichwort-Wegs, auch wenn nur die Score-Zeile lesbar ist, und (ii) Form 425 zählt nicht als Form 4. Ist
