@@ -1,0 +1,49 @@
+Health-Check-Digest 2026-12-14 — vollständig (erstellt 2026-12-14 00:08 UTC)
+
+✅ Health-Check OK 2026-12-14
+24h ohne Fails. 2 Runs geprüft (Daily-Run + ki_agent).
+🟡 S8: kein erfolgreicher Digest-Push seit 30.2 h (Schwelle 26 h) — silent ntfy-Fail oder Cron-Drop
+📊 Re-Test-Zähler (§4): n = 350/250 · Export 1587 Zeilen
+🧪 Freeze-Zähler: Setup/Conviction n = 320/250 · Rate 80 Zeilen/8 Handelstage (28T) · KI-Abdeckung (letzter Report-Tag) 10/10
+🔍 Wahrheits-Abgleich: 113 Zeilen · 3 Abweichung · 15 neu-adjustiert · 20 bekannt (geprüft) · 0 unbekannt (Yahoo 0, leer 0) · max |Δ| 261,59 pp · Score-Abgleich 4 Abend(e)/40 Zeilen: 0 mit |Δ| ≥ 0,5, Wechsel 70 0 (Info 0), Rangwechsel max 0
+🏛 Inst-Ownership: läuft · 409 Ticker · 3267 Punkte
+🎯 Options-OI: läuft · 2026-12-11: 9 Ticker mit Kette (von 10) · 253 gesamt · 898 Punkte
+📦 Options-Rohkette: läuft · 368 Ticker-Tage · letzter Tag 2026-12-11: 9 Ticker · Bid&Ask > 0 bei 18 von 22 ATM-nahen Strikes (±10 %)
+📈 Kursverlauf: läuft · 902 Zeilen · jüngster Einstieg 27.11.2026 · letzter Lauf 12.12.2026
+🕐 Minutenkurse: läuft · 403 Einstiege · jüngster Tag 1 10.12.2026 · letzter Lauf 12.12.2026 · 10 ohne Minuten
+🧾 Gewinn-Felder (letzter Bericht 11.12.): Überraschung 9/10 · letzter 8-K-Termin 10/10 · 8-K 14 Tage 10/10
+🕳 Halbzeilen (Kurs-Batch): keine Messung im Fenster
+🧩 0 Einträge entfallen: Zeile nicht füllbar (24 h) · 0 in 7 Tagen
+📉 FTD: läuft (no_new_file) · neuestes File cnsfails202611a.zip · 66 Ticker · 437 Punkte · zuletzt verfügbar 2026-11-30
+📋 Reg-SHO: läuft · nasdaq=ok:1 nyse=ok:23 · heute 0 geprüft / 0 none · 898 Punkte
+📰 News-Abdeckung: letzter Lauf Top-10 10/10 · Watchlist 2/2 · Quelle yfinance 0 / RSS 48
+🗣 Reddit-Schatten (ApeWisdom): läuft · 5 Ticker · 16 Punkte
+📡 Abdeckung options_atm: letzter Lauf 5/5
+📡 Abdeckung earnings_date: letzter Lauf 10/10
+📡 Abdeckung earnings_surprise: letzter Lauf 10/10
+ℹ️ reddit_mentions: bekannt tot (siehe open_items: bekannt-tote-quellen-digest)
+ℹ️ fda_calendar: bekannt tot (siehe open_items: bekannt-tote-quellen-digest)
+ℹ️ openinsider: bekannt tot (siehe open_items: bekannt-tote-quellen-digest)
+📡 Abdeckung apewisdom_shadow: letzter Lauf 12/12
+📡 Abdeckungs-Übersicht: 0 von 4 Quellen unter Baseline · 3 bekannt tot (ausgenommen)
+🧪 Setup-Edge/Conviction ausgewertet: setup_edge_a: Beleg; setup_edge_b: Unklar; setup_edge_conviction_c: Unklar, Details in eval_results.jsonl
+🧪 KI-Score ausgewertet: ki_score_a: Beleg; ki_score_b: Unklar, Details in eval_results.jsonl
+🧪 Exit-B.1 (§4) ausgewertet: exit_b1_a: nicht belegt (Haupt: Unklar, Sensitivität: Unklar); exit_b1_b: nicht belegt (Haupt: Unklar, Sensitivität: Unklar), Details in eval_results.jsonl
+🧪 Paper C Replikation: n = 220/300
+🧪 SUW (Einstiegstage): n = 23/60
+📐 Treffer-Score: 10/10 mit Wert (Stand 11.12., vorläufig)
+🧾 Optionen Handelszeit (08.12.): Kette 5/10 · ATM-Paar 4/5 (80 %)
+🔎 Datenprüfung Short Float (11.12.): 0 von 10 auffällig
+🧾 Verwässerung (11.12.): 0 von 10 mit 424B5 · 0 mit 424B · 0 unbekannt
+🛰 Externer Auslöser: letzter extern ausgelöster Wächter-Lauf vor 12 h (13.12. 12:30 UTC, success)
+🗂 Pool-Schatten: läuft · letzter Tag 11.12. · Zeilen 490 · Kandidaten je Tag (Median) 32 · CIK 22/22
+🔎 Sucher-Schatten: läuft · letzter Tag 11.12. (Stichtag 30.11.) · Zeilen 288 · am letzten Tag 68 (A 19 · B 49), davon nicht im Yahoo-Kreis 68
+🤖 Haiku: 10/12 Parse-Fehler (letzter Lauf 17:44 UTC) · 24 h: 21/24 in 2 Läufen
+🗣 ApeWisdom-Schatten: 310/500 Top-10-Einstiege mit Abdeckungs-Angabe (Wiedervorlage bei 500)
+📅 Wochenübersicht:
+  📊 §4-Zähler: 329 → 350 (+21) von 250
+  🆕 Doppelläufe 07.12. und 09.12.2026: Zusatz-Einträge FUBO (07.12.), CCCC und DFH (09.12.) aus zweitem Postclose-Lauf — bleiben, jede Auswertung überspringt sie (beobachtet)
+  🔁 scripts/paper_c_eval.py fuer die Replikation parametrisieren (Block-Name, Fenster): offen → beobachtet
+  ✅ KI-Score-Edge-Test (ki_signal_score) -- Vorabregistrierung eingefroren 13.10.2026, Sammelphase noch nicht gestartet (jetzt: erledigt)
+🟡 Optionen Handelszeit: seit 3 Handelstagen keine Messung in der Handelszeit (letzte 08.12.)
+Letzter Run: 2026-12-13T17:44:15Z
