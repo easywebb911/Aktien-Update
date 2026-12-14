@@ -3237,6 +3237,11 @@
       "date": "2026-12-09",
       "inst_ownership": 0.96071,
       "insider_ownership": 0.09834
+    },
+    {
+      "date": "2026-12-14",
+      "inst_ownership": 0.96007,
+      "insider_ownership": 0.09834
     }
   ],
   "EZPW": [
@@ -5021,6 +5026,11 @@
       "date": "2026-11-19",
       "inst_ownership": 0.91554,
       "insider_ownership": 0.02648
+    },
+    {
+      "date": "2026-12-14",
+      "inst_ownership": 0.94708997,
+      "insider_ownership": 0.029660001
     }
   ],
   "DFH": [
@@ -8971,6 +8981,11 @@
       "date": "2026-12-10",
       "inst_ownership": 0.63076997,
       "insider_ownership": 0.29787
+    },
+    {
+      "date": "2026-12-14",
+      "inst_ownership": 0.63086,
+      "insider_ownership": 0.29787
     }
   ],
   "JBGS": [
@@ -11747,6 +11762,11 @@
       "date": "2026-08-28",
       "inst_ownership": 0.0015199999,
       "insider_ownership": 0.00587
+    },
+    {
+      "date": "2026-12-14",
+      "inst_ownership": 0.01964,
+      "insider_ownership": 0.00133
     }
   ],
   "FRGT": [
@@ -13572,6 +13592,11 @@
       "date": "2026-11-24",
       "inst_ownership": 1.02609,
       "insider_ownership": 0.02377
+    },
+    {
+      "date": "2026-12-14",
+      "inst_ownership": 1.02667,
+      "insider_ownership": 0.02377
     }
   ],
   "DBGI": [
@@ -14514,6 +14539,11 @@
       "date": "2026-12-10",
       "inst_ownership": 0.32119,
       "insider_ownership": 0.040209997
+    },
+    {
+      "date": "2026-12-14",
+      "inst_ownership": 0.32119,
+      "insider_ownership": 0.04085
     }
   ],
   "EYPT": [
@@ -14605,6 +14635,11 @@
     {
       "date": "2026-11-24",
       "inst_ownership": 1.02322,
+      "insider_ownership": 0.19979
+    },
+    {
+      "date": "2026-12-14",
+      "inst_ownership": 1.02324,
       "insider_ownership": 0.19979
     }
   ],
@@ -15092,6 +15127,11 @@
     {
       "date": "2026-12-10",
       "inst_ownership": 1.35095,
+      "insider_ownership": 0.03592
+    },
+    {
+      "date": "2026-12-14",
+      "inst_ownership": 1.3512399,
       "insider_ownership": 0.03592
     }
   ],
@@ -16558,6 +16598,11 @@
       "date": "2026-11-24",
       "inst_ownership": 1.03278,
       "insider_ownership": 0.041199997
+    },
+    {
+      "date": "2026-12-14",
+      "inst_ownership": 1.03303,
+      "insider_ownership": 0.04182
     }
   ],
   "FGL": [
@@ -16719,6 +16764,11 @@
       "date": "2026-12-02",
       "inst_ownership": 0.80855006,
       "insider_ownership": 0.02776
+    },
+    {
+      "date": "2026-12-14",
+      "inst_ownership": 0.80894995,
+      "insider_ownership": 0.02776
     }
   ],
   "ELPW": [
@@ -16771,6 +16821,11 @@
     {
       "date": "2026-11-27",
       "inst_ownership": 0.97911,
+      "insider_ownership": 0.01694
+    },
+    {
+      "date": "2026-12-14",
+      "inst_ownership": 1.00939,
       "insider_ownership": 0.01694
     }
   ],

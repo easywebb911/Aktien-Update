@@ -75,6 +75,12 @@
       "shares_short": 7069790,
       "short_pct_float": 37.01,
       "pub_date": "2026-11-10"
+    },
+    {
+      "settlement_date": "2026-11-30",
+      "shares_short": 6817244,
+      "short_pct_float": 35.69,
+      "pub_date": "2026-12-09"
     }
   ],
   "METC": [
@@ -3462,6 +3468,12 @@
       "shares_short": 11354403,
       "short_pct_float": 24.14,
       "pub_date": "2026-11-10"
+    },
+    {
+      "settlement_date": "2026-11-30",
+      "shares_short": 11952590,
+      "short_pct_float": 25.41,
+      "pub_date": "2026-12-09"
     }
   ],
   "KUST": [
@@ -6129,6 +6141,12 @@
       "shares_short": 32273605,
       "short_pct_float": 18.35,
       "pub_date": "2026-11-10"
+    },
+    {
+      "settlement_date": "2026-11-30",
+      "shares_short": 36824379,
+      "short_pct_float": 19.28,
+      "pub_date": "2026-12-09"
     }
   ],
   "RXRX": [
@@ -10755,6 +10773,12 @@
       "shares_short": 264158,
       "short_pct_float": 49.13,
       "pub_date": "2026-08-25"
+    },
+    {
+      "settlement_date": "2026-11-30",
+      "shares_short": 724555,
+      "short_pct_float": 30.38,
+      "pub_date": "2026-12-09"
     }
   ],
   "FRGT": [
@@ -13800,6 +13824,12 @@
       "shares_short": 5682860,
       "short_pct_float": 16.97,
       "pub_date": "2026-11-10"
+    },
+    {
+      "settlement_date": "2026-11-30",
+      "shares_short": 6158213,
+      "short_pct_float": 17.92,
+      "pub_date": "2026-12-09"
     }
   ],
   "FGL": [
@@ -13941,6 +13971,12 @@
       "shares_short": 3773876,
       "short_pct_float": 18.03,
       "pub_date": "2026-11-24"
+    },
+    {
+      "settlement_date": "2026-11-30",
+      "shares_short": 3824083,
+      "short_pct_float": 18.27,
+      "pub_date": "2026-12-09"
     }
   ],
   "ELPW": [
@@ -13992,6 +14028,12 @@
       "shares_short": 4993579,
       "short_pct_float": 22.34,
       "pub_date": "2026-11-24"
+    },
+    {
+      "settlement_date": "2026-11-30",
+      "shares_short": 6817784,
+      "short_pct_float": 30.51,
+      "pub_date": "2026-12-09"
     }
   ],
   "UA": [
