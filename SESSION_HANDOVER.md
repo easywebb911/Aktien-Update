@@ -155,6 +155,9 @@ Anker.
 
 *(Einträge ab 17.11.2026 kommen aus `handover_eintraege/` (eine Datei je PR), neueste zuerst; ältere Einträge stehen darunter.)*
 
+### 16.12.2026 — Technische Notiz „Watchlist-Einträge (source_pools == ['manual'])“ in den laufenden Freeze-Blöcken
+- `#804` (Branch `claude/notiz-watchlist-manual`): reine Doku, Easy-Entscheid 16.12.2026, protected-ok für genau diese Notiz. Wortgleiche Technische Notiz 16.12.2026 (Einträge mit `source_pools == ['manual']` bleiben in der Hauptrechnung; zusätzlich Sensitivität ohne sie, nur als Hinweis) am Blockende von Exit-B.1-Nachfolger, H-I Rendite, Landkarte K1/K2, KI-Schatten v2 und H5; als eigener Abschnitt „ERRATUM 16.12.2026“ hinter den gepinnten Blöcken Paper C Replikation, Paper C handelbar, Hypothesen-Runde November 2026 und SUW (MD5 unverändert). Neues open_item `watchlist-filter-bypass`; Querverweise in `fenster-rollregel` und `auswertungs-skripte-frist`. Ausgewertete Blöcke und die Holm-Familie nicht berührt.
+
 ### 15.12.2026 — [Wächter] Wahrheits-Abgleich: echte Abweichungen stehen zuerst in der Liste
 - `#803` (Branch `claude/waechter-s16-liste`): S16 meldete „3 Zeilen weichen ab ()“ ohne Namen. Die Log-Liste ist auf 50 Einträge begrenzt; 33 bekannte und 17 neu-adjustierte füllten sie, die echten Abweichungen wurden abgeschnitten.
 - Fix nur Protokoll (`scripts/truth_check.py`, `run`): echte Abweichungen zuerst, dann kürzen. Zähler, Vergleich, Toleranzen und Schwellen unverändert.
