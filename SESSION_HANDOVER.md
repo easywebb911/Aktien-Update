@@ -8044,6 +8044,8 @@ festhält.
 
 **Technische Notiz 11.12.2026 (kein Ergebnis gesehen; Easy-Entscheid, protected-ok):** Einträge aus einem zweiten Postclose-Lauf desselben Berichtstags (vor dem Tagesschutz #784): FUBO 07.12.2026, CCCC und DFH 09.12.2026 — werden ausgeschlossen. Grund: technischer Doppellauf mit abweichender Top-10-Auswahl, nicht Teil der Population 'Top-10 eines Postclose'. Kriterium nur Schreibzeitpunkt, nicht Kursverlauf.
 
+**Technische Notiz 16.12.2026 (kein Ergebnis gesehen; Easy-Entscheid, protected-ok):** Einträge mit `source_pools == ['manual']` (persönliche Watchlist, alle Filter umgangen) bleiben in der Hauptrechnung, wie registriert. Zusätzlich wird eine Sensitivität OHNE diese Einträge berichtet — nur als Hinweis, sie ändert kein Verdikt. Festgelegt vor jedem Blick auf Ergebnisse.
+
 ### VORABREGISTRIERUNG — Holm-Familie Runde November 2026 (Paper C + Exit-B.1-Nachfolger, k = 3), eingefroren 07.11.2026
 
 **Easy-Entscheid 07.11.2026.** Gegen die Mehrfachtest-Inflation über mehrere
@@ -8393,6 +8395,10 @@ Halbzeilen-Schutz:** Kriterien dieses Blocks unverändert.
 
 **Technische Notiz 11.12.2026 (kein Ergebnis gesehen; Easy-Entscheid, protected-ok):** Einträge aus einem zweiten Postclose-Lauf desselben Berichtstags (vor dem Tagesschutz #784): FUBO 07.12.2026, CCCC und DFH 09.12.2026 — werden ausgeschlossen. Grund: technischer Doppellauf mit abweichender Top-10-Auswahl, nicht Teil der Population 'Top-10 eines Postclose'. Kriterium nur Schreibzeitpunkt, nicht Kursverlauf.
 
+### ERRATUM 16.12.2026 — Technische Notiz zu „VORABREGISTRIERUNG — Paper C Replikation“ (Watchlist-Einträge source_pools == ['manual'])
+
+Datierter Zusatz (Easy-Entscheid 16.12.2026, protected-ok für genau diese Notiz). Bewusst als eigener Abschnitt NACH dem Block „VORABREGISTRIERUNG — Paper C Replikation (Gipfel), eingefroren 07.11.2026“: der Block ist per MD5 gepinnt und bleibt unverändert. **Technische Notiz 16.12.2026 (kein Ergebnis gesehen; Easy-Entscheid, protected-ok):** Einträge mit `source_pools == ['manual']` (persönliche Watchlist, alle Filter umgangen) bleiben in der Hauptrechnung, wie registriert. Zusätzlich wird eine Sensitivität OHNE diese Einträge berichtet — nur als Hinweis, sie ändert kein Verdikt. Festgelegt vor jedem Blick auf Ergebnisse.
+
 ### VORABREGISTRIERUNG — Paper C handelbar (Gipfel ab Einstiegskurs), eingefroren 12.11.2026
 
 **Easy-Entscheid 12.11.2026** nach dem Gipfel-Bericht vom 11.11.2026: `max_gain_pct`
@@ -8604,6 +8610,10 @@ Datierter Zusatz (Easy-Entscheid 06.12.2026, protected-ok für genau diese Notiz
 ### ERRATUM 11.12.2026 — Technische Notiz zu „VORABREGISTRIERUNG — Paper C handelbar“ (Doppellauf-Einträge ausgeschlossen)
 
 Datierter Zusatz (Easy-Entscheid 11.12.2026, protected-ok für genau diese Notiz). Bewusst als eigener Abschnitt NACH dem Block „VORABREGISTRIERUNG — Paper C handelbar (Gipfel ab Einstiegskurs), eingefroren 12.11.2026“: der Block ist per MD5 gepinnt und bleibt unverändert. **Technische Notiz 11.12.2026 (kein Ergebnis gesehen; Easy-Entscheid, protected-ok):** Einträge aus einem zweiten Postclose-Lauf desselben Berichtstags (vor dem Tagesschutz #784): FUBO 07.12.2026, CCCC und DFH 09.12.2026 — werden ausgeschlossen. Grund: technischer Doppellauf mit abweichender Top-10-Auswahl, nicht Teil der Population 'Top-10 eines Postclose'. Kriterium nur Schreibzeitpunkt, nicht Kursverlauf.
+
+### ERRATUM 16.12.2026 — Technische Notiz zu „VORABREGISTRIERUNG — Paper C handelbar“ (Watchlist-Einträge source_pools == ['manual'])
+
+Datierter Zusatz (Easy-Entscheid 16.12.2026, protected-ok für genau diese Notiz). Bewusst als eigener Abschnitt NACH dem Block „VORABREGISTRIERUNG — Paper C handelbar (Gipfel ab Einstiegskurs), eingefroren 12.11.2026“: der Block ist per MD5 gepinnt und bleibt unverändert. **Technische Notiz 16.12.2026 (kein Ergebnis gesehen; Easy-Entscheid, protected-ok):** Einträge mit `source_pools == ['manual']` (persönliche Watchlist, alle Filter umgangen) bleiben in der Hauptrechnung, wie registriert. Zusätzlich wird eine Sensitivität OHNE diese Einträge berichtet — nur als Hinweis, sie ändert kein Verdikt. Festgelegt vor jedem Blick auf Ergebnisse.
 
 ### VORABREGISTRIERUNG — Hypothesen-Runde November 2026 (H-G, H-I, H-K), eingefroren mit dem Merge
 
@@ -8858,6 +8868,10 @@ Datierter Zusatz (Easy-Entscheid 06.12.2026, protected-ok für genau diese Notiz
 
 Datierter Zusatz (Easy-Entscheid 11.12.2026, protected-ok für genau diese Notiz). Bewusst als eigener Abschnitt NACH dem Block „VORABREGISTRIERUNG — Hypothesen-Runde November 2026 (H-G, H-I, H-K), eingefroren mit dem Merge“: der Block ist per MD5 gepinnt und bleibt unverändert. **Technische Notiz 11.12.2026 (kein Ergebnis gesehen; Easy-Entscheid, protected-ok):** Einträge aus einem zweiten Postclose-Lauf desselben Berichtstags (vor dem Tagesschutz #784): FUBO 07.12.2026, CCCC und DFH 09.12.2026 — werden ausgeschlossen. Grund: technischer Doppellauf mit abweichender Top-10-Auswahl, nicht Teil der Population 'Top-10 eines Postclose'. Kriterium nur Schreibzeitpunkt, nicht Kursverlauf.
 
+### ERRATUM 16.12.2026 — Technische Notiz zu „VORABREGISTRIERUNG — Hypothesen-Runde November 2026“ (Watchlist-Einträge source_pools == ['manual'])
+
+Datierter Zusatz (Easy-Entscheid 16.12.2026, protected-ok für genau diese Notiz). Bewusst als eigener Abschnitt NACH dem Block „VORABREGISTRIERUNG — Hypothesen-Runde November 2026 (H-G, H-I, H-K), eingefroren mit dem Merge“: der Block ist per MD5 gepinnt und bleibt unverändert. **Technische Notiz 16.12.2026 (kein Ergebnis gesehen; Easy-Entscheid, protected-ok):** Einträge mit `source_pools == ['manual']` (persönliche Watchlist, alle Filter umgangen) bleiben in der Hauptrechnung, wie registriert. Zusätzlich wird eine Sensitivität OHNE diese Einträge berichtet — nur als Hinweis, sie ändert kein Verdikt. Festgelegt vor jedem Blick auf Ergebnisse.
+
 ### VORABREGISTRIERUNG — H-I Rendite (Inst-Beteiligung → Netto-Rendite), eingefroren mit dem Merge
 
 **Easy-Auftrag 12.11.2026.** Anlass: H-I Stufe 1 = „Beleg, 1 Fenster“ für Treffer ≥ 30 % im
@@ -9020,6 +9034,8 @@ Protokolleintrag festgehalten.
 **Protokollnotiz 06.12.2026 (technisch, kein Ergebnis gesehen; nur angehängt, Easy-Entscheid 06.12.2026, protected-ok):** Der Kandidatenkreis aller Forward-Einstiege seit 26.05.2026 stammt ausschließlich aus den Yahoo-Screenern; der Finviz-Screener lieferte seither keine Kandidaten (open_item finviz-screener-ausfall). Die Population dieses Tests ist damit einheitlich ‚nur Yahoo‘. Keine Änderung an Population, Regel oder Auswertung.
 
 **Technische Notiz 11.12.2026 (kein Ergebnis gesehen; Easy-Entscheid, protected-ok):** Einträge aus einem zweiten Postclose-Lauf desselben Berichtstags (vor dem Tagesschutz #784): FUBO 07.12.2026, CCCC und DFH 09.12.2026 — werden ausgeschlossen. Grund: technischer Doppellauf mit abweichender Top-10-Auswahl, nicht Teil der Population 'Top-10 eines Postclose'. Kriterium nur Schreibzeitpunkt, nicht Kursverlauf.
+
+**Technische Notiz 16.12.2026 (kein Ergebnis gesehen; Easy-Entscheid, protected-ok):** Einträge mit `source_pools == ['manual']` (persönliche Watchlist, alle Filter umgangen) bleiben in der Hauptrechnung, wie registriert. Zusätzlich wird eine Sensitivität OHNE diese Einträge berichtet — nur als Hinweis, sie ändert kein Verdikt. Festgelegt vor jedem Blick auf Ergebnisse.
 
 ### VORABREGISTRIERUNG — Landkarte K1/K2 (Grundvorsprung brutto, Short Float), eingefroren mit dem Merge
 
@@ -9184,6 +9200,8 @@ Protokolleintrag festgehalten.
 **Protokollnotiz 06.12.2026 (technisch, kein Ergebnis gesehen; nur angehängt, Easy-Entscheid 06.12.2026, protected-ok):** Der Kandidatenkreis aller Forward-Einstiege seit 26.05.2026 stammt ausschließlich aus den Yahoo-Screenern; der Finviz-Screener lieferte seither keine Kandidaten (open_item finviz-screener-ausfall). Die Population dieses Tests ist damit einheitlich ‚nur Yahoo‘. Keine Änderung an Population, Regel oder Auswertung.
 
 **Technische Notiz 11.12.2026 (kein Ergebnis gesehen; Easy-Entscheid, protected-ok):** Einträge aus einem zweiten Postclose-Lauf desselben Berichtstags (vor dem Tagesschutz #784): FUBO 07.12.2026, CCCC und DFH 09.12.2026 — werden ausgeschlossen. Grund: technischer Doppellauf mit abweichender Top-10-Auswahl, nicht Teil der Population 'Top-10 eines Postclose'. Kriterium nur Schreibzeitpunkt, nicht Kursverlauf.
+
+**Technische Notiz 16.12.2026 (kein Ergebnis gesehen; Easy-Entscheid, protected-ok):** Einträge mit `source_pools == ['manual']` (persönliche Watchlist, alle Filter umgangen) bleiben in der Hauptrechnung, wie registriert. Zusätzlich wird eine Sensitivität OHNE diese Einträge berichtet — nur als Hinweis, sie ändert kein Verdikt. Festgelegt vor jedem Blick auf Ergebnisse.
 
 ### VORABREGISTRIERUNG — SUW — Leerverkäufer unter Wasser, eingefroren mit dem Merge
 
@@ -9409,6 +9427,10 @@ Datierter Zusatz (Easy-Entscheid 06.12.2026, protected-ok für genau diese Notiz
 
 Datierter Zusatz (Easy-Entscheid 11.12.2026, protected-ok für genau diese Notiz). Bewusst als eigener Abschnitt NACH dem Block „VORABREGISTRIERUNG — SUW — Leerverkäufer unter Wasser, eingefroren mit dem Merge“: der Block ist per MD5 gepinnt und bleibt unverändert. **Technische Notiz 11.12.2026 (kein Ergebnis gesehen; Easy-Entscheid, protected-ok):** Einträge aus einem zweiten Postclose-Lauf desselben Berichtstags (vor dem Tagesschutz #784): FUBO 07.12.2026, CCCC und DFH 09.12.2026 — werden ausgeschlossen. Grund: technischer Doppellauf mit abweichender Top-10-Auswahl, nicht Teil der Population 'Top-10 eines Postclose'. Kriterium nur Schreibzeitpunkt, nicht Kursverlauf.
 
+### ERRATUM 16.12.2026 — Technische Notiz zu „VORABREGISTRIERUNG — SUW“ (Watchlist-Einträge source_pools == ['manual'])
+
+Datierter Zusatz (Easy-Entscheid 16.12.2026, protected-ok für genau diese Notiz). Bewusst als eigener Abschnitt NACH dem Block „VORABREGISTRIERUNG — SUW — Leerverkäufer unter Wasser, eingefroren mit dem Merge“: der Block ist per MD5 gepinnt und bleibt unverändert. **Technische Notiz 16.12.2026 (kein Ergebnis gesehen; Easy-Entscheid, protected-ok):** Einträge mit `source_pools == ['manual']` (persönliche Watchlist, alle Filter umgangen) bleiben in der Hauptrechnung, wie registriert. Zusätzlich wird eine Sensitivität OHNE diese Einträge berichtet — nur als Hinweis, sie ändert kein Verdikt. Festgelegt vor jedem Blick auf Ergebnisse.
+
 ### ✅ STATUS-PANEL — 6. Eintrag `si_position_history` — ERLEDIGT (PR #430, 14.07.)
 
 Vorarbeit 13.07. (Read-only-Diagnose) → Bau 14.07. **nach** dem ersten Postclose-
@@ -9477,6 +9499,8 @@ Postclose-Backtest-Eintrag vier stille Felder: `ki_signal_score_v1_agent`, `ki_s
     bleibt oft abgeschnitten, gelesen wird nur die Score-Zeile); die nie greifenden Titel-Boni bleiben in
     beiden Werten; v1 und v2 unterscheiden sich nur im News-Teil und bei Form 425; ein Haiku-Ausfall macht
     v2 zum Stichwort-Weg (Punkt 5 fängt das ab).
+
+**Technische Notiz 16.12.2026 (kein Ergebnis gesehen; Easy-Entscheid, protected-ok):** Einträge mit `source_pools == ['manual']` (persönliche Watchlist, alle Filter umgangen) bleiben in der Hauptrechnung, wie registriert. Zusätzlich wird eine Sensitivität OHNE diese Einträge berichtet — nur als Hinweis, sie ändert kein Verdikt. Festgelegt vor jedem Blick auf Ergebnisse.
 
 ### ✅ BOOTSTRAP-SHELL PHASE 0 + 1 — ERLEDIGT (#434 + #436, 14.–15.07.)
 
@@ -9801,6 +9825,8 @@ der die Änderung und ihren Grund festhält.
 **Protokolleintrag 14.11.2026 — Halbzeile im Postclose (Fix B, PR #701):** **Fehler:** im Postclose lieferte der Kurs-Batch (yfinance) für die meisten Ticker eine halbe letzte Tageszeile (Volumen da, Open/Hoch/Tief/Schluss leer; belegt seit etwa 21.09.2026, Nacht-Probe 13.11.2026). Score-Eingaben aus dieser Zeile (Gap & Hold, RS vs. SPY, rvol, rsi14, change_2d → Late-Runner) rechneten dadurch mit dem Vortag oder fehlten. **Gemessen** (Probe 1, Lauf 43578382904, nur Eingaben und Scores, kein Ergebnisfeld): 15 von 21 Postclose-Abenden seit 19.10.2026 betroffen; 76 von 149 Halbzeilen-Zeilen weichen um ≥ 0,5 Pkt vom Score mit endgültigen Kursen ab (Spanne −12,65 bis +10,05); 3–9 Rangwechsel je Abend innerhalb der Top-10; 11 Wechsel um 70 (5 neu darüber, 6 neu darunter); Kontrolle (vollständige Zeilen) 0 von 61 ≥ 0,5. Die Top-10-Zugehörigkeit vor der Naht ist **nicht rekonstruierbar** (der Log enthält nur die Top-10, nicht den Kandidaten-Pool). **Fix:** PR #701 (Fix B) — im Postclose wird die unvollständige letzte Tageszeile aus dem bereits geladenen .info gefüllt (nur wenn dessen Datum derselbe Handelstag ist und alle Werte endlich sind), sonst verworfen (Bar-Datum ehrlich Vortag; der Backtest-Eintrag entfällt mit Grund `zeile_nicht_fuellbar`); ^GSPC nach derselben Regel (nicht füllbar → wie bisher, gekennzeichnet). Eine Stelle für alle Konsumenten; keine Änderung an Score-Formeln, Gewichten, Schwellen, Filtern; gespeicherte Werte werden nicht umgeschrieben. Herkunft je neuem Eintrag in `letzte_zeile` / `spx_letzte_zeile`. **Naht** = Merge-Datum von PR #701 (ET); erster Lauf mit Fix = erster Postclose nach dem Merge. Betroffen sind über den Score die Population ≥ 70 (Exit-B.1-Nachfolger) und über die Top-10-Zugehörigkeit alle Populationen dieses Blocks. **Nur berichtend:** die Ergebnisse dieses Blocks werden zusätzlich getrennt nach „Einstieg vor Naht“ / „Einstieg ab Naht“ ausgewiesen — kein neuer Test, keine Änderung an Verfahren, Familie, Population oder Auslöser; die Kriterien dieses Blocks bleiben **unverändert**. Kein Ergebnis erzeugt oder gelesen.
 
 **Technische Notiz 11.12.2026 (kein Ergebnis gesehen; Easy-Entscheid, protected-ok):** Einträge aus einem zweiten Postclose-Lauf desselben Berichtstags (vor dem Tagesschutz #784): FUBO 07.12.2026, CCCC und DFH 09.12.2026 — werden ausgeschlossen. Grund: technischer Doppellauf mit abweichender Top-10-Auswahl, nicht Teil der Population 'Top-10 eines Postclose'. Kriterium nur Schreibzeitpunkt, nicht Kursverlauf.
+
+**Technische Notiz 16.12.2026 (kein Ergebnis gesehen; Easy-Entscheid, protected-ok):** Einträge mit `source_pools == ['manual']` (persönliche Watchlist, alle Filter umgangen) bleiben in der Hauptrechnung, wie registriert. Zusätzlich wird eine Sensitivität OHNE diese Einträge berichtet — nur als Hinweis, sie ändert kein Verdikt. Festgelegt vor jedem Blick auf Ergebnisse.
 
 ### PAPER-BEFUND (Svoboda/Kapounek/Albrecht 2026, ausgewertet 12.07.)
 
