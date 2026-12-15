@@ -885,7 +885,10 @@ def run(now: datetime, root: pathlib.Path = ROOT, fetch_fn=None, *,
         "unbekannt": unk,
         "felder_verglichen": n_cmp_total,
         "max_abs_delta": round(max_d, 4) if max_d is not None else None,
-        "abweichungen": devs_all[:MAX_DEVIATIONS_LOGGED],
+        # Echte Abweichungen zuerst -- sonst verdrängen viele bekannte Zeilen sie aus
+        # der gekürzten Liste (12.12.2026: 3 Abweichungen gezählt, keine gelistet).
+        "abweichungen": sorted(devs_all, key=lambda d: d["klasse"] != "abweichung")
+                        [:MAX_DEVIATIONS_LOGGED],
         "abweichungen_gekuerzt": max(0, len(devs_all) - MAX_DEVIATIONS_LOGGED),
         # Bestätigungen über die Laufzeit-Regel (vix_level/market_regime) mit
         # Spanne -- Beleg, dass kein Feld pauschal ausgenommen ist (Fix 10.11.2026).

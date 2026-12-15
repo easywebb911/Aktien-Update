@@ -218,8 +218,32 @@ def test_end_to_end():
     check("deterministisch (gleiche Eingabe → gleiche Klassierung)", strip(l1) == strip(l3))
 
 
+def test_kuerzung_behaelt_echte():
+    print("5 Kürzung: echte Abweichung bleibt gelistet (S16-Fund 15.12.2026)")
+    good = mt.expected_row("AAA", mt.ENTRY)
+    bad = dict(good, return_3d=round(good["return_3d"] + 0.05, 2),
+               return_5d=round(good["return_5d"] + 0.05, 2))
+    e = {"datei": "export", "ticker": "AAA", "date": bad["date"], "feld": "return_3d",
+         "alt": bad["return_3d"], "vergleich": good["return_3d"], "grund": "Testfall synthetisch, bekannt",
+         "verweis": "Test", "entscheid_datum": "2026-12-15"}
+    orig = (config.TRUTH_CHECK_ROTATION_N, config.TRUTH_CHECK_MAX_WORKERS, tc.MAX_DEVIATIONS_LOGGED)
+    config.TRUTH_CHECK_ROTATION_N, config.TRUTH_CHECK_MAX_WORKERS, tc.MAX_DEVIATIONS_LOGGED = 0, 2, 1
+    try:
+        with tempfile.TemporaryDirectory() as td:
+            tmp = pathlib.Path(td)
+            mt._setup(tmp, [bad], [], mt.FRESH_STATE)
+            (tmp / tc.KNOWN_FILE).write_text(json.dumps({"eintraege": [e]}))
+            ln = tc.run(mt.NOW, root=tmp, fetch_fn=mt.Fetcher())
+    finally:
+        config.TRUTH_CHECK_ROTATION_N, config.TRUTH_CHECK_MAX_WORKERS, tc.MAX_DEVIATIONS_LOGGED = orig
+    check("gekürzte Liste enthält die Abweichung, nicht die bekannte",
+          [(d["klasse"], d["feld"]) for d in ln["abweichungen"]] == [("abweichung", "return_5d")]
+          and ln["abweichungen_gekuerzt"] == 1, ln["abweichungen"])
+
+
 def main() -> int:
-    for fn in (test_list, test_apply, test_real_8, test_kpti, test_plce, test_end_to_end):
+    for fn in (test_list, test_apply, test_real_8, test_kpti, test_plce, test_end_to_end,
+               test_kuerzung_behaelt_echte):
         fn()
     print()
     if _fails:
