@@ -2,8 +2,14 @@
  "schema_v": 1,
  "tickers": {
   "ABEO": {
-   "abgerufen_utc": "2026-11-30T19:15:31+00:00",
+   "abgerufen_utc": "2026-12-15T05:09:57+00:00",
    "records": [
+    {
+     "bestand": 16598931,
+     "revision": null,
+     "settlement_date": "2026-11-30",
+     "split": null
+    },
     {
      "bestand": 18041731,
      "revision": null,
@@ -32,12 +38,6 @@
      "bestand": 15745098,
      "revision": null,
      "settlement_date": "2026-09-15",
-     "split": null
-    },
-    {
-     "bestand": 15157188,
-     "revision": null,
-     "settlement_date": "2026-08-31",
      "split": null
     }
    ],
@@ -583,6 +583,48 @@
      "bestand": 2720704,
      "revision": null,
      "settlement_date": "2026-08-31",
+     "split": null
+    }
+   ],
+   "symbol_geprueft": true
+  },
+  "BIRD": {
+   "abgerufen_utc": "2026-12-15T05:09:57+00:00",
+   "records": [
+    {
+     "bestand": 1392618,
+     "revision": null,
+     "settlement_date": "2026-11-30",
+     "split": null
+    },
+    {
+     "bestand": 1510687,
+     "revision": null,
+     "settlement_date": "2026-11-13",
+     "split": null
+    },
+    {
+     "bestand": 1137023,
+     "revision": null,
+     "settlement_date": "2026-10-30",
+     "split": null
+    },
+    {
+     "bestand": 1343578,
+     "revision": null,
+     "settlement_date": "2026-10-15",
+     "split": null
+    },
+    {
+     "bestand": 795578,
+     "revision": null,
+     "settlement_date": "2026-09-30",
+     "split": null
+    },
+    {
+     "bestand": 1183359,
+     "revision": null,
+     "settlement_date": "2026-09-15",
      "split": null
     }
    ],
@@ -1764,7 +1806,7 @@
    "symbol_geprueft": true
   },
   "FNKO": {
-   "abgerufen_utc": "2026-12-11T23:31:59+00:00",
+   "abgerufen_utc": "2026-12-15T05:09:57+00:00",
    "records": [
     {
      "bestand": 9358250,

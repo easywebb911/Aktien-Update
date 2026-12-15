@@ -396,6 +396,12 @@
       "shares_short": 18041731,
       "short_pct_float": 28.02,
       "pub_date": "2026-11-24"
+    },
+    {
+      "settlement_date": "2026-11-30",
+      "shares_short": 16598931,
+      "short_pct_float": 25.77,
+      "pub_date": "2026-12-09"
     }
   ],
   "FUBO": [
@@ -10344,6 +10350,12 @@
       "shares_short": 1510687,
       "short_pct_float": 17.59,
       "pub_date": "2026-11-24"
+    },
+    {
+      "settlement_date": "2026-11-30",
+      "shares_short": 1392618,
+      "short_pct_float": 16.21,
+      "pub_date": "2026-12-09"
     }
   ],
   "BMEA": [
