@@ -155,6 +155,11 @@ Anker.
 
 *(Einträge ab 17.11.2026 kommen aus `handover_eintraege/` (eine Datei je PR), neueste zuerst; ältere Einträge stehen darunter.)*
 
+### 15.12.2026 — [Wächter] Wahrheits-Abgleich: echte Abweichungen stehen zuerst in der Liste
+- `#803` (Branch `claude/waechter-s16-liste`): S16 meldete „3 Zeilen weichen ab ()“ ohne Namen. Die Log-Liste ist auf 50 Einträge begrenzt; 33 bekannte und 17 neu-adjustierte füllten sie, die echten Abweichungen wurden abgeschnitten.
+- Fix nur Protokoll (`scripts/truth_check.py`, `run`): echte Abweichungen zuerst, dann kürzen. Zähler, Vergleich, Toleranzen und Schwellen unverändert.
+- Test `scripts/mock_test_truth_check_known.py` Fall 5 (vor dem Fix rot). Rückweg: Revert.
+
 ### 15.12.2026 — [Wächter] Karte ohne Kurs bricht die Seite nicht mehr ab
 - `#802` (Branch `claude/waechter-karte-ohne-kurs`): Tageslauf 15.12. 01:46 UTC (Run 49441006507) brach beim Seitenbau ab — `_card`, Zeile „Kurs vs. MA50“, rechnete mit `price = None` (letzte Kurszeile leer, kein Screener-Kurs).
 - Fix nur Anzeige (`_card`, `_build_card_ctx`, `_card_cockpit_html`): unbekannter Kurs → „—“ statt Absturz, „$0.00“ oder „−100 %“. Bekannte Kurse byte-gleich (Golden). Kein Score-/Filter-/Push-/Exit-Effekt.
