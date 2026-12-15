@@ -7752,7 +7752,7 @@ def _card_cockpit_html(
         f'</div>'
         f'</div>'
         f'<div class="cockpit-header-right">'
-        f'<span class="cockpit-price">${price:.2f}</span>'
+        f'<span class="cockpit-price">{f"${price:.2f}" if price > 0 else "—"}</span>'
         f'<span class="cockpit-change {chg_cls}">{chg_str}</span>'
         f'</div>'
         f'</div>'
@@ -8074,7 +8074,9 @@ def _card(i: int, s: dict) -> str:
     _rsi   = s.get("rsi14")
     _ma50  = s.get("ma50")
     _ma200 = s.get("ma200")
-    _price = s.get("price", 0)
+    # None kommt vor, wenn die letzte Kurszeile leer ist und der Kandidat keinen
+    # Screener-Kurs hat (Abbruch des Tageslaufs 15.12.2026, 01:46 UTC) → 0 = unbekannt.
+    _price = _finite_or_zero(s.get("price"))
     if _rsi is not None:
         if _rsi < 30:
             _rsi_col, _rsi_lbl = "#22c55e", "überverkauft"
@@ -8087,9 +8089,9 @@ def _card(i: int, s: dict) -> str:
     else:
         _rsi_row  = ""
     if _ma50 is not None:
-        _vs_ma50  = ((_price - _ma50) / _ma50 * 100) if _ma50 > 0 else None
-        _ma50_col = "#22c55e" if (_vs_ma50 is not None and _vs_ma50 >= 0) else "#ef4444"
-        _ma50_pct = f'({_vs_ma50:+.1f}%)' if _vs_ma50 is not None else ""
+        _vs_ma50  = ((_price - _ma50) / _ma50 * 100) if _ma50 > 0 and _price > 0 else None
+        _ma50_col = ("var(--txt-dim)" if _vs_ma50 is None else "#22c55e" if _vs_ma50 >= 0 else "#ef4444")
+        _ma50_pct = f'({_vs_ma50:+.1f}%)' if _vs_ma50 is not None else "—"
         _ma50_row2 = f'<tr><td>Kurs vs. MA50</td><td><span style="color:{_ma50_col}">{_ma50_pct}</span></td></tr>'
     else:
         _ma50_row2 = ""
@@ -8608,9 +8610,9 @@ def _build_card_ctx(i: int, s: dict) -> dict:
     else:
         _rsi_row  = ""
     if _ma50 is not None:
-        _vs_ma50  = ((price - _ma50) / _ma50 * 100) if _ma50 > 0 else None
-        _ma50_col = "#22c55e" if (_vs_ma50 is not None and _vs_ma50 >= 0) else "#ef4444"
-        _ma50_pct = f'({_vs_ma50:+.1f}%)' if _vs_ma50 is not None else ""
+        _vs_ma50  = ((price - _ma50) / _ma50 * 100) if _ma50 > 0 and price > 0 else None
+        _ma50_col = ("var(--txt-dim)" if _vs_ma50 is None else "#22c55e" if _vs_ma50 >= 0 else "#ef4444")
+        _ma50_pct = f'({_vs_ma50:+.1f}%)' if _vs_ma50 is not None else "—"
         _ma50_row2 = f'<tr><td>Kurs vs. MA50</td><td><span style="color:{_ma50_col}">{_ma50_pct}</span></td></tr>'
     else:
         _ma50_row2 = ""
