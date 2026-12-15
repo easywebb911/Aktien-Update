@@ -41,6 +41,23 @@ def test_unbekannter_kurs_bricht_nicht_ab():
             assert set(re.findall(_KURS, html)) == {"—"}, (price, render.__name__)
 
 
+def test_kein_erfundener_betrag_und_leeres_data_price():
+    for price in (None, 0.0):
+        assert 'data-price=""' in _v1(price)
+        assert gr._build_card_ctx(1, _stock(price))["price_str"] == ""
+        for render in (_v1, _v2):
+            assert "+1.00%</span>" in render(price) and "+0.00 (" not in render(price)
+
+
+def test_rueckfall_ohne_cockpit_bricht_nicht_ab():
+    alt = gr.CARD_COCKPIT_ENABLED
+    gr.CARD_COCKPIT_ENABLED = False
+    try:
+        assert _v1(None) and _v2(None)
+    finally:
+        gr.CARD_COCKPIT_ENABLED = alt
+
+
 def test_bekannter_kurs_unveraendert():
     for render in (_v1, _v2):
         html = render(5.0)

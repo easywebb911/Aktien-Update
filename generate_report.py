@@ -7632,7 +7632,8 @@ def _card_cockpit_html(
         chg_arrow = "&#9632;"
         chg_sign = ""
     chg_abs = abs(price * chg / 100.0) if price else 0.0
-    chg_str = f"{chg_arrow} {chg_sign}{chg_abs:.2f} ({chg_sign}{chg:.2f}%)"
+    chg_str = (f"{chg_arrow} {chg_sign}{chg_abs:.2f} ({chg_sign}{chg:.2f}%)" if price > 0
+               else f"{chg_arrow} {chg_sign}{chg:.2f}%")  # ohne Kurs kein Dollar-Betrag
 
     conv = s.get("conviction") or {}
     conv_score = conv.get("score")
@@ -8287,7 +8288,7 @@ def _card(i: int, s: dict) -> str:
             f'<span class="ticker">{s["ticker"]}</span>'
             f'{_market_tag_html(s["ticker"])}'
             f'{sa_badge}'
-            f'<span class="price-tag">${s.get("price",0):.2f}</span>'
+            f'<span class="price-tag">${_finite_or_zero(s.get("price")):.2f}</span>'
             f'<button class="wl-add-btn" data-ticker="{s["ticker"]}" '
             f'onclick="wlToggle(this)" title="Zur Watchlist hinzufügen">＋</button>'
             f'</div>'
@@ -8302,7 +8303,7 @@ def _card(i: int, s: dict) -> str:
     return f"""
 <article class="card{' card-manual' if s.get('manual_personal') else ''}{' card-lazy' if (LAZY_CARDS_ENABLED and i > LAZY_CARDS_EAGER) else ''}" id="c{i}" data-ticker="{s['ticker']}" data-setup-rank="{i}"{conviction_data_attr}
   data-score="{sc:.1f}" data-company="{s.get('company_name','')}"
-  data-price="{_price:.2f}" data-sf="{sf:.1f}" data-sr="{sr:.1f}"
+  data-price="{f'{_price:.2f}' if _price > 0 else ''}" data-sf="{sf:.1f}" data-sr="{sr:.1f}"
   data-rv="{rv:.2f}" data-chg="{chg:.2f}" data-si="{si_trend}"
   data-rsi="{_da_rsi}" data-iv="{_da_iv}" data-earn="{_da_earn}"
   data-earn-date="{_da_earn_date}" data-float="{_da_float}"
@@ -8827,7 +8828,7 @@ def _build_card_ctx(i: int, s: dict) -> dict:
             f'<span class="ticker">{ticker}</span>'
             f'{_market_tag_html(ticker)}'
             f'{sa_badge}'
-            f'<span class="price-tag">${s.get("price",0):.2f}</span>'
+            f'<span class="price-tag">${_finite_or_zero(s.get("price")):.2f}</span>'
             f'<button class="wl-add-btn" data-ticker="{ticker}" '
             f'onclick="wlToggle(this)" title="Zur Watchlist hinzufügen">＋</button>'
             f'</div>'
@@ -8858,7 +8859,7 @@ def _build_card_ctx(i: int, s: dict) -> dict:
         "score_raw_str":  f"{s['score']:.1f}",          # score-num (roh)
         "score_cap_1f":   f"{sc:.1f}",                  # data-score (gekappt)
         "score_pct_str":  f"{sc:.0f}",                  # score-fill width
-        "price_str":      f"{price:.2f}",               # price tag + data-price
+        "price_str":      f"{price:.2f}" if price > 0 else "",               # price tag + data-price
         "sf_1f":          f"{sf:.1f}",                  # data-sf
         "sr_1f":          f"{sr:.1f}",                  # data-sr
         "rv_2f":          f"{rv:.2f}",                  # data-rv
