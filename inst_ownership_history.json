@@ -1851,6 +1851,11 @@
       "date": "2026-12-11",
       "inst_ownership": 0.55007,
       "insider_ownership": 0.00585
+    },
+    {
+      "date": "2026-12-15",
+      "inst_ownership": 0.55293,
+      "insider_ownership": 0.00585
     }
   ],
   "HTZ": [
@@ -5031,6 +5036,11 @@
       "date": "2026-12-14",
       "inst_ownership": 0.94708997,
       "insider_ownership": 0.029660001
+    },
+    {
+      "date": "2026-12-15",
+      "inst_ownership": 0.9472,
+      "insider_ownership": 0.029660001
     }
   ],
   "DFH": [
@@ -7541,6 +7551,11 @@
       "date": "2026-12-14",
       "inst_ownership": 0.67041,
       "insider_ownership": 0.16349001
+    },
+    {
+      "date": "2026-12-15",
+      "inst_ownership": 0.6704,
+      "insider_ownership": 0.16349001
     }
   ],
   "ZD": [
@@ -8990,6 +9005,11 @@
     {
       "date": "2026-12-14",
       "inst_ownership": 0.63086,
+      "insider_ownership": 0.29787
+    },
+    {
+      "date": "2026-12-15",
+      "inst_ownership": 0.63011,
       "insider_ownership": 0.29787
     }
   ],
@@ -14651,6 +14671,11 @@
       "date": "2026-12-14",
       "inst_ownership": 1.02324,
       "insider_ownership": 0.19979
+    },
+    {
+      "date": "2026-12-15",
+      "inst_ownership": 1.02326,
+      "insider_ownership": 0.19979
     }
   ],
   "CTNT": [
@@ -14956,6 +14981,11 @@
     {
       "date": "2026-12-10",
       "inst_ownership": 1.12699,
+      "insider_ownership": 0.20216998
+    },
+    {
+      "date": "2026-12-15",
+      "inst_ownership": 1.1213,
       "insider_ownership": 0.20216998
     }
   ],
@@ -17214,6 +17244,11 @@
     {
       "date": "2026-12-11",
       "inst_ownership": 0.96197,
+      "insider_ownership": 0.0172
+    },
+    {
+      "date": "2026-12-15",
+      "inst_ownership": 0.95914,
       "insider_ownership": 0.0172
     }
   ]

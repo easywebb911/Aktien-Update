@@ -335,3 +335,14 @@
 {"schema_v": 1, "run_ts": "2026-12-15T05:09:41Z", "ticker": "LAB", "reason": "nonfinite_cell", "dropped_day": "2026-12-10 00:00:00", "missing_cells": ["Volume", "High", "Low", "Close"], "n_days": null, "window": null}
 {"schema_v": 1, "run_ts": "2026-12-15T05:09:41Z", "ticker": "LAB", "reason": "nonfinite_cell", "dropped_day": "2026-12-11 00:00:00", "missing_cells": ["Volume", "High", "Low", "Close"], "n_days": null, "window": null}
 {"schema_v": 1, "run_ts": "2026-12-15T05:09:41Z", "ticker": "LAB", "reason": "insufficient_valid_days", "dropped_day": null, "missing_cells": [], "n_days": 0, "window": 5}
+{"schema_v": 1, "run_ts": "2026-12-15T11:17:21Z", "ticker": "NXTC", "reason": "nonfinite_cell", "dropped_day": "2026-12-08 00:00:00", "missing_cells": ["Volume", "High", "Low", "Close"], "n_days": null, "window": null}
+{"schema_v": 1, "run_ts": "2026-12-15T11:17:21Z", "ticker": "NXTC", "reason": "nonfinite_cell", "dropped_day": "2026-12-09 00:00:00", "missing_cells": ["Volume", "High", "Low", "Close"], "n_days": null, "window": null}
+{"schema_v": 1, "run_ts": "2026-12-15T11:17:21Z", "ticker": "NXTC", "reason": "nonfinite_cell", "dropped_day": "2026-12-10 00:00:00", "missing_cells": ["Volume", "High", "Low", "Close"], "n_days": null, "window": null}
+{"schema_v": 1, "run_ts": "2026-12-15T11:17:21Z", "ticker": "NXTC", "reason": "nonfinite_cell", "dropped_day": "2026-12-14 00:00:00", "missing_cells": ["Volume", "High", "Low", "Close"], "n_days": null, "window": null}
+{"schema_v": 1, "run_ts": "2026-12-15T11:17:21Z", "ticker": "NXTC", "reason": "insufficient_valid_days", "dropped_day": null, "missing_cells": [], "n_days": 1, "window": 5}
+{"schema_v": 1, "run_ts": "2026-12-15T11:17:21Z", "ticker": "LAB", "reason": "nonfinite_cell", "dropped_day": "2026-12-08 00:00:00", "missing_cells": ["Volume", "High", "Low", "Close"], "n_days": null, "window": null}
+{"schema_v": 1, "run_ts": "2026-12-15T11:17:21Z", "ticker": "LAB", "reason": "nonfinite_cell", "dropped_day": "2026-12-09 00:00:00", "missing_cells": ["Volume", "High", "Low", "Close"], "n_days": null, "window": null}
+{"schema_v": 1, "run_ts": "2026-12-15T11:17:21Z", "ticker": "LAB", "reason": "nonfinite_cell", "dropped_day": "2026-12-10 00:00:00", "missing_cells": ["Volume", "High", "Low", "Close"], "n_days": null, "window": null}
+{"schema_v": 1, "run_ts": "2026-12-15T11:17:21Z", "ticker": "LAB", "reason": "nonfinite_cell", "dropped_day": "2026-12-11 00:00:00", "missing_cells": ["Volume", "High", "Low", "Close"], "n_days": null, "window": null}
+{"schema_v": 1, "run_ts": "2026-12-15T11:17:21Z", "ticker": "LAB", "reason": "nonfinite_cell", "dropped_day": "2026-12-14 00:00:00", "missing_cells": ["Volume", "High", "Low", "Close"], "n_days": null, "window": null}
+{"schema_v": 1, "run_ts": "2026-12-15T11:17:21Z", "ticker": "LAB", "reason": "insufficient_valid_days", "dropped_day": null, "missing_cells": [], "n_days": 0, "window": 5}
