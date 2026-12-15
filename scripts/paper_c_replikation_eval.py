@@ -251,9 +251,9 @@ def _nur_watchlist(r: dict) -> bool:
 
 
 def _sensitivity_ohne_watchlist(used: Sequence[dict], params: dict) -> dict:
-    """Nur berichtet (Technische Notiz 16.12.2026): dieselbe Rechnung wie die
-    Hauptrechnung (Gruppen, Bootstrap, Seed) OHNE ``_nur_watchlist``-Einträge.
-    Ändert kein Verdikt."""
+    """Nur berichtet (Technische Notiz 16.12.2026): AUC, CI und p wie in der
+    Hauptrechnung (Gruppen, Bootstrap, Seed) OHNE ``_nur_watchlist``-Einträge;
+    ohne Regime-Split, Cluster-Doppellauf und Netto-Ergänzung. Ändert kein Verdikt."""
     rest = [r for r in used if not _nur_watchlist(r)]
     a, b, _ = pc._target_groups(rest, "peak", params)
     boot = freeze_eval.bootstrap_auc_ci(
