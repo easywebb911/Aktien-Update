@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-15T06:12:03.267856+01:00",
+  "updated": "2026-12-15T12:19:16.578517+01:00",
   "run_info": {
     "tickers_checked": 11,
-    "signals_active": 0,
+    "signals_active": 1,
     "alerts_sent": 0,
-    "elapsed_s": 11.3,
-    "market_phase": "Geschlossen"
+    "elapsed_s": 12.3,
+    "market_phase": "Pre-Market"
   },
   "signals": {
     "ABEO": {
@@ -30,9 +30,9 @@
       "uoa_cp_ratio": 0.718562874251497
     },
     "AKAN": {
-      "score": 58,
+      "score": 72,
       "confidence": 70,
-      "drivers": "Volumen 14.1× + 🚀 Massives Volumen 14.1×+ + Spanne 19.9% + News-KI 8/30: Dilutive convertible offering signals capital raising need rather than squeeze pressure, though fiber network cash flow ",
+      "drivers": "Volumen 14.1× + 🚀 Massives Volumen 14.1×+ + Spanne 19.9% + News: short interest",
       "price": 1.87,
       "chg_pct": 0.0,
       "rvol_4d": 14.13,
@@ -42,9 +42,9 @@
       "upcoming_event": null,
       "insider_buy": false,
       "stocktwits": null,
-      "combo_mult": 1.0,
-      "active_triggers": 1,
-      "ki_sentiment_source": "llm",
+      "combo_mult": 1.1,
+      "active_triggers": 2,
+      "ki_sentiment_source": "keyword",
       "uoa_score": 0,
       "uoa_drivers": [],
       "uoa_atm_ratio": null,
@@ -118,7 +118,7 @@
     "EROC": {
       "score": 18,
       "confidence": 33,
-      "drivers": "Spanne 11.1% + News-KI 8/30: Negative analyst revisions and short seller pressure indicate weakening fundamentals with no catalyst for a short squeez",
+      "drivers": "Spanne 11.1% + News-KI 8/30: Negative analyst sentiment and short seller pressure indicate weak fundamentals rather than a potential short squeeze se",
       "price": 7.02,
       "chg_pct": -0.0,
       "rvol_4d": 0.55,
@@ -179,9 +179,9 @@
       "uoa_cp_ratio": 0.2
     },
     "NRXP": {
-      "score": 28,
+      "score": 35,
       "confidence": 70,
-      "drivers": "Spanne 10.8% + News-KI 8/30: Routine corporate events and earnings calls lack the catalyst intensity needed for short-squeeze momentum; no short-sque + SEC Form 4",
+      "drivers": "Spanne 10.8% + News: fda approval + SEC Form 4",
       "price": 2.22,
       "chg_pct": 0.0,
       "rvol_4d": 0.68,
@@ -192,8 +192,8 @@
       "insider_buy": false,
       "stocktwits": null,
       "combo_mult": 1.0,
-      "active_triggers": 0,
-      "ki_sentiment_source": "llm",
+      "active_triggers": 1,
+      "ki_sentiment_source": "keyword",
       "uoa_score": 0,
       "uoa_drivers": [],
       "uoa_atm_ratio": null,
