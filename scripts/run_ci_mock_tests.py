@@ -39,6 +39,7 @@ SCRIPTS = ROOT / "scripts"
 #    Real-State-/Datums-Read, läuft auf stdlib+jinja2+pyyaml. ───────────────
 ALLOWLIST = [
     "truth_check",
+    "karte_ohne_kurs",
     "blindfenster_anzeige",
     "ki_schatten_v2",
     "ki_schatten_digest",
