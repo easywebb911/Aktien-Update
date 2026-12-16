@@ -243,6 +243,31 @@ def _part(rows: Sequence[dict], params: dict) -> dict:
     return {"n_a": len(a), "n_b": len(b), "auc": m["auc"], "p_two_sided": m["p_two_sided"]}
 
 
+def _nur_watchlist(r: dict) -> bool:
+    """Technische Notiz 16.12.2026 (Easy-Entscheid): Eintrag nur aus der
+    persönlichen Watchlist (alle Filter umgangen) = ``source_pools == ['manual']``.
+    Mischeinträge (``manual`` + Yahoo-Pool) zählen NICHT dazu (Wortlaut der Notiz)."""
+    return r.get("source_pools") == [config.SOURCE_POOL_MANUAL]
+
+
+def _sensitivity_ohne_watchlist(used: Sequence[dict], params: dict) -> dict:
+    """Nur berichtet (Technische Notiz 16.12.2026): AUC, CI und p wie in der
+    Hauptrechnung (Gruppen, Bootstrap, Seed) OHNE ``_nur_watchlist``-Einträge;
+    ohne Regime-Split, Cluster-Doppellauf und Netto-Ergänzung. Ändert kein Verdikt."""
+    rest = [r for r in used if not _nur_watchlist(r)]
+    a, b, _ = pc._target_groups(rest, "peak", params)
+    boot = freeze_eval.bootstrap_auc_ci(
+        pc._epr(a), pc._epr(b), n_iter=params["bootstrap_n"], seed=params["bootstrap_seed"],
+        lo_pct=params["ci_lo_pct"], hi_pct=params["ci_hi_pct"])
+    return {"nur_berichtet": True, "aendert_verdikt": False,
+            "regel": "ohne source_pools == ['manual'] (Technische Notiz 16.12.2026)",
+            "n_entfernt": len(used) - len(rest),
+            "n_ohne_source_pools_feld": sum(1 for r in used if "source_pools" not in r),
+            "n_used": len(rest), "n_a": len(a), "n_b": len(b),
+            "auc": boot["point_auc"], "ci_lo": boot["ci_lo"], "ci_hi": boot["ci_hi"],
+            "p_two_sided": boot["p_two_sided"], "note": boot["note"]}
+
+
 def evaluate(sample: dict, params: dict, *, now: datetime | None = None,
              tests_before: int = 0) -> dict:
     """Reine Auswertung (keine Datei-/Netz-Zugriffe). Returnt EINE Zeile."""
@@ -308,6 +333,7 @@ def evaluate(sample: dict, params: dict, *, now: datetime | None = None,
             "ci_hi": net_boot["ci_hi"], "p_two_sided": net_boot["p_two_sided"]},
         "naht_fix_b": {"naht": NAHT_FIX_B.isoformat(), "nur_berichtet": True,
                        "vor_naht": _part(vor, params), "ab_naht": _part(ab, params)},
+        "sensitivitaet_ohne_watchlist": _sensitivity_ohne_watchlist(used, params),
         "verdict": verdict,
         "verdict_reason": reason,
         "bootstrap_seed": params["bootstrap_seed"],
