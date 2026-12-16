@@ -102,8 +102,9 @@ def make_dataset(n_hit=60, n_miss=200, regime=lambda i, hit: "neutral", seed=1,
     return export, op, inst
 
 
-def write_files(tmp: pathlib.Path, export, op, inst, results_rows=(), block=None):
-    (tmp / "ho.md").write_text("# x\n\n" + (block or _block_text()) + "\n### Ende\n", encoding="utf-8")
+def write_files(tmp: pathlib.Path, export, op, inst, results_rows=(), block=None, errata=True):
+    err = "".join(f"\n{h}\n\nNotiz.\n" for h in hy.ERRATUM_HEADINGS_S2) if errata else ""
+    (tmp / "ho.md").write_text("# x\n\n" + (block or _block_text()) + err + "\n### Ende\n", encoding="utf-8")
     (tmp / "exp.jsonl").write_text("".join(json.dumps(r) + "\n" for r in export), encoding="utf-8")
     (tmp / "op.jsonl").write_text("".join(json.dumps(r) + "\n" for r in op), encoding="utf-8")
     (tmp / "inst.json").write_text(json.dumps(inst), encoding="utf-8")

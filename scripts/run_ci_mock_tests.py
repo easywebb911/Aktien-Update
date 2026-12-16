@@ -55,6 +55,7 @@ ALLOWLIST = [
     "paper_c_marker",
     "paper_c_eval",
     "paper_c_replikation_eval",
+    "paper_c_handelbar_eval",
     "fenster_riegel",
     "hypothesen_nov26_eval",
     "truth_check_known",

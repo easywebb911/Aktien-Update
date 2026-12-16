@@ -86,7 +86,6 @@ AUSNAHMEN: dict[str, str] = {
     # Eingefrorene Auswertungen, gebaut vor dem Riegel (MD5-Pin + Sperre)
     "scripts/freeze_eval.py": "Freeze-Auswertung Setup-Edge/KI/§4 (ausgewertet), geschützte Datei",
     "scripts/paper_c_eval.py": "Paper C 07.11. (altes Fenster, ausgewertet), unverändert",
-    "scripts/hypothesen_nov26_eval.py": "Hypothesen-Runde (MD5-Pin, Sperre); Riegel-Anschluss mit PR B",
     "scripts/suw_eval.py": "SUW (MD5-Pin, Sperre); Riegel-Anschluss bei nächster Änderung",
     "scripts/s4_sensitivity_eval.py": "§4-Sensitivität (altes Fenster, ausgewertet)",
     "scripts/freeze_zusatzangaben.py": "Zusatzangaben zu ausgewerteten Freezes",
