@@ -1024,3 +1024,6 @@
 {"date":"2026-12-16","run_phase":"ki_agent_tick","quelle":"reddit_mentions","tick_hour":"05","ts_utc":"2026-12-16T05:33:56.388840+00:00","n_erwartet":12,"n_erhalten":0,"n_mit_daten":0,"error_counts":{"RuntimeError":12}}
 {"date":"2026-12-16","run_phase":"ki_agent_tick","quelle":"fda_calendar","tick_hour":"05","ts_utc":"2026-12-16T05:33:56.391449+00:00","n_erwartet":1,"n_erhalten":0,"n_mit_daten":0,"error_counts":{"HTTPError":1}}
 {"date":"2026-12-16","run_phase":"ki_agent_tick","quelle":"openinsider","tick_hour":"05","ts_utc":"2026-12-16T05:33:56.393617+00:00","n_erwartet":12,"n_erhalten":0,"n_mit_daten":0,"error_counts":{"ConnectionError":12}}
+{"date":"2026-12-16","run_phase":"ki_agent_tick","quelle":"reddit_mentions","tick_hour":"09","ts_utc":"2026-12-16T09:38:47.527860+00:00","n_erwartet":12,"n_erhalten":0,"n_mit_daten":0,"error_counts":{"RuntimeError":12}}
+{"date":"2026-12-16","run_phase":"ki_agent_tick","quelle":"fda_calendar","tick_hour":"09","ts_utc":"2026-12-16T09:38:47.530756+00:00","n_erwartet":1,"n_erhalten":0,"n_mit_daten":0,"error_counts":{"HTTPError":1}}
+{"date":"2026-12-16","run_phase":"ki_agent_tick","quelle":"openinsider","tick_hour":"09","ts_utc":"2026-12-16T09:38:47.533130+00:00","n_erwartet":12,"n_erhalten":0,"n_mit_daten":0,"error_counts":{"ConnectionError":12}}
