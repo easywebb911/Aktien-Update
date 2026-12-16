@@ -62,12 +62,12 @@ for _f in (ROOT / ".github" / "workflows").glob("*.yml"):
     _n = (yaml.safe_load(_f.read_text(encoding="utf-8")) or {}).get("name")
     if _n:
         _names.add(_n)
-check("07 Auslöser workflow_run nach Tageslauf + KI-Lauf, completed, nur main; kein Zeitplan mehr",
-      set(_wr.get("workflows") or []) == {"Daily Squeeze Report", "KI-Agent Squeeze Monitor"}
-      and _wr.get("types") == ["completed"] and _wr.get("branches") == ["main"]
-      and "schedule" not in _on and "workflow_dispatch" in _on, str(_on))
-check("08 die genannten Workflow-Namen existieren wirklich (Tippfehler = nie ausgelöst)",
-      {"Daily Squeeze Report", "KI-Agent Squeeze Monitor"} <= _names, str(sorted(_names)))
+# Stillgelegt 16.12.2026 (Easy-Entscheid): nur noch Hand-Start.
+check("07 stillgelegt: einziger Auslöser workflow_dispatch (kein workflow_run, kein Zeitplan)",
+      set(_on) == {"workflow_dispatch"} and not _wr, str(_on))
+_auto = [f.name for f in (ROOT / ".github" / "workflows").glob("*.yml")
+         if "options_intraday" in f.read_text(encoding="utf-8") and f.name != "options_intraday.yml"]
+check("08 kein anderer Workflow startet options_intraday", _auto == [], str(_auto))
 check("08b Auslöser-Werte nur über env, nicht direkt im run-Text (keine Einschleusung)",
       "${{ github.event.workflow_run" not in "\n".join(
           l for l in wf.splitlines() if not l.strip().startswith("AUSLOESER_")))
@@ -140,8 +140,9 @@ with tempfile.TemporaryDirectory() as _td:
           _calls == [] and _st.get("last_run_date") == "2026-11-25"
           and not (pathlib.Path(_td) / O.DATA_FILE).exists())
 dg = (ROOT / "scripts" / "health_check_digest.py").read_text(encoding="utf-8")
-check("22 Digest hängt die Warnzeilen an die Alarmzeilen",
-      "options_intraday.warn_lines(" in dg and "list(_oi_warn)" in dg)
+check("22 Digest hängt die übrigen Warnzeilen an die Alarmzeilen (Mess-Warnung gefiltert)",
+      "options_intraday.warn_lines(" in dg and "list(_oi_warn)" in dg
+      and "_OI_MESS_WARN_PREFIX" in dg)
 
 # ── 3) Top-10-Quelle ────────────────────────────────────────────────────────
 bt = [
@@ -304,8 +305,43 @@ check("32 schreibt nie in options_chain_raw.jsonl", "options_chain_raw" not in s
       "``options_chain_raw.jsonl``", "").replace("options_chain_raw.jsonl``", ""))
 check("33 yfinance nur im echten Lauf importiert", "\nimport yfinance" not in src)
 dg = (ROOT / "scripts" / "health_check_digest.py").read_text(encoding="utf-8")
-check("34 Digest bindet die Zeile fail-soft ein",
-      "options_intraday.digest_line(" in dg and "Options-Handelszeit-Digest unerwartet" in dg)
+check("34 Digest: feste Zeile „stillgelegt“ statt digest_line, fail-soft",
+      "options_intraday.digest_line(" not in dg and "OPTIONS_INTRADAY_STILLGELEGT_LINE" in dg
+      and "Options-Handelszeit-Digest unerwartet" in dg)
+
+# ── 9) Stilllegung 16.12.2026: Digest warnt nicht mehr, Datei/Skript unverändert ──
+import importlib.util as _ilu  # noqa: E402
+_sp = _ilu.spec_from_file_location("_dg_oi", str(ROOT / "scripts" / "health_check_digest.py"))
+_dgm = _ilu.module_from_spec(_sp)
+_sp.loader.exec_module(_dgm)
+check("35 Präfix trifft genau die Mess-Warnungen aus warn_lines",
+      all(w.startswith(_dgm._OI_MESS_WARN_PREFIX) for w in (
+          O.warn_lines(pathlib.Path(tempfile.mkdtemp()) / "fehlt.json", _utc(2026, 12, 24, 15, 0))[:1]))
+      and not "🟡 Liste verkürzter Handelstage veraltet".startswith(_dgm._OI_MESS_WARN_PREFIX))
+with tempfile.TemporaryDirectory() as _td:
+    _r = pathlib.Path(_td)
+    (_r / O.STATE_FILE).write_text(json.dumps({"last_run_date": "2026-12-16", "n_tickers": 10,
+                                                "n_with_chain": 9, "n_pair_ok": 8, "status": "fertig"}))
+    _ws = O.warn_lines(_r / O.STATE_FILE, _utc(2027, 1, 20, 15, 0))
+    _kept = [w for w in _ws if not w.startswith(_dgm._OI_MESS_WARN_PREFIX)]
+    check("36 Wochen nach der letzten Messung: Skript würde warnen, Digest-Filter entfernt es",
+          any("keine Messung" in w for w in _ws) and not any("Optionen Handelszeit" in w for w in _kept), str(_ws))
+    _buf = __import__("io").StringIO()
+    # Künstlicher Root: eine Lauf-Zeile im Health-Log (sonst Klasse „ohne
+    # Daten“ ohne Zählzeilen), State mit letzter Messung 16.12.2026 — fünf
+    # Wochen später würde das Skript „keine Messung“ melden. dry_run.
+    (_r / "health_check_log.jsonl").write_text(json.dumps(
+        {"run_ts": "2027-01-20T14:00:00Z", "run_phase": "ki_agent_tick", "schema_v": 1,
+         "state_fails": [], "provider_fails": []}) + "\n")
+    _dgm.ROOT = _r
+    _dgm.DIGEST_STATE_FILE = _r / "s.json"
+    with __import__("contextlib").redirect_stdout(_buf):
+        _dgm.main(now_ts=_utc(2027, 1, 20, 15, 0), dry_run=True, force=True)
+    _out = _buf.getvalue()
+    check("37 Digest-Lauf: Zeile „stillgelegt“, keine Mess-Warnung",
+          _dgm.OPTIONS_INTRADAY_STILLGELEGT_LINE in _out and "Handelstagen keine Messung" not in _out
+          and "🟡 Optionen Handelszeit" not in _out
+          and "Optionen Handelszeit (" not in _out, _out[-800:])
 
 print()
 if FAILS:

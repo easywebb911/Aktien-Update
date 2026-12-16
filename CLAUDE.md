@@ -4805,6 +4805,13 @@ Hoch/Tief passen zur Tageszeile, der letzte Minutenkurs ist NICHT der Schlusskur
 
 ## Optionen in der Handelszeit (seit 16.11.2026, options_chain_intraday.jsonl)
 
+**STILLGELEGT 16.12.2026 (Easy-Entscheid, nicht gelöscht):** Spanne Geld/Brief ATM-Paar
+Median 49,5 % (11 Messtage, open_item `options-intraday-erster-lauf`). Der
+`workflow_run`-Auslöser ist entfernt (nur Hand-Start), der Digest zeigt die feste Zeile
+„🧾 Optionen Handelszeit: stillgelegt 16.12.2026“ und keine Mess-Warnung mehr (die
+Warnung „Liste verkürzter Handelstage veraltet“ bleibt). Skript, Daten und State
+unverändert. Rückweg: Revert. Der Text darunter beschreibt den Stand bis 16.12.2026.
+
 **Zweck:** handelbare Optionskurse mit Aktienkurs für eine spätere, vorab festzulegende
 Prüfung „Call + Put zusammen“ (open_item `erkundungsfeld-plan` Teil B). Die Nachtsammlung
 `options_chain_raw.jsonl` (Abruf nach Schluss, Geld/Brief oft weit/veraltet, nur nächster

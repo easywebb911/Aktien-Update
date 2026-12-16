@@ -60,6 +60,9 @@ logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
 log = logging.getLogger("health_check_digest")
 
 DIGEST_STATE_FILE = ROOT / "health_check_digest_state.json"
+# options_intraday stillgelegt 16.12.2026 (feste Digest-Zeile, Mess-Warnung aus).
+OPTIONS_INTRADAY_STILLGELEGT_LINE = "🧾 Optionen Handelszeit: stillgelegt 16.12.2026 (Wiedervorlage erledigt)"
+_OI_MESS_WARN_PREFIX = "🟡 Optionen Handelszeit:"
 # Vollständige Digests (17.11.2026), eine Datei je Tag, nie gelöscht.
 ARCHIVE_DIR = ROOT / hc.DIGEST_ARCHIVE_DIR
 # Outbox zwischen Phase prepare und send (nicht im Repo).
@@ -759,14 +762,16 @@ def main(*, now_ts: datetime | None = None,
     except Exception as _ts_exc:  # pragma: no cover — äußerster Fail-Soft-Guard
         log.warning("Treffer-Score-Digest unerwartet: %r", _ts_exc)
     _oi_warn: list = []
-    # Options-Sammlung in der Handelszeit (16.11.2026): „Kette x/10 · ATM-Paar
-    # y/x“ aus options_intraday_state.json. Reine Anzeige, fail-soft.
+    # Options-Sammlung in der Handelszeit: STILLGELEGT 16.12.2026 (Easy-
+    # Entscheid, Spanne Median ~50 %). Statt „Kette x/10 · ATM-Paar y/x“ eine
+    # feste Zeile; die Warnung „seit N Handelstagen keine Messung“ entfällt
+    # (wäre ab jetzt ein Dauer-Fehlalarm). Die übrige Warnung aus
+    # options_intraday.warn_lines (Liste verkürzter Handelstage) bleibt.
+    eval_lines.append(OPTIONS_INTRADAY_STILLGELEGT_LINE)
     try:
         import options_intraday  # noqa: E402  (Repo-Root liegt im sys.path)
-        eval_lines.append(options_intraday.digest_line(ROOT / options_intraday.STATE_FILE))
-        # Ausbleibende Messungen / veraltete Liste verkürzter Handelstage
-        # (23.11.2026) → Alarmzeilen der Kurzfassung.
-        _oi_warn = options_intraday.warn_lines(ROOT / options_intraday.STATE_FILE, now_ts)
+        _oi_warn = [w for w in options_intraday.warn_lines(ROOT / options_intraday.STATE_FILE, now_ts)
+                    if not w.startswith(_OI_MESS_WARN_PREFIX)]
     except Exception as _oi_exc:  # pragma: no cover — äußerster Fail-Soft-Guard
         log.warning("Options-Handelszeit-Digest unerwartet: %r", _oi_exc)
     _ab_warn = None
