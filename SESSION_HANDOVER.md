@@ -155,6 +155,9 @@ Anker.
 
 *(Einträge ab 17.11.2026 kommen aus `handover_eintraege/` (eine Datei je PR), neueste zuerst; ältere Einträge stehen darunter.)*
 
+### 16.12.2026 — Paper C Replikation: Sensitivität ohne Watchlist-Einträge im Auswertungs-Skript
+- `#805` (Branch `claude/replikation-sensitivitaet-manual`): `scripts/paper_c_replikation_eval.py` rechnet zusätzlich die Sensitivität aus der Technischen Notiz 16.12.2026 (dieselbe Rechnung ohne Einträge mit `source_pools == ['manual']`), Ergebnisfeld `sensitivitaet_ohne_watchlist`, nur berichtet, ändert kein Verdikt. Hauptrechnung byte-gleich zum Stand vorher (Hash-Pin im neuen Test 13 mit Gegenprobe). Anlass: Guardian #804 — der automatische Einmal-Lauf bei n = 300 (Stand 230) wäre sonst ohne die zugesagte Sensitivität gelaufen. Freeze-Block und `paper_c_eval.py` unverändert.
+
 ### 16.12.2026 — Technische Notiz „Watchlist-Einträge (source_pools == ['manual'])“ in den laufenden Freeze-Blöcken
 - `#804` (Branch `claude/notiz-watchlist-manual`): reine Doku, Easy-Entscheid 16.12.2026, protected-ok für genau diese Notiz. Wortgleiche Technische Notiz 16.12.2026 (Einträge mit `source_pools == ['manual']` bleiben in der Hauptrechnung; zusätzlich Sensitivität ohne sie, nur als Hinweis) am Blockende von Exit-B.1-Nachfolger, H-I Rendite, Landkarte K1/K2, KI-Schatten v2 und H5; als eigener Abschnitt „ERRATUM 16.12.2026“ hinter den gepinnten Blöcken Paper C Replikation, Paper C handelbar, Hypothesen-Runde November 2026 und SUW (MD5 unverändert). Neues open_item `watchlist-filter-bypass`; Querverweise in `fenster-rollregel` und `auswertungs-skripte-frist`. Ausgewertete Blöcke und die Holm-Familie nicht berührt.
 

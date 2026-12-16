@@ -48,7 +48,7 @@ import hypothesen_nov26_eval as hy  # noqa: E402
 ENV_OK = {"GITHUB_ACTIONS": "true", "GITHUB_REF": "refs/heads/main"}
 NOW = datetime(2026, 12, 23, 3, 0, tzinfo=timezone.utc)
 PAPER_C_EVAL_SHA256 = "dfacd88b5cb8e305d860f71cf7e2e5c000493233fa40b7879ce71e7767c64a7d"
-# Stand origin/main 16.12.2026 (#805 noch offen) — bei Merge von #805 nachziehen.
+# paper_c_eval.py-Pin (Stand 16.12.2026, nach #805 unverändert).
 _fails: list[str] = []
 
 

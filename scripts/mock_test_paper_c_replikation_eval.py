@@ -17,6 +17,10 @@ Abgedeckt:
  10  Verdikt-Tabelle
  11  digest_hook raise-frei; Statuszeilen ohne Ergebniswerte
  12  paper_c_eval.py byte-gleich (SHA-256) + erster Lauf aus Fixture byte-gleich
+ 13  Sensitivität ohne Watchlist (Technische Notiz 16.12.2026): nur
+     source_pools == ['manual'] entfällt, Mischeinträge bleiben; nur berichtet;
+     Hauptrechnung byte-gleich zum Stand vor der Änderung (Hash, alt == neu);
+     Gegenprobe: Sensitivität = Hauptrechnung auf der Stichprobe ohne diese Zeilen
 """
 from __future__ import annotations
 
@@ -276,9 +280,71 @@ def test_12_erstlauf():
     check("12 erster Paper-C-Lauf reproduziert byte-gleich", same)
 
 
+# Hash der Ergebniszeile OHNE "sensitivitaet_ohne_watchlist", gerechnet mit dem
+# Skript-Stand VOR der Änderung (origin/main 16.12.2026, Commit 2a1d4c5) auf
+# _tagged_rows(): beweist, dass die Hauptrechnung unverändert bleibt.
+MAIN_ROW_SHA256_ALT = "f7a081e1ad48b1b5ac8d71eeb4c1213f225ab2bc2a8942505063b80e14e0aeb5"
+
+
+def _tagged_rows() -> list[dict]:
+    rows = _rows(320)
+    for i, r in enumerate(rows):
+        if i % 25 == 0:
+            r["source_pools"] = ["manual"]
+        elif i % 31 == 0:
+            r["source_pools"] = ["manual", "yahoo_most_shorted_stocks"]
+        elif i % 7:
+            r["source_pools"] = ["yahoo_small_cap_gainers"]
+        # sonst: Feld fehlt (Altzeile ohne source_pools)
+    return rows
+
+
+def test_13_sensitivitaet():
+    rows = _tagged_rows()
+    orig = freeze_eval._git_commit_hash
+    freeze_eval._git_commit_hash = lambda: "fest"
+    try:
+        with tempfile.TemporaryDirectory() as t:
+            tmp = pathlib.Path(t)
+            p = _setup(tmp, rows)
+            params = pcr.read_freeze(p["handover_path"])
+            sample = pcr.load_sample(p["export_path"], params)
+            row = pcr.evaluate(sample, params, now=NOW, tests_before=1)
+            used = sample["used"]
+            n_pure = sum(1 for r in used if r.get("source_pools") == ["manual"])
+            n_mixed = sum(1 for r in used if "manual" in (r.get("source_pools") or [])
+                          and r.get("source_pools") != ["manual"])
+            n_nofield = sum(1 for r in used if "source_pools" not in r)
+            sens = row.get("sensitivitaet_ohne_watchlist") or {}
+            check("13 Testdaten haben alle drei Arten", n_pure > 0 and n_mixed > 0 and n_nofield > 0,
+                  (n_pure, n_mixed, n_nofield))
+            check("13 nur ['manual'] entfällt, Mischeinträge bleiben",
+                  sens.get("n_entfernt") == n_pure and sens.get("n_used") == len(used) - n_pure
+                  and sens.get("n_ohne_source_pools_feld") == n_nofield, sens)
+            check("13 nur berichtet, ändert kein Verdikt",
+                  sens.get("nur_berichtet") is True and sens.get("aendert_verdikt") is False, sens)
+            check("13 Hauptrechnung behält die Watchlist-Zeilen", row["n_used"] == len(used), row["n_used"])
+            main = dict(row)
+            main.pop("sensitivitaet_ohne_watchlist")
+            h = hashlib.sha256(json.dumps(main, sort_keys=True).encode()).hexdigest()
+            check("13 Hauptrechnung byte-gleich zum Stand vor der Änderung", h == MAIN_ROW_SHA256_ALT, h)
+            reduced = dict(sample, used=[r for r in used if r.get("source_pools") != ["manual"]])
+            ref = pcr.evaluate(reduced, params, now=NOW, tests_before=1)
+            check("13 Gegenprobe: Sensitivität = Hauptrechnung ohne diese Zeilen",
+                  sens.get("auc") == ref["statistic"]["auc"] and sens.get("ci_lo") == ref["statistic"]["ci_lo"]
+                  and sens.get("ci_hi") == ref["statistic"]["ci_hi"]
+                  and (sens.get("n_a"), sens.get("n_b")) == (ref["n_a"], ref["n_b"]), (sens, ref["statistic"]))
+            check("13 Gegenprobe: mit Watchlist-Zeilen anders gezählt",
+                  (sens.get("n_a"), sens.get("n_b")) != (row["n_a"], row["n_b"]), (sens, row["n_a"], row["n_b"]))
+            check("13 Push nennt keine Kennzahl", "auc" not in pcr.push_body(row).lower())
+    finally:
+        freeze_eval._git_commit_hash = orig
+
+
 def main() -> int:
     for fn in (test_01_pin, test_02_03_trigger, test_04_05_ausschluesse, test_06_07_08,
-               test_09_riegel, test_10_verdikt, test_11_digest, test_12_erstlauf):
+               test_09_riegel, test_10_verdikt, test_11_digest, test_12_erstlauf,
+               test_13_sensitivitaet):
         fn()
     if _fails:
         print(f"{len(_fails)} Test(s) rot: {_fails}")
