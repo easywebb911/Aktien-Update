@@ -1,5 +1,11 @@
 name: Optionen Handelszeit
 
+# STILLGELEGT 16.12.2026 (Easy-Entscheid; Spanne Geld/Brief ATM-Paar Median
+# ~50 %, Wiedervorlage erledigt, open_item options-intraday-erster-lauf).
+# Kein automatischer Auslöser mehr — nur noch Hand-Start (workflow_dispatch).
+# Skript, options_chain_intraday.jsonl und State bleiben unverändert liegen.
+# Rückweg: den Stilllegungs-PR revertieren (workflow_run kehrt zurück).
+#
 # Options-Sammlung in der US-Handelszeit (Easy-Entscheid 16.11.2026, open_item
 # erkundungsfeld-plan Teil B). REINE SAMMLUNG — keine Auswertung, keine Rendite,
 # keine Anzeige. Script: options_intraday.py. Schreibt AUSSCHLIESSLICH
@@ -24,10 +30,7 @@ name: Optionen Handelszeit
 # Dateien dürfen liegen bleiben (kein Konsument außer dem Digest).
 
 on:
-  workflow_run:
-    workflows: ["Daily Squeeze Report", "KI-Agent Squeeze Monitor"]
-    types: [completed]
-    branches: [main]
+  # workflow_run (nach Tageslauf + KI-Lauf) entfernt — stillgelegt 16.12.2026.
   workflow_dispatch:
 
 permissions:
