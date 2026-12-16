@@ -2820,6 +2820,12 @@
       "shares_short": 14319826,
       "short_pct_float": 16.52,
       "pub_date": "2026-10-26"
+    },
+    {
+      "settlement_date": "2026-11-30",
+      "shares_short": 13958822,
+      "short_pct_float": 15.4,
+      "pub_date": "2026-12-09"
     }
   ],
   "CTRN": [
@@ -12189,6 +12195,12 @@
       "shares_short": 1367530,
       "short_pct_float": 22.68,
       "pub_date": "2026-11-24"
+    },
+    {
+      "settlement_date": "2026-11-30",
+      "shares_short": 1107843,
+      "short_pct_float": 18.38,
+      "pub_date": "2026-12-09"
     }
   ],
   "ANVS": [
@@ -13350,6 +13362,12 @@
       "shares_short": 59800256,
       "short_pct_float": 32.62,
       "pub_date": "2026-11-10"
+    },
+    {
+      "settlement_date": "2026-11-30",
+      "shares_short": 65124443,
+      "short_pct_float": 34.69,
+      "pub_date": "2026-12-09"
     }
   ],
   "SRZN": [
