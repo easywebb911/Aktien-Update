@@ -155,6 +155,13 @@ Anker.
 
 *(Einträge ab 17.11.2026 kommen aus `handover_eintraege/` (eine Datei je PR), neueste zuerst; ältere Einträge stehen darunter.)*
 
+### 16.12.2026 — PR B: Auswertung „Paper C handelbar“ + Anschluss Hypothesen Stufe 2
+
+- `#806` (Branch `claude/pr-b-paper-c-handelbar`, Easy-Merge): neues `scripts/paper_c_handelbar_eval.py` setzt den Block „Paper C handelbar“ samt Protokolleinträgen 12.–14.11. und ERRATA 11.12./16.12. um (MD5-Pin `3cc1da18…`, family `paper_c_handelbar`, k = 1, α = 0,05, Sperre über `eval_results.jsonl`). Läuft einmal automatisch im Digest direkt nach der Replikations-Zeile, sobald n ≥ 500; vorher nur die Zählzeile.
+- Hypothesen Stufe 2: Doppellauf-Ausschluss, Riegel je Zeile, Errata-Prüfung, Sensitivität ohne `manual` und Naht Fix B (nur berichtet), Digest-Autorun nach Paper C handelbar, Hand-Start `hypothesen_nov26_s2`. Stufe-1-Ausgabe byte-gleich.
+- `paper_c_eval.py` und `paper_c_replikation_eval.py` unverändert; der Replikations-Autorun bei n = 300 schreibt im Test dieselbe Zeile wie vorher. Veraltete Riegel-Ausnahme für `hypothesen_nov26_eval.py` entfernt.
+- Test `scripts/mock_test_paper_c_handelbar_eval.py` (künstliche Daten, Lauf durch den Digest). Rückweg: Revert; Notbremse `EVAL_AUTORUN_ENABLED = False`.
+
 ### 16.12.2026 — Paper C Replikation: Sensitivität ohne Watchlist-Einträge im Auswertungs-Skript
 - `#805` (Branch `claude/replikation-sensitivitaet-manual`): `scripts/paper_c_replikation_eval.py` rechnet zusätzlich die Sensitivität aus der Technischen Notiz 16.12.2026 (dieselbe Rechnung ohne Einträge mit `source_pools == ['manual']`), Ergebnisfeld `sensitivitaet_ohne_watchlist`, nur berichtet, ändert kein Verdikt. Hauptrechnung byte-gleich zum Stand vorher (Hash-Pin im neuen Test 13 mit Gegenprobe). Anlass: Guardian #804 — der automatische Einmal-Lauf bei n = 300 (Stand 230) wäre sonst ohne die zugesagte Sensitivität gelaufen. Freeze-Block und `paper_c_eval.py` unverändert.
 
