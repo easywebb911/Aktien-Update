@@ -63,6 +63,7 @@ for _p in (str(_ROOT), str(_SCRIPTS)):
         sys.path.insert(0, _p)
 
 import config  # noqa: E402
+import fenster_riegel  # noqa: E402
 import freeze_eval  # noqa: E402
 from stats_helpers import (  # noqa: E402
     _normal_cdf, _ranks_with_ties, mann_whitney_u_auc, multiple_testing_correction,
@@ -102,6 +103,18 @@ FAMILY = {1: "hyp_nov26_s1", 2: "hyp_nov26_s2"}
 HYPS = ("hg", "hi", "hk")
 PREREQ_FAMILIES_S2 = ("paper_c_replikation", "paper_c_handelbar")    # A.13
 PASS_VERDICTS = ("Beleg", "bedingt")                                  # A.11
+# Stufe 2 (PR B, 16.12.2026) — ERRATA hinter dem gepinnten Block:
+# 11.12. Doppellauf-Einträge ausgeschlossen; 16.12. Sensitivität ohne
+# source_pools == ['manual'] nur berichtet. Protokolleintrag 14.11. (Fix B):
+# Ergebnis zusätzlich vor/ab Naht nur berichtet.
+DOPPELLAUF = frozenset({("FUBO", "07.12.2026"), ("CCCC", "09.12.2026"), ("DFH", "09.12.2026")})
+NAHT_FIX_B = date(2026, 11, 14)
+ERRATUM_HEADINGS_S2 = (
+    "### ERRATUM 11.12.2026 — Technische Notiz zu „VORABREGISTRIERUNG — Hypothesen-Runde November 2026“ "
+    "(Doppellauf-Einträge ausgeschlossen)",
+    "### ERRATUM 16.12.2026 — Technische Notiz zu „VORABREGISTRIERUNG — Hypothesen-Runde November 2026“ "
+    "(Watchlist-Einträge source_pools == ['manual'])",
+)
 
 
 class HypAbort(RuntimeError):
@@ -161,6 +174,17 @@ def read_freeze(handover_path) -> str:
     if missing:
         raise HypAbort(f"Freeze-Block-Gegenprobe fehlgeschlagen: {missing}")
     return md5
+
+
+def check_errata_s2(handover_path) -> None:
+    """Stufe 2: die ERRATA 11.12./16.12.2026 müssen genau einmal hinter dem Block stehen."""
+    try:
+        lines = pathlib.Path(handover_path).read_text(encoding="utf-8").split("\n")
+    except OSError as exc:
+        raise HypAbort(f"Handover nicht lesbar: {exc!r}") from exc
+    for h in ERRATUM_HEADINGS_S2:
+        if lines.count(h) != 1:
+            raise HypAbort(f"ERRATUM fehlt oder doppelt: {h!r} — kein Stufe-2-Lauf.")
 
 
 # ── 2) Sperre ───────────────────────────────────────────────────────────
@@ -261,6 +285,16 @@ def _sha256_file(path) -> str | None:
 
 def load_stage(stage: int, *, export_path, outcome_path, inst_path) -> dict:
     window = freeze_eval._dedup_rows(_stream_jsonl(export_path, stage, need_provenance=True))
+    n_doppel = 0
+    if stage == 2:
+        n_doppel = sum(1 for r in window if (r.get("ticker"), r.get("date")) in DOPPELLAUF)
+        window = [r for r in window if (r.get("ticker"), r.get("date")) not in DOPPELLAUF]
+        for r in window:   # Riegel §7·0b vor jedem Zugriff auf Folgekurse
+            if not fenster_riegel.folgekurse_erlaubt(
+                    _parse_dmy(r.get("date")), quelle=fenster_riegel.QUELLE_TOP10,
+                    freeze_family=FAMILY[2], block_md5_geprueft=True):
+                raise HypAbort(f"Riegel §7·0b verweigert Zeile ({r.get('ticker')}, "
+                               f"{r.get('date')}) — Abbruch.")
     op = {}
     for z in _stream_jsonl(outcome_path, stage, need_provenance=False):
         op.setdefault((z.get("ticker"), z.get("date")), z)
@@ -270,7 +304,7 @@ def load_stage(stage: int, *, export_path, outcome_path, inst_path) -> dict:
         raise HypAbort(f"{inst_path} nicht lesbar: {exc!r}") from exc
     if not isinstance(inst_raw, dict):
         raise HypAbort(f"{inst_path}: unerwartetes Format (kein Objekt).")
-    return {"window": window, "op": op, "inst": inst_raw}
+    return {"window": window, "op": op, "inst": inst_raw, "n_doppellauf": n_doppel}
 
 
 # ── 4) Zielgröße (A.1) und Prädiktoren ──────────────────────────────────
@@ -380,7 +414,8 @@ def build_rows(data: dict) -> dict:
             row_k = dict(row)
             row_k["_x"] = 1 if (isinstance(evs, list) and len(evs) > 0) else 0
             hk.append(row_k)
-    return {"n_window": len(data["window"]), "excl_a1": excl_a1, "n_usable_a1": len(base),
+    return {"n_window": len(data["window"]), "n_doppellauf": data.get("n_doppellauf", 0),
+            "excl_a1": excl_a1, "n_usable_a1": len(base),
             "rows": {"hg": hg, "hi": hi, "hk": hk}, "excl": ex, "hi_age": hi_age,
             "inst_unreadable_points": inst_bad, "hk_truncated": hk_trunc}
 
@@ -572,7 +607,7 @@ def evaluate(built: dict, hyps: Sequence[str], stage: int, *, hashes: dict, md5:
                 return {"mean_delta": None}
             return {"mean_delta": sum(r["_rule"] - r["_hold"] for r in rs) / len(rs)}
         cluster = freeze_eval.cluster_double_run(list(hg), _hg_point, point_key="mean_delta", baseline=0.0)
-        res["hg"] = {"p": p, "floor_ok": floor_ok, "ci_ok": main["ci_lo"] is not None and main["ci_lo"] > 0,
+        res["hg"] = {"stat_fn": _hg_block, "p": p, "floor_ok": floor_ok, "ci_ok": main["ci_lo"] is not None and main["ci_lo"] > 0,
                      "reg": (reg_status, reg_detail), "cluster": cluster, "used": hg,
                      "body": {"target": "Gewinnziel +30 % ab Eröffnung Tag 1 vs. Halten bis Schluss Tag 10",
                               "statistic": main, "n_a": None, "n_b": None,
@@ -621,7 +656,8 @@ def evaluate(built: dict, hyps: Sequence[str], stage: int, *, hashes: dict, md5:
         else:
             extra["punkt_alter_tage"] = built["hi_age"]
             extra["unlesbare_punktdaten"] = built["inst_unreadable_points"]
-        res[h] = {"p": main["p_two_sided"], "floor_ok": floor_ok, "ci_ok": ci_ok,
+        res[h] = {"stat_fn": (lambda sub: _auc_block(sub, _hit)),
+                  "p": main["p_two_sided"], "floor_ok": floor_ok, "ci_ok": ci_ok,
                   "reg": (reg_status, reg_detail), "cluster": cluster, "used": rs,
                   "body": {"target": ("Treffer ab Eröffnung Tag 1 (g ≥ 30) vs. inst_ownership, erwartet AUC < 0,5"
                                       if h == "hi" else
@@ -646,7 +682,7 @@ def evaluate(built: dict, hyps: Sequence[str], stage: int, *, hashes: dict, md5:
         n_split = sum(1 for u in used if u["_e"]["z"].get("split_im_fenster") is True)
         n_div = sum(1 for u in used if u["_e"]["z"].get("dividende_im_fenster") is True)
         pk = "mean_delta" if h == "hg" else "auc"
-        out.append({
+        row_out = {
             "schema_v": SCHEMA_V,
             "family": FAMILY[stage],
             "test_id": test_id(h, stage),
@@ -688,8 +724,35 @@ def evaluate(built: dict, hyps: Sequence[str], stage: int, *, hashes: dict, md5:
             "script_commit_hash": commit,
             "confirmatory_tests_before": tests_before,
             "confirmatory_tests_total": tests_before + len(order),
-        })
+        }
+        if stage == 2:
+            row_out["stufe2_zusatz"] = _stage2_extras(used, r["stat_fn"], built)
+        out.append(row_out)
     return out
+
+
+def _nur_watchlist(r: dict) -> bool:
+    """ERRATUM 16.12.2026: nur persönliche Watchlist = ``source_pools == ['manual']``."""
+    return r.get("source_pools") == [config.SOURCE_POOL_MANUAL]
+
+
+def _stage2_extras(used: Sequence[dict], stat_fn: Callable, built: dict) -> dict:
+    """Nur berichtet, ändert kein Verdikt (ERRATA 11.12./16.12., Protokolleintrag 14.11.)."""
+    ohne = [r for r in used if not _nur_watchlist(r)]
+    vor = [r for r in used if _parse_dmy(r.get("date")) < NAHT_FIX_B]
+    ab = [r for r in used if _parse_dmy(r.get("date")) >= NAHT_FIX_B]
+    return {
+        "n_doppellauf_excluded": built.get("n_doppellauf", 0),
+        "sensitivitaet_ohne_watchlist": {
+            "nur_berichtet": True, "aendert_verdikt": False,
+            "regel": "ohne source_pools == ['manual'] (ERRATUM 16.12.2026)",
+            "n_entfernt": len(used) - len(ohne),
+            "n_ohne_source_pools_feld": sum(1 for r in used if "source_pools" not in r),
+            "n_used": len(ohne), "statistic": stat_fn(ohne)},
+        "naht_fix_b": {"naht": NAHT_FIX_B.isoformat(), "nur_berichtet": True,
+                       "vor_naht": dict(stat_fn(vor), n=len(vor)),
+                       "ab_naht": dict(stat_fn(ab), n=len(ab))},
+    }
 
 
 def push_body(rows: Sequence[dict]) -> str:
@@ -721,6 +784,8 @@ def run_stage(stage: int, *, handover_path, results_path, export_path, outcome_p
     _location_guard(env)
     md5 = read_freeze(handover_path)
     tests_before, hyps = check_lock(results_path, stage)
+    if stage == 2:
+        check_errata_s2(handover_path)
     haircut = _haircut_fn()
     data = load_stage(stage, export_path=export_path, outcome_path=outcome_path, inst_path=inst_path)
     built = build_rows(data)
@@ -736,6 +801,75 @@ def run_stage(stage: int, *, handover_path, results_path, export_path, outcome_p
     return rows
 
 
+def status_s2(*, handover_path, results_path, export_path, outcome_path, inst_path) -> dict:
+    """Stufe-2-Status ohne Auswertung (Digest). Nie ein Ergebniswert:
+    {"status": "gesperrt"|"wartet"|"k0"|"nicht_faellig"|"faellig", ...}."""
+    rows = _read_result_rows(results_path)
+    own = [r for r in rows if r.get("family") == FAMILY[2]]
+    if own:
+        return {"status": "gesperrt",
+                "verdicts": {r.get("test_id"): r.get("verdict") for r in own}}
+    fams = {r.get("family") for r in rows}
+    missing = [f for f in PREREQ_FAMILIES_S2 if f not in fams]
+    if missing:
+        return {"status": "wartet", "fehlt": missing}
+    s1 = {r.get("test_id"): r.get("verdict") for r in rows if r.get("family") == FAMILY[1]}
+    if not s1:
+        return {"status": "wartet", "fehlt": [FAMILY[1]]}
+    hyps = [h for h in HYPS if s1.get(test_id(h, 1)) in PASS_VERDICTS]
+    if not hyps:
+        return {"status": "k0"}
+    read_freeze(handover_path)
+    check_errata_s2(handover_path)
+    data = load_stage(2, export_path=export_path, outcome_path=outcome_path, inst_path=inst_path)
+    built = build_rows(data)
+    n = {h: len(built["rows"][h]) for h in hyps}
+    due = all(v >= S2_N_TRIGGER for v in n.values())
+    return {"status": "faellig" if due else "nicht_faellig", "n": n, "n_trigger": S2_N_TRIGGER}
+
+
+def status_line_s2(st: dict | None) -> str:
+    st = st or {}
+    k = st.get("status")
+    if k == "gesperrt":
+        return "🧪 Hypothesen Stufe 2: ausgewertet — " + ", ".join(
+            f"{t}: {v}" for t, v in sorted((st.get("verdicts") or {}).items()))
+    if k == "ausgewertet":
+        return "🧪 Hypothesen Stufe 2 ausgewertet: " + ", ".join(
+            f"{t}: {v}" for t, v in sorted((st.get("verdicts") or {}).items())) + " (Details eval_results.jsonl)"
+    if k == "wartet":
+        return "🧪 Hypothesen Stufe 2: wartet auf " + ", ".join(st.get("fehlt") or [])
+    if k == "k0":
+        return "🧪 Hypothesen Stufe 2: keine weitergereichte Hypothese (k = 0) — kein Lauf"
+    if k in ("nicht_faellig", "faellig"):
+        txt = " · ".join(f"{h.upper()} n = {v}/{st.get('n_trigger')}" for h, v in sorted((st.get("n") or {}).items()))
+        if k == "faellig":
+            txt += " — fällig, Auswertung pausiert (EVAL_AUTORUN_ENABLED aus oder Testlauf)"
+        return f"🧪 Hypothesen Stufe 2: {txt}"
+    return f"⚠ Hypothesen Stufe 2: Fehler — nichts ausgewertet ({st.get('fehler', '?')})"
+
+
+def digest_hook_s2(root: pathlib.Path, *, auswerten: bool, now: datetime | None = None,
+                   log=None, env=None, send_push: Callable | None = None) -> str:
+    """Raise-frei: Statuszeile; bei erreichtem Auslöser (A.13) genau ein Stufe-2-Lauf."""
+    paths = {"handover_path": root / HANDOVER_FILE,
+             "results_path": root / config.EVAL_RESULTS_FILE,
+             "export_path": root / config.MATURED_EXPORT_FILE,
+             "outcome_path": root / config.OUTCOME_PATH_FILE,
+             "inst_path": root / INST_FILE}
+    try:
+        st = status_s2(**paths)
+        if st.get("status") == "faellig" and auswerten:
+            rows = run_stage(2, **paths, now=now, env=env,
+                             send_push=send_push if send_push is not None else _default_push)
+            st = {"status": "ausgewertet", "verdicts": {r["test_id"]: r["verdict"] for r in rows}}
+    except Exception as exc:  # noqa: BLE001 — Digest darf nie brechen
+        if log is not None:
+            log.warning("Hypothesen Stufe 2: %r", exc)
+        st = {"status": "fehler", "fehler": type(exc).__name__}
+    return status_line_s2(st)
+
+
 def _default_push(title: str, body: str) -> None:
     import health_check_digest as hcd  # noqa: E402 — lazy, nur im echten Lauf
     hcd._ntfy_send(title, body, "high", "science")
@@ -748,7 +882,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = ap.parse_args(argv)
     if not args.run or args.stage is None:
         print("Kein Lauf: --run und --stage fehlen. Auswertung nur über den Workflow "
-              "health_check_digest.yml (Input hypothesen_nov26_s1).")
+              "health_check_digest.yml (Input hypothesen_nov26_s1 bzw. _s2).")
         return 2
     try:
         rows = run_stage(args.stage, handover_path=_ROOT / HANDOVER_FILE,

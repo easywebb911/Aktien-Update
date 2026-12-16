@@ -713,6 +713,22 @@ def main(*, now_ts: datetime | None = None,
             ROOT, auswerten=bool(EVAL_AUTORUN_ENABLED) and not dry_run, now=now_ts, log=log))
     except Exception as _pcr_exc:  # pragma: no cover — äußerster Fail-Soft-Guard
         log.warning("Paper-C-Replikation-Zeile unerwartet: %r", _pcr_exc)
+    # Paper C handelbar (PR B, Frist 15.01.2027): erst nach der Replikations-
+    # Zeile UND n ≥ 500; genau ein Lauf (Sperre eval_results). Danach Stufe 2
+    # der Hypothesen-Runde (erst nach Paper C handelbar). Reihenfolge fest:
+    # Replikation → handelbar → Stufe 2. Je eigener Fail-soft-Guard.
+    try:
+        import paper_c_handelbar_eval as pch  # noqa: E402
+        eval_lines.append(pch.digest_hook(
+            ROOT, auswerten=bool(EVAL_AUTORUN_ENABLED) and not dry_run, now=now_ts, log=log))
+    except Exception as _pch_exc:  # pragma: no cover
+        log.warning("Paper-C-handelbar-Zeile unerwartet: %r", _pch_exc)
+    try:
+        import hypothesen_nov26_eval as hyn  # noqa: E402
+        eval_lines.append(hyn.digest_hook_s2(
+            ROOT, auswerten=bool(EVAL_AUTORUN_ENABLED) and not dry_run, now=now_ts, log=log))
+    except Exception as _hy2_exc:  # pragma: no cover
+        log.warning("Hypothesen-Stufe-2-Zeile unerwartet: %r", _hy2_exc)
     # Zähler für die Push-Kurzfassung (17.11.2026) — None, falls die Zeile
     # unten scheitert.
     suw_line = treffer_line = ab_line = None

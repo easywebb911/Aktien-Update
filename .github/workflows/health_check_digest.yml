@@ -52,6 +52,14 @@ on:
         description: 'Hypothesen-Runde Nov 2026, Stufe 1 einmalig auswerten (nur einmal setzen)'
         type: boolean
         default: false
+      hypothesen_nov26_s2:
+        # Hypothesen-Runde November 2026, Stufe 2 (Block A.13): Hand-Start-
+        # Reserve. Läuft sonst automatisch im Digest (nach Paper C handelbar).
+        # Das Skript bricht selbst ab ohne Replikations-/handelbar-Zeile, bei
+        # k = 0, n < 500, vorhandener hyp_nov26_s2-Zeile oder Start nicht von main.
+        description: 'Hypothesen-Runde Nov 2026, Stufe 2 einmalig auswerten (nur einmal setzen)'
+        type: boolean
+        default: false
 
 permissions:
   contents: write   # Für Commit von health_check_digest_state.json
@@ -176,6 +184,12 @@ jobs:
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: python scripts/hypothesen_nov26_eval.py --run --stage 1
+
+      - name: Hypothesen-Runde Nov 2026 — einmalige Stufe-2-Auswertung (nur bei Input hypothesen_nov26_s2)
+        if: ${{ always() && github.event_name == 'workflow_dispatch' && inputs.hypothesen_nov26_s2 }}
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python scripts/hypothesen_nov26_eval.py --run --stage 2
 
       - name: Commit digest state
         if: always()   # state immer persistieren, auch wenn Skript exit 1
