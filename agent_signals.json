@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-16T10:38:41.373913+01:00",
+  "updated": "2026-12-16T13:25:13.853487+01:00",
   "run_info": {
     "tickers_checked": 12,
     "signals_active": 2,
     "alerts_sent": 0,
-    "elapsed_s": 11.7,
+    "elapsed_s": 11.0,
     "market_phase": "Pre-Market"
   },
   "signals": {
@@ -32,9 +32,9 @@
       "uoa_cp_ratio": 4.844174858816147
     },
     "AQST": {
-      "score": 44,
+      "score": 33,
       "confidence": 33,
-      "drivers": "Kurs +9.9% + News: short interest",
+      "drivers": "Kurs +9.9% + News-KI 8/30: Conference presentations and earnings reports show company activity but lack short squeeze indicators like high short in",
       "price": 4.54,
       "chg_pct": 9.93,
       "rvol_4d": 0.51,
@@ -44,9 +44,9 @@
       "upcoming_event": null,
       "insider_buy": false,
       "stocktwits": null,
-      "combo_mult": 1.1,
-      "active_triggers": 2,
-      "ki_sentiment_source": "keyword",
+      "combo_mult": 1.0,
+      "active_triggers": 1,
+      "ki_sentiment_source": "llm",
       "uoa_score": 0,
       "uoa_drivers": [],
       "uoa_atm_ratio": null,
@@ -55,7 +55,7 @@
     "BYND": {
       "score": 45,
       "confidence": 70,
-      "drivers": "Kurs +36.2% + Spanne 13.4% + UOA Call/Put 6.8×",
+      "drivers": "Kurs +36.2% + Spanne 13.4% + UOA Call/Put 6.7×",
       "price": 10.69,
       "chg_pct": 36.18,
       "rvol_4d": 0.49,
@@ -70,38 +70,38 @@
       "ki_sentiment_source": "keyword",
       "uoa_score": 10,
       "uoa_drivers": [
-        "UOA Call/Put 6.8×"
+        "UOA Call/Put 6.7×"
       ],
-      "uoa_atm_ratio": 1.303717472118959,
-      "uoa_cp_ratio": 6.7682462815634725
+      "uoa_atm_ratio": 1.1928571428571428,
+      "uoa_cp_ratio": 6.710219478737997
     },
     "FLNC": {
-      "score": 55,
-      "confidence": 70,
-      "drivers": "Kurs +6.9% + Spanne 8.4% + SEC Form 4 + UOA Call/Put 2.7×",
+      "score": 20,
+      "confidence": 33,
+      "drivers": "SEC Form 4 + UOA Call/Put 2.7×",
       "price": 5.39,
-      "chg_pct": 6.94,
-      "rvol_4d": 1.19,
-      "rvol_20d": 0.75,
+      "chg_pct": 0.0,
+      "rvol_4d": 0.0,
+      "rvol_20d": null,
       "earnings": "in 49 Tagen (03.02.2027)",
       "fda_date": null,
       "upcoming_event": null,
       "insider_buy": false,
       "stocktwits": null,
       "combo_mult": 1.0,
-      "active_triggers": 1,
+      "active_triggers": 0,
       "ki_sentiment_source": "keyword",
       "uoa_score": 10,
       "uoa_drivers": [
         "UOA Call/Put 2.7×"
       ],
-      "uoa_atm_ratio": 0.034345728072665345,
+      "uoa_atm_ratio": 0.0345615538417595,
       "uoa_cp_ratio": 2.686991869918699
     },
     "GO": {
-      "score": 61,
+      "score": 44,
       "confidence": 33,
-      "drivers": "Kurs +4.3% + News: contract, earnings beat + UOA Call/Put 7.8×",
+      "drivers": "Kurs +4.3% + News: earnings beat + UOA Call/Put 7.8×",
       "price": 11.33,
       "chg_pct": 4.33,
       "rvol_4d": 0.72,
@@ -124,7 +124,7 @@
     "KYTX": {
       "score": 100,
       "confidence": 70,
-      "drivers": "Kurs +16.7% + Volumen 3.3× + ⚡ Extremes Volumen 3.3×+ + Spanne 11.8% + SEC 8-K + 3/4 Trigger",
+      "drivers": "Kurs +16.7% + Volumen 3.3× + ⚡ Extremes Volumen 3.3×+ + Spanne 11.8% + SEC 8-K + News-KI 8/30: Positive FDA developments indicate strong fundamentals but lack the high short interest, low float, and extreme technica + 3/4 Trigger",
       "price": 4.62,
       "chg_pct": 16.67,
       "rvol_4d": 3.31,
@@ -136,10 +136,10 @@
       "stocktwits": null,
       "combo_mult": 1.2,
       "active_triggers": 3,
-      "ki_sentiment_source": "keyword",
+      "ki_sentiment_source": "llm",
       "uoa_score": 0,
       "uoa_drivers": [],
-      "uoa_atm_ratio": 0.003469210754553339,
+      "uoa_atm_ratio": 0.003395585738539898,
       "uoa_cp_ratio": 0.22
     },
     "LENZ": {
@@ -185,9 +185,9 @@
       "uoa_cp_ratio": 1.1428571428571428
     },
     "PLAY": {
-      "score": 60,
+      "score": 68,
       "confidence": 70,
-      "drivers": "Kurs +18.6% + Volumen 1.9× + Spanne 13.1% + UOA Call/Put 2.1×",
+      "drivers": "Kurs +18.6% + Volumen 1.9× + Spanne 13.1% + News-KI 8/30: Positive earnings results indicate improving fundamentals, reducing short thesis strength and making a squeeze less like + UOA Call/Put 2.1×",
       "price": 6.05,
       "chg_pct": 18.63,
       "rvol_4d": 1.93,
@@ -199,7 +199,7 @@
       "stocktwits": null,
       "combo_mult": 1.0,
       "active_triggers": 1,
-      "ki_sentiment_source": "keyword",
+      "ki_sentiment_source": "llm",
       "uoa_score": 10,
       "uoa_drivers": [
         "UOA Call/Put 2.1×"
@@ -208,13 +208,13 @@
       "uoa_cp_ratio": 2.1423590935502617
     },
     "VEEA": {
-      "score": 15,
-      "confidence": 17,
-      "drivers": "News: merger",
+      "score": 18,
+      "confidence": 33,
+      "drivers": "Spanne 9.6% + News-KI 8/30: Merger announcement with established valuation reduces short-squeeze potential; SPAC combination typically increases flo",
       "price": 2.93,
-      "chg_pct": 0.0,
-      "rvol_4d": 0.0,
-      "rvol_20d": null,
+      "chg_pct": -3.62,
+      "rvol_4d": 0.21,
+      "rvol_20d": 0.19,
       "earnings": null,
       "fda_date": null,
       "upcoming_event": null,
@@ -222,16 +222,16 @@
       "stocktwits": null,
       "combo_mult": 1.0,
       "active_triggers": 1,
-      "ki_sentiment_source": "keyword",
+      "ki_sentiment_source": "llm",
       "uoa_score": 0,
       "uoa_drivers": [],
       "uoa_atm_ratio": null,
       "uoa_cp_ratio": null
     },
     "WOLF": {
-      "score": 82,
+      "score": 79,
       "confidence": 70,
-      "drivers": "Kurs +13.1% + Volumen 1.9× + Spanne 9.4% + News: squeeze + UOA Call/Put 7.5×",
+      "drivers": "Kurs +13.1% + Volumen 1.9× + Spanne 9.4% + News-KI 12/30: Positive market growth forecasts for Wolfspeed's core markets, but high short interest explicitly stated as insufficient + UOA Call/Put 7.5×",
       "price": 20.4,
       "chg_pct": 13.08,
       "rvol_4d": 1.94,
@@ -243,7 +243,7 @@
       "stocktwits": null,
       "combo_mult": 1.1,
       "active_triggers": 2,
-      "ki_sentiment_source": "keyword",
+      "ki_sentiment_source": "llm",
       "uoa_score": 10,
       "uoa_drivers": [
         "UOA Call/Put 7.5×"
