@@ -1376,6 +1376,15 @@
     "substrate": "none",
     "reason": "no_p249"
   },
+  "KYTX": {
+    "qid": null,
+    "title": null,
+    "resolved_at": "2026-12-16T05:31:53Z",
+    "issuer_verified": false,
+    "company_name_at_resolve": "Kyverna Therapeutics, Inc.",
+    "substrate": "none",
+    "reason": "no_p249"
+  },
   "LCID": {
     "qid": "Q28027517",
     "title": "Lucid_Motors",
@@ -1843,6 +1852,15 @@
     "company_name_at_resolve": "ReTo Eco-Solutions, Inc.",
     "substrate": "none",
     "reason": "no_p249"
+  },
+  "RNA": {
+    "qid": null,
+    "title": null,
+    "resolved_at": "2026-12-16T05:31:53Z",
+    "issuer_verified": false,
+    "company_name_at_resolve": "Atrium Therapeutics, Inc.",
+    "substrate": "none",
+    "reason": "issuer_mismatch"
   },
   "ROOT": {
     "qid": null,
