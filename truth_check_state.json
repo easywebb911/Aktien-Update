@@ -1,7 +1,17 @@
 {
- "export_lines_seen": 1597,
- "last_run_ts": "2026-12-15T16:37:15Z",
+ "export_lines_seen": 1607,
+ "last_run_ts": "2026-12-16T10:08:55Z",
  "recheck": [
+  "export|ABEO|30.11.2026",
+  "export|ARAI|30.11.2026",
+  "export|CABO|30.11.2026",
+  "export|EVEX|30.11.2026",
+  "export|FDMT|30.11.2026",
+  "export|MPT|30.11.2026",
+  "export|NNE|30.11.2026",
+  "export|RETO|30.11.2026",
+  "export|SANA|30.11.2026",
+  "export|WGS|30.11.2026",
   "export|ABX|18.11.2026",
   "export|FLNG|12.11.2026",
   "export|FIP|10.11.2026",
@@ -43,7 +53,7 @@
   "export|SBGI|10.11.2026"
  ],
  "retry": [],
- "rotation_pos": 270,
+ "rotation_pos": 280,
  "schema_v": 1,
  "score_abgleich_abende": [
   "2026-11-17T04:09:37Z",
