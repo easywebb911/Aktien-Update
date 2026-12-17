@@ -20,6 +20,9 @@ Abgedeckt:
        b) alle Auslöser erreicht → Replikation (gesperrt), handelbar, Stufe 2
           je genau einmal; zweiter Digest-Lauf schreibt nichts
  11  paper_c_eval.py / paper_c_replikation_eval.py byte-gleich (SHA-256)
+ 12  Zweite Sensitivität (ERRATUM 17.12.2026, ohne JEDEN Eintrag mit 'manual'):
+       über health_check_digest.main() in allen drei Zeilen; Hauptrechnung und
+       erste Sensitivität byte-gleich zum Stand davor (Hash); Determinismus
 """
 from __future__ import annotations
 
@@ -94,7 +97,8 @@ def make(n: int, *, seed: int = 3, start: date = date(2026, 10, 26)) -> tuple[li
             "entry_past_return_5d": rng.gauss(4.0 if hit else 0.0, 5.0),
             "max_gain_pct": 35.0 + rng.random() * 10 if hit else rng.random() * 25,
             "max_gain_pct_net": 30.0 if hit else 10.0,
-            "source_pools": ["manual"] if i % 25 == 0 else ["yahoo"],
+            "source_pools": (["manual"] if i % 25 == 0
+                             else ["manual", "yahoo"] if i % 13 == 0 else ["yahoo"]),
             "material_8k_events": {"collected": True, "truncated": False,
                                    "events": [{"x": 1}] if (hit and rng.random() < 0.7) else []},
         })
@@ -193,6 +197,9 @@ def test_04_ausschluesse():
           and all(r["ticker"] != "OLD" for r in s["used"]), (s["n_epr_missing"], s["excl_target"]))
     check("04 n_used", len(s["used"]) == 41, len(s["used"]))
     check("04 manual-Erkennung", sum(pch._nur_watchlist(r) for r in s["used"]) == 2)
+    check("04 Mischeinträge-Erkennung (ERRATUM 17.12.2026)",
+          sum(pch._mit_watchlist(r) for r in s["used"]) == 5
+          and sum(hy._mit_watchlist(r) for r in s["used"]) == 5)
 
 
 # ── 5 / 6 / 7 ───────────────────────────────────────────────────────────
@@ -226,6 +233,20 @@ def test_05_06_07():
         except pch.HandelbarAbort as exc:
             ok = "ERRATUM" in str(exc)
         check("06 Erratum fehlt → Abbruch", ok)
+        p["handover_path"].write_text(text.replace(pch.ERRATUM_HEADINGS[2], "### weg"), encoding="utf-8")
+        try:
+            pch.read_freeze(p["handover_path"])
+            ok = False
+        except pch.HandelbarAbort as exc:
+            ok = "17.12.2026" in str(exc)
+        check("06 ERRATUM 17.12.2026 fehlt → Abbruch", ok)
+        p["handover_path"].write_text(text.replace(hy.ERRATUM_HEADINGS_S2[2], "### weg"), encoding="utf-8")
+        try:
+            hy.check_errata_s2(p["handover_path"])
+            ok = False
+        except hy.HypAbort as exc:
+            ok = "17.12.2026" in str(exc)
+        check("06 Stufe 2: ERRATUM 17.12.2026 fehlt → Abbruch", ok)
         head = pch.FREEZE_HEADING
         p["handover_path"].write_text(text.replace(head, head + "\n\nZusatz."), encoding="utf-8")
         try:
@@ -351,9 +372,63 @@ def test_11_bytegleich():
     check("11 paper_c_eval.py byte-gleich", sha == PAPER_C_EVAL_SHA256, sha)
 
 
+# ── 12 ──────────────────────────────────────────────────────────────────
+# SHA-256 der drei Zeilen (Replikation, handelbar, Stufe 2) aus dem Digest-Lauf
+# von test_12, OHNE "sensitivitaet_ohne_jede_watchlist" und ohne
+# script_commit_hash — gerechnet mit dem Skript-Stand VOR der zweiten
+# Sensitivität (origin/main 17.12.2026, 7580284b) auf denselben Daten.
+MAIN_ROWS_SHA256_ALT = "bae0f78a29bfd5ae38d787647ef4695098fa90692ac34b52b952a7cc3fb3cf2d"
+NEW_KEY = "sensitivitaet_ohne_jede_watchlist"
+
+
+def _strip(row: dict) -> dict:
+    row = copy.deepcopy(row)
+    row.pop(NEW_KEY, None)
+    row.pop("script_commit_hash", None)
+    if isinstance(row.get("stufe2_zusatz"), dict):
+        row["stufe2_zusatz"].pop(NEW_KEY, None)
+    return row
+
+
+def main_rows_sha(rows: list) -> str:
+    return hashlib.sha256(json.dumps([_strip(r) for r in rows], sort_keys=True).encode()).hexdigest()
+
+
+def digest_rows_12() -> list:
+    exp, op, inst = make(560, seed=6)
+    with tempfile.TemporaryDirectory() as t:
+        tmp = pathlib.Path(t)
+        setup(tmp, exp, op, inst, results=S1_ROWS)
+        _run_digest(tmp, NOW)
+        return [json.loads(x) for x in (tmp / "eval_results.jsonl").read_text().splitlines()
+                if '"paper_c_' in x or '"hyp_nov26_s2"' in x]
+
+
+def test_12_zweite_sensitivitaet():
+    rows = digest_rows_12()
+    fams = [r.get("family") for r in rows]
+    check("12 Digest schreibt Replikation, handelbar, Stufe 2", fams == [
+        "paper_c_replikation", "paper_c_handelbar", "hyp_nov26_s2"], fams)
+    sens = [r.get("stufe2_zusatz", r) for r in rows]
+    check("12 jede Zeile trägt beide Sensitivitäten (Autorun-Pfad)",
+          all("sensitivitaet_ohne_watchlist" in x and NEW_KEY in x for x in sens), [list(x) for x in sens])
+    n_pure = [x["sensitivitaet_ohne_watchlist"]["n_entfernt"] for x in sens]
+    n_any = [x[NEW_KEY]["n_entfernt"] for x in sens]
+    check("12 zweite entfernt mehr als die erste (Mischeinträge)",
+          all(b > a > 0 for a, b in zip(n_pure, n_any)), (n_pure, n_any))
+    check("12 Regel-Text + nur berichtet",
+          all("auch Mischeinträge" in x[NEW_KEY]["regel"] and x[NEW_KEY]["nur_berichtet"] is True
+              and x[NEW_KEY]["aendert_verdikt"] is False for x in sens))
+    h = main_rows_sha(rows)
+    check("12 Hauptrechnung + erste Sensitivität byte-gleich zum Stand davor", h == MAIN_ROWS_SHA256_ALT, h)
+    check("12 Determinismus: zweiter Lauf byte-gleich",
+          json.dumps(rows, sort_keys=True) == json.dumps(digest_rows_12(), sort_keys=True))
+
+
 def main() -> int:
     for fn in (test_01_pin, test_02_03_trigger, test_04_ausschluesse, test_05_06_07,
-               test_08_determinismus, test_09_stufe2, test_10_end_to_end, test_11_bytegleich):
+               test_08_determinismus, test_09_stufe2, test_10_end_to_end, test_11_bytegleich,
+               test_12_zweite_sensitivitaet):
         fn()
     if _fails:
         print(f"{len(_fails)} FAIL: {_fails}")

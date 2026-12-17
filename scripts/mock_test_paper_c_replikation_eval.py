@@ -20,13 +20,18 @@ Abgedeckt:
  13  Sensitivität ohne Watchlist (Technische Notiz 16.12.2026): nur
      source_pools == ['manual'] entfällt, Mischeinträge bleiben; nur berichtet;
      Hauptrechnung byte-gleich zum Stand vor der Änderung (Hash, alt == neu);
-     Gegenprobe: Sensitivität = Hauptrechnung auf der Stichprobe ohne diese Zeilen
+     Gegenprobe: Sensitivität = Hauptrechnung auf der Stichprobe ohne diese Zeilen;
+     erste Sensitivität byte-gleich zum Stand vor der zweiten (Hash)
+ 14  Zweite Sensitivität (Technische Notiz 17.12.2026): ohne JEDEN Eintrag mit
+     'manual' in source_pools (auch Mischeinträge); Gegenprobe; Determinismus;
+     Autorun-Pfad digest_hook → eval_results trägt beide Sensitivitäten
 """
 from __future__ import annotations
 
 import gzip
 import hashlib
 import json
+import os
 import pathlib
 import random
 import shutil
@@ -38,6 +43,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
+import config  # noqa: E402
 import fenster_riegel  # noqa: E402
 import freeze_eval  # noqa: E402
 import paper_c_eval as pc  # noqa: E402
@@ -284,6 +290,10 @@ def test_12_erstlauf():
 # Skript-Stand VOR der Änderung (origin/main 16.12.2026, Commit 2a1d4c5) auf
 # _tagged_rows(): beweist, dass die Hauptrechnung unverändert bleibt.
 MAIN_ROW_SHA256_ALT = "f7a081e1ad48b1b5ac8d71eeb4c1213f225ab2bc2a8942505063b80e14e0aeb5"
+# Hash von "sensitivitaet_ohne_watchlist" (erste Sensitivität), gerechnet mit dem
+# Skript-Stand VOR der zweiten Sensitivität (origin/main 17.12.2026, 7580284b)
+# auf _tagged_rows(): die erste Sensitivität bleibt byte-gleich.
+SENS1_SHA256_ALT = "8157c06ac2d9eaa5c2a28521b98ec83f19518373b8dbf8c7211c4cc1565654c6"
 
 
 def _tagged_rows() -> list[dict]:
@@ -326,6 +336,7 @@ def test_13_sensitivitaet():
             check("13 Hauptrechnung behält die Watchlist-Zeilen", row["n_used"] == len(used), row["n_used"])
             main = dict(row)
             main.pop("sensitivitaet_ohne_watchlist")
+            main.pop("sensitivitaet_ohne_jede_watchlist", None)
             h = hashlib.sha256(json.dumps(main, sort_keys=True).encode()).hexdigest()
             check("13 Hauptrechnung byte-gleich zum Stand vor der Änderung", h == MAIN_ROW_SHA256_ALT, h)
             reduced = dict(sample, used=[r for r in used if r.get("source_pools") != ["manual"]])
@@ -337,6 +348,72 @@ def test_13_sensitivitaet():
             check("13 Gegenprobe: mit Watchlist-Zeilen anders gezählt",
                   (sens.get("n_a"), sens.get("n_b")) != (row["n_a"], row["n_b"]), (sens, row["n_a"], row["n_b"]))
             check("13 Push nennt keine Kennzahl", "auc" not in pcr.push_body(row).lower())
+            h1 = hashlib.sha256(json.dumps(sens, sort_keys=True).encode()).hexdigest()
+            check("13 erste Sensitivität byte-gleich zum Stand vor der zweiten", h1 == SENS1_SHA256_ALT, h1)
+    finally:
+        freeze_eval._git_commit_hash = orig
+
+
+def test_14_zweite_sensitivitaet():
+    """Technische Notiz 17.12.2026: ohne JEDEN Eintrag mit 'manual' in source_pools."""
+    rows = _tagged_rows()
+    orig = freeze_eval._git_commit_hash
+    freeze_eval._git_commit_hash = lambda: "fest"
+    try:
+        with tempfile.TemporaryDirectory() as t:
+            tmp = pathlib.Path(t)
+            p = _setup(tmp, rows)
+            params = pcr.read_freeze(p["handover_path"])
+            sample = pcr.load_sample(p["export_path"], params)
+            row = pcr.evaluate(sample, params, now=NOW, tests_before=1)
+            again = pcr.evaluate(pcr.load_sample(p["export_path"], params), params, now=NOW, tests_before=1)
+            used = sample["used"]
+            n_any = sum(1 for r in used if config.SOURCE_POOL_MANUAL in (r.get("source_pools") or []))
+            n_pure = sum(1 for r in used if r.get("source_pools") == ["manual"])
+            n_nofield = sum(1 for r in used if "source_pools" not in r)
+            s2 = row.get("sensitivitaet_ohne_jede_watchlist") or {}
+            check("14 Schreibweise = config.SOURCE_POOL_MANUAL", config.SOURCE_POOL_MANUAL == "manual")
+            check("14 reine UND gemischte Watchlist-Einträge entfallen",
+                  n_any > n_pure and s2.get("n_entfernt") == n_any
+                  and s2.get("n_used") == len(used) - n_any
+                  and s2.get("n_ohne_source_pools_feld") == n_nofield, (n_any, n_pure, s2))
+            check("14 eigener Regel-Text", "auch Mischeinträge" in (s2.get("regel") or "")
+                  and "17.12.2026" in s2.get("regel", ""), s2.get("regel"))
+            check("14 nur berichtet, ändert kein Verdikt",
+                  s2.get("nur_berichtet") is True and s2.get("aendert_verdikt") is False)
+            reduced = dict(sample, used=[r for r in used
+                                         if config.SOURCE_POOL_MANUAL not in (r.get("source_pools") or [])])
+            ref = pcr.evaluate(reduced, params, now=NOW, tests_before=1)
+            check("14 Gegenprobe: = Hauptrechnung ohne alle Watchlist-Zeilen",
+                  s2.get("auc") == ref["statistic"]["auc"] and s2.get("ci_lo") == ref["statistic"]["ci_lo"]
+                  and s2.get("ci_hi") == ref["statistic"]["ci_hi"]
+                  and (s2.get("n_a"), s2.get("n_b")) == (ref["n_a"], ref["n_b"]), (s2, ref["statistic"]))
+            check("14 erste Sensitivität unberührt (nur ['manual'] entfällt)",
+                  row["sensitivitaet_ohne_watchlist"]["n_entfernt"] == n_pure)
+            check("14 Determinismus: gleiche Eingabe → byte-gleiche Zeile",
+                  json.dumps(row, sort_keys=True) == json.dumps(again, sort_keys=True))
+            # Ziel-Mechanik: echter Autorun-Pfad digest_hook → run_if_due → eval_results.
+            root = tmp / "root"
+            root.mkdir()
+            for name, src in (("SESSION_HANDOVER.md", p["handover_path"]),
+                              ("eval_results.jsonl", p["results_path"]),
+                              ("matured_backtest_export.jsonl", p["export_path"])):
+                shutil.copy(src, root / name)
+            saved_push, saved_env = pcr._default_push, dict(os.environ)
+            pcr._default_push = lambda a, b: None
+            os.environ.update({"GITHUB_ACTIONS": "true", "GITHUB_REF": "refs/heads/main"})
+            try:
+                line = pcr.digest_hook(root, auswerten=True, now=NOW)
+            finally:
+                pcr._default_push = saved_push
+                os.environ.clear()
+                os.environ.update(saved_env)
+            own = [json.loads(x) for x in (root / "eval_results.jsonl").read_text(encoding="utf-8").splitlines()
+                   if '"paper_c_replikation"' in x]
+            check("14 Autorun-Pfad: Zeile trägt beide Sensitivitäten",
+                  "ausgewertet" in line and len(own) == 1
+                  and own[0]["sensitivitaet_ohne_watchlist"]["n_entfernt"] == n_pure
+                  and own[0]["sensitivitaet_ohne_jede_watchlist"]["n_entfernt"] == n_any, (line, own[:1]))
     finally:
         freeze_eval._git_commit_hash = orig
 
@@ -344,7 +421,7 @@ def test_13_sensitivitaet():
 def main() -> int:
     for fn in (test_01_pin, test_02_03_trigger, test_04_05_ausschluesse, test_06_07_08,
                test_09_riegel, test_10_verdikt, test_11_digest, test_12_erstlauf,
-               test_13_sensitivitaet):
+               test_13_sensitivitaet, test_14_zweite_sensitivitaet):
         fn()
     if _fails:
         print(f"{len(_fails)} Test(s) rot: {_fails}")

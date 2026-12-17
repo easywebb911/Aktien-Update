@@ -8065,6 +8065,8 @@ festhält.
 
 **Technische Notiz 16.12.2026 (kein Ergebnis gesehen; Easy-Entscheid, protected-ok):** Einträge mit `source_pools == ['manual']` (persönliche Watchlist, alle Filter umgangen) bleiben in der Hauptrechnung, wie registriert. Zusätzlich wird eine Sensitivität OHNE diese Einträge berichtet — nur als Hinweis, sie ändert kein Verdikt. Festgelegt vor jedem Blick auf Ergebnisse.
 
+**Technische Notiz 17.12.2026 (kein Ergebnis gesehen; Easy-Entscheid, protected-ok):** Zusätzlich zur Sensitivität ohne `source_pools == ['manual']` wird eine zweite Sensitivität OHNE jeden Eintrag berichtet, dessen `source_pools` 'manual' enthält (auch Mischeinträge mit Yahoo-Pool). Nur Hinweis, ändert kein Verdikt. Festgelegt vor jedem Blick auf Ergebnisse.
+
 ### VORABREGISTRIERUNG — Holm-Familie Runde November 2026 (Paper C + Exit-B.1-Nachfolger, k = 3), eingefroren 07.11.2026
 
 **Easy-Entscheid 07.11.2026.** Gegen die Mehrfachtest-Inflation über mehrere
@@ -8418,6 +8420,10 @@ Halbzeilen-Schutz:** Kriterien dieses Blocks unverändert.
 
 Datierter Zusatz (Easy-Entscheid 16.12.2026, protected-ok für genau diese Notiz). Bewusst als eigener Abschnitt NACH dem Block „VORABREGISTRIERUNG — Paper C Replikation (Gipfel), eingefroren 07.11.2026“: der Block ist per MD5 gepinnt und bleibt unverändert. **Technische Notiz 16.12.2026 (kein Ergebnis gesehen; Easy-Entscheid, protected-ok):** Einträge mit `source_pools == ['manual']` (persönliche Watchlist, alle Filter umgangen) bleiben in der Hauptrechnung, wie registriert. Zusätzlich wird eine Sensitivität OHNE diese Einträge berichtet — nur als Hinweis, sie ändert kein Verdikt. Festgelegt vor jedem Blick auf Ergebnisse.
 
+### ERRATUM 17.12.2026 — Technische Notiz zu „VORABREGISTRIERUNG — Paper C Replikation“ (alle Einträge mit 'manual' in source_pools, auch Mischeinträge)
+
+Datierter Zusatz (Easy-Entscheid 17.12.2026, protected-ok für genau diese Notiz). Bewusst als eigener Abschnitt NACH dem Block „VORABREGISTRIERUNG — Paper C Replikation (Gipfel), eingefroren 07.11.2026“ und dem ERRATUM 16.12.2026: der Block ist per MD5 gepinnt und bleibt unverändert. **Technische Notiz 17.12.2026 (kein Ergebnis gesehen; Easy-Entscheid, protected-ok):** Zusätzlich zur Sensitivität ohne `source_pools == ['manual']` wird eine zweite Sensitivität OHNE jeden Eintrag berichtet, dessen `source_pools` 'manual' enthält (auch Mischeinträge mit Yahoo-Pool). Nur Hinweis, ändert kein Verdikt. Festgelegt vor jedem Blick auf Ergebnisse.
+
 ### VORABREGISTRIERUNG — Paper C handelbar (Gipfel ab Einstiegskurs), eingefroren 12.11.2026
 
 **Easy-Entscheid 12.11.2026** nach dem Gipfel-Bericht vom 11.11.2026: `max_gain_pct`
@@ -8633,6 +8639,10 @@ Datierter Zusatz (Easy-Entscheid 11.12.2026, protected-ok für genau diese Notiz
 ### ERRATUM 16.12.2026 — Technische Notiz zu „VORABREGISTRIERUNG — Paper C handelbar“ (Watchlist-Einträge source_pools == ['manual'])
 
 Datierter Zusatz (Easy-Entscheid 16.12.2026, protected-ok für genau diese Notiz). Bewusst als eigener Abschnitt NACH dem Block „VORABREGISTRIERUNG — Paper C handelbar (Gipfel ab Einstiegskurs), eingefroren 12.11.2026“: der Block ist per MD5 gepinnt und bleibt unverändert. **Technische Notiz 16.12.2026 (kein Ergebnis gesehen; Easy-Entscheid, protected-ok):** Einträge mit `source_pools == ['manual']` (persönliche Watchlist, alle Filter umgangen) bleiben in der Hauptrechnung, wie registriert. Zusätzlich wird eine Sensitivität OHNE diese Einträge berichtet — nur als Hinweis, sie ändert kein Verdikt. Festgelegt vor jedem Blick auf Ergebnisse.
+
+### ERRATUM 17.12.2026 — Technische Notiz zu „VORABREGISTRIERUNG — Paper C handelbar“ (alle Einträge mit 'manual' in source_pools, auch Mischeinträge)
+
+Datierter Zusatz (Easy-Entscheid 17.12.2026, protected-ok für genau diese Notiz). Bewusst als eigener Abschnitt NACH dem Block „VORABREGISTRIERUNG — Paper C handelbar (Gipfel ab Einstiegskurs), eingefroren 12.11.2026“ und dem ERRATUM 16.12.2026: der Block ist per MD5 gepinnt und bleibt unverändert. **Technische Notiz 17.12.2026 (kein Ergebnis gesehen; Easy-Entscheid, protected-ok):** Zusätzlich zur Sensitivität ohne `source_pools == ['manual']` wird eine zweite Sensitivität OHNE jeden Eintrag berichtet, dessen `source_pools` 'manual' enthält (auch Mischeinträge mit Yahoo-Pool). Nur Hinweis, ändert kein Verdikt. Festgelegt vor jedem Blick auf Ergebnisse.
 
 ### VORABREGISTRIERUNG — Hypothesen-Runde November 2026 (H-G, H-I, H-K), eingefroren mit dem Merge
 
@@ -8891,6 +8901,10 @@ Datierter Zusatz (Easy-Entscheid 11.12.2026, protected-ok für genau diese Notiz
 
 Datierter Zusatz (Easy-Entscheid 16.12.2026, protected-ok für genau diese Notiz). Bewusst als eigener Abschnitt NACH dem Block „VORABREGISTRIERUNG — Hypothesen-Runde November 2026 (H-G, H-I, H-K), eingefroren mit dem Merge“: der Block ist per MD5 gepinnt und bleibt unverändert. **Technische Notiz 16.12.2026 (kein Ergebnis gesehen; Easy-Entscheid, protected-ok):** Einträge mit `source_pools == ['manual']` (persönliche Watchlist, alle Filter umgangen) bleiben in der Hauptrechnung, wie registriert. Zusätzlich wird eine Sensitivität OHNE diese Einträge berichtet — nur als Hinweis, sie ändert kein Verdikt. Festgelegt vor jedem Blick auf Ergebnisse.
 
+### ERRATUM 17.12.2026 — Technische Notiz zu „VORABREGISTRIERUNG — Hypothesen-Runde November 2026“ (alle Einträge mit 'manual' in source_pools, auch Mischeinträge)
+
+Datierter Zusatz (Easy-Entscheid 17.12.2026, protected-ok für genau diese Notiz). Bewusst als eigener Abschnitt NACH dem Block „VORABREGISTRIERUNG — Hypothesen-Runde November 2026 (H-G, H-I, H-K), eingefroren mit dem Merge“ und dem ERRATUM 16.12.2026: der Block ist per MD5 gepinnt und bleibt unverändert. **Technische Notiz 17.12.2026 (kein Ergebnis gesehen; Easy-Entscheid, protected-ok):** Zusätzlich zur Sensitivität ohne `source_pools == ['manual']` wird eine zweite Sensitivität OHNE jeden Eintrag berichtet, dessen `source_pools` 'manual' enthält (auch Mischeinträge mit Yahoo-Pool). Nur Hinweis, ändert kein Verdikt. Festgelegt vor jedem Blick auf Ergebnisse.
+
 ### VORABREGISTRIERUNG — H-I Rendite (Inst-Beteiligung → Netto-Rendite), eingefroren mit dem Merge
 
 **Easy-Auftrag 12.11.2026.** Anlass: H-I Stufe 1 = „Beleg, 1 Fenster“ für Treffer ≥ 30 % im
@@ -9055,6 +9069,8 @@ Protokolleintrag festgehalten.
 **Technische Notiz 11.12.2026 (kein Ergebnis gesehen; Easy-Entscheid, protected-ok):** Einträge aus einem zweiten Postclose-Lauf desselben Berichtstags (vor dem Tagesschutz #784): FUBO 07.12.2026, CCCC und DFH 09.12.2026 — werden ausgeschlossen. Grund: technischer Doppellauf mit abweichender Top-10-Auswahl, nicht Teil der Population 'Top-10 eines Postclose'. Kriterium nur Schreibzeitpunkt, nicht Kursverlauf.
 
 **Technische Notiz 16.12.2026 (kein Ergebnis gesehen; Easy-Entscheid, protected-ok):** Einträge mit `source_pools == ['manual']` (persönliche Watchlist, alle Filter umgangen) bleiben in der Hauptrechnung, wie registriert. Zusätzlich wird eine Sensitivität OHNE diese Einträge berichtet — nur als Hinweis, sie ändert kein Verdikt. Festgelegt vor jedem Blick auf Ergebnisse.
+
+**Technische Notiz 17.12.2026 (kein Ergebnis gesehen; Easy-Entscheid, protected-ok):** Zusätzlich zur Sensitivität ohne `source_pools == ['manual']` wird eine zweite Sensitivität OHNE jeden Eintrag berichtet, dessen `source_pools` 'manual' enthält (auch Mischeinträge mit Yahoo-Pool). Nur Hinweis, ändert kein Verdikt. Festgelegt vor jedem Blick auf Ergebnisse.
 
 ### VORABREGISTRIERUNG — Landkarte K1/K2 (Grundvorsprung brutto, Short Float), eingefroren mit dem Merge
 
@@ -9221,6 +9237,8 @@ Protokolleintrag festgehalten.
 **Technische Notiz 11.12.2026 (kein Ergebnis gesehen; Easy-Entscheid, protected-ok):** Einträge aus einem zweiten Postclose-Lauf desselben Berichtstags (vor dem Tagesschutz #784): FUBO 07.12.2026, CCCC und DFH 09.12.2026 — werden ausgeschlossen. Grund: technischer Doppellauf mit abweichender Top-10-Auswahl, nicht Teil der Population 'Top-10 eines Postclose'. Kriterium nur Schreibzeitpunkt, nicht Kursverlauf.
 
 **Technische Notiz 16.12.2026 (kein Ergebnis gesehen; Easy-Entscheid, protected-ok):** Einträge mit `source_pools == ['manual']` (persönliche Watchlist, alle Filter umgangen) bleiben in der Hauptrechnung, wie registriert. Zusätzlich wird eine Sensitivität OHNE diese Einträge berichtet — nur als Hinweis, sie ändert kein Verdikt. Festgelegt vor jedem Blick auf Ergebnisse.
+
+**Technische Notiz 17.12.2026 (kein Ergebnis gesehen; Easy-Entscheid, protected-ok):** Zusätzlich zur Sensitivität ohne `source_pools == ['manual']` wird eine zweite Sensitivität OHNE jeden Eintrag berichtet, dessen `source_pools` 'manual' enthält (auch Mischeinträge mit Yahoo-Pool). Nur Hinweis, ändert kein Verdikt. Festgelegt vor jedem Blick auf Ergebnisse.
 
 ### VORABREGISTRIERUNG — SUW — Leerverkäufer unter Wasser, eingefroren mit dem Merge
 
@@ -9450,6 +9468,10 @@ Datierter Zusatz (Easy-Entscheid 11.12.2026, protected-ok für genau diese Notiz
 
 Datierter Zusatz (Easy-Entscheid 16.12.2026, protected-ok für genau diese Notiz). Bewusst als eigener Abschnitt NACH dem Block „VORABREGISTRIERUNG — SUW — Leerverkäufer unter Wasser, eingefroren mit dem Merge“: der Block ist per MD5 gepinnt und bleibt unverändert. **Technische Notiz 16.12.2026 (kein Ergebnis gesehen; Easy-Entscheid, protected-ok):** Einträge mit `source_pools == ['manual']` (persönliche Watchlist, alle Filter umgangen) bleiben in der Hauptrechnung, wie registriert. Zusätzlich wird eine Sensitivität OHNE diese Einträge berichtet — nur als Hinweis, sie ändert kein Verdikt. Festgelegt vor jedem Blick auf Ergebnisse.
 
+### ERRATUM 17.12.2026 — Technische Notiz zu „VORABREGISTRIERUNG — SUW“ (alle Einträge mit 'manual' in source_pools, auch Mischeinträge)
+
+Datierter Zusatz (Easy-Entscheid 17.12.2026, protected-ok für genau diese Notiz). Bewusst als eigener Abschnitt NACH dem Block „VORABREGISTRIERUNG — SUW — Leerverkäufer unter Wasser, eingefroren mit dem Merge“ und dem ERRATUM 16.12.2026: der Block ist per MD5 gepinnt und bleibt unverändert. **Technische Notiz 17.12.2026 (kein Ergebnis gesehen; Easy-Entscheid, protected-ok):** Zusätzlich zur Sensitivität ohne `source_pools == ['manual']` wird eine zweite Sensitivität OHNE jeden Eintrag berichtet, dessen `source_pools` 'manual' enthält (auch Mischeinträge mit Yahoo-Pool). Nur Hinweis, ändert kein Verdikt. Festgelegt vor jedem Blick auf Ergebnisse.
+
 ### ✅ STATUS-PANEL — 6. Eintrag `si_position_history` — ERLEDIGT (PR #430, 14.07.)
 
 Vorarbeit 13.07. (Read-only-Diagnose) → Bau 14.07. **nach** dem ersten Postclose-
@@ -9520,6 +9542,8 @@ Postclose-Backtest-Eintrag vier stille Felder: `ki_signal_score_v1_agent`, `ki_s
     v2 zum Stichwort-Weg (Punkt 5 fängt das ab).
 
 **Technische Notiz 16.12.2026 (kein Ergebnis gesehen; Easy-Entscheid, protected-ok):** Einträge mit `source_pools == ['manual']` (persönliche Watchlist, alle Filter umgangen) bleiben in der Hauptrechnung, wie registriert. Zusätzlich wird eine Sensitivität OHNE diese Einträge berichtet — nur als Hinweis, sie ändert kein Verdikt. Festgelegt vor jedem Blick auf Ergebnisse.
+
+**Technische Notiz 17.12.2026 (kein Ergebnis gesehen; Easy-Entscheid, protected-ok):** Zusätzlich zur Sensitivität ohne `source_pools == ['manual']` wird eine zweite Sensitivität OHNE jeden Eintrag berichtet, dessen `source_pools` 'manual' enthält (auch Mischeinträge mit Yahoo-Pool). Nur Hinweis, ändert kein Verdikt. Festgelegt vor jedem Blick auf Ergebnisse.
 
 ### ✅ BOOTSTRAP-SHELL PHASE 0 + 1 — ERLEDIGT (#434 + #436, 14.–15.07.)
 
@@ -9846,6 +9870,8 @@ der die Änderung und ihren Grund festhält.
 **Technische Notiz 11.12.2026 (kein Ergebnis gesehen; Easy-Entscheid, protected-ok):** Einträge aus einem zweiten Postclose-Lauf desselben Berichtstags (vor dem Tagesschutz #784): FUBO 07.12.2026, CCCC und DFH 09.12.2026 — werden ausgeschlossen. Grund: technischer Doppellauf mit abweichender Top-10-Auswahl, nicht Teil der Population 'Top-10 eines Postclose'. Kriterium nur Schreibzeitpunkt, nicht Kursverlauf.
 
 **Technische Notiz 16.12.2026 (kein Ergebnis gesehen; Easy-Entscheid, protected-ok):** Einträge mit `source_pools == ['manual']` (persönliche Watchlist, alle Filter umgangen) bleiben in der Hauptrechnung, wie registriert. Zusätzlich wird eine Sensitivität OHNE diese Einträge berichtet — nur als Hinweis, sie ändert kein Verdikt. Festgelegt vor jedem Blick auf Ergebnisse.
+
+**Technische Notiz 17.12.2026 (kein Ergebnis gesehen; Easy-Entscheid, protected-ok):** Zusätzlich zur Sensitivität ohne `source_pools == ['manual']` wird eine zweite Sensitivität OHNE jeden Eintrag berichtet, dessen `source_pools` 'manual' enthält (auch Mischeinträge mit Yahoo-Pool). Nur Hinweis, ändert kein Verdikt. Festgelegt vor jedem Blick auf Ergebnisse.
 
 ### PAPER-BEFUND (Svoboda/Kapounek/Albrecht 2026, ausgewertet 12.07.)
 

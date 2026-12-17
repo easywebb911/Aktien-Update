@@ -250,22 +250,46 @@ def _nur_watchlist(r: dict) -> bool:
     return r.get("source_pools") == [config.SOURCE_POOL_MANUAL]
 
 
-def _sensitivity_ohne_watchlist(used: Sequence[dict], params: dict) -> dict:
-    """Nur berichtet (Technische Notiz 16.12.2026): AUC, CI und p wie in der
-    Hauptrechnung (Gruppen, Bootstrap, Seed) OHNE ``_nur_watchlist``-Einträge;
-    ohne Regime-Split, Cluster-Doppellauf und Netto-Ergänzung. Ändert kein Verdikt."""
-    rest = [r for r in used if not _nur_watchlist(r)]
+def _mit_watchlist(r: dict) -> bool:
+    """Technische Notiz 17.12.2026 (Easy-Entscheid): JEDER Eintrag mit ``manual``
+    in ``source_pools`` — auch Mischeinträge (``manual`` + Yahoo-Pool). Einträge
+    ohne das Feld bleiben drin (gezählt in ``n_ohne_source_pools_feld``)."""
+    sp = r.get("source_pools")
+    return isinstance(sp, list) and config.SOURCE_POOL_MANUAL in sp
+
+
+REGEL_OHNE_WATCHLIST = "ohne source_pools == ['manual'] (Technische Notiz 16.12.2026)"
+REGEL_OHNE_JEDE_WATCHLIST = ("ohne jeden Eintrag mit 'manual' in source_pools, auch Mischeinträge "
+                             "mit Yahoo-Pool (Technische Notiz 17.12.2026)")
+
+
+def _sensitivity(used: Sequence[dict], params: dict, drop: Callable[[dict], bool],
+                 regel: str) -> dict:
+    """Nur berichtet: AUC, CI und p wie in der Hauptrechnung (Gruppen,
+    Bootstrap, Seed) OHNE die Einträge, für die ``drop`` wahr ist; ohne
+    Regime-Split, Cluster-Doppellauf und Netto-Ergänzung. Ändert kein Verdikt."""
+    rest = [r for r in used if not drop(r)]
     a, b, _ = pc._target_groups(rest, "peak", params)
     boot = freeze_eval.bootstrap_auc_ci(
         pc._epr(a), pc._epr(b), n_iter=params["bootstrap_n"], seed=params["bootstrap_seed"],
         lo_pct=params["ci_lo_pct"], hi_pct=params["ci_hi_pct"])
     return {"nur_berichtet": True, "aendert_verdikt": False,
-            "regel": "ohne source_pools == ['manual'] (Technische Notiz 16.12.2026)",
+            "regel": regel,
             "n_entfernt": len(used) - len(rest),
             "n_ohne_source_pools_feld": sum(1 for r in used if "source_pools" not in r),
             "n_used": len(rest), "n_a": len(a), "n_b": len(b),
             "auc": boot["point_auc"], "ci_lo": boot["ci_lo"], "ci_hi": boot["ci_hi"],
             "p_two_sided": boot["p_two_sided"], "note": boot["note"]}
+
+
+def _sensitivity_ohne_watchlist(used: Sequence[dict], params: dict) -> dict:
+    """Technische Notiz 16.12.2026: ohne ``_nur_watchlist``-Einträge."""
+    return _sensitivity(used, params, _nur_watchlist, REGEL_OHNE_WATCHLIST)
+
+
+def _sensitivity_ohne_jede_watchlist(used: Sequence[dict], params: dict) -> dict:
+    """Technische Notiz 17.12.2026: ohne ``_mit_watchlist``-Einträge."""
+    return _sensitivity(used, params, _mit_watchlist, REGEL_OHNE_JEDE_WATCHLIST)
 
 
 def evaluate(sample: dict, params: dict, *, now: datetime | None = None,
@@ -334,6 +358,7 @@ def evaluate(sample: dict, params: dict, *, now: datetime | None = None,
         "naht_fix_b": {"naht": NAHT_FIX_B.isoformat(), "nur_berichtet": True,
                        "vor_naht": _part(vor, params), "ab_naht": _part(ab, params)},
         "sensitivitaet_ohne_watchlist": _sensitivity_ohne_watchlist(used, params),
+        "sensitivitaet_ohne_jede_watchlist": _sensitivity_ohne_jede_watchlist(used, params),
         "verdict": verdict,
         "verdict_reason": reason,
         "bootstrap_seed": params["bootstrap_seed"],
