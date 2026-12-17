@@ -155,6 +155,13 @@ Anker.
 
 *(Einträge ab 17.11.2026 kommen aus `handover_eintraege/` (eine Datei je PR), neueste zuerst; ältere Einträge stehen darunter.)*
 
+### 17.12.2026 — Frühausstieg bei Doppellauf
+- `#809` (Branch `claude/fruehausstieg-doppellauf-k7m2`): Easy-Entscheid 17.12.2026. Neuer Schritt „Frühausstieg bei Doppellauf prüfen“ im Tageslauf (`scripts/fruehausstieg.py`, direkt nach „Resolve run phase“): ein Zeitplan-Postclose, für dessen Berichtstag auf main schon Backtest-Einträge stehen (der Nachhol-Wächter war schneller), endet grün ohne Bericht, Commit, KI- und Digest-Anstoß. Der Totmann-Ping bleibt.
+- Hand-Start, Wächter-Start und Redeploy laufen immer normal. Unbekannt (Datei unlesbar, Abruf scheitert, Ausnahme) → Lauf normal. Das Skript liest nur und endet immer mit 0.
+- Wirkung: kein zweiter Haiku-Durchgang, keine Zeilen einer abweichenden Top-10 in `options_chain_raw.jsonl` (Fall FUBO 07.12., open_item `doppellauf-0712-fubo`), Anzeige wird nicht überschrieben. Der Nachweis im echten Lauf steht aus, bis ein Doppellauf vorkommt (Logzeile „[fruehausstieg] AUSSTIEG …“).
+- Grenze: startet der zweite Lauf, während der erste noch rechnet, läuft er wie bisher; der Tagesschutz bleibt das Netz. Gebaut von Claude (Chat) mit Push-Zugang, Manual-Merge Easy (Workflow-Logik). Test `scripts/mock_test_fruehausstieg.py` (12 Fälle). Rückweg: Revert.
+- Guardian: keine Findings; Hinweis „Ausstieg nur im Log sichtbar“ umgesetzt (Zeile in der Lauf-Zusammenfassung). Hinweis: Skript und Bericht lesen die Uhr zu verschiedenen Zeitpunkten — nur genau um 09:30 ET verschieden, folgenlos (Vintage-Guard).
+
 ### 17.12.2026 — Zweite Sensitivität ohne jede Watchlist-Beteiligung
 - `#808` (Branch `claude/watchlist-sensitivitaet-2`): Easy-Entscheid 17.12.2026, protected-ok für genau die Technische Notiz 17.12.2026. Notiz (zweite Sensitivität OHNE jeden Eintrag mit 'manual' in `source_pools`, auch Mischeinträge; nur Hinweis, ändert kein Verdikt) am Blockende von Exit-B.1-Nachfolger, H-I Rendite, Landkarte K1/K2, KI-Schatten v2 und H5; als „ERRATUM 17.12.2026“ hinter Paper C Replikation, Paper C handelbar, Hypothesen-Runde November 2026 und SUW (MD5 der gepinnten Blöcke unverändert).
 - Skripte: `paper_c_replikation_eval.py`, `paper_c_handelbar_eval.py`, `hypothesen_nov26_eval.py` (Stufe 2) und `suw_eval.py` (dort jetzt auch die erste Sensitivität vom 16.12.) melden beide Sensitivitäten getrennt (`sensitivitaet_ohne_watchlist`, `sensitivitaet_ohne_jede_watchlist`). Handelbar und Stufe 2 prüfen das neue ERRATUM wie die alten. Tests: Hauptrechnung und erste Sensitivität byte-gleich zum Stand davor (Hash), Determinismus, Autorun-Pfad über den Digest; nur künstliche Daten.
