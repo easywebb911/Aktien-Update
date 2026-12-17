@@ -137,7 +137,7 @@ def test_11_workflow_reihenfolge_und_gates():
     assert fa_step["env"]["EVENT_NAME"] == "${{ github.event_name }}"
     gated = ["Pull squeeze_data from Gist", "Restore FINRA cache (Treffer-Score)",
              "Generate squeeze report", "FINRA-Split-Liste sammeln",
-             "Leck-Sperre (Schlüssel-Muster vor dem Commit)", "Commit and publish report",
+             "Commit and publish report",
              "Trigger KI-Agent tick", "Health-Check-Digest anstoßen (nach Postclose)"]
     for n in gated:
         cond = str(steps[names.index(n)].get("if", ""))
@@ -145,7 +145,12 @@ def test_11_workflow_reihenfolge_und_gates():
         assert names.index(n) > i_fa, n
     # Jeder Schritt zwischen Frühausstieg und Commit, der rechnet oder schreibt, ist gesperrt.
     i_commit = names.index("Commit and publish report")
+    # Ausnahme: die Leck-Sperre läuft IMMER (Auflage 14.12.2026, kein if) — beim
+    # Ausstieg ist der Arbeitsbaum unverändert, sie prüft dann nichts Neues.
     for s in steps[i_fa + 1:i_commit + 1]:
+        if str(s.get("name", "")).startswith("Leck-Sperre"):
+            assert not s.get("if") and not s.get("continue-on-error")
+            continue
         assert GATE in str(s.get("if", "")), s.get("name")
     # Totmann-Ping bleibt: der Lauf hat stattgefunden und ist grün.
     ping = steps[names.index("Totmann-Ping healthchecks.io")]

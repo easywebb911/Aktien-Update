@@ -188,7 +188,6 @@ jobs:
       # → Lauf rot, nichts committet/gepusht, ntfy. Gibt nie den Treffer-Inhalt
       # aus (nur Dateinamen). Kein continue-on-error — rot ist hier gewollt.
       - name: Leck-Sperre (Schlüssel-Muster vor dem Commit)
-        if: steps.fruehausstieg.outputs.skip != 'true'
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: python scripts/leak_check.py
