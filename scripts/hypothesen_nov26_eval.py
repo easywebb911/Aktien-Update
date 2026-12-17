@@ -114,6 +114,8 @@ ERRATUM_HEADINGS_S2 = (
     "(Doppellauf-Einträge ausgeschlossen)",
     "### ERRATUM 16.12.2026 — Technische Notiz zu „VORABREGISTRIERUNG — Hypothesen-Runde November 2026“ "
     "(Watchlist-Einträge source_pools == ['manual'])",
+    "### ERRATUM 17.12.2026 — Technische Notiz zu „VORABREGISTRIERUNG — Hypothesen-Runde November 2026“ "
+    "(alle Einträge mit 'manual' in source_pools, auch Mischeinträge)",
 )
 
 
@@ -736,9 +738,17 @@ def _nur_watchlist(r: dict) -> bool:
     return r.get("source_pools") == [config.SOURCE_POOL_MANUAL]
 
 
+def _mit_watchlist(r: dict) -> bool:
+    """ERRATUM 17.12.2026: JEDER Eintrag mit ``manual`` in ``source_pools`` —
+    auch Mischeinträge (manual + Yahoo-Pool). Ohne das Feld: bleibt drin."""
+    sp = r.get("source_pools")
+    return isinstance(sp, list) and config.SOURCE_POOL_MANUAL in sp
+
+
 def _stage2_extras(used: Sequence[dict], stat_fn: Callable, built: dict) -> dict:
-    """Nur berichtet, ändert kein Verdikt (ERRATA 11.12./16.12., Protokolleintrag 14.11.)."""
+    """Nur berichtet, ändert kein Verdikt (ERRATA 11.12./16.12./17.12., Protokolleintrag 14.11.)."""
     ohne = [r for r in used if not _nur_watchlist(r)]
+    ohne_jede = [r for r in used if not _mit_watchlist(r)]
     vor = [r for r in used if _parse_dmy(r.get("date")) < NAHT_FIX_B]
     ab = [r for r in used if _parse_dmy(r.get("date")) >= NAHT_FIX_B]
     return {
@@ -749,6 +759,13 @@ def _stage2_extras(used: Sequence[dict], stat_fn: Callable, built: dict) -> dict
             "n_entfernt": len(used) - len(ohne),
             "n_ohne_source_pools_feld": sum(1 for r in used if "source_pools" not in r),
             "n_used": len(ohne), "statistic": stat_fn(ohne)},
+        "sensitivitaet_ohne_jede_watchlist": {
+            "nur_berichtet": True, "aendert_verdikt": False,
+            "regel": ("ohne jeden Eintrag mit 'manual' in source_pools, auch Mischeinträge "
+                      "mit Yahoo-Pool (ERRATUM 17.12.2026)"),
+            "n_entfernt": len(used) - len(ohne_jede),
+            "n_ohne_source_pools_feld": sum(1 for r in used if "source_pools" not in r),
+            "n_used": len(ohne_jede), "statistic": stat_fn(ohne_jede)},
         "naht_fix_b": {"naht": NAHT_FIX_B.isoformat(), "nur_berichtet": True,
                        "vor_naht": dict(stat_fn(vor), n=len(vor)),
                        "ab_naht": dict(stat_fn(ab), n=len(ab))},

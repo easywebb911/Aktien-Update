@@ -12,6 +12,8 @@ Protokolleinträge im Block und der ERRATA dahinter:
 * „ab Close D“ (``max_gain_from_entry_pct``) und Netto nur berichtet;
 * Naht Fix B (#701) nur berichtet (vor/ab Naht);
 * ERRATUM 11.12.2026: Doppellauf-Einträge ausgeschlossen;
+* ERRATUM 17.12.2026: zweite Sensitivität ohne JEDEN Eintrag mit ``manual`` in
+  ``source_pools`` (auch Mischeinträge), nur berichtet;
 * ERRATUM 16.12.2026: Sensitivität ohne ``source_pools == ['manual']`` nur
   berichtet, ändert kein Verdikt.
 
@@ -66,6 +68,8 @@ ERRATUM_HEADINGS = (
     "(Doppellauf-Einträge ausgeschlossen)",
     "### ERRATUM 16.12.2026 — Technische Notiz zu „VORABREGISTRIERUNG — Paper C handelbar“ "
     "(Watchlist-Einträge source_pools == ['manual'])",
+    "### ERRATUM 17.12.2026 — Technische Notiz zu „VORABREGISTRIERUNG — Paper C handelbar“ "
+    "(alle Einträge mit 'manual' in source_pools, auch Mischeinträge)",
 )
 PROTOCOL_REF = ("SESSION_HANDOVER.md, VORABREGISTRIERUNG — Paper C handelbar (Gipfel ab "
                 "Einstiegskurs), eingefroren 12.11.2026, mit Protokolleinträgen 12.–14.11.2026 "
@@ -300,6 +304,13 @@ def _nur_watchlist(r: dict) -> bool:
     return r.get("source_pools") == [config.SOURCE_POOL_MANUAL]
 
 
+def _mit_watchlist(r: dict) -> bool:
+    """ERRATUM 17.12.2026: JEDER Eintrag mit ``manual`` in ``source_pools`` —
+    auch Mischeinträge (manual + Yahoo-Pool). Ohne das Feld: bleibt drin."""
+    sp = r.get("source_pools")
+    return isinstance(sp, list) and config.SOURCE_POOL_MANUAL in sp
+
+
 def evaluate(sample: dict, *, md5: str, now: datetime | None = None, tests_before: int = 0,
              haircut: Callable | None = None) -> dict:
     """Reine Auswertung (keine Datei-/Netz-Zugriffe). Returnt EINE Zeile."""
@@ -329,6 +340,14 @@ def evaluate(sample: dict, *, md5: str, now: datetime | None = None, tests_befor
                  "n_entfernt": len(used) - len(ohne_wl),
                  "n_ohne_source_pools_feld": sum(1 for r in used if "source_pools" not in r),
                  "n_used": len(ohne_wl)})
+    ohne_jede = [r for r in used if not _mit_watchlist(r)]
+    sens2 = _short(ohne_jede, _g)
+    sens2.update({"nur_berichtet": True, "aendert_verdikt": False,
+                  "regel": ("ohne jeden Eintrag mit 'manual' in source_pools, auch Mischeinträge "
+                            "mit Yahoo-Pool (ERRATUM 17.12.2026)"),
+                  "n_entfernt": len(used) - len(ohne_jede),
+                  "n_ohne_source_pools_feld": sum(1 for r in used if "source_pools" not in r),
+                  "n_used": len(ohne_jede)})
     return {
         "schema_v": SCHEMA_V,
         "family": FAMILY,
@@ -367,6 +386,7 @@ def evaluate(sample: dict, *, md5: str, now: datetime | None = None, tests_befor
         "naht_fix_b": {"naht": NAHT_FIX_B.isoformat(), "nur_berichtet": True,
                        "vor_naht": _part(vor, _g), "ab_naht": _part(ab, _g)},
         "sensitivitaet_ohne_watchlist": sens,
+        "sensitivitaet_ohne_jede_watchlist": sens2,
         "n_split_im_fenster": sum(1 for r in used if r["_z"].get("split_im_fenster") is True),
         "n_dividende_im_fenster": sum(1 for r in used if r["_z"].get("dividende_im_fenster") is True),
         "verdict": verdict,

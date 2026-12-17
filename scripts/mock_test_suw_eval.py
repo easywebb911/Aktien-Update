@@ -8,12 +8,13 @@ dem Auslöser keine Kurse, Dateien oder Renditen lädt.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import pathlib
 import sys
 import tempfile
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -386,6 +387,74 @@ check("52 Auslöser-Konstante 60 Einstiegstage", S.TRIGGER_DAYS == 60)
 dg = (ROOT / "scripts" / "health_check_digest.py").read_text(encoding="utf-8")
 check("53 Digest-Zähler SUW: nur Zählung, eigener Fail-soft-Guard",
       "suw_eval.count_trigger_days(" in dg and "SUW-Zähler unerwartet" in dg and "freeze_run" not in dg)
+
+
+def _sens_world(td: pathlib.Path):
+    """Testwelt wie build_test_world (45 Tage), dazu source_pools: Tage 1–10
+    AA nur Watchlist, Tage 11–20 BB Mischeintrag, sonst Yahoo."""
+    exp_p, out_p, ff, fy, nd = build_test_world(td, 45)
+    rows = [json.loads(x) for x in exp_p.read_text(encoding="utf-8").splitlines()]
+    ds = sorted({r["date"] for r in rows}, key=lambda s: (s[6:], s[3:5], s[:2]))
+    for r in rows:
+        i = ds.index(r["date"])
+        if r["ticker"] == "AA" and i < 10:
+            r["source_pools"] = ["manual"]
+        elif r["ticker"] == "BB" and 10 <= i < 20:
+            r["source_pools"] = ["manual", "yahoo_most_shorted_stocks"]
+        else:
+            r["source_pools"] = ["yahoo_small_cap_gainers"]
+    write_jsonl(exp_p, rows)
+    return exp_p, out_p, ff, fy
+
+
+def _sens_rows(td: pathlib.Path) -> list:
+    exp_p, out_p, ff, fy = _sens_world(td)
+    res_p = td / "eval_results.jsonl"
+    res_p.write_text("", encoding="utf-8")
+    old_trig = S.TRIGGER_DAYS
+    S.TRIGGER_DAYS = 45
+    try:
+        S.run("test", export_path=exp_p, outcome_path=out_p, fetch_finra=ff, fetch_yahoo=fy,
+              sleep=lambda s: None,
+              freeze_kwargs={"env": GH, "handover_path": HANDOVER, "results_path": res_p,
+                             "now": datetime(2027, 2, 10, tzinfo=timezone.utc)})
+    finally:
+        S.TRIGGER_DAYS = old_trig
+    return [json.loads(x) for x in res_p.read_text(encoding="utf-8").splitlines()]
+
+
+def _main_sha(rows: list) -> str:
+    keep = [{k: v for k, v in r.items() if k not in (
+        "sensitivitaet_ohne_watchlist", "sensitivitaet_ohne_jede_watchlist", "script_commit_hash")}
+        for r in rows]
+    return hashlib.sha256(json.dumps(keep, sort_keys=True).encode()).hexdigest()
+
+
+# ── 10) Sensitivitäten ohne Watchlist (ERRATA 16.12. + 17.12.2026) ─────────
+# SHA-256 der beiden Zeilen OHNE die zwei Sensitivitäts-Felder und ohne
+# script_commit_hash, gerechnet mit dem Skript-Stand VOR diesem PR
+# (origin/main 17.12.2026, 7580284b) auf _sens_world: Hauptrechnung unverändert.
+SUW_MAIN_SHA256_ALT = "a857ff73c1c804a62132f10c177b6f2dd668d263483f1f016e60d73e6ca11bdd"
+with tempfile.TemporaryDirectory() as td:
+    rows_a = _sens_rows(pathlib.Path(td))
+with tempfile.TemporaryDirectory() as td:
+    rows_b = _sens_rows(pathlib.Path(td))
+f1 = next((x for x in rows_a if x.get("test_id") == "suw_f1"), {})
+s1, s2 = f1.get("sensitivitaet_ohne_watchlist") or {}, f1.get("sensitivitaet_ohne_jede_watchlist") or {}
+check("54 beide Sensitivitäten in beiden Zeilen", all(
+    "sensitivitaet_ohne_watchlist" in x and "sensitivitaet_ohne_jede_watchlist" in x for x in rows_a)
+    and len(rows_a) == 2, [list(x) for x in rows_a])
+check("55 erste: nur ['manual'] entfällt (10), zweite: auch Mischeinträge (20)",
+      s1.get("n_entfernt") == 10 and s2.get("n_entfernt") == 20
+      and s1.get("tage_auswertbar") == 35 and s2.get("tage_auswertbar") == 25
+      and s1.get("n_ohne_source_pools_feld") == 0, (s1, s2))
+check("56 Regel-Texte + nur berichtet", "16.12.2026" in s1.get("regel", "")
+      and "auch Mischeinträge" in s2.get("regel", "") and "17.12.2026" in s2.get("regel", "")
+      and s1.get("aendert_verdikt") is False and s2.get("nur_berichtet") is True, (s1, s2))
+check("57 Hauptrechnung byte-gleich zum Stand vor dem PR", _main_sha(rows_a) == SUW_MAIN_SHA256_ALT,
+      _main_sha(rows_a))
+check("58 Determinismus: gleiche Eingabe → byte-gleiche Zeilen",
+      json.dumps(rows_a, sort_keys=True) == json.dumps(rows_b, sort_keys=True))
 
 print()
 if FAILS:

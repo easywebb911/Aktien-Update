@@ -861,6 +861,62 @@ def freeze_evaluate(with_val: list, hc: Callable, hn, mtc) -> dict:
     return out
 
 
+# ── Sensitivitäten (nur berichtet, ändern kein Verdikt) ─────────────────
+# ERRATUM 16.12.2026 hinter dem SUW-Block: ohne source_pools == ['manual'].
+# ERRATUM 17.12.2026: zusätzlich ohne JEDEN Eintrag mit 'manual' in
+# source_pools (auch Mischeinträge mit Yahoo-Pool). Gleiche Rechnung
+# (freeze_evaluate) auf der verkleinerten Liste; der Hauptpfad bleibt unberührt.
+REGEL_OHNE_WATCHLIST = "ohne source_pools == ['manual'] (ERRATUM 16.12.2026)"
+REGEL_OHNE_JEDE_WATCHLIST = ("ohne jeden Eintrag mit 'manual' in source_pools, auch Mischeinträge "
+                             "mit Yahoo-Pool (ERRATUM 17.12.2026)")
+
+
+def _nur_watchlist(sp) -> bool:
+    return sp == [config.SOURCE_POOL_MANUAL]
+
+
+def _mit_watchlist(sp) -> bool:
+    return isinstance(sp, list) and config.SOURCE_POOL_MANUAL in sp
+
+
+def source_pools_by_key(export_path, mode: str = "test") -> dict:
+    """(ticker, date) → source_pools (oder ``None`` ohne Feld). Liest nur
+    dieses Feld; erster Eintrag je Schlüssel wie ``load_population``."""
+    out: dict = {}
+    for obj in _iter_jsonl(export_path):
+        if obj.get("provenance") != PROVENANCE or not in_mode(parse_dmy(obj.get("date")), mode):
+            continue
+        out.setdefault((obj.get("ticker"), obj.get("date")),
+                       obj.get("source_pools") if "source_pools" in obj else None)
+    return out
+
+
+def sensitivities(with_val: list, pools: dict, hc: Callable, hn, mtc) -> dict:
+    """Je Regel: freeze_evaluate auf with_val ohne die betroffenen Einträge.
+    Ergebnis je Test-ID; ``fehler`` statt Werten, wenn nichts auswertbar ist."""
+    out = {}
+    for key, regel, drop in (("sensitivitaet_ohne_watchlist", REGEL_OHNE_WATCHLIST, _nur_watchlist),
+                             ("sensitivitaet_ohne_jede_watchlist", REGEL_OHNE_JEDE_WATCHLIST,
+                              _mit_watchlist)):
+        sp = [pools.get((e["ticker"], e["date"])) for e in with_val]
+        rest = [e for e, x in zip(with_val, sp) if not drop(x)]
+        base = {"nur_berichtet": True, "aendert_verdikt": False, "regel": regel,
+                "n_entfernt": len(with_val) - len(rest),
+                "n_ohne_source_pools_feld": sum(1 for x in sp if x is None),
+                "n_used": len(rest)}
+        try:
+            ev = freeze_evaluate(rest, hc, hn, mtc)
+        except SuwAbort as exc:
+            out[key] = {t: dict(base, fehler=str(exc)) for t in TEST_IDS}
+            continue
+        out[key] = {t: dict(base, tage_auswertbar=ev["tage_auswertbar"],
+                            statistic=ev["tests"][t]["statistic"], p_raw=ev["tests"][t]["p"],
+                            p_holm_adjusted=ev["tests"][t]["p_holm_adjusted"],
+                            floor_ok=ev["tests"][t]["floor_ok"], ci_kriterium=ev["tests"][t]["ci_ok"])
+                    for t in TEST_IDS}
+    return out
+
+
 def freeze_run(*, export_path, outcome_path, fetch_finra, fetch_yahoo, sleep, holidays=None,
                handover_path=None, results_path=None, env=None, now=None) -> dict:
     from datetime import datetime, timezone
@@ -877,6 +933,7 @@ def freeze_run(*, export_path, outcome_path, fetch_finra, fetch_yahoo, sleep, ho
         info["status"] = "nicht_auswertbar"
         return info
     ev = freeze_evaluate(with_val, hc, hn, mtc)
+    sens = sensitivities(with_val, source_pools_by_key(export_path), hc, hn, mtc)
     ts = (now or datetime.now(timezone.utc)).isoformat()
     commit = __import__("os").environ.get("GITHUB_SHA")
     rows = []
@@ -892,6 +949,8 @@ def freeze_run(*, export_path, outcome_path, fetch_finra, fetch_yahoo, sleep, ho
                      "regime_split": {"status": r["reg"], "detail": r["reg_detail"]},
                      "datenlage": {k: v for k, v in info.items()},
                      "nur_berichtet": ev["nur_berichtet"],
+                     "sensitivitaet_ohne_watchlist": sens["sensitivitaet_ohne_watchlist"][t],
+                     "sensitivitaet_ohne_jede_watchlist": sens["sensitivitaet_ohne_jede_watchlist"][t],
                      "confirmatory_tests_total": tests_before + len(TEST_IDS),
                      "script_commit_hash": commit, "n_boot": N_BOOT, "seed": SEED})
     with open(rp, "a", encoding="utf-8") as fh:
