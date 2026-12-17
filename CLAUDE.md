@@ -5217,6 +5217,22 @@ noch (Umstellung erst nach Entscheid). **Rückweg:** Revert (Workflow-Block, Skr
 Test `scripts/mock_test_nachhol_waechter.py`. **Rückweg:** Revert (Schritt im KI-Lauf,
 Workflow, Skript); `append_daily` fällt auf reines Anhängen zurück.
 
+### Frühausstieg bei Doppellauf (seit 17.12.2026, Easy-Entscheid)
+
+`scripts/fruehausstieg.py`, Schritt „Frühausstieg bei Doppellauf prüfen“ direkt nach
+„Resolve run phase“ im Tageslauf. Ein **Zeitplan**-Postclose (`schedule`), für dessen
+Berichtstag D (`trading_date.report_trading_date`) auf origin/main schon
+Nicht-Bootstrap-Einträge in `backtest_history.json` stehen, endet grün: kein Bericht,
+kein Commit, kein KI-/Digest-Anstoß; der Totmann-Ping bleibt. Anlass: Der Wächter holt
+nach, GitHub startet den verspäteten Zeitplan-Lauf später doch noch (07.12.2026 FUBO in
+`options_chain_raw`, doppelter Haiku-Durchgang, Anzeige überschrieben).
+- Hand-Start, Wächter-Start und Redeploy (`workflow_dispatch`) laufen **immer** normal.
+- Unbekannt (Datei unlesbar, Abruf scheitert, Ausnahme, Schritt scheitert) → Lauf normal.
+- Grenze: startet der zweite Lauf, während der erste noch rechnet, läuft er wie bisher
+  (der Tageslauf hat keine concurrency-Gruppe; Tagesschutz bleibt das Netz).
+- Liest nur; keine Score-/Filter-/Auswahl-Logik berührt. Test
+  `scripts/mock_test_fruehausstieg.py`. **Rückweg:** Revert.
+
 ## Totmann-Signal an healthchecks.io (seit 02.11.2026)
 
 **Zweck:** Ein Wächter, der selbst per GitHub-Zeitplan läuft (Health-Digest,
