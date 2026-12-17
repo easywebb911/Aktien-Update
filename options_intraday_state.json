@@ -1,12 +1,12 @@
 {
-  "entry_date": "2026-12-15",
-  "erwartet_entry_date": "2026-12-15",
-  "last_run_date": "2026-12-16",
-  "last_run_utc": "2026-12-16T15:31:20.671674+00:00",
-  "n_pair_ok": 8,
+  "entry_date": "2026-12-16",
+  "erwartet_entry_date": "2026-12-16",
+  "last_run_date": "2026-12-17",
+  "last_run_utc": "2026-12-17T20:21:12.639941+00:00",
+  "n_pair_ok": 7,
   "n_tickers": 10,
   "n_with_chain": 9,
   "status": "fertig",
-  "tag10": "2026-12-30",
+  "tag10": "2026-12-31",
   "top10_aktuell": true
 }
