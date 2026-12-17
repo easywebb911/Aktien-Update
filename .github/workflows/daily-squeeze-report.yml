@@ -113,7 +113,23 @@ jobs:
           USER_INPUT:     ${{ github.event.inputs.run_phase }}
         run: python scripts/resolve_run_phase.py
 
+      # Frühausstieg bei Doppellauf (Easy-Entscheid 17.12.2026): steht der
+      # Postclose für den Berichtstag schon auf main (der Nachhol-Wächter war
+      # schneller), endet ein verspäteter ZEITPLAN-Postclose hier grün — kein
+      # Bericht, kein Commit, kein KI-/Digest-Anstoß. Hand-Start, Wächter-Start
+      # und Redeploy laufen immer normal. Unbekannt → Lauf normal. Das Skript
+      # endet immer mit 0; scheitert der Schritt trotzdem, ist skip leer und
+      # der Lauf geht normal weiter. Rückweg: Revert.
+      - name: Frühausstieg bei Doppellauf prüfen
+        id: fruehausstieg
+        continue-on-error: true
+        timeout-minutes: 2
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: python scripts/fruehausstieg.py
+
       - name: Pull squeeze_data from Gist
+        if: steps.fruehausstieg.outputs.skip != 'true'
         env:
           GIST_ID:        ${{ secrets.GIST_ID }}
           GIST_TOKEN:     ${{ secrets.GIST_TOKEN }}
@@ -127,6 +143,7 @@ jobs:
       # her. Fehlt der Cache, lädt der Lauf die Dateien neu (Zeitlimit 60 s,
       # danach Feld leer — nie Abbruch). Nicht im Repo (.gitignore).
       - name: Restore FINRA cache (Treffer-Score)
+        if: steps.fruehausstieg.outputs.skip != 'true'
         uses: actions/cache@v4
         with:
           path: finra_cache
@@ -135,6 +152,7 @@ jobs:
             finra-cnms-
 
       - name: Generate squeeze report
+        if: steps.fruehausstieg.outputs.skip != 'true'
         env:
           NTFY_TOPIC:       ${{ secrets.NTFY_TOPIC }}
           EDGAR_USER_AGENT: ${{ secrets.EDGAR_USER_AGENT }}
@@ -160,6 +178,7 @@ jobs:
       # (Skript endet immer mit 0) und zusätzlich continue-on-error +
       # timeout — darf den Tageslauf NIE abbrechen. Kein Score-/Filter-Effekt.
       - name: FINRA-Split-Liste sammeln
+        if: steps.fruehausstieg.outputs.skip != 'true'
         continue-on-error: true
         timeout-minutes: 3
         run: python scripts/finra_split_liste.py
@@ -169,11 +188,13 @@ jobs:
       # → Lauf rot, nichts committet/gepusht, ntfy. Gibt nie den Treffer-Inhalt
       # aus (nur Dateinamen). Kein continue-on-error — rot ist hier gewollt.
       - name: Leck-Sperre (Schlüssel-Muster vor dem Commit)
+        if: steps.fruehausstieg.outputs.skip != 'true'
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: python scripts/leak_check.py
 
       - name: Commit and publish report
+        if: steps.fruehausstieg.outputs.skip != 'true'
         id: commit_report
         env:
           NTFY_TOPIC:       ${{ secrets.NTFY_TOPIC }}
@@ -426,7 +447,7 @@ jobs:
       # risiko (KI-Agent ist gestartet aber liefert keine Overlap-
       # Signale für die heutige Top-10) im nächsten Daily-Run.
       - name: Trigger KI-Agent tick
-        if: success()
+        if: success() && steps.fruehausstieg.outputs.skip != 'true'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -444,7 +465,7 @@ jobs:
       # (Hand-Start). Fehlt der Anstoß (Runner-Ausfall, Lauf nie gestartet),
       # greift der Zeitplan 08:47 UTC im Digest-Workflow. Werte nur über env.
       - name: Health-Check-Digest anstoßen (nach Postclose)
-        if: ${{ always() && (github.event.schedule == '37 21 * * 1-5' || github.event.schedule == '17 21 * * 1-5' || env.RUN_PHASE == 'postclose') }}
+        if: ${{ always() && (github.event.schedule == '37 21 * * 1-5' || github.event.schedule == '17 21 * * 1-5' || env.RUN_PHASE == 'postclose') && steps.fruehausstieg.outputs.skip != 'true' }}
         continue-on-error: true
         timeout-minutes: 2
         env:
