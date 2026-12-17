@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-17T10:51:43.680583+01:00",
+  "updated": "2026-12-17T14:08:41.415460+01:00",
   "run_info": {
     "tickers_checked": 12,
-    "signals_active": 1,
+    "signals_active": 0,
     "alerts_sent": 0,
-    "elapsed_s": 8.5,
+    "elapsed_s": 9.7,
     "market_phase": "Pre-Market"
   },
   "signals": {
@@ -51,24 +51,24 @@
       "uoa_drivers": [
         "UOA Call/Put 2.9×"
       ],
-      "uoa_atm_ratio": 0.8119196816539359,
+      "uoa_atm_ratio": 0.8300678045358897,
       "uoa_cp_ratio": 2.8664473684210527
     },
     "CANG": {
-      "score": 72,
-      "confidence": 70,
-      "drivers": "Volumen 26.2× + 🚀 Massives Volumen 26.2×+ + Spanne 44.0% + News: short interest",
+      "score": 15,
+      "confidence": 17,
+      "drivers": "News: short interest",
       "price": 1.43,
-      "chg_pct": -0.0,
-      "rvol_4d": 26.25,
-      "rvol_20d": 8.66,
+      "chg_pct": 0.0,
+      "rvol_4d": 0.0,
+      "rvol_20d": null,
       "earnings": "in 88 Tagen (15.03.2027)",
       "fda_date": null,
       "upcoming_event": null,
       "insider_buy": false,
       "stocktwits": null,
-      "combo_mult": 1.1,
-      "active_triggers": 2,
+      "combo_mult": 1.0,
+      "active_triggers": 1,
       "ki_sentiment_source": "keyword",
       "uoa_score": 0,
       "uoa_drivers": [],
@@ -76,9 +76,9 @@
       "uoa_cp_ratio": 0.3125
     },
     "CCOI": {
-      "score": 35,
+      "score": 43,
       "confidence": 70,
-      "drivers": "Volumen 2.0× + Spanne 34.1% + SEC Form 4",
+      "drivers": "Volumen 2.0× + Spanne 34.1% + News-KI 8/30: Negative refinancing concerns and asset sales weaken short-squeeze potential; CEO conferences are routine and don't indi + SEC Form 4",
       "price": 3.36,
       "chg_pct": -0.0,
       "rvol_4d": 1.98,
@@ -90,7 +90,7 @@
       "stocktwits": null,
       "combo_mult": 1.0,
       "active_triggers": 0,
-      "ki_sentiment_source": "keyword",
+      "ki_sentiment_source": "llm",
       "uoa_score": 0,
       "uoa_drivers": [],
       "uoa_atm_ratio": null,
@@ -166,9 +166,9 @@
       "uoa_cp_ratio": 2.8666666666666667
     },
     "KYTX": {
-      "score": 33,
-      "confidence": 70,
-      "drivers": "Spanne 11.1% + News-KI 8/30: Positive FDA news supports stock price but lacks key short-squeeze indicators like high short interest, low float, or ex + FINRA Short-Vol 51%",
+      "score": 25,
+      "confidence": 33,
+      "drivers": "Spanne 11.1% + FINRA Short-Vol 51%",
       "price": 4.96,
       "chg_pct": 0.0,
       "rvol_4d": 0.96,
@@ -180,7 +180,7 @@
       "stocktwits": null,
       "combo_mult": 1.0,
       "active_triggers": 0,
-      "ki_sentiment_source": "llm",
+      "ki_sentiment_source": "keyword",
       "uoa_score": 0,
       "uoa_drivers": [],
       "uoa_atm_ratio": 0.06621392190152801,
@@ -189,7 +189,7 @@
     "OFRM": {
       "score": 43,
       "confidence": 70,
-      "drivers": "Volumen 2.8× + Spanne 9.7% + News-KI 8/30: Negative momentum from recall and guidance cut outweighs sales growth; no short squeeze indicators present. + UOA Call/Put 23.4×",
+      "drivers": "Volumen 2.8× + Spanne 9.7% + News-KI 8/30: Positive sales growth undermined by recall, guidance cut, and fair value reduction; mixed sentiment reduces squeeze pote + UOA Call/Put 23.4×",
       "price": 13.12,
       "chg_pct": -0.0,
       "rvol_4d": 2.82,
@@ -212,7 +212,7 @@
     "PLAY": {
       "score": 50,
       "confidence": 33,
-      "drivers": "Spanne 17.4% + News: squeeze, short squeeze + UOA Call/Put 2.0×",
+      "drivers": "Spanne 17.4% + News: short squeeze, squeeze + UOA Call/Put 2.0×",
       "price": 6.5,
       "chg_pct": 0.0,
       "rvol_4d": 1.4,
@@ -229,13 +229,13 @@
       "uoa_drivers": [
         "UOA Call/Put 2.0×"
       ],
-      "uoa_atm_ratio": 0.10885167464114832,
+      "uoa_atm_ratio": 0.10533931413688323,
       "uoa_cp_ratio": 2.0482758620689654
     },
     "SHOE": {
-      "score": 50,
+      "score": 58,
       "confidence": 70,
-      "drivers": "Volumen 1.9× + Spanne 11.1% + SEC 8-K + UOA Call/Put 2.3×",
+      "drivers": "Volumen 1.9× + Spanne 11.1% + SEC 8-K + News-KI 8/30: Store closures and admitted customer alienation signal fundamental weakness, while dividend and buyback indicate confide + UOA Call/Put 2.3×",
       "price": 11.29,
       "chg_pct": -0.0,
       "rvol_4d": 1.88,
@@ -247,7 +247,7 @@
       "stocktwits": null,
       "combo_mult": 1.0,
       "active_triggers": 1,
-      "ki_sentiment_source": "keyword",
+      "ki_sentiment_source": "llm",
       "uoa_score": 10,
       "uoa_drivers": [
         "UOA Call/Put 2.3×"
