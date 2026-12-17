@@ -4994,6 +4994,11 @@
       "date": "2026-11-25",
       "inst_ownership": 0.55191004,
       "insider_ownership": 0.29549
+    },
+    {
+      "date": "2026-12-16",
+      "inst_ownership": 0.55189997,
+      "insider_ownership": 0.29549
     }
   ],
   "LENZ": [
@@ -7964,6 +7969,11 @@
       "date": "2026-12-11",
       "inst_ownership": 1.25379,
       "insider_ownership": 0.016590001
+    },
+    {
+      "date": "2026-12-16",
+      "inst_ownership": 1.25353,
+      "insider_ownership": 0.016590001
     }
   ],
   "MPLT": [
@@ -9135,6 +9145,11 @@
     {
       "date": "2026-12-15",
       "inst_ownership": 0.63011,
+      "insider_ownership": 0.29787
+    },
+    {
+      "date": "2026-12-16",
+      "inst_ownership": 0.64559996,
       "insider_ownership": 0.29787
     }
   ],
@@ -11081,6 +11096,11 @@
       "date": "2026-11-25",
       "inst_ownership": 1.00825,
       "insider_ownership": 0.0111
+    },
+    {
+      "date": "2026-12-16",
+      "inst_ownership": 1.00666,
+      "insider_ownership": 0.0111
     }
   ],
   "ULCC": [
@@ -12787,6 +12807,11 @@
     {
       "date": "2026-12-09",
       "inst_ownership": 1.0820099,
+      "insider_ownership": 0.026970001
+    },
+    {
+      "date": "2026-12-16",
+      "inst_ownership": 1.08152,
       "insider_ownership": 0.026970001
     }
   ],
@@ -16090,6 +16115,11 @@
       "date": "2026-12-02",
       "inst_ownership": 1.26629,
       "insider_ownership": 0.027190002
+    },
+    {
+      "date": "2026-12-16",
+      "inst_ownership": 1.2643499,
+      "insider_ownership": 0.027190002
     }
   ],
   "HPP": [
@@ -17113,6 +17143,11 @@
       "date": "2026-12-03",
       "inst_ownership": 0.97323,
       "insider_ownership": 0.20796
+    },
+    {
+      "date": "2026-12-16",
+      "inst_ownership": 0.97373,
+      "insider_ownership": 0.20787
     }
   ],
   "LUXE": [
@@ -17436,6 +17471,11 @@
       "date": "2026-12-08",
       "inst_ownership": 0.33405,
       "insider_ownership": 0.22395
+    },
+    {
+      "date": "2026-12-16",
+      "inst_ownership": 0.33326,
+      "insider_ownership": 0.22657
     }
   ],
   "PARA": [
@@ -17557,6 +17597,20 @@
       "date": "2026-12-15",
       "inst_ownership": 0.01332,
       "insider_ownership": 0.29869
+    }
+  ],
+  "HY": [
+    {
+      "date": "2026-12-16",
+      "inst_ownership": 0.64980006,
+      "insider_ownership": 0.23975
+    }
+  ],
+  "QVCG": [
+    {
+      "date": "2026-12-16",
+      "inst_ownership": 0.94753,
+      "insider_ownership": 0.03417
     }
   ]
 }

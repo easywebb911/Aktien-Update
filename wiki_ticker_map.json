@@ -485,6 +485,15 @@
     "substrate": "en",
     "reason": null
   },
+  "CANG": {
+    "qid": null,
+    "title": null,
+    "resolved_at": "2026-12-17T01:54:46Z",
+    "issuer_verified": false,
+    "company_name_at_resolve": "Cango Inc.",
+    "substrate": "none",
+    "reason": "no_p249"
+  },
   "CAPR": {
     "qid": null,
     "title": null,

@@ -834,6 +834,12 @@
       "shares_short": 4393668,
       "short_pct_float": 21.31,
       "pub_date": "2026-11-24"
+    },
+    {
+      "settlement_date": "2026-11-30",
+      "shares_short": 4240581,
+      "short_pct_float": 20.57,
+      "pub_date": "2026-12-09"
     }
   ],
   "BBW": [
@@ -8163,6 +8169,12 @@
       "shares_short": 2456064,
       "short_pct_float": 16.83,
       "pub_date": "2026-11-24"
+    },
+    {
+      "settlement_date": "2026-11-30",
+      "shares_short": 2457545,
+      "short_pct_float": 16.84,
+      "pub_date": "2026-12-09"
     }
   ],
   "SPRY": [
@@ -10791,6 +10803,12 @@
       "shares_short": 12513597,
       "short_pct_float": 22.95,
       "pub_date": "2026-11-24"
+    },
+    {
+      "settlement_date": "2026-11-30",
+      "shares_short": 11994938,
+      "short_pct_float": 22.0,
+      "pub_date": "2026-12-09"
     }
   ],
   "GAP": [
@@ -14670,6 +14688,12 @@
       "shares_short": 4650942,
       "short_pct_float": 26.22,
       "pub_date": "2026-11-24"
+    },
+    {
+      "settlement_date": "2026-11-30",
+      "shares_short": 4314479,
+      "short_pct_float": 24.33,
+      "pub_date": "2026-12-09"
     }
   ],
   "PARA": [
@@ -14852,6 +14876,36 @@
       "settlement_date": "2026-11-30",
       "shares_short": 1404805,
       "short_pct_float": 30.04,
+      "pub_date": "2026-12-09"
+    }
+  ],
+  "HY": [
+    {
+      "settlement_date": "2026-10-30",
+      "shares_short": 652506,
+      "short_pct_float": null,
+      "pub_date": "2026-11-10",
+      "seeded": true
+    },
+    {
+      "settlement_date": "2026-11-30",
+      "shares_short": 2388478,
+      "short_pct_float": 21.7,
+      "pub_date": "2026-12-09"
+    }
+  ],
+  "QVCG": [
+    {
+      "settlement_date": "2026-10-30",
+      "shares_short": 424887,
+      "short_pct_float": null,
+      "pub_date": "2026-11-10",
+      "seeded": true
+    },
+    {
+      "settlement_date": "2026-11-30",
+      "shares_short": 609067,
+      "short_pct_float": 15.9,
       "pub_date": "2026-12-09"
     }
   ]
