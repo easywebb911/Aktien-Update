@@ -115,7 +115,7 @@ def test_09_main_ausnahme_endet_mit_0_und_laeuft_normal():
 
 def test_10_skript_schreibt_keine_repo_datei():
     src = open(os.path.join(_HERE, "fruehausstieg.py"), encoding="utf-8").read()
-    assert src.count("open(") == 1 and "GITHUB_OUTPUT" in src
+    assert src.count("open(") == 2 and "GITHUB_OUTPUT" in src and "GITHUB_STEP_SUMMARY" in src
     for verboten in ("json.dump", "os.replace", "os.remove", "git\", \"push", "git\", \"commit"):
         assert verboten not in src, verboten
 

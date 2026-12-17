@@ -123,6 +123,15 @@ def main(now_utc: datetime | None = None) -> int:
                 fh.write(f"grund={res['grund']}\n")
         except OSError as exc:
             _log(f"GITHUB_OUTPUT nicht schreibbar: {type(exc).__name__} — Lauf normal")
+    # Sichtbarkeit am iPhone: ein Ausstieg steht zusätzlich in der Lauf-Zusammenfassung.
+    sum_path = os.environ.get("GITHUB_STEP_SUMMARY")
+    if res["skip"] and sum_path:
+        try:
+            with open(sum_path, "a", encoding="utf-8") as fh:
+                fh.write(f"Frühausstieg: Postclose für {res['tag']} steht schon auf main — "
+                         "dieser Zeitplan-Lauf hat nichts gerechnet und nichts geschrieben.\n")
+        except OSError:
+            pass
     return 0
 
 
