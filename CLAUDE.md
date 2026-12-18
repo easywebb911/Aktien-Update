@@ -4583,7 +4583,8 @@ Wert als bestätigt, wenn er zum Fenster eines **Präfixes** (≥ 2 Zeilen) pass
 (SPY, 50 Handelstage, ±5 %) nach der **Produktions-Definition** (Wert zum
 Laufzeitpunkt, Fix 10.11.2026): bestätigt, wenn in der Tagesspanne (Tief–Hoch)
 des Entry-Tags, gleich dem Tagesschluss oder gleich dem Vortagsschluss (Lauf vor
-Öffnung); Bestätigungen über diese Regel stehen mit Spanne in ``laufzeit_regel``;
+Öffnung); seit 18.12.2026 bei Zeilen mit `nacht_lauf_et` (Postclose nach Mitternacht ET) auch
+in der ^VIX-Tagesspanne des Folge-Handelstags (Regel `nachtlauf_folgetag`, Beleg 30.11.2026); Bestätigungen über diese Regel stehen mit Spanne in ``laufzeit_regel``;
 ``entry_past_return_5d`` (eigene Handelstage des Tickers). **Keine**
 Preis-Felder, **keine** Bootstrap-Zeilen. Abweichung → Dividende/Split im
 Fenster (aus derselben Kursabfrage, ``actions=True``)? ja → ``neu_adjustiert``,

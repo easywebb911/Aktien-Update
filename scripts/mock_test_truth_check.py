@@ -603,11 +603,59 @@ def test_i_settled_reference():
           and "today = now.astimezone(trading_date._NY).date()" in src)
 
 
+def test_j_nachtlauf_vix():
+    """18.12.2026: Postclose als Nachtlauf (``nacht_lauf_et``) — ^VIX wird in
+    der Nacht schon neu berechnet, der Wert darf in der Spanne des
+    FOLGE-Handelstags liegen (Beleg 30.11.2026). Ohne Kennzeichen bleibt alles
+    wie vorher (kein Stummschalten)."""
+    i = DAYS.index(ENTRY)
+    prev, nxt = DAYS[i - 1], DAYS[i + 1]
+    w = _world_with("^VIX", ENTRY, c=20.0, h=21.0, l=19.0)
+    w = {**w, "^VIX": [dict(r, c=17.5) if r["d"] == prev
+                       else dict(r, c=24.0, h=25.0, l=23.0) if r["d"] == nxt
+                       else r for r in w["^VIX"]]}
+    good = expected_row("AAA", ENTRY)
+
+    def run_vix(v, nacht=True):
+        row = dict(good, vix_level=v)
+        if nacht:
+            row["nacht_lauf_et"] = "2026-01-01T05:09:23-05:00"
+        line, _, _ = _run([row], [], Fetcher(world=w))
+        return line
+
+    line = run_vix(23.6)
+    check("j: Nachtlauf, Wert in Folgetag-Spanne → stimmt",
+          line["stimmt"] == 1 and line["abweichung"] == 0, line["abweichungen"])
+    notes = [n for n in line.get("laufzeit_regel", []) if n["feld"] == "vix_level"]
+    check("j: Regel nachtlauf_folgetag mit Spanne geloggt",
+          len(notes) == 1 and notes[0]["regel"] == "nachtlauf_folgetag"
+          and notes[0]["folgetag_tief"] == 23.0 and notes[0]["folgetag_hoch"] == 25.0, notes)
+    line = run_vix(23.6, nacht=False)
+    check("j: OHNE Kennzeichen bleibt derselbe Wert eine Abweichung",
+          line["abweichung"] == 1 and line["abweichungen"][0]["feld"] == "vix_level",
+          line["abweichungen"])
+    check("j: Nachtlauf, außerhalb beider Spannen → Abweichung",
+          run_vix(22.0)["abweichung"] == 1)
+    check("j: Ränder Folgetag (Toleranz 0,02)",
+          [run_vix(v)["abweichung"] for v in (22.98, 22.97, 25.02, 25.03)] == [0, 1, 0, 1])
+    check("j: Nachtlauf, Schluss von D bleibt 'schluss' ohne Notiz",
+          run_vix(20.0)["laufzeit_regel"] == [])
+    check("j: deterministisch", run_vix(23.6) == run_vix(23.6))
+    spec = {"schluss": 20.0, "tief": 19.0, "hoch": 21.0, "vortag": 17.5}
+    check("j: pure Regel ohne Folgetag-Felder unverändert",
+          tc.vix_runtime_verdict(23.6, spec, 0.02) is None
+          and tc.vix_runtime_verdict(23.6, dict(spec, folgetag_tief=23.0, folgetag_hoch=25.0),
+                                     0.02) == "nachtlauf_folgetag"
+          and tc.vix_runtime_verdict(23.6, dict(spec, folgetag_tief=None, folgetag_hoch=25.0),
+                                     0.02) is None)
+
+
 def run_all() -> int:
     for t in (test_a_correct, test_b_manipulated, test_c_split, test_d_rate_limit,
               test_e_delisted, test_f_bootstrap, test_first_run_and_rotation,
               test_read_only, test_mirror_vs_production, test_s16, test_digest_budget,
-              test_g_runtime_rule, test_h_regime_runtime, test_i_settled_reference):
+              test_g_runtime_rule, test_h_regime_runtime, test_i_settled_reference,
+              test_j_nachtlauf_vix):
         print(t.__name__)
         t()
     print()

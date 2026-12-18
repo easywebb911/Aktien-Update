@@ -29,6 +29,9 @@ nachgerechnet nach den Produktionsregeln:
   unten); ``market_regime`` (SPY gegen 50 Handelstage davor, +-5 %), wenn es
   ein Regime ist, das ein SPY-Kurs innerhalb der Tagesspanne ergibt, oder das
   Regime aus dem Vortagsschluss. Alles andere bleibt ``abweichung``.
+  Seit 18.12.2026: trägt die Zeile ``nacht_lauf_et`` (Postclose nach Mitternacht
+  ET, Variante A), gilt ``vix_level`` auch in der ^VIX-Tagesspanne des
+  FOLGE-Handelstags als bestätigt (Regel ``nachtlauf_folgetag``).
   Bestätigungen über diese Laufzeit-Regel (nicht exakt der Schluss) stehen mit
   Spanne in ``laufzeit_regel`` der Log-Zeile.
 * ``entry_past_return_5d`` — PRODUKTIONS-Definition je Schreibpfad (seit
@@ -293,6 +296,15 @@ def recompute_backtest(row: dict, s: Series | None, spy: Series | None,
                 "hoch": _round2(_num(r_e.get("h"))),
                 "vortag": round(vix.closes[vi - 1][1], 2) if vi >= 1 else None,
             }
+            # Nachtlauf (Variante A, seit 14.11.2026): der Postclose für D lief
+            # nach Mitternacht ET; ^VIX wird in der Nacht schon neu berechnet,
+            # der gespeicherte Wert kann darum in der Spanne des FOLGE-Handelstags
+            # liegen (Beleg 30.11.2026, Lauf 01.12. 05:09 ET). Nur mit Kennzeichen
+            # ``nacht_lauf_et`` und nur, wenn der Folgetag in der Reihe steht.
+            if row.get("nacht_lauf_et") and vi + 1 < len(vix.cidx):
+                r_n = vix.row_at(vix.cidx[vi + 1]) or {}
+                spec["folgetag_tief"] = _round2(_num(r_n.get("l")))
+                spec["folgetag_hoch"] = _round2(_num(r_n.get("h")))
             out["vix_level"] = (spec, (edate, edate), (VIX,))
     if spy is not None:
         si = spy.cpos(edate)
@@ -338,7 +350,8 @@ def _regimes_between(d_lo: float, d_hi: float) -> set:
 
 
 def vix_runtime_verdict(alt: float, spec: dict, tol: float):
-    """Regel für ``vix_level``: Rückgabe "schluss", "spanne" oder "vortag"
+    """Regel für ``vix_level``: Rückgabe "schluss", "spanne", "vortag" oder
+    "nachtlauf_folgetag" (nur Zeilen mit ``nacht_lauf_et``, seit 18.12.2026)
     (bestätigt, mit Regel) bzw. None (Abweichung). Pure, deterministisch."""
     eps = tol + 1e-9
     if spec.get("schluss") is not None and abs(alt - spec["schluss"]) <= eps:
@@ -348,6 +361,10 @@ def vix_runtime_verdict(alt: float, spec: dict, tol: float):
         return "spanne"
     if spec.get("vortag") is not None and abs(alt - spec["vortag"]) <= eps:
         return "vortag"
+    # Nur bei Nachtlauf gesetzt (recompute_backtest): Spanne des Folgetags.
+    nlo, nhi = spec.get("folgetag_tief"), spec.get("folgetag_hoch")
+    if nlo is not None and nhi is not None and min(nlo, nhi) - eps <= alt <= max(nlo, nhi) + eps:
+        return "nachtlauf_folgetag"
     return None
 
 
