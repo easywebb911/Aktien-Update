@@ -6000,6 +6000,12 @@
       "shares_short": 10179714,
       "short_pct_float": 16.29,
       "pub_date": "2026-11-10"
+    },
+    {
+      "settlement_date": "2026-11-30",
+      "shares_short": 10016243,
+      "short_pct_float": 16.03,
+      "pub_date": "2026-12-09"
     }
   ],
   "INSP": [
@@ -11100,6 +11106,12 @@
       "shares_short": 45246966,
       "short_pct_float": 23.55,
       "pub_date": "2026-11-10"
+    },
+    {
+      "settlement_date": "2026-11-30",
+      "shares_short": 39092509,
+      "short_pct_float": 20.34,
+      "pub_date": "2026-12-09"
     }
   ],
   "CRMD": [
