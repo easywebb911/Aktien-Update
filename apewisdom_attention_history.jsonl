@@ -668,3 +668,11 @@
 {"date":"2026-12-17","ticker":"PLAY","ts_utc":"2026-12-17T13:07:47.289208+00:00","found":false,"mentions":null,"mentions_24h_ago":null,"rank":null,"rank_24h_ago":null,"upvotes":null,"quelle":"apewisdom"}
 {"date":"2026-12-17","ticker":"SHOE","ts_utc":"2026-12-17T13:07:47.289214+00:00","found":false,"mentions":null,"mentions_24h_ago":null,"rank":null,"rank_24h_ago":null,"upvotes":null,"quelle":"apewisdom"}
 {"date":"2026-12-17","ticker":"VEEA","ts_utc":"2026-12-17T13:07:47.289219+00:00","found":false,"mentions":null,"mentions_24h_ago":null,"rank":null,"rank_24h_ago":null,"upvotes":null,"quelle":"apewisdom"}
+{"date":"2026-12-17","ticker":"EDIT","ts_utc":"2026-12-18T00:58:31.120069+00:00","found":true,"mentions":1,"mentions_24h_ago":1,"rank":366,"rank_24h_ago":133,"upvotes":-2,"quelle":"apewisdom"}
+{"date":"2026-12-17","ticker":"INBX","ts_utc":"2026-12-18T00:58:31.120114+00:00","found":false,"mentions":null,"mentions_24h_ago":null,"rank":null,"rank_24h_ago":null,"upvotes":null,"quelle":"apewisdom"}
+{"date":"2026-12-17","ticker":"LCID","ts_utc":"2026-12-18T00:58:31.120125+00:00","found":false,"mentions":null,"mentions_24h_ago":null,"rank":null,"rank_24h_ago":null,"upvotes":null,"quelle":"apewisdom"}
+{"date":"2026-12-17","ticker":"NVAX","ts_utc":"2026-12-18T00:58:31.120132+00:00","found":false,"mentions":null,"mentions_24h_ago":null,"rank":null,"rank_24h_ago":null,"upvotes":null,"quelle":"apewisdom"}
+{"date":"2026-12-17","ticker":"QUBT","ts_utc":"2026-12-18T00:58:31.120138+00:00","found":false,"mentions":null,"mentions_24h_ago":null,"rank":null,"rank_24h_ago":null,"upvotes":null,"quelle":"apewisdom"}
+{"date":"2026-12-17","ticker":"RNA","ts_utc":"2026-12-18T00:58:31.120145+00:00","found":true,"mentions":9,"mentions_24h_ago":null,"rank":49,"rank_24h_ago":0,"upvotes":15,"quelle":"apewisdom"}
+{"date":"2026-12-17","ticker":"SERV","ts_utc":"2026-12-18T00:58:31.120151+00:00","found":false,"mentions":null,"mentions_24h_ago":null,"rank":null,"rank_24h_ago":null,"upvotes":null,"quelle":"apewisdom"}
+{"date":"2026-12-17","ticker":"WOLF","ts_utc":"2026-12-18T00:58:31.120158+00:00","found":true,"mentions":15,"mentions_24h_ago":1,"rank":24,"rank_24h_ago":726,"upvotes":64,"quelle":"apewisdom"}
