@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-18T07:36:21.956458+01:00",
+  "updated": "2026-12-18T13:48:30.081352+01:00",
   "run_info": {
     "tickers_checked": 12,
     "signals_active": 1,
     "alerts_sent": 0,
-    "elapsed_s": 8.3,
-    "market_phase": "Geschlossen"
+    "elapsed_s": 13.3,
+    "market_phase": "Pre-Market"
   },
   "signals": {
     "ABSI": {
@@ -49,7 +49,7 @@
       "uoa_drivers": [
         "UOA Call/Put 9.9×"
       ],
-      "uoa_atm_ratio": 0.36275235793904437,
+      "uoa_atm_ratio": 0.31634491197063425,
       "uoa_cp_ratio": 9.947140797693416
     },
     "EDIT": {
@@ -98,6 +98,29 @@
       "uoa_atm_ratio": 0.022222222222222223,
       "uoa_cp_ratio": 66.38461538461539
     },
+    "KYTX": {
+      "score": 43,
+      "confidence": 70,
+      "drivers": "Volumen 2.0× + Spanne 23.8% + News-KI 8/30: Positive FDA news provides sentiment boost but lacks the classic short-squeeze ingredients of high short interest, low f + UOA Call/Put 2.7×",
+      "price": 6.28,
+      "chg_pct": 0.0,
+      "rvol_4d": 2.0,
+      "rvol_20d": 3.84,
+      "earnings": "in 97 Tagen (25.03.2027)",
+      "fda_date": null,
+      "upcoming_event": null,
+      "insider_buy": false,
+      "stocktwits": null,
+      "combo_mult": 1.0,
+      "active_triggers": 1,
+      "ki_sentiment_source": "llm",
+      "uoa_score": 10,
+      "uoa_drivers": [
+        "UOA Call/Put 2.7×"
+      ],
+      "uoa_atm_ratio": null,
+      "uoa_cp_ratio": 2.6821192052980134
+    },
     "LCID": {
       "score": 20,
       "confidence": 33,
@@ -118,7 +141,7 @@
       "uoa_drivers": [
         "UOA Call/Put 6.0×"
       ],
-      "uoa_atm_ratio": 0.28705129723966355,
+      "uoa_atm_ratio": 0.26623447972750247,
       "uoa_cp_ratio": 6.025033829499323
     },
     "NVAX": {
@@ -165,27 +188,6 @@
       "uoa_atm_ratio": 0.4072822246120756,
       "uoa_cp_ratio": 0.7320390010263428
     },
-    "RNA": {
-      "score": 35,
-      "confidence": 33,
-      "drivers": "Spanne 13.5% + FINRA Short-Vol 71%",
-      "price": 7.22,
-      "chg_pct": -0.0,
-      "rvol_4d": 0.77,
-      "rvol_20d": 1.58,
-      "earnings": "in 95 Tagen (23.03.2027)",
-      "fda_date": null,
-      "upcoming_event": null,
-      "insider_buy": false,
-      "stocktwits": null,
-      "combo_mult": 1.0,
-      "active_triggers": 0,
-      "ki_sentiment_source": "keyword",
-      "uoa_score": 0,
-      "uoa_drivers": [],
-      "uoa_atm_ratio": null,
-      "uoa_cp_ratio": 1.1515151515151516
-    },
     "SERV": {
       "score": 55,
       "confidence": 70,
@@ -212,7 +214,7 @@
     "SHOE": {
       "score": 28,
       "confidence": 33,
-      "drivers": "Spanne 7.2% + News-KI 8/30: Store closures and admitted customer alienation signal fundamental weakness, outweighing dividend/buyback announcements  + UOA Call/Put 2.0×",
+      "drivers": "Spanne 7.2% + News-KI 8/30: Store closures and admitted customer alienation signal fundamental weakness, reducing short-squeeze potential despite bu + UOA Call/Put 2.0×",
       "price": 12.24,
       "chg_pct": -0.0,
       "rvol_4d": 1.38,
@@ -254,9 +256,9 @@
       "uoa_cp_ratio": null
     },
     "WOLF": {
-      "score": 82,
+      "score": 91,
       "confidence": 70,
-      "drivers": "Volumen 5.1× + 🚀 Massives Volumen 5.1×+ + Spanne 13.3% + SEC 8-K + UOA Call/Put 7.6×",
+      "drivers": "Volumen 5.1× + 🚀 Massives Volumen 5.1×+ + Spanne 13.3% + SEC 8-K + News-KI 8/30: Positive momentum from partnership news, but no signs of elevated short interest, borrowing constraints, or the technica + UOA Call/Put 7.6×",
       "price": 29.58,
       "chg_pct": -0.0,
       "rvol_4d": 5.1,
@@ -268,7 +270,7 @@
       "stocktwits": null,
       "combo_mult": 1.1,
       "active_triggers": 2,
-      "ki_sentiment_source": "keyword",
+      "ki_sentiment_source": "llm",
       "uoa_score": 10,
       "uoa_drivers": [
         "UOA Call/Put 7.6×"

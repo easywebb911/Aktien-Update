@@ -1,5 +1,5 @@
 {
-  "last_run": "2026-12-18T07:36:25.280419+01:00",
+  "last_run": "2026-12-18T13:48:34.111342+01:00",
   "cooldowns": {
     "anomaly_score_jump_XRX": "2026-05-03T18:47:15.315486+02:00",
     "anomaly_uoa_extreme_TDOC": "2026-05-04T13:47:00.365949+02:00",
@@ -112,18 +112,6 @@
     "earnings_immediate_PLCE_04.09.2026": "2026-09-04T01:21:25.342435+02:00"
   },
   "push_history": [
-    {
-      "ts": "2026-11-09T17:22:27.944585+01:00",
-      "ticker": "LCID",
-      "kind": "anomaly",
-      "severity": "high",
-      "trigger": "conviction_high",
-      "body": "LCID 🎯 KAUFSIGNAL — Conviction 77/100 (high) | Conviction hoch — Setup, Earliness und Timing konvergieren. Aggregations-Anzeige…",
-      "success": false,
-      "suppressed": false,
-      "suppress_reason": null,
-      "conviction_score": 77
-    },
     {
       "ts": "2026-11-09T17:22:33.499547+01:00",
       "ticker": "WOLF",
@@ -1311,19 +1299,31 @@
       "suppressed": false,
       "suppress_reason": null,
       "conviction_score": 77
+    },
+    {
+      "ts": "2026-12-18T13:48:30.081267+01:00",
+      "ticker": "SERV",
+      "kind": "anomaly",
+      "severity": "medium",
+      "trigger": "uoa_extreme",
+      "body": "SERV 🎯 UOA Vol/OI 14.4× ATM | Setup 64",
+      "success": false,
+      "suppressed": true,
+      "suppress_reason": "conviction_below_threshold",
+      "conviction_score": 46
     }
   ],
   "prev_conviction_scores": {
-    "WOLF": 72.0,
+    "WOLF": 60.0,
     "SHOE": 58.0,
-    "LCID": 62.0,
-    "NVAX": 69.0,
-    "EDIT": 75.0,
-    "SERV": 60.0,
-    "QUBT": 66.0,
+    "LCID": 48.0,
+    "KYTX": 69.0,
+    "NVAX": 55.0,
+    "EDIT": 61.0,
+    "SERV": 46.0,
+    "QUBT": 52.0,
     "ABSI": 45.0,
-    "RNA": 73.0,
-    "INBX": 73.0,
+    "INBX": 59.0,
     "AMC": 15.0,
     "VEEA": 11.0
   },
