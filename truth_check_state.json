@@ -1,6 +1,6 @@
 {
- "export_lines_seen": 1617,
- "last_run_ts": "2026-12-17T03:08:38Z",
+ "export_lines_seen": 1627,
+ "last_run_ts": "2026-12-18T02:01:37Z",
  "recheck": [
   "export|ABEO|30.11.2026",
   "export|ARAI|30.11.2026",
@@ -53,7 +53,7 @@
   "export|SBGI|10.11.2026"
  ],
  "retry": [],
- "rotation_pos": 290,
+ "rotation_pos": 300,
  "schema_v": 1,
  "score_abgleich_abende": [
   "2026-11-17T04:09:37Z",
@@ -88,7 +88,8 @@
   "2026-12-15T05:09:53Z",
   "2026-12-15T15:40:13Z",
   "2026-12-16T05:31:40Z",
-  "2026-12-16T09:37:06Z"
+  "2026-12-16T09:37:06Z",
+  "2026-12-17T01:54:31Z"
  ],
  "shadow_checked": [
   "exit_shadow|AI|01.07.2026",
