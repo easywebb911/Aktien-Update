@@ -155,6 +155,9 @@ Anker.
 
 *(Einträge ab 17.11.2026 kommen aus `handover_eintraege/` (eine Datei je PR), neueste zuerst; ältere Einträge stehen darunter.)*
 
+### 19.12.2026 — KI-Schatten v2: Haiku-Quote nach 5 Abenden
+- `#810` (Branch `claude/ki-schatten-v2-quote`): reine Doku. Auflage 5 aus #799 erfüllt — Zählung `ki_v2_quelle` in `backtest_history.json` (ohne Bootstrap, keine Kurse) über die Postclose-Abende 14.–18.12.2026: 50 von 50 = 100 % aus gelesener Haiku-Antwort (`haiku_json` 7, `haiku_teilantwort` 43). Schwelle 70 % erfüllt, kein Mini-Stopp. Nachtrag im open_item `ki-schatten-v2`.
+
 ### 17.12.2026 — Frühausstieg bei Doppellauf
 - `#809` (Branch `claude/fruehausstieg-doppellauf-k7m2`): Easy-Entscheid 17.12.2026. Neuer Schritt „Frühausstieg bei Doppellauf prüfen“ im Tageslauf (`scripts/fruehausstieg.py`, direkt nach „Resolve run phase“): ein Zeitplan-Postclose, für dessen Berichtstag auf main schon Backtest-Einträge stehen (der Nachhol-Wächter war schneller), endet grün ohne Bericht, Commit, KI- und Digest-Anstoß. Der Totmann-Ping bleibt.
 - Hand-Start, Wächter-Start und Redeploy laufen immer normal. Unbekannt (Datei unlesbar, Abruf scheitert, Ausnahme) → Lauf normal. Das Skript liest nur und endet immer mit 0.
