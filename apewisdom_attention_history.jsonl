@@ -688,3 +688,12 @@
 {"date":"2026-12-18","ticker":"SHOE","ts_utc":"2026-12-18T12:47:38.396360+00:00","found":false,"mentions":null,"mentions_24h_ago":null,"rank":null,"rank_24h_ago":null,"upvotes":null,"quelle":"apewisdom"}
 {"date":"2026-12-18","ticker":"VEEA","ts_utc":"2026-12-18T12:47:38.396368+00:00","found":false,"mentions":null,"mentions_24h_ago":null,"rank":null,"rank_24h_ago":null,"upvotes":null,"quelle":"apewisdom"}
 {"date":"2026-12-18","ticker":"WOLF","ts_utc":"2026-12-18T12:47:38.396376+00:00","found":true,"mentions":16,"mentions_24h_ago":1,"rank":26,"rank_24h_ago":667,"upvotes":148,"quelle":"apewisdom"}
+{"date":"2026-12-18","ticker":"CABO","ts_utc":"2026-12-19T00:51:52.287670+00:00","found":false,"mentions":null,"mentions_24h_ago":null,"rank":null,"rank_24h_ago":null,"upvotes":null,"quelle":"apewisdom"}
+{"date":"2026-12-18","ticker":"GRPN","ts_utc":"2026-12-19T00:51:52.287711+00:00","found":true,"mentions":1,"mentions_24h_ago":null,"rank":315,"rank_24h_ago":391,"upvotes":2,"quelle":"apewisdom"}
+{"date":"2026-12-18","ticker":"LEU","ts_utc":"2026-12-19T00:51:52.287728+00:00","found":false,"mentions":null,"mentions_24h_ago":null,"rank":null,"rank_24h_ago":null,"upvotes":null,"quelle":"apewisdom"}
+{"date":"2026-12-18","ticker":"NNE","ts_utc":"2026-12-19T00:51:52.287739+00:00","found":false,"mentions":null,"mentions_24h_ago":null,"rank":null,"rank_24h_ago":null,"upvotes":null,"quelle":"apewisdom"}
+{"date":"2026-12-18","ticker":"PLAY","ts_utc":"2026-12-19T00:51:52.287749+00:00","found":false,"mentions":null,"mentions_24h_ago":null,"rank":null,"rank_24h_ago":null,"upvotes":null,"quelle":"apewisdom"}
+{"date":"2026-12-18","ticker":"QDEL","ts_utc":"2026-12-19T00:51:52.287758+00:00","found":false,"mentions":null,"mentions_24h_ago":null,"rank":null,"rank_24h_ago":null,"upvotes":null,"quelle":"apewisdom"}
+{"date":"2026-12-18","ticker":"VOYG","ts_utc":"2026-12-19T00:51:52.287767+00:00","found":false,"mentions":null,"mentions_24h_ago":null,"rank":null,"rank_24h_ago":null,"upvotes":null,"quelle":"apewisdom"}
+{"date":"2026-12-18","ticker":"VUZI","ts_utc":"2026-12-19T00:51:52.287775+00:00","found":false,"mentions":null,"mentions_24h_ago":null,"rank":null,"rank_24h_ago":null,"upvotes":null,"quelle":"apewisdom"}
+{"date":"2026-12-18","ticker":"WGS","ts_utc":"2026-12-19T00:51:52.287783+00:00","found":false,"mentions":null,"mentions_24h_ago":null,"rank":null,"rank_24h_ago":null,"upvotes":null,"quelle":"apewisdom"}
