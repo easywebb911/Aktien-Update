@@ -1,0 +1,51 @@
+Health-Check-Digest 2026-12-19 — vollständig (erstellt 2026-12-19 00:53 UTC)
+
+⚠️ Health-Check-Digest 2026-12-19
+🔴 1 crit · 🟡 1 warn · ✅ 7 ok
+
+State-Fails:
+  • S16: Wahrheits-Abgleich: dieselbe Abweichung in 2 Läufen hintereinander (16×, z. B. ABEO 30.11.2026 vix_level (Werte verdeckt bis Stichtag 1)); 13 Zeilen weichen ab (ABEO 30.11.2026 vix_level (Werte verdeckt bis Stichtag 1), ARAI 30.11.2026 vix_level (Werte verdeckt bis Stichtag 1), CABO 30.11.2026 vix_level (Werte verdeckt bis Stichtag 1)) (3× im 24h-Fenster)
+  • S17: Export-Plausibilität: 1 Zeile(n) mit entry_price ≠ Schluss D (outcome_path), 0 mit Datum an einem Nicht-Handelstag (Preis geprüft 929, mit Kapitalmaßnahme 22, Altbestand Preis 55 / Datum 0) — nur Zählung, keine Werte (3× im 24h-Fenster)
+
+📊 Re-Test-Zähler (§4): n = 365/250 · Export 1637 Zeilen
+🧪 Freeze-Zähler: Setup/Conviction n = 370/250 · Rate 80 Zeilen/8 Handelstage (28T) · KI-Abdeckung (letzter Report-Tag) 10/10
+🔍 Wahrheits-Abgleich: 86 Zeilen · 13 Abweichung · 16 neu-adjustiert · 20 bekannt (geprüft) · 0 unbekannt (Yahoo 0, leer 0) · max |Δ| 261,59 pp · Score-Abgleich 1 Abend(e)/10 Zeilen: 0 mit |Δ| ≥ 0,5, Wechsel 70 0 (Info 0), Rangwechsel max 0
+🏛 Inst-Ownership: läuft · 415 Ticker · 3445 Punkte
+🎯 Options-OI: läuft · 2026-12-18: 9 Ticker mit Kette (von 10) · 258 gesamt · 954 Punkte
+📦 Options-Rohkette: läuft · 420 Ticker-Tage · letzter Tag 2026-12-18: 9 Ticker · Bid&Ask > 0 bei 47 von 51 ATM-nahen Strikes (±10 %)
+📈 Kursverlauf: läuft · 932 Zeilen · jüngster Einstieg 02.12.2026 · letzter Lauf 18.12.2026
+🕐 Minutenkurse: läuft · 453 Einstiege · jüngster Tag 1 17.12.2026 · letzter Lauf 18.12.2026 · 10 ohne Minuten
+🧾 Gewinn-Felder (letzter Bericht 18.12.): Überraschung 9/10 · letzter 8-K-Termin 10/10 · 8-K 14 Tage 10/10
+🕳 Halbzeilen (Kurs-Batch, letzte Zeile ohne Schluss): Postclose 19.12. 00:51 UTC 1,3 % · Premarket 18.12. 12:47 UTC 1,3 % — Hinweis, kein Alarm
+🧩 0 Einträge entfallen: Zeile nicht füllbar (24 h) · 0 in 7 Tagen
+📉 FTD: läuft (no_new_file) · neuestes File cnsfails202611b.zip · 72 Ticker · 496 Punkte · zuletzt verfügbar 2026-12-15
+📋 Reg-SHO: läuft · nasdaq=ok:1 nyse=ok:27 · heute 10 geprüft / 0 none · 954 Punkte
+📰 News-Abdeckung: letzter Lauf Top-10 10/10 · Watchlist 2/2 · Quelle yfinance 0 / RSS 50
+🗣 Reddit-Schatten (ApeWisdom): läuft · 4 Ticker · 20 Punkte
+📡 Abdeckung options_atm: letzter Lauf 5/5
+📡 Abdeckung earnings_date: letzter Lauf 10/10
+📡 Abdeckung earnings_surprise: letzter Lauf 10/10
+ℹ️ reddit_mentions: bekannt tot (siehe open_items: bekannt-tote-quellen-digest)
+ℹ️ fda_calendar: bekannt tot (siehe open_items: bekannt-tote-quellen-digest)
+ℹ️ openinsider: bekannt tot (siehe open_items: bekannt-tote-quellen-digest)
+📡 Abdeckung apewisdom_shadow: letzter Lauf 12/12
+📡 Abdeckungs-Übersicht: 0 von 4 Quellen unter Baseline · 3 bekannt tot (ausgenommen)
+⏰ Überfällig seit 1 Tagen: options-chain-raw-sammelfeld
+🧪 Setup-Edge/Conviction ausgewertet: setup_edge_a: Beleg; setup_edge_b: Unklar; setup_edge_conviction_c: Unklar, Details in eval_results.jsonl
+🧪 KI-Score ausgewertet: ki_score_a: Beleg; ki_score_b: Unklar, Details in eval_results.jsonl
+🧪 Exit-B.1 (§4) ausgewertet: exit_b1_a: nicht belegt (Haupt: Unklar, Sensitivität: Unklar); exit_b1_b: nicht belegt (Haupt: Unklar, Sensitivität: Unklar), Details in eval_results.jsonl
+🧪 Paper C Replikation: n = 270/300
+🧪 Paper C handelbar: wartet auf den Replikationslauf (n ≥ 500 danach)
+🧪 Hypothesen Stufe 2: wartet auf paper_c_replikation, paper_c_handelbar
+🧪 SUW (Einstiegstage): n = 26/60
+📐 Treffer-Score: 10/10 mit Wert (Stand 18.12., vorläufig)
+🧾 Optionen Handelszeit: stillgelegt 16.12.2026 (Wiedervorlage erledigt)
+🔎 Datenprüfung Short Float (18.12.): 0 von 10 auffällig
+🧾 Verwässerung (18.12.): 2 von 10 mit 424B5 · 2 mit 424B · 0 unbekannt
+✅ KI-Schatten v2 (Abend 18.12.): 10/10 aus Haiku
+🛰 Externer Auslöser: letzter extern ausgelöster Wächter-Lauf vor 12 h (18.12. 12:30 UTC, success)
+🗂 Pool-Schatten: läuft · letzter Tag 18.12. · Zeilen 662 · Kandidaten je Tag (Median) 32 · CIK 49/49
+🔎 Sucher-Schatten: läuft · letzter Tag 18.12. (Stichtag 30.11.) · Zeilen 628 · am letzten Tag 68 (A 19 · B 49), davon nicht im Yahoo-Kreis 68
+🤖 Haiku: 9/12 Parse-Fehler (letzter Lauf 22:48 UTC) · 24 h: 58/72 in 6 Läufen
+🗣 ApeWisdom-Schatten: 360/500 Top-10-Einstiege mit Abdeckungs-Angabe (Wiedervorlage bei 500)
+Letzter erfolgreicher Run: 2026-12-19T00:52:32Z
