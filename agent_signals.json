@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-19T08:55:40.343094+01:00",
+  "updated": "2026-12-19T15:11:33.058968+01:00",
   "run_info": {
     "tickers_checked": 12,
     "signals_active": 1,
     "alerts_sent": 0,
-    "elapsed_s": 11.3,
+    "elapsed_s": 12.3,
     "market_phase": "Geschlossen"
   },
   "signals": {
@@ -32,9 +32,9 @@
       "uoa_cp_ratio": 7.041789445486204
     },
     "CABO": {
-      "score": 52,
+      "score": 44,
       "confidence": 70,
-      "drivers": "Volumen 2.9× + Spanne 64.0% + News-KI 22/30: Litigation concerns and NYSE listing notice are negative catalysts, but subscriber loss improvement and established comp",
+      "drivers": "Volumen 2.9× + Spanne 64.0% + News: acquisition",
       "price": 3.78,
       "chg_pct": -0.0,
       "rvol_4d": 2.86,
@@ -46,7 +46,7 @@
       "stocktwits": null,
       "combo_mult": 1.1,
       "active_triggers": 2,
-      "ki_sentiment_source": "llm",
+      "ki_sentiment_source": "keyword",
       "uoa_score": 0,
       "uoa_drivers": [],
       "uoa_atm_ratio": null,
@@ -124,7 +124,7 @@
     "PLAY": {
       "score": 65,
       "confidence": 70,
-      "drivers": "Spanne 17.2% + News: squeeze, short squeeze + FINRA Short-Vol 66% + SEC Form 4",
+      "drivers": "Spanne 17.2% + News: short squeeze, squeeze + FINRA Short-Vol 66% + SEC Form 4",
       "price": 7.89,
       "chg_pct": -0.0,
       "rvol_4d": 0.89,
@@ -143,9 +143,9 @@
       "uoa_cp_ratio": 1.9713518352730528
     },
     "QDEL": {
-      "score": 45,
-      "confidence": 33,
-      "drivers": "Volumen 4.0× + ⚡ Extremes Volumen 4.0×+ + Spanne 10.5%",
+      "score": 53,
+      "confidence": 70,
+      "drivers": "Volumen 4.0× + ⚡ Extremes Volumen 4.0×+ + Spanne 10.5% + News-KI 8/30: Massive stock decline and negative sentiment indicate forced selling rather than short squeeze setup; heavy losses sugge",
       "price": 8.17,
       "chg_pct": 0.0,
       "rvol_4d": 4.01,
@@ -157,7 +157,7 @@
       "stocktwits": null,
       "combo_mult": 1.0,
       "active_triggers": 1,
-      "ki_sentiment_source": "keyword",
+      "ki_sentiment_source": "llm",
       "uoa_score": 0,
       "uoa_drivers": [],
       "uoa_atm_ratio": 0.0,
@@ -185,9 +185,9 @@
       "uoa_cp_ratio": 0.28591232022179863
     },
     "VEEA": {
-      "score": 18,
+      "score": 25,
       "confidence": 33,
-      "drivers": "Spanne 12.7% + News-KI 8/30: Positive commercialization news lacks evidence of significant short interest, high short squeeze catalysts, or dramatic ",
+      "drivers": "Spanne 12.7% + News: merger",
       "price": 2.6,
       "chg_pct": -0.0,
       "rvol_4d": 0.91,
@@ -198,8 +198,8 @@
       "insider_buy": false,
       "stocktwits": null,
       "combo_mult": 1.0,
-      "active_triggers": 0,
-      "ki_sentiment_source": "llm",
+      "active_triggers": 1,
+      "ki_sentiment_source": "keyword",
       "uoa_score": 0,
       "uoa_drivers": [],
       "uoa_atm_ratio": null,
