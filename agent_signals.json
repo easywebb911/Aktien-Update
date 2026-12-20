@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-20T19:23:31.167336+01:00",
+  "updated": "2026-12-20T23:24:29.408164+01:00",
   "run_info": {
     "tickers_checked": 12,
     "signals_active": 1,
     "alerts_sent": 0,
-    "elapsed_s": 9.0,
+    "elapsed_s": 9.2,
     "market_phase": "Geschlossen"
   },
   "signals": {
@@ -32,9 +32,9 @@
       "uoa_cp_ratio": 7.041789445486204
     },
     "CABO": {
-      "score": 47,
-      "confidence": 70,
-      "drivers": "Volumen 2.9× + Spanne 64.0% + News-KI 18/30: Litigation concerns and NYSE listing notice are negative catalysts, but subscriber losses narrowing and lack of extreme ",
+      "score": 25,
+      "confidence": 33,
+      "drivers": "Volumen 2.9× + Spanne 64.0%",
       "price": 3.78,
       "chg_pct": -0.0,
       "rvol_4d": 2.86,
@@ -44,9 +44,9 @@
       "upcoming_event": null,
       "insider_buy": false,
       "stocktwits": null,
-      "combo_mult": 1.1,
-      "active_triggers": 2,
-      "ki_sentiment_source": "llm",
+      "combo_mult": 1.0,
+      "active_triggers": 1,
+      "ki_sentiment_source": "keyword",
       "uoa_score": 0,
       "uoa_drivers": [],
       "uoa_atm_ratio": null,
