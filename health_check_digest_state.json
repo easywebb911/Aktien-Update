@@ -19,14 +19,14 @@
     "ki_sentiment": 0
   },
   "last_seen": {
-    "finra": "2026-12-18T22:48:10Z",
-    "yfinance_singletons": "2026-12-19T00:51:41Z",
+    "finra": "2026-12-20T13:20:23Z",
+    "yfinance_singletons": "2026-12-20T13:20:29Z",
     "stocktwits": "2026-05-18T19:04:11Z",
-    "uoa": "2026-12-18T22:48:19Z",
-    "news_rss": "2026-12-18T22:48:19Z",
-    "edgar_8k": "2026-12-18T22:48:19Z",
-    "edgar_form4": "2026-12-18T22:48:19Z",
-    "edgar_13d_g": "2026-12-18T22:48:19Z",
+    "uoa": "2026-12-20T13:20:30Z",
+    "news_rss": "2026-12-20T13:20:30Z",
+    "edgar_8k": "2026-12-20T13:20:30Z",
+    "edgar_form4": "2026-12-20T13:20:30Z",
+    "edgar_13d_g": "2026-12-20T13:20:30Z",
     "yahoo_screener": "2026-12-19T00:51:32Z",
     "earningswhispers": "2026-05-18T18:58:45Z",
     "yfinance_batch": "2026-12-19T00:51:41Z",
@@ -35,10 +35,10 @@
     "stockanalysis": "2026-06-05T10:18:04Z",
     "quote_proxy": "2026-12-19T00:52:33Z",
     "borrow": "2026-07-31T22:18:32Z",
-    "ki_sentiment": "2026-12-18T22:48:19Z"
+    "ki_sentiment": "2026-12-20T13:20:30Z"
   },
-  "last_digest_sent": "2026-12-19",
-  "last_successful_run": "2026-12-19T14:11:38Z",
+  "last_digest_sent": "2026-12-20",
+  "last_successful_run": "2026-12-20T13:20:30Z",
   "weekly_digest": {
     "last_monday_iso": "2026-12-14",
     "retest_n": 350,
