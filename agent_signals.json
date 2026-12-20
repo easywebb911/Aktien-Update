@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-19T23:09:46.795520+01:00",
+  "updated": "2026-12-20T01:58:42.322007+01:00",
   "run_info": {
     "tickers_checked": 12,
     "signals_active": 1,
     "alerts_sent": 0,
-    "elapsed_s": 7.8,
+    "elapsed_s": 14.0,
     "market_phase": "Geschlossen"
   },
   "signals": {
@@ -32,9 +32,9 @@
       "uoa_cp_ratio": 7.041789445486204
     },
     "CABO": {
-      "score": 52,
+      "score": 44,
       "confidence": 70,
-      "drivers": "Volumen 2.9× + Spanne 64.0% + News-KI 22/30: Litigation concerns and NYSE listing notice are negative catalysts, but subscriber loss improvement and modest revenue p",
+      "drivers": "Volumen 2.9× + Spanne 64.0% + News: acquisition",
       "price": 3.78,
       "chg_pct": -0.0,
       "rvol_4d": 2.86,
@@ -46,7 +46,7 @@
       "stocktwits": null,
       "combo_mult": 1.1,
       "active_triggers": 2,
-      "ki_sentiment_source": "llm",
+      "ki_sentiment_source": "keyword",
       "uoa_score": 0,
       "uoa_drivers": [],
       "uoa_atm_ratio": null,
@@ -124,7 +124,7 @@
     "PLAY": {
       "score": 65,
       "confidence": 70,
-      "drivers": "Spanne 17.2% + News: short squeeze, squeeze + FINRA Short-Vol 66% + SEC Form 4",
+      "drivers": "Spanne 17.2% + News: short squeeze, catalyst + FINRA Short-Vol 66% + SEC Form 4",
       "price": 7.89,
       "chg_pct": -0.0,
       "rvol_4d": 0.89,
@@ -143,9 +143,9 @@
       "uoa_cp_ratio": 1.9713518352730528
     },
     "QDEL": {
-      "score": 53,
-      "confidence": 70,
-      "drivers": "Volumen 4.0× + ⚡ Extremes Volumen 4.0×+ + Spanne 10.5% + News-KI 8/30: Massive stock decline and fundamental problems indicate weak investor interest, not short squeeze pressure from covering",
+      "score": 45,
+      "confidence": 33,
+      "drivers": "Volumen 4.0× + ⚡ Extremes Volumen 4.0×+ + Spanne 10.5%",
       "price": 8.17,
       "chg_pct": 0.0,
       "rvol_4d": 4.01,
@@ -157,7 +157,7 @@
       "stocktwits": null,
       "combo_mult": 1.0,
       "active_triggers": 1,
-      "ki_sentiment_source": "llm",
+      "ki_sentiment_source": "keyword",
       "uoa_score": 0,
       "uoa_drivers": [],
       "uoa_atm_ratio": 0.0,
