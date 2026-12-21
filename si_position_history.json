@@ -3243,6 +3243,12 @@
       "shares_short": 24394749,
       "short_pct_float": 28.77,
       "pub_date": "2026-11-24"
+    },
+    {
+      "settlement_date": "2026-11-30",
+      "shares_short": 20476939,
+      "short_pct_float": 24.15,
+      "pub_date": "2026-12-09"
     }
   ],
   "CABO": [
@@ -5979,6 +5985,12 @@
       "shares_short": 12915234,
       "short_pct_float": 28.56,
       "pub_date": "2026-11-24"
+    },
+    {
+      "settlement_date": "2026-11-30",
+      "shares_short": 13132354,
+      "short_pct_float": 29.04,
+      "pub_date": "2026-12-09"
     }
   ],
   "RGNX": [
@@ -6375,6 +6387,12 @@
       "shares_short": 9691640,
       "short_pct_float": 18.36,
       "pub_date": "2026-10-26"
+    },
+    {
+      "settlement_date": "2026-11-30",
+      "shares_short": 10817080,
+      "short_pct_float": 20.4,
+      "pub_date": "2026-12-09"
     }
   ],
   "PHAT": [
@@ -8826,6 +8844,12 @@
       "shares_short": 38042831,
       "short_pct_float": 28.8,
       "pub_date": "2026-10-26"
+    },
+    {
+      "settlement_date": "2026-11-30",
+      "shares_short": 36134229,
+      "short_pct_float": 24.4,
+      "pub_date": "2026-12-09"
     }
   ],
   "GOGO": [
@@ -9171,6 +9195,12 @@
       "shares_short": 40730221,
       "short_pct_float": 22.93,
       "pub_date": "2026-11-24"
+    },
+    {
+      "settlement_date": "2026-11-30",
+      "shares_short": 43291966,
+      "short_pct_float": 24.37,
+      "pub_date": "2026-12-09"
     }
   ],
   "TSHA": [
@@ -9354,6 +9384,12 @@
       "shares_short": 10327372,
       "short_pct_float": 24.45,
       "pub_date": "2026-11-24"
+    },
+    {
+      "settlement_date": "2026-11-30",
+      "shares_short": 10470594,
+      "short_pct_float": 24.79,
+      "pub_date": "2026-12-09"
     }
   ],
   "SBGI": [
@@ -13482,6 +13518,12 @@
       "shares_short": 3855969,
       "short_pct_float": 21.96,
       "pub_date": "2026-11-24"
+    },
+    {
+      "settlement_date": "2026-11-30",
+      "shares_short": 3518232,
+      "short_pct_float": 20.03,
+      "pub_date": "2026-12-09"
     }
   ],
   "RCAT": [
@@ -13749,6 +13791,12 @@
       "shares_short": 11229246,
       "short_pct_float": 26.83,
       "pub_date": "2026-11-10"
+    },
+    {
+      "settlement_date": "2026-11-30",
+      "shares_short": 13495752,
+      "short_pct_float": 33.13,
+      "pub_date": "2026-12-09"
     }
   ],
   "ZUMZ": [
