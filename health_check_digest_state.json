@@ -11,7 +11,7 @@
     "yahoo_screener": 0,
     "earningswhispers": 0,
     "yfinance_batch": 0,
-    "finviz": 0,
+    "finviz": 1,
     "finnhub": 0,
     "stockanalysis": 0,
     "quote_proxy": 0,
@@ -19,29 +19,29 @@
     "ki_sentiment": 0
   },
   "last_seen": {
-    "finra": "2026-12-20T13:20:23Z",
-    "yfinance_singletons": "2026-12-20T13:20:29Z",
+    "finra": "2026-12-21T15:26:42Z",
+    "yfinance_singletons": "2026-12-21T15:26:48Z",
     "stocktwits": "2026-05-18T19:04:11Z",
-    "uoa": "2026-12-20T13:20:30Z",
-    "news_rss": "2026-12-20T13:20:30Z",
-    "edgar_8k": "2026-12-20T13:20:30Z",
-    "edgar_form4": "2026-12-20T13:20:30Z",
-    "edgar_13d_g": "2026-12-20T13:20:30Z",
-    "yahoo_screener": "2026-12-19T00:51:32Z",
+    "uoa": "2026-12-21T15:26:51Z",
+    "news_rss": "2026-12-21T15:26:51Z",
+    "edgar_8k": "2026-12-21T15:26:51Z",
+    "edgar_form4": "2026-12-21T15:26:51Z",
+    "edgar_13d_g": "2026-12-21T15:26:51Z",
+    "yahoo_screener": "2026-12-21T15:25:11Z",
     "earningswhispers": "2026-05-18T18:58:45Z",
-    "yfinance_batch": "2026-12-19T00:51:41Z",
-    "finviz": "2026-12-19T00:52:32Z",
+    "yfinance_batch": "2026-12-21T15:25:22Z",
+    "finviz": "2026-12-21T15:25:56Z",
     "finnhub": "2026-05-16T08:25:06Z",
     "stockanalysis": "2026-06-05T10:18:04Z",
-    "quote_proxy": "2026-12-19T00:52:33Z",
+    "quote_proxy": "2026-12-21T15:25:57Z",
     "borrow": "2026-07-31T22:18:32Z",
-    "ki_sentiment": "2026-12-20T13:20:30Z"
+    "ki_sentiment": "2026-12-21T15:26:51Z"
   },
-  "last_digest_sent": "2026-12-20",
-  "last_successful_run": "2026-12-20T13:20:30Z",
+  "last_digest_sent": "2026-12-21",
+  "last_successful_run": "2026-12-21T15:26:51Z",
   "weekly_digest": {
-    "last_monday_iso": "2026-12-14",
-    "retest_n": 350,
+    "last_monday_iso": "2026-12-21",
+    "retest_n": 365,
     "open_items_snapshot": {
       "pr532-or0-sibling-bugs": "beobachtet",
       "s6n-90plus-score-bucket-persistence": "offen",
@@ -120,7 +120,6 @@
       "hypothese-entwurf-rvol": "beobachtet",
       "regel-suw-shorts-unter-wasser": "beobachtet",
       "marktkapitalisierung-unplausibel-fgl": "offen",
-      "options-intraday-erster-lauf": "offen",
       "datenpruefung-short-float-auswertung": "beobachtet",
       "digest-startverzug": "beobachtet",
       "zeitplan-verzug-folgen": "offen",
@@ -136,7 +135,9 @@
       "auswertungs-skripte-frist": "offen",
       "finviz-screener-ausfall": "offen",
       "cloudflare-ausloeser-schluessel": "offen",
-      "doppellauf-0712-fubo": "beobachtet"
+      "doppellauf-0712-fubo": "beobachtet",
+      "ki-schatten-v2": "offen",
+      "watchlist-filter-bypass": "offen"
     }
   }
 }
