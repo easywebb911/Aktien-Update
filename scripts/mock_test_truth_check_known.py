@@ -69,7 +69,7 @@ def test_list():
     print("1 Liste")
     raw = json.loads((ROOT / tc.KNOWN_FILE).read_text(encoding="utf-8"))
     items = raw.get("eintraege") or []
-    check("Datei hat Einträge", len(items) == 33, len(items))
+    check("Datei hat Einträge", len(items) == 39, len(items))
     for e in items:
         miss = [k for k in tc.KNOWN_REQUIRED if e.get(k) in (None, "")]
         check(f"Eintrag {e.get('ticker')} {e.get('date')} {e.get('feld')}: Pflichtfelder", not miss, miss)
@@ -172,13 +172,17 @@ def test_plce():
     k = _known()
     rows = [e for e in json.loads((ROOT / tc.KNOWN_FILE).read_text(encoding="utf-8"))["eintraege"]
             if e["ticker"] == "PLCE"]
-    check("9 PLCE-Einträge an 5 Tagen", len(rows) == 9 and len({e["date"] for e in rows}) == 5, len(rows))
+    # 9 Einträge an 5 Tagen (11.12.2026) + 6 an 3 Tagen (08.06., 09.06., 06.07.; Easy-Entscheid 22.12.2026)
+    check("15 PLCE-Einträge an 8 Tagen", len(rows) == 15 and len({e["date"] for e in rows}) == 8, len(rows))
+    neu = [e for e in rows if e["entscheid_datum"] == "2026-12-22"]
+    check("Nachtrag 22.12.: 6 Einträge an 08.06./09.06./06.07.2026",
+          len(neu) == 6 and {e["date"] for e in neu} == {"08.06.2026", "09.06.2026", "06.07.2026"}, len(neu))
     check("nur max_gain_pct / max_drawdown_pct", {e["feld"] for e in rows} == {"max_gain_pct", "max_drawdown_pct"})
     check("alle Einstiege vor 24.10.2026 (kein Blindfenster)",
           all(tuple(map(int, e["date"].split(".")))[::-1] < (2026, 10, 24) for e in rows))
     devs = [{"datei": e["datei"], "ticker": "PLCE", "date": e["date"], "feld": e["feld"],
              "alt": e["alt"], "neu": e["vergleich"], "klasse": "abweichung"} for e in rows]
-    check("alle 9 → bekannt", all(d["klasse"] == "bekannt" for d in tc.apply_known(devs, k, TOL)))
+    check("alle 15 → bekannt", all(d["klasse"] == "bekannt" for d in tc.apply_known(devs, k, TOL)))
     moved = [dict(devs[1], neu=20.0)]
     check("anderer Neuwert (20,0) → wieder abweichung", tc.apply_known(moved, k, TOL)[0]["klasse"] == "abweichung")
     other = [dict(devs[1], date="17.09.2026")]
