@@ -1220,7 +1220,7 @@
    "symbol_geprueft": true
   },
   "DBI": {
-   "abgerufen_utc": "2026-12-16T17:15:48+00:00",
+   "abgerufen_utc": "2026-12-22T02:51:24+00:00",
    "records": [
     {
      "bestand": 5718181,
@@ -3151,6 +3151,48 @@
    ],
    "symbol_geprueft": true
   },
+  "NAVI": {
+   "abgerufen_utc": "2026-12-22T02:51:24+00:00",
+   "records": [
+    {
+     "bestand": 13495752,
+     "revision": null,
+     "settlement_date": "2026-11-30",
+     "split": null
+    },
+    {
+     "bestand": 10988308,
+     "revision": null,
+     "settlement_date": "2026-11-13",
+     "split": null
+    },
+    {
+     "bestand": 11229246,
+     "revision": null,
+     "settlement_date": "2026-10-30",
+     "split": null
+    },
+    {
+     "bestand": 11860140,
+     "revision": null,
+     "settlement_date": "2026-10-15",
+     "split": null
+    },
+    {
+     "bestand": 11585607,
+     "revision": null,
+     "settlement_date": "2026-09-30",
+     "split": null
+    },
+    {
+     "bestand": 12000615,
+     "revision": null,
+     "settlement_date": "2026-09-15",
+     "split": null
+    }
+   ],
+   "symbol_geprueft": true
+  },
   "NGNE": {
    "abgerufen_utc": "2026-12-02T17:01:00+00:00",
    "records": [
@@ -3236,7 +3278,7 @@
    "symbol_geprueft": true
   },
   "NRXP": {
-   "abgerufen_utc": "2026-12-14T16:51:52+00:00",
+   "abgerufen_utc": "2026-12-22T02:51:24+00:00",
    "records": [
     {
      "bestand": 11151200,
@@ -4950,6 +4992,48 @@
     },
     {
      "bestand": 10312316,
+     "revision": null,
+     "settlement_date": "2026-09-15",
+     "split": null
+    }
+   ],
+   "symbol_geprueft": true
+  },
+  "XRX": {
+   "abgerufen_utc": "2026-12-22T02:51:24+00:00",
+   "records": [
+    {
+     "bestand": 58451144,
+     "revision": null,
+     "settlement_date": "2026-11-30",
+     "split": null
+    },
+    {
+     "bestand": 52308175,
+     "revision": null,
+     "settlement_date": "2026-11-13",
+     "split": null
+    },
+    {
+     "bestand": 41921560,
+     "revision": null,
+     "settlement_date": "2026-10-30",
+     "split": null
+    },
+    {
+     "bestand": 37174860,
+     "revision": null,
+     "settlement_date": "2026-10-15",
+     "split": null
+    },
+    {
+     "bestand": 39017744,
+     "revision": null,
+     "settlement_date": "2026-09-30",
+     "split": null
+    },
+    {
+     "bestand": 39871811,
      "revision": null,
      "settlement_date": "2026-09-15",
      "split": null

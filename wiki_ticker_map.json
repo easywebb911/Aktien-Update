@@ -1529,6 +1529,15 @@
     "substrate": "none",
     "reason": "no_p249"
   },
+  "NAVI": {
+    "qid": "Q19903490",
+    "title": "Navient",
+    "resolved_at": "2026-12-22T02:51:34Z",
+    "issuer_verified": true,
+    "company_name_at_resolve": "Navient Holdings, Inc.",
+    "substrate": "en",
+    "reason": null
+  },
   "NGNE": {
     "qid": null,
     "title": null,

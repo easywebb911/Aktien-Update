@@ -1683,6 +1683,12 @@
       "shares_short": 969418,
       "short_pct_float": 21.51,
       "pub_date": "2026-11-24"
+    },
+    {
+      "settlement_date": "2026-11-30",
+      "shares_short": 1137698,
+      "short_pct_float": 25.24,
+      "pub_date": "2026-12-09"
     }
   ],
   "BH-A": [
@@ -4593,6 +4599,12 @@
       "shares_short": 10080407,
       "short_pct_float": 19.92,
       "pub_date": "2026-11-10"
+    },
+    {
+      "settlement_date": "2026-11-30",
+      "shares_short": 9156321,
+      "short_pct_float": 18.09,
+      "pub_date": "2026-12-09"
     }
   ],
   "BMBL": [
@@ -5679,6 +5691,12 @@
       "shares_short": 41921560,
       "short_pct_float": 36.28,
       "pub_date": "2026-11-10"
+    },
+    {
+      "settlement_date": "2026-11-30",
+      "shares_short": 58451144,
+      "short_pct_float": 47.21,
+      "pub_date": "2026-12-09"
     }
   ],
   "CCCC": [
@@ -6096,6 +6114,12 @@
       "shares_short": 44908434,
       "short_pct_float": 22.95,
       "pub_date": "2026-11-10"
+    },
+    {
+      "settlement_date": "2026-11-30",
+      "shares_short": 49525305,
+      "short_pct_float": 25.31,
+      "pub_date": "2026-12-09"
     }
   ],
   "NNE": [
@@ -13950,6 +13974,12 @@
       "shares_short": 7551643,
       "short_pct_float": 17.03,
       "pub_date": "2026-11-10"
+    },
+    {
+      "settlement_date": "2026-11-30",
+      "shares_short": 7046161,
+      "short_pct_float": 15.89,
+      "pub_date": "2026-12-09"
     }
   ],
   "JZ": [
@@ -15155,6 +15185,36 @@
       "settlement_date": "2026-11-30",
       "shares_short": 9537152,
       "short_pct_float": 15.66,
+      "pub_date": "2026-12-09"
+    }
+  ],
+  "DRVN": [
+    {
+      "settlement_date": "2026-10-30",
+      "shares_short": 10727337,
+      "short_pct_float": null,
+      "pub_date": "2026-11-10",
+      "seeded": true
+    },
+    {
+      "settlement_date": "2026-11-30",
+      "shares_short": 10519590,
+      "short_pct_float": 17.58,
+      "pub_date": "2026-12-09"
+    }
+  ],
+  "GOVX": [
+    {
+      "settlement_date": "2026-10-30",
+      "shares_short": 7329,
+      "short_pct_float": null,
+      "pub_date": "2026-11-10",
+      "seeded": true
+    },
+    {
+      "settlement_date": "2026-11-30",
+      "shares_short": 124266,
+      "short_pct_float": 22.79,
       "pub_date": "2026-12-09"
     }
   ]
