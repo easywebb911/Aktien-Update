@@ -1,17 +1,17 @@
 {
-  "updated": "2026-12-22T09:54:55.192828+01:00",
+  "updated": "2026-12-22T15:04:07.612722+01:00",
   "run_info": {
     "tickers_checked": 12,
-    "signals_active": 3,
+    "signals_active": 2,
     "alerts_sent": 0,
-    "elapsed_s": 8.8,
-    "market_phase": "Geschlossen"
+    "elapsed_s": 13.3,
+    "market_phase": "Pre-Market"
   },
   "signals": {
     "ALT": {
-      "score": 45,
+      "score": 53,
       "confidence": 70,
-      "drivers": "Volumen 2.7× + Spanne 14.3% + UOA Call-Vol/OI 3.1× ATM + UOA Call/Put 45.3×",
+      "drivers": "Volumen 2.7× + Spanne 14.3% + News-KI 8/30: Positive regulatory news provides fundamental catalyst but lacks high short interest or institutional crowding typical o + UOA Call-Vol/OI 3.1× ATM + UOA Call/Put 45.3×",
       "price": 1.51,
       "chg_pct": -0.0,
       "rvol_4d": 2.66,
@@ -23,7 +23,7 @@
       "stocktwits": null,
       "combo_mult": 1.0,
       "active_triggers": 1,
-      "ki_sentiment_source": "keyword",
+      "ki_sentiment_source": "llm",
       "uoa_score": 20,
       "uoa_drivers": [
         "UOA Call-Vol/OI 3.1× ATM",
@@ -58,7 +58,7 @@
     "BYND": {
       "score": 28,
       "confidence": 33,
-      "drivers": "Spanne 13.2% + News-KI 8/30: Positive price action undermined by fundamental concerns about leadership instability and competitive weakness, limiting + UOA Call/Put 10.6×",
+      "drivers": "Spanne 13.2% + News-KI 8/30: Positive intraday move undermined by significant leadership turmoil and competitive struggles, suggesting weak fundament + UOA Call/Put 10.6×",
       "price": 7.52,
       "chg_pct": -0.0,
       "rvol_4d": 1.0,
@@ -79,9 +79,9 @@
       "uoa_cp_ratio": 10.628943758573389
     },
     "CARS": {
-      "score": 74,
+      "score": 52,
       "confidence": 33,
-      "drivers": "Volumen 16.4× + 🚀 Massives Volumen 16.4×+ + SEC 8-K + News-KI 2/30: Acquisition announcement signals fundamental change in company ownership/structure, eliminating short-squeeze potential  + UOA Call/Put 62.0×",
+      "drivers": "Volumen 16.4× + 🚀 Massives Volumen 16.4×+ + News-KI 2/30: Acquisition announcement signals company ownership change and likely delisting, eliminating short-squeeze potential as s + UOA Call/Put 62.0×",
       "price": 16.93,
       "chg_pct": 0.0,
       "rvol_4d": 16.38,
@@ -91,8 +91,8 @@
       "upcoming_event": null,
       "insider_buy": false,
       "stocktwits": null,
-      "combo_mult": 1.1,
-      "active_triggers": 2,
+      "combo_mult": 1.0,
+      "active_triggers": 1,
       "ki_sentiment_source": "llm",
       "uoa_score": 10,
       "uoa_drivers": [
@@ -102,13 +102,13 @@
       "uoa_cp_ratio": 62.0
     },
     "DBI": {
-      "score": 30,
-      "confidence": 33,
-      "drivers": "News: earnings beat + FINRA Short-Vol 56%",
+      "score": 40,
+      "confidence": 70,
+      "drivers": "Spanne 8.9% + News: earnings beat + FINRA Short-Vol 56%",
       "price": 3.83,
-      "chg_pct": 0.0,
-      "rvol_4d": 0.0,
-      "rvol_20d": null,
+      "chg_pct": -0.0,
+      "rvol_4d": 0.81,
+      "rvol_20d": 1.08,
       "earnings": "in 93 Tagen (25.03.2027)",
       "fda_date": null,
       "upcoming_event": null,
@@ -144,9 +144,9 @@
       "uoa_cp_ratio": 0.977859778597786
     },
     "NRXP": {
-      "score": 33,
-      "confidence": 70,
-      "drivers": "Volumen 2.0× + Spanne 23.1% + News-KI 8/30: Positive pipeline news and investor focus, but company is pre-revenue biotech with low short interest indicators and no ",
+      "score": 25,
+      "confidence": 33,
+      "drivers": "Volumen 2.0× + Spanne 23.1%",
       "price": 2.52,
       "chg_pct": -0.0,
       "rvol_4d": 1.96,
@@ -158,7 +158,7 @@
       "stocktwits": null,
       "combo_mult": 1.0,
       "active_triggers": 0,
-      "ki_sentiment_source": "llm",
+      "ki_sentiment_source": "keyword",
       "uoa_score": 0,
       "uoa_drivers": [],
       "uoa_atm_ratio": null,
@@ -185,12 +185,14 @@
         "UOA Call/Put 6.2×"
       ],
       "uoa_atm_ratio": null,
-      "uoa_cp_ratio": 6.248502994011976
+      "uoa_cp_ratio": 6.248502994011976,
+      "push_silenced": true,
+      "silenced_reason": "+31% 2T"
     },
     "SERV": {
-      "score": 35,
+      "score": 50,
       "confidence": 33,
-      "drivers": "Spanne 10.9% + News: partnership + UOA Call/Put 27.9×",
+      "drivers": "Spanne 10.9% + News: contract, partnership + UOA Call/Put 27.9×",
       "price": 2.33,
       "chg_pct": -0.0,
       "rvol_4d": 0.96,
@@ -274,7 +276,9 @@
         "UOA Call/Put 4.2×"
       ],
       "uoa_atm_ratio": 12.33048433048433,
-      "uoa_cp_ratio": 4.234298674110258
+      "uoa_cp_ratio": 4.234298674110258,
+      "push_silenced": true,
+      "silenced_reason": "+49% 2T"
     }
   }
 }
