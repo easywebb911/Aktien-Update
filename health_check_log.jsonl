@@ -181,3 +181,4 @@
 {"run_ts": "2026-12-21T18:58:20Z", "run_phase": "ki_agent_tick", "schema_v": 1, "state_fails": [], "provider_fails": []}
 {"run_ts": "2026-12-22T01:26:32Z", "run_phase": "ki_agent_tick", "schema_v": 1, "state_fails": [], "provider_fails": []}
 {"run_ts": "2026-12-22T02:52:11Z", "run_phase": "postclose", "schema_v": 1, "state_fails": [{"id": "S16", "severity": "warn", "detail": "Wahrheits-Abgleich: 84 von 84 Zeilen unbekannt (100 %)"}, {"id": "S17", "severity": "warn", "detail": "Export-Plausibilität: 1 Zeile(n) mit entry_price ≠ Schluss D (outcome_path), 0 mit Datum an einem Nicht-Handelstag (Preis geprüft 939, mit Kapitalmaßnahme 22, Altbestand Preis 55 / Datum 0) — nur Zählung, keine Werte"}], "provider_fails": []}
+{"run_ts": "2026-12-22T02:53:02Z", "run_phase": "ki_agent_tick", "schema_v": 1, "state_fails": [], "provider_fails": []}
