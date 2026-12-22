@@ -182,7 +182,7 @@ def test_plce():
           all(tuple(map(int, e["date"].split(".")))[::-1] < (2026, 10, 24) for e in rows))
     devs = [{"datei": e["datei"], "ticker": "PLCE", "date": e["date"], "feld": e["feld"],
              "alt": e["alt"], "neu": e["vergleich"], "klasse": "abweichung"} for e in rows]
-    check("alle 9 → bekannt", all(d["klasse"] == "bekannt" for d in tc.apply_known(devs, k, TOL)))
+    check("alle 15 → bekannt", all(d["klasse"] == "bekannt" for d in tc.apply_known(devs, k, TOL)))
     moved = [dict(devs[1], neu=20.0)]
     check("anderer Neuwert (20,0) → wieder abweichung", tc.apply_known(moved, k, TOL)[0]["klasse"] == "abweichung")
     other = [dict(devs[1], date="17.09.2026")]
