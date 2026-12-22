@@ -364,6 +364,72 @@
    "grund": "Yahoo-Reihe vermutlich defekt, nicht bestätigt; keine Zeile in laufenden Tests (Einstiege Mai/Juni 2026; Neuberechnung liefert für alle PLCE-Zeilen identisch max_gain 14,94 / max_drawdown −23,92)",
    "verweis": "S16-Fund Wahrheits-Abgleich 10.12.2026 (Läufe 2026-12-10T11:11:45Z und 2026-12-11T11:58:42Z, je 9 Zeilen, Werte gleich); Easy-Entscheid 11.12.2026, Muster KPTI",
    "entscheid_datum": "2026-12-11"
+  },
+  {
+   "datei": "export",
+   "ticker": "PLCE",
+   "date": "08.06.2026",
+   "feld": "max_gain_pct",
+   "alt": 13.66,
+   "vergleich": 14.94,
+   "grund": "Yahoo-Reihe vermutlich defekt, nicht bestätigt; keine Zeile in laufenden Tests (Einstiege Juni/Juli 2026, vor dem Blindfenster; Neuberechnung liefert für alle PLCE-Zeilen identisch max_gain 14,94 / max_drawdown −23,92 — dasselbe Muster wie die 9 PLCE-Zeilen vom 11.12.2026)",
+   "verweis": "S16-Fund Wahrheits-Abgleich (Läufe 2026-12-16T10:08:55Z, 2026-12-17T03:08:38Z, 2026-12-18T02:01:37Z, 2026-12-22T03:45:06Z, je 3 Einstiege / 6 Zeilen); Easy-Entscheid 22.12.2026, Muster PLCE 11.12.2026",
+   "entscheid_datum": "2026-12-22"
+  },
+  {
+   "datei": "export",
+   "ticker": "PLCE",
+   "date": "08.06.2026",
+   "feld": "max_drawdown_pct",
+   "alt": -22.76,
+   "vergleich": -23.92,
+   "grund": "Yahoo-Reihe vermutlich defekt, nicht bestätigt; keine Zeile in laufenden Tests (Einstiege Juni/Juli 2026, vor dem Blindfenster; Neuberechnung liefert für alle PLCE-Zeilen identisch max_gain 14,94 / max_drawdown −23,92 — dasselbe Muster wie die 9 PLCE-Zeilen vom 11.12.2026)",
+   "verweis": "S16-Fund Wahrheits-Abgleich (Läufe 2026-12-16T10:08:55Z, 2026-12-17T03:08:38Z, 2026-12-18T02:01:37Z, 2026-12-22T03:45:06Z, je 3 Einstiege / 6 Zeilen); Easy-Entscheid 22.12.2026, Muster PLCE 11.12.2026",
+   "entscheid_datum": "2026-12-22"
+  },
+  {
+   "datei": "export",
+   "ticker": "PLCE",
+   "date": "09.06.2026",
+   "feld": "max_gain_pct",
+   "alt": 13.11,
+   "vergleich": 14.94,
+   "grund": "Yahoo-Reihe vermutlich defekt, nicht bestätigt; keine Zeile in laufenden Tests (Einstiege Juni/Juli 2026, vor dem Blindfenster; Neuberechnung liefert für alle PLCE-Zeilen identisch max_gain 14,94 / max_drawdown −23,92 — dasselbe Muster wie die 9 PLCE-Zeilen vom 11.12.2026)",
+   "verweis": "S16-Fund Wahrheits-Abgleich (Läufe 2026-12-16T10:08:55Z, 2026-12-17T03:08:38Z, 2026-12-18T02:01:37Z, 2026-12-22T03:45:06Z, je 3 Einstiege / 6 Zeilen); Easy-Entscheid 22.12.2026, Muster PLCE 11.12.2026",
+   "entscheid_datum": "2026-12-22"
+  },
+  {
+   "datei": "export",
+   "ticker": "PLCE",
+   "date": "09.06.2026",
+   "feld": "max_drawdown_pct",
+   "alt": -24.04,
+   "vergleich": -23.92,
+   "grund": "Yahoo-Reihe vermutlich defekt, nicht bestätigt; keine Zeile in laufenden Tests (Einstiege Juni/Juli 2026, vor dem Blindfenster; Neuberechnung liefert für alle PLCE-Zeilen identisch max_gain 14,94 / max_drawdown −23,92 — dasselbe Muster wie die 9 PLCE-Zeilen vom 11.12.2026)",
+   "verweis": "S16-Fund Wahrheits-Abgleich (Läufe 2026-12-16T10:08:55Z, 2026-12-17T03:08:38Z, 2026-12-18T02:01:37Z, 2026-12-22T03:45:06Z, je 3 Einstiege / 6 Zeilen); Easy-Entscheid 22.12.2026, Muster PLCE 11.12.2026",
+   "entscheid_datum": "2026-12-22"
+  },
+  {
+   "datei": "export",
+   "ticker": "PLCE",
+   "date": "06.07.2026",
+   "feld": "max_gain_pct",
+   "alt": 15.57,
+   "vergleich": 14.94,
+   "grund": "Yahoo-Reihe vermutlich defekt, nicht bestätigt; keine Zeile in laufenden Tests (Einstiege Juni/Juli 2026, vor dem Blindfenster; Neuberechnung liefert für alle PLCE-Zeilen identisch max_gain 14,94 / max_drawdown −23,92 — dasselbe Muster wie die 9 PLCE-Zeilen vom 11.12.2026)",
+   "verweis": "S16-Fund Wahrheits-Abgleich (Läufe 2026-12-16T10:08:55Z, 2026-12-17T03:08:38Z, 2026-12-18T02:01:37Z, 2026-12-22T03:45:06Z, je 3 Einstiege / 6 Zeilen); Easy-Entscheid 22.12.2026, Muster PLCE 11.12.2026",
+   "entscheid_datum": "2026-12-22"
+  },
+  {
+   "datei": "export",
+   "ticker": "PLCE",
+   "date": "06.07.2026",
+   "feld": "max_drawdown_pct",
+   "alt": -21.86,
+   "vergleich": -23.92,
+   "grund": "Yahoo-Reihe vermutlich defekt, nicht bestätigt; keine Zeile in laufenden Tests (Einstiege Juni/Juli 2026, vor dem Blindfenster; Neuberechnung liefert für alle PLCE-Zeilen identisch max_gain 14,94 / max_drawdown −23,92 — dasselbe Muster wie die 9 PLCE-Zeilen vom 11.12.2026)",
+   "verweis": "S16-Fund Wahrheits-Abgleich (Läufe 2026-12-16T10:08:55Z, 2026-12-17T03:08:38Z, 2026-12-18T02:01:37Z, 2026-12-22T03:45:06Z, je 3 Einstiege / 6 Zeilen); Easy-Entscheid 22.12.2026, Muster PLCE 11.12.2026",
+   "entscheid_datum": "2026-12-22"
   }
  ]
 }
