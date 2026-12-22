@@ -155,6 +155,9 @@ Anker.
 
 *(Einträge ab 17.11.2026 kommen aus `handover_eintraege/` (eine Datei je PR), neueste zuerst; ältere Einträge stehen darunter.)*
 
+### 22.12.2026 — Replikation: Notiz zu Tag 10 im Rolling-Fenster
+- `#813` (Branch `claude/tag10-notiz-q7v3`): reine Doku. Technische Notiz 22.12.2026 als eigener Abschnitt nach dem Replikations-Block (Block-MD5 unverändert `f25028a1…`): der letzte Rolling-Lauf liest Tag 10 am Abend von Tag 10, ab Tag 11 nicht mehr neu; bekannte Fälle ADTN 03.12. und FLWS 04.12.2026 (nur Größenklassen); Verdikt nutzt die Export-Werte unverändert, Behebung erst nach dem Autorun. Andere laufende Tests lesen das Feld nicht aus dem Export. Neues open_item `rolling-tag10-nicht-endgueltig`.
+
 ### 22.12.2026 — Wahrheits-Abgleich: drei weitere PLCE-Einstiege als „bekannt (geprüft)“
 - `#812` (Branch `claude/plce-bekannt-nachtrag-r5w2`): Easy-Entscheid 22.12.2026. `truth_check_known.json` bekommt 6 Einträge (PLCE, Einstiege 08.06., 09.06., 06.07.2026, je `max_gain_pct` und `max_drawdown_pct`). Dasselbe Muster wie die 9 PLCE-Zeilen vom 11.12.2026: die Neuberechnung liefert für alle 8 PLCE-Einstiege bis 06.07.2026 dieselben zwei Werte (14,94 / −23,92); die vier späteren PLCE-Einstiege stimmen. Alle drei Einstiege liegen vor dem Blindfenster (`provenance` backfill), keine Zeile in laufenden Tests. Die Zeilen standen in den Läufen vom 16., 17., 18. und 22.12.2026 gelistet als Abweichung und hielten S16 rot („dieselbe Abweichung in 2 Läufen“); laut Zählung waren sie schon seit 10.12.2026 dabei, dort in der Liste gekürzt.
 - Kein gespeicherter Wert wird geändert. Ein Eintrag greift nur, solange gespeicherter und neu berechneter Wert innerhalb der Toleranz passen; ändert sich einer, kommt der volle Alarm zurück. Gegenprobe am Log des Laufs 2026-12-22T03:45:06Z: die 6 PLCE-Zeilen werden „bekannt“, FLWS 04.12. und ADTN 03.12. (`max_gain_pct`) bleiben Abweichung.
