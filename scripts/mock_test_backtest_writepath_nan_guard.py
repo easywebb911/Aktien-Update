@@ -137,13 +137,32 @@ def _baseline_stock(**overrides):
     return stock
 
 
+def _recent_trading_evening():
+    """Postclose-Abend (22:00 ET) eines US-Handelstags vor 7–14 Tagen.
+
+    Bis 22.12.2026 stand hier fest der 21.09.2026; der Schreibpfad entfernt
+    Einträge, die älter als 90 Tage sind, also schlug der Test ab dem
+    21.12.2026 fehl (Eintrag sofort wieder gelöscht). Das Datum hängt deshalb
+    an der echten Uhr und bleibt immer im 90-Tage-Fenster."""
+    from datetime import timedelta
+    try:
+        import config as _cfg
+        feiertage = set(getattr(_cfg, "US_MARKET_HOLIDAYS", ()) or ())
+    except Exception:  # noqa: BLE001
+        feiertage = set()
+    d = datetime.now(ET).date() - timedelta(days=7)
+    while d.weekday() >= 5 or d in feiertage or d.isoformat() in feiertage:
+        d -= timedelta(days=1)
+    return datetime(d.year, d.month, d.day, 22, 0, tzinfo=ET)
+
+
 def _run_append(top10, *, safe_float_fn=None, now_et=None):
     """Ruft den ECHTEN Schreibpfad ``_append_backtest_entries`` in einem
     isolierten Tempdir auf und gibt die geschriebenen Einträge zurück."""
     if safe_float_fn is None:
         safe_float_fn = _real_safe_float
     if now_et is None:
-        now_et = datetime(2026, 9, 21, 22, 0, tzinfo=ET)  # postclose, Montag
+        now_et = _recent_trading_evening()
     report_date = now_et.strftime("%d.%m.%Y")
     for s in top10:
         s.setdefault("bar_date", now_et.strftime("%Y-%m-%d"))
