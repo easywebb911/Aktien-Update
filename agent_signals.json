@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-23T11:00:42.546494+01:00",
+  "updated": "2026-12-23T14:52:10.153192+01:00",
   "run_info": {
     "tickers_checked": 12,
     "signals_active": 3,
     "alerts_sent": 0,
-    "elapsed_s": 7.5,
+    "elapsed_s": 9.8,
     "market_phase": "Pre-Market"
   },
   "signals": {
@@ -28,7 +28,7 @@
       "uoa_drivers": [
         "UOA Call/Put 9.0×"
       ],
-      "uoa_atm_ratio": 0.4205686630369026,
+      "uoa_atm_ratio": 0.2753103776013306,
       "uoa_cp_ratio": 8.950029052876236
     },
     "BAND": {
@@ -51,13 +51,13 @@
       "uoa_drivers": [
         "UOA Call/Put 8.6×"
       ],
-      "uoa_atm_ratio": 1.1159420289855073,
+      "uoa_atm_ratio": 0.1905940594059406,
       "uoa_cp_ratio": 8.571428571428571
     },
     "BKKT": {
-      "score": 80,
+      "score": 88,
       "confidence": 70,
-      "drivers": "Kurs +18.4% + Spanne 13.0% + FINRA Short-Vol 87% + SEC Form 4 + UOA Call/Put 15.0×",
+      "drivers": "Kurs +18.4% + Spanne 13.0% + News-KI 8/30: Analyst valuation cuts and cost restructuring suggest weak fundamentals and declining investor sentiment, unfavorable co + FINRA Short-Vol 87% + SEC Form 4 + UOA Call/Put 15.0×",
       "price": 2.25,
       "chg_pct": 18.42,
       "rvol_4d": 0.92,
@@ -69,7 +69,7 @@
       "stocktwits": null,
       "combo_mult": 1.0,
       "active_triggers": 1,
-      "ki_sentiment_source": "keyword",
+      "ki_sentiment_source": "llm",
       "uoa_score": 10,
       "uoa_drivers": [
         "UOA Call/Put 15.0×"
@@ -162,9 +162,9 @@
       "uoa_cp_ratio": 0.38235294117647056
     },
     "SHOE": {
-      "score": 40,
-      "confidence": 70,
-      "drivers": "Kurs +2.3% + Spanne 5.1% + News: contract",
+      "score": 25,
+      "confidence": 33,
+      "drivers": "Kurs +2.3% + Spanne 5.1%",
       "price": 12.37,
       "chg_pct": 2.32,
       "rvol_4d": 0.76,
@@ -175,7 +175,7 @@
       "insider_buy": false,
       "stocktwits": null,
       "combo_mult": 1.0,
-      "active_triggers": 1,
+      "active_triggers": 0,
       "ki_sentiment_source": "keyword",
       "uoa_score": 0,
       "uoa_drivers": [],
@@ -185,7 +185,7 @@
     "UAMY": {
       "score": 80,
       "confidence": 70,
-      "drivers": "Kurs +36.2% + Spanne 9.7% + News-KI 18/30: Moderate positive sentiment from sector momentum and geopolitical tailwinds, but limited by mixed individual stock perfo + UOA Call-Vol/OI 3.3× ATM + UOA Call/Put 6.6×",
+      "drivers": "Kurs +36.2% + Spanne 9.7% + News-KI 18/30: Moderate positive sentiment from price recovery and geopolitical supply concerns, but low short interest context and mix + UOA Call-Vol/OI 3.3× ATM + UOA Call/Put 6.6×",
       "price": 2.97,
       "chg_pct": 36.24,
       "rvol_4d": 0.81,
@@ -209,7 +209,7 @@
     "UUUU": {
       "score": 55,
       "confidence": 70,
-      "drivers": "Kurs +4.6% + Spanne 13.2% + SEC Form 4 + UOA Call-Vol/OI 4.1× ATM + UOA Call/Put 8.0×",
+      "drivers": "Kurs +4.6% + Spanne 13.2% + SEC Form 4 + UOA Call-Vol/OI 3.0× ATM + UOA Call/Put 8.0×",
       "price": 6.09,
       "chg_pct": 4.64,
       "rvol_4d": 0.79,
@@ -224,10 +224,10 @@
       "ki_sentiment_source": "keyword",
       "uoa_score": 20,
       "uoa_drivers": [
-        "UOA Call-Vol/OI 4.1× ATM",
+        "UOA Call-Vol/OI 3.0× ATM",
         "UOA Call/Put 8.0×"
       ],
-      "uoa_atm_ratio": 4.078898225957049,
+      "uoa_atm_ratio": 3.020048392671967,
       "uoa_cp_ratio": 8.02099927588704
     },
     "VEEA": {
