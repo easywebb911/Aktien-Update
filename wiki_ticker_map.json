@@ -989,6 +989,15 @@
     "substrate": "none",
     "reason": "no_p249"
   },
+  "FLO": {
+    "qid": "Q5462295",
+    "title": "Flowers_Foods",
+    "resolved_at": "2026-12-23T01:43:01Z",
+    "issuer_verified": true,
+    "company_name_at_resolve": "Flowers Foods, Inc.",
+    "substrate": "en",
+    "reason": null
+  },
   "FLWS": {
     "qid": "Q4545752",
     "title": "1-800-Flowers.com,_Inc.",
@@ -2266,6 +2275,15 @@
     "company_name_at_resolve": "Upwork Inc.",
     "substrate": "en",
     "reason": null
+  },
+  "UUUU": {
+    "qid": null,
+    "title": null,
+    "resolved_at": "2026-12-23T01:43:01Z",
+    "issuer_verified": false,
+    "company_name_at_resolve": "Energy Fuels Inc.",
+    "substrate": "none",
+    "reason": "no_p249"
   },
   "UWMC": {
     "qid": "Q106024170",
