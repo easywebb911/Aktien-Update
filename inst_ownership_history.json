@@ -480,6 +480,11 @@
       "date": "2026-12-16",
       "inst_ownership": 1.22754,
       "insider_ownership": 0.00916
+    },
+    {
+      "date": "2026-12-23",
+      "inst_ownership": 1.22752,
+      "insider_ownership": 0.00916
     }
   ],
   "INR": [
@@ -5504,6 +5509,11 @@
       "date": "2026-12-22",
       "inst_ownership": 0.82704,
       "insider_ownership": 0.02982
+    },
+    {
+      "date": "2026-12-23",
+      "inst_ownership": 0.82742,
+      "insider_ownership": 0.02982
     }
   ],
   "SNDX": [
@@ -6454,6 +6464,11 @@
     {
       "date": "2026-12-16",
       "inst_ownership": 0.93469,
+      "insider_ownership": 0.34458
+    },
+    {
+      "date": "2026-12-23",
+      "inst_ownership": 0.93605006,
       "insider_ownership": 0.34458
     }
   ],
@@ -7592,6 +7607,11 @@
     {
       "date": "2026-12-22",
       "inst_ownership": 1.39345,
+      "insider_ownership": 0.021389998
+    },
+    {
+      "date": "2026-12-23",
+      "inst_ownership": 1.39342,
       "insider_ownership": 0.021389998
     }
   ],
@@ -9062,6 +9082,11 @@
     {
       "date": "2026-12-22",
       "inst_ownership": 1.1929699,
+      "insider_ownership": 0.01762
+    },
+    {
+      "date": "2026-12-23",
+      "inst_ownership": 1.19296,
       "insider_ownership": 0.01762
     }
   ],
@@ -11616,6 +11641,11 @@
     {
       "date": "2026-12-22",
       "inst_ownership": 0.93458,
+      "insider_ownership": 0.08028
+    },
+    {
+      "date": "2026-12-23",
+      "inst_ownership": 0.93547994,
       "insider_ownership": 0.08028
     }
   ],
@@ -16286,6 +16316,11 @@
       "date": "2026-12-17",
       "inst_ownership": 1.05962,
       "insider_ownership": 0.04002
+    },
+    {
+      "date": "2026-12-23",
+      "inst_ownership": 1.06019,
+      "insider_ownership": 0.04002
     }
   ],
   "STOK": [
@@ -17527,6 +17562,11 @@
       "date": "2026-12-22",
       "inst_ownership": 1.20734,
       "insider_ownership": 0.06503
+    },
+    {
+      "date": "2026-12-23",
+      "inst_ownership": 1.20727,
+      "insider_ownership": 0.06503
     }
   ],
   "GRRR": [
@@ -17923,6 +17963,11 @@
     {
       "date": "2026-12-22",
       "inst_ownership": 0.75357,
+      "insider_ownership": 0.01166
+    },
+    {
+      "date": "2026-12-23",
+      "inst_ownership": 0.75303,
       "insider_ownership": 0.01166
     }
   ],
