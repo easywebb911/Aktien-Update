@@ -1,6 +1,6 @@
 {
  "export_lines_seen": 1658,
- "last_run_ts": "2026-12-23T03:14:05Z",
+ "last_run_ts": "2026-12-24T03:06:20Z",
  "recheck": [
   "export|FLWS|04.12.2026",
   "export|ADTN|03.12.2026",
@@ -42,10 +42,11 @@
   "export|PLCE|08.06.2026",
   "export|PLCE|09.06.2026",
   "export|PLCE|06.07.2026",
-  "export|SBGI|10.11.2026"
+  "export|SBGI|10.11.2026",
+  "export|WEN|05.11.2026"
  ],
  "retry": [],
- "rotation_pos": 330,
+ "rotation_pos": 340,
  "schema_v": 1,
  "score_abgleich_abende": [
   "2026-11-17T04:09:37Z",
@@ -84,7 +85,8 @@
   "2026-12-17T01:54:31Z",
   "2026-12-18T00:58:26Z",
   "2026-12-19T00:51:48Z",
-  "2026-12-22T02:51:18Z"
+  "2026-12-22T02:51:18Z",
+  "2026-12-23T01:42:40Z"
  ],
  "shadow_checked": [
   "exit_shadow|AI|01.07.2026",
