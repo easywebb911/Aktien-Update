@@ -723,3 +723,8 @@
 {"schema_v": 1, "run_ts": "2026-12-24T01:48:39Z", "ticker": "CORZW", "reason": "nonfinite_cell", "dropped_day": "2026-12-21 00:00:00", "missing_cells": ["Volume", "High", "Low", "Close"], "n_days": null, "window": null}
 {"schema_v": 1, "run_ts": "2026-12-24T01:48:39Z", "ticker": "CORZW", "reason": "nonfinite_cell", "dropped_day": "2026-12-22 00:00:00", "missing_cells": ["Volume", "High", "Low", "Close"], "n_days": null, "window": null}
 {"schema_v": 1, "run_ts": "2026-12-24T01:48:39Z", "ticker": "CORZW", "reason": "insufficient_valid_days", "dropped_day": null, "missing_cells": [], "n_days": 1, "window": 5}
+{"schema_v": 1, "run_ts": "2026-12-24T13:54:56Z", "ticker": "CORZW", "reason": "nonfinite_cell", "dropped_day": "2026-12-17 00:00:00", "missing_cells": ["Volume", "High", "Low", "Close"], "n_days": null, "window": null}
+{"schema_v": 1, "run_ts": "2026-12-24T13:54:56Z", "ticker": "CORZW", "reason": "nonfinite_cell", "dropped_day": "2026-12-18 00:00:00", "missing_cells": ["Volume", "High", "Low", "Close"], "n_days": null, "window": null}
+{"schema_v": 1, "run_ts": "2026-12-24T13:54:56Z", "ticker": "CORZW", "reason": "nonfinite_cell", "dropped_day": "2026-12-21 00:00:00", "missing_cells": ["Volume", "High", "Low", "Close"], "n_days": null, "window": null}
+{"schema_v": 1, "run_ts": "2026-12-24T13:54:56Z", "ticker": "CORZW", "reason": "nonfinite_cell", "dropped_day": "2026-12-22 00:00:00", "missing_cells": ["Volume", "High", "Low", "Close"], "n_days": null, "window": null}
+{"schema_v": 1, "run_ts": "2026-12-24T13:54:56Z", "ticker": "CORZW", "reason": "insufficient_valid_days", "dropped_day": null, "missing_cells": [], "n_days": 1, "window": 5}

@@ -380,7 +380,7 @@
    "symbol_geprueft": true
   },
   "AMC": {
-   "abgerufen_utc": "2026-12-23T13:51:02+00:00",
+   "abgerufen_utc": "2026-12-24T13:55:08+00:00",
    "records": [
     {
      "bestand": 36166894,
@@ -2180,48 +2180,6 @@
      "bestand": 10021299,
      "revision": null,
      "settlement_date": "2026-08-31",
-     "split": null
-    }
-   ],
-   "symbol_geprueft": true
-  },
-  "GLOB": {
-   "abgerufen_utc": "2026-11-24T05:29:41+00:00",
-   "records": [
-    {
-     "bestand": 10995198,
-     "revision": null,
-     "settlement_date": "2026-10-30",
-     "split": null
-    },
-    {
-     "bestand": 8516948,
-     "revision": null,
-     "settlement_date": "2026-10-15",
-     "split": null
-    },
-    {
-     "bestand": 11871899,
-     "revision": null,
-     "settlement_date": "2026-09-30",
-     "split": null
-    },
-    {
-     "bestand": 11086817,
-     "revision": null,
-     "settlement_date": "2026-09-15",
-     "split": null
-    },
-    {
-     "bestand": 7946514,
-     "revision": null,
-     "settlement_date": "2026-08-31",
-     "split": null
-    },
-    {
-     "bestand": 7692806,
-     "revision": null,
-     "settlement_date": "2026-08-14",
      "split": null
     }
    ],
@@ -4622,7 +4580,7 @@
    "symbol_geprueft": true
   },
   "VEEA": {
-   "abgerufen_utc": "2026-12-23T13:51:02+00:00",
+   "abgerufen_utc": "2026-12-24T13:55:08+00:00",
    "records": [
     {
      "bestand": 141126,
@@ -4658,48 +4616,6 @@
      "bestand": 1216996,
      "revision": null,
      "settlement_date": "2026-09-15",
-     "split": null
-    }
-   ],
-   "symbol_geprueft": true
-  },
-  "VNET": {
-   "abgerufen_utc": "2026-11-24T05:29:41+00:00",
-   "records": [
-    {
-     "bestand": 46026467,
-     "revision": null,
-     "settlement_date": "2026-10-30",
-     "split": null
-    },
-    {
-     "bestand": 47966889,
-     "revision": null,
-     "settlement_date": "2026-10-15",
-     "split": null
-    },
-    {
-     "bestand": 44027107,
-     "revision": null,
-     "settlement_date": "2026-09-30",
-     "split": null
-    },
-    {
-     "bestand": 39568859,
-     "revision": null,
-     "settlement_date": "2026-09-15",
-     "split": null
-    },
-    {
-     "bestand": 39560058,
-     "revision": null,
-     "settlement_date": "2026-08-31",
-     "split": null
-    },
-    {
-     "bestand": 38349925,
-     "revision": null,
-     "settlement_date": "2026-08-14",
      "split": null
     }
    ],
