@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-24T11:34:38.745904+01:00",
+  "updated": "2026-12-24T14:56:09.888199+01:00",
   "run_info": {
     "tickers_checked": 12,
-    "signals_active": 2,
+    "signals_active": 1,
     "alerts_sent": 0,
-    "elapsed_s": 9.2,
+    "elapsed_s": 11.9,
     "market_phase": "Pre-Market"
   },
   "signals": {
@@ -76,9 +76,9 @@
       "uoa_cp_ratio": 7.9921259842519685
     },
     "NNE": {
-      "score": 28,
+      "score": 20,
       "confidence": 33,
-      "drivers": "Spanne 11.8% + News-KI 8/30: Positive regulatory and business developments, but lacks short-squeeze catalysts like high short interest, sudden stock  + UOA Call/Put 3.1×",
+      "drivers": "Spanne 11.8% + UOA Call/Put 3.1×",
       "price": 7.72,
       "chg_pct": -0.0,
       "rvol_4d": 0.67,
@@ -90,7 +90,7 @@
       "stocktwits": null,
       "combo_mult": 1.0,
       "active_triggers": 0,
-      "ki_sentiment_source": "llm",
+      "ki_sentiment_source": "keyword",
       "uoa_score": 10,
       "uoa_drivers": [
         "UOA Call/Put 3.1×"
@@ -99,9 +99,9 @@
       "uoa_cp_ratio": 3.109433962264151
     },
     "NUAI": {
-      "score": 86,
+      "score": 55,
       "confidence": 70,
-      "drivers": "Volumen 4.8× + ⚡ Extremes Volumen 4.8×+ + Spanne 18.9% + SEC 8-K + News-KI 8/30: Positive fundamental news (major contract) typically attracts institutional buyers rather than triggering short squeezes + UOA Call/Put 2.6×",
+      "drivers": "Volumen 4.8× + ⚡ Extremes Volumen 4.8×+ + Spanne 18.9% + UOA Call/Put 2.6×",
       "price": 5.72,
       "chg_pct": -0.0,
       "rvol_4d": 4.77,
@@ -111,9 +111,9 @@
       "upcoming_event": null,
       "insider_buy": false,
       "stocktwits": null,
-      "combo_mult": 1.1,
-      "active_triggers": 2,
-      "ki_sentiment_source": "llm",
+      "combo_mult": 1.0,
+      "active_triggers": 1,
+      "ki_sentiment_source": "keyword",
       "uoa_score": 10,
       "uoa_drivers": [
         "UOA Call/Put 2.6×"
@@ -164,9 +164,9 @@
       "uoa_cp_ratio": 1.8058035714285714
     },
     "RETO": {
-      "score": 58,
-      "confidence": 70,
-      "drivers": "Volumen 14.0× + 🚀 Massives Volumen 14.0×+ + Spanne 88.0% + News-KI 8/30: Share consolidation and direct offering dilute shareholder value and are negative signals for short-squeeze potential, t",
+      "score": 50,
+      "confidence": 33,
+      "drivers": "Volumen 14.0× + 🚀 Massives Volumen 14.0×+ + Spanne 88.0%",
       "price": 5.0,
       "chg_pct": 0.0,
       "rvol_4d": 13.98,
@@ -178,16 +178,16 @@
       "stocktwits": null,
       "combo_mult": 1.0,
       "active_triggers": 1,
-      "ki_sentiment_source": "llm",
+      "ki_sentiment_source": "keyword",
       "uoa_score": 0,
       "uoa_drivers": [],
       "uoa_atm_ratio": null,
       "uoa_cp_ratio": null
     },
     "SDHC": {
-      "score": 35,
-      "confidence": 33,
-      "drivers": "Spanne 20.8% + FINRA Short-Vol 100%",
+      "score": 43,
+      "confidence": 70,
+      "drivers": "Spanne 20.8% + News-KI 8/30: Routine quarterly earnings announcements show no catalysts for short squeeze; fundamentals-focused content lacks extreme + FINRA Short-Vol 100%",
       "price": 7.38,
       "chg_pct": 0.0,
       "rvol_4d": 0.47,
@@ -199,7 +199,7 @@
       "stocktwits": null,
       "combo_mult": 1.0,
       "active_triggers": 0,
-      "ki_sentiment_source": "keyword",
+      "ki_sentiment_source": "llm",
       "uoa_score": 0,
       "uoa_drivers": [],
       "uoa_atm_ratio": null,
