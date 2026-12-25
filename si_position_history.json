@@ -1575,6 +1575,12 @@
       "shares_short": 36166894,
       "short_pct_float": 4.07,
       "pub_date": "2026-12-09"
+    },
+    {
+      "settlement_date": "2026-12-15",
+      "shares_short": 36352816,
+      "short_pct_float": 4.1,
+      "pub_date": "2026-12-24"
     }
   ],
   "TTEC": [
@@ -3261,6 +3267,12 @@
       "shares_short": 20476939,
       "short_pct_float": 24.15,
       "pub_date": "2026-12-09"
+    },
+    {
+      "settlement_date": "2026-12-15",
+      "shares_short": 20075255,
+      "short_pct_float": 23.67,
+      "pub_date": "2026-12-24"
     }
   ],
   "CABO": [
@@ -4893,6 +4905,12 @@
       "shares_short": 40786038,
       "short_pct_float": 32.63,
       "pub_date": "2026-12-09"
+    },
+    {
+      "settlement_date": "2026-12-15",
+      "shares_short": 43681973,
+      "short_pct_float": 34.95,
+      "pub_date": "2026-12-24"
     }
   ],
   "WEN": [
@@ -8250,6 +8268,12 @@
       "shares_short": 4019029,
       "short_pct_float": 15.6,
       "pub_date": "2026-12-09"
+    },
+    {
+      "settlement_date": "2026-12-15",
+      "shares_short": 4180067,
+      "short_pct_float": 16.23,
+      "pub_date": "2026-12-24"
     }
   ],
   "DMRC": [
@@ -10014,6 +10038,12 @@
       "shares_short": 30973890,
       "short_pct_float": 34.44,
       "pub_date": "2026-12-09"
+    },
+    {
+      "settlement_date": "2026-12-15",
+      "shares_short": 33809754,
+      "short_pct_float": 37.6,
+      "pub_date": "2026-12-24"
     }
   ],
   "HIVE": [
@@ -12393,6 +12423,12 @@
       "shares_short": 18525139,
       "short_pct_float": 16.83,
       "pub_date": "2026-12-09"
+    },
+    {
+      "settlement_date": "2026-12-15",
+      "shares_short": 20172973,
+      "short_pct_float": 18.32,
+      "pub_date": "2026-12-24"
     }
   ],
   "SFIX": [
@@ -14070,6 +14106,12 @@
       "shares_short": 98195525,
       "short_pct_float": 26.62,
       "pub_date": "2026-12-09"
+    },
+    {
+      "settlement_date": "2026-12-15",
+      "shares_short": 100792724,
+      "short_pct_float": 27.32,
+      "pub_date": "2026-12-24"
     }
   ],
   "AEVA": [
@@ -14703,6 +14745,12 @@
       "shares_short": 68294962,
       "short_pct_float": 26.02,
       "pub_date": "2026-12-09"
+    },
+    {
+      "settlement_date": "2026-12-15",
+      "shares_short": 65115377,
+      "short_pct_float": 24.81,
+      "pub_date": "2026-12-24"
     }
   ],
   "INFQ": [
@@ -14883,6 +14931,12 @@
       "shares_short": 2399275,
       "short_pct_float": 21.41,
       "pub_date": "2026-12-09"
+    },
+    {
+      "settlement_date": "2026-12-15",
+      "shares_short": 2361761,
+      "short_pct_float": 21.08,
+      "pub_date": "2026-12-24"
     }
   ],
   "RETO": [
@@ -15210,6 +15264,12 @@
       "shares_short": 11588971,
       "short_pct_float": 23.16,
       "pub_date": "2026-12-09"
+    },
+    {
+      "settlement_date": "2026-12-15",
+      "shares_short": 13352925,
+      "short_pct_float": 26.69,
+      "pub_date": "2026-12-24"
     }
   ],
   "TMC": [
