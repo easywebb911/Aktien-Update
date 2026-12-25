@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-25T11:34:13.288096+01:00",
+  "updated": "2026-12-25T14:50:36.203624+01:00",
   "run_info": {
     "tickers_checked": 12,
     "signals_active": 0,
     "alerts_sent": 0,
-    "elapsed_s": 10.5,
+    "elapsed_s": 22.3,
     "market_phase": "Pre-Market"
   },
   "signals": {
@@ -30,6 +30,29 @@
       ],
       "uoa_atm_ratio": 0.4943934760448522,
       "uoa_cp_ratio": 3.788983050847458
+    },
+    "BTDR": {
+      "score": 28,
+      "confidence": 33,
+      "drivers": "Spanne 11.9% + News-KI 8/30: Massive accounting loss reversal and analyst downgrade significantly weaken short-squeeze potential despite being a Bitc + UOA Call/Put 7.0×",
+      "price": 3.45,
+      "chg_pct": 0.0,
+      "rvol_4d": 0.79,
+      "rvol_20d": 0.63,
+      "earnings": "in 48 Tagen (11.02.2027)",
+      "fda_date": null,
+      "upcoming_event": null,
+      "insider_buy": false,
+      "stocktwits": null,
+      "combo_mult": 1.0,
+      "active_triggers": 0,
+      "ki_sentiment_source": "llm",
+      "uoa_score": 10,
+      "uoa_drivers": [
+        "UOA Call/Put 7.0×"
+      ],
+      "uoa_atm_ratio": 0.8104956268221575,
+      "uoa_cp_ratio": 7.049632352941177
     },
     "CURV": {
       "score": 35,
@@ -97,27 +120,6 @@
       ],
       "uoa_atm_ratio": null,
       "uoa_cp_ratio": 3.589442815249267
-    },
-    "EVEX": {
-      "score": 25,
-      "confidence": 33,
-      "drivers": "Volumen 2.3× + Spanne 13.9%",
-      "price": 1.34,
-      "chg_pct": 0.0,
-      "rvol_4d": 2.27,
-      "rvol_20d": 2.12,
-      "earnings": "in 80 Tagen (15.03.2027)",
-      "fda_date": null,
-      "upcoming_event": null,
-      "insider_buy": false,
-      "stocktwits": null,
-      "combo_mult": 1.0,
-      "active_triggers": 1,
-      "ki_sentiment_source": "keyword",
-      "uoa_score": 0,
-      "uoa_drivers": [],
-      "uoa_atm_ratio": null,
-      "uoa_cp_ratio": 0.182648401826484
     },
     "INSG": {
       "score": 50,
@@ -187,7 +189,7 @@
     "PLAY": {
       "score": 50,
       "confidence": 70,
-      "drivers": "Spanne 10.8% + News: squeeze, short squeeze + SEC Form 4",
+      "drivers": "Spanne 10.8% + News: short squeeze, squeeze + SEC Form 4",
       "price": 9.44,
       "chg_pct": -0.0,
       "rvol_4d": 0.53,
