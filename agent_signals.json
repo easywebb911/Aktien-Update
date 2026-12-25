@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-25T18:46:24.194356+01:00",
+  "updated": "2026-12-25T23:56:21.582594+01:00",
   "run_info": {
     "tickers_checked": 12,
     "signals_active": 0,
     "alerts_sent": 0,
-    "elapsed_s": 8.1,
-    "market_phase": "Regulär"
+    "elapsed_s": 16.1,
+    "market_phase": "After-Hours"
   },
   "signals": {
     "AMC": {
@@ -32,9 +32,9 @@
       "uoa_cp_ratio": 3.788983050847458
     },
     "BTDR": {
-      "score": 20,
+      "score": 35,
       "confidence": 33,
-      "drivers": "Spanne 11.9% + UOA Call/Put 7.0×",
+      "drivers": "Spanne 11.9% + News: short interest + UOA Call/Put 7.0×",
       "price": 3.45,
       "chg_pct": 0.0,
       "rvol_4d": 0.79,
@@ -45,7 +45,7 @@
       "insider_buy": false,
       "stocktwits": null,
       "combo_mult": 1.0,
-      "active_triggers": 0,
+      "active_triggers": 1,
       "ki_sentiment_source": "keyword",
       "uoa_score": 10,
       "uoa_drivers": [
