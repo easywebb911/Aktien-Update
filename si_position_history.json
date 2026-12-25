@@ -8244,6 +8244,12 @@
       "shares_short": 4129409,
       "short_pct_float": 16.08,
       "pub_date": "2026-10-26"
+    },
+    {
+      "settlement_date": "2026-11-30",
+      "shares_short": 4019029,
+      "short_pct_float": 15.6,
+      "pub_date": "2026-12-09"
     }
   ],
   "DMRC": [
@@ -10617,6 +10623,12 @@
       "shares_short": 2362722,
       "short_pct_float": 16.58,
       "pub_date": "2026-11-10"
+    },
+    {
+      "settlement_date": "2026-11-30",
+      "shares_short": 2188935,
+      "short_pct_float": 15.36,
+      "pub_date": "2026-12-09"
     }
   ],
   "BIRD": [
