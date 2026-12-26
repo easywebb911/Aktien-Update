@@ -650,12 +650,75 @@ def test_j_nachtlauf_vix():
                                      0.02) is None)
 
 
+def test_k_entry_day_missing():
+    """27.12.2026 (open_item truth-check-einstiegstag-fehlt): fehlt der
+    Einstiegstag in der Kursreihe (Reihe beginnt später / Tag fehlt), wäre das
+    Fenster "erste 11 Zeilen ab D" ein anderes Fenster. Dann werden max_gain /
+    max_drawdown nicht nachgerechnet -- nicht prüfbar statt Fehlalarm (PLCE)."""
+    i = DAYS.index(ENTRY)
+    good = expected_row("AAA", ENTRY)
+    # (1) Reihe von AAA beginnt 3 Handelstage NACH dem Einstieg.
+    w_late = {**WORLD, "AAA": [dict(r) for r in WORLD["AAA"] if r["d"] >= DAYS[i + 3]]}
+    line, _, _ = _run([good], [], Fetcher(world=w_late))
+    check("k: Reihe beginnt später → keine Abweichung",
+          line["abweichung"] == 0 and line["abweichungen"] == [], line["abweichungen"])
+    check("k: als 'Einstiegstag fehlt' gezählt und gelistet",
+          line["einstiegstag_fehlt"] == 1 and line["einstiegstag_fehlt_zeilen"]
+          == [{"ticker": "AAA", "date": good["date"]}], line)
+    check("k: VIX/Regime derselben Zeile weiter verglichen (Zeile zählt als stimmt)",
+          line["stimmt"] == 1 and line["felder_verglichen"] == 2, line)
+    # Gegenprobe: OHNE die Korrektur wäre genau diese Zeile ein Fehlalarm gewesen
+    # (Fenster ab D+3 liefert andere max-Werte als das gespeicherte ab D).
+    rows = [r for r in w_late["AAA"]][:11]
+    check("k: Gegenprobe -- das verschobene Fenster ergäbe andere Werte",
+          tc._max_gain(rows) != good["max_gain_pct"]
+          or tc._max_drawdown(rows) != good["max_drawdown_pct"])
+    # (2) Nur max-Felder gespeichert → nichts vergleichbar → nicht_pruefbar,
+    #     NICHT 'unbekannt' (sonst zählte es in die Unbekannt-Warnung von S16).
+    only_max = {k: v for k, v in good.items()
+                if k in ("ticker", "date", "provenance", "entry_price",
+                         "max_gain_pct", "max_drawdown_pct")}
+    line, _, _ = _run([only_max], [], Fetcher(world=w_late))
+    check("k: nur max-Felder → nicht_pruefbar, nicht unbekannt",
+          line["nicht_pruefbar"] == 1 and line["unbekannt"]["ausdruecklich_leer"] == 0
+          and line["abweichung"] == 0, line)
+    # (3) Genau der Einstiegstag fehlt (Loch in der Reihe).
+    w_hole = {**WORLD, "AAA": [dict(r) for r in WORLD["AAA"] if r["d"] != ENTRY]}
+    line, _, _ = _run([good], [], Fetcher(world=w_hole))
+    check("k: Loch am Einstiegstag → keine Abweichung, gezählt",
+          line["abweichung"] == 0 and line["einstiegstag_fehlt"] == 1, line)
+    # (4) KEIN Stummschalten: Einstiegstag vorhanden + falscher Wert → Alarm wie bisher.
+    bad = dict(good, max_gain_pct=round(good["max_gain_pct"] + 5.0, 2))
+    line, _, _ = _run([bad], [], Fetcher())
+    check("k: Einstiegstag vorhanden, falscher Wert → Abweichung bleibt",
+          line["abweichung"] == 1 and line["einstiegstag_fehlt"] == 0
+          and line["abweichungen"][0]["feld"] == "max_gain_pct", line["abweichungen"])
+    # Digest-Zeile: sichtbar, wenn > 0; sonst unverändert.
+    import health_check as hc
+    with tempfile.TemporaryDirectory() as td:
+        lp = pathlib.Path(td) / "log.jsonl"
+        base = {"run_ts": "2026-12-27T03:00:00Z", "n_zeilen": 5, "abweichung": 0,
+                "neu_adjustiert": 0, "unbekannt": {}}
+        lp.write_text(json.dumps(dict(base, einstiegstag_fehlt=2)) + "\n")
+        with_ef = hc.truth_check_digest_line(lp)
+        lp.write_text(json.dumps(base) + "\n")
+        without = hc.truth_check_digest_line(lp)
+    check("k: Digest nennt '2 Einstiegstag fehlt', ohne Zähler unverändert",
+          "2 Einstiegstag fehlt (max-Felder nicht prüfbar)" in with_ef
+          and "Einstiegstag" not in without, (with_ef, without))
+    # (5) Normalfall unverändert.
+    line, _, _ = _run([good], [], Fetcher())
+    check("k: Normalfall unverändert (stimmt, Zähler 0)",
+          line["stimmt"] == 1 and line["einstiegstag_fehlt"] == 0
+          and line["einstiegstag_fehlt_zeilen"] == [], line)
+
+
 def run_all() -> int:
     for t in (test_a_correct, test_b_manipulated, test_c_split, test_d_rate_limit,
               test_e_delisted, test_f_bootstrap, test_first_run_and_rotation,
               test_read_only, test_mirror_vs_production, test_s16, test_digest_budget,
               test_g_runtime_rule, test_h_regime_runtime, test_i_settled_reference,
-              test_j_nachtlauf_vix):
+              test_j_nachtlauf_vix, test_k_entry_day_missing):
         print(t.__name__)
         t()
     print()

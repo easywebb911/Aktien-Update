@@ -844,10 +844,14 @@ def truth_check_digest_line(path=None) -> str:
         rl = f", Rate-Limit {u_rl}" if u_rl else ""
         n_bek = int(ln.get("bekannt") or 0)
         bek = f"{n_bek} bekannt (geprüft) · " if n_bek else ""
+        # Einstiegstag fehlt in der Kursreihe (27.12.2026): max-Felder dort nicht
+        # nachgerechnet -- sichtbar, aber kein Alarm.
+        n_ef = int(ln.get("einstiegstag_fehlt") or 0)
+        ef = f"{n_ef} Einstiegstag fehlt (max-Felder nicht prüfbar) · " if n_ef else ""
         return (f"🔍 Wahrheits-Abgleich: {int(ln.get('n_zeilen') or 0)} Zeilen · "
                 f"{int(ln.get('abweichung') or 0)} Abweichung · "
                 f"{int(ln.get('neu_adjustiert') or 0)} neu-adjustiert · "
-                f"{bek}"
+                f"{bek}{ef}"
                 f"{u_yahoo + u_leer + u_rl} unbekannt (Yahoo {u_yahoo}, leer {u_leer}{rl}) · "
                 f"max |Δ| {md_txt}" + _score_check_digest_suffix(ln.get("score_abgleich")))
     except Exception:  # pragma: no cover — nie den Digest brechen

@@ -4590,6 +4590,14 @@ Preis-Felder, **keine** Bootstrap-Zeilen. Abweichung → Dividende/Split im
 Fenster (aus derselben Kursabfrage, ``actions=True``)? ja → ``neu_adjustiert``,
 sonst ``abweichung``.
 
+**Einstiegstag fehlt (seit 27.12.2026):** `max_gain_pct`/`max_drawdown_pct` werden nur
+nachgerechnet, wenn der Einstiegstag selbst in Yahoos Reihe steht. Beginnt die Reihe später
+(oder fehlt genau dieser Tag), wäre „die ersten 11 Zeilen ab D“ ein anderes Fenster (Beleg PLCE,
+8 Einstiege mit denselben Vergleichswerten) → Felder nicht verglichen, Zählung
+`einstiegstag_fehlt` + Liste (Ticker, Datum) im Log, Digest „N Einstiegstag fehlt“; ist sonst
+nichts vergleichbar, zählt die Zeile als `nicht_pruefbar`. Kein Alarm; steht der Tag in der Reihe,
+gilt alles wie bisher.
+
 **Referenz-Grenze (seit 12.11.2026, #682):** verglichen wird nur gegen Tageszeilen
 ``<= trading_date.last_settled_close_date`` (Close endgültig ab 07:00 ET des Folgetags),
 nicht mehr ``last_final_close_date`` (16:20 ET) — der Lauf 18:07 ET hätte sonst teils gegen

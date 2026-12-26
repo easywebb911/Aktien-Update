@@ -280,7 +280,15 @@ def recompute_backtest(row: dict, s: Series | None, spy: Series | None,
         # max_gain / max_drawdown nur bei Einträgen > 14 Kalendertage.
         if (today - edate).days > 14:
             win = [r for r in s.own if edate <= r["d"] <= final_cut][:11]
-            if len(win) >= 2:
+            # Einstiegstag muss selbst in der Reihe stehen (27.12.2026, open_item
+            # truth-check-einstiegstag-fehlt): beginnt Yahoos Reihe später (oder
+            # fehlt genau dieser Tag), wäre "die ersten 11 Zeilen ab D" ein ANDERES
+            # Fenster -- alle älteren Einstiege desselben Tickers bekämen dieselben
+            # Vergleichswerte (Beleg PLCE, 8 Einstiege 06.05.-06.07.2026). Dann
+            # nicht nachrechnen: "nicht prüfbar" statt Fehlalarm.
+            if (win and win[0]["d"] != edate) or (not win and s.own):
+                out["_einstiegstag_fehlt"] = True
+            elif len(win) >= 2:
                 span = (win[0]["d"], win[-1]["d"])
                 cands_g = [_max_gain(win[:k]) for k in range(2, len(win) + 1)]
                 cands_d = [_max_drawdown(win[:k]) for k in range(2, len(win) + 1)]
@@ -838,6 +846,7 @@ def run(now: datetime, root: pathlib.Path = ROOT, fetch_fn=None, *,
     devs_all, max_d, n_cmp_total = [], None, 0
     runtime_notes: list = []
     recheck, retry = [], []
+    entry_missing: list = []
     for k, (datei, r) in scope.items():
         t = r.get("ticker")
         if t in delisted:
@@ -854,8 +863,14 @@ def run(now: datetime, root: pathlib.Path = ROOT, fetch_fn=None, *,
         n_cmp, devs, md = compare_row(datei, r, rec, series, tol, notes=runtime_notes)
         devs = apply_known(devs, known, tol)
         n_cmp_total += n_cmp
+        if rec.get("_einstiegstag_fehlt"):
+            # Nur Zählung + Ticker/Datum (kein Kurs, kein Ergebnisfeld).
+            entry_missing.append({"ticker": t, "date": r.get("date")})
         if n_cmp == 0:
-            unk["ausdruecklich_leer"] += 1
+            if rec.get("_einstiegstag_fehlt"):
+                cnt["nicht_pruefbar"] += 1
+            else:
+                unk["ausdruecklich_leer"] += 1
             continue
         if md is not None:
             max_d = md if max_d is None else max(max_d, md)
@@ -910,6 +925,10 @@ def run(now: datetime, root: pathlib.Path = ROOT, fetch_fn=None, *,
         # Bestätigungen über die Laufzeit-Regel (vix_level/market_regime) mit
         # Spanne -- Beleg, dass kein Feld pauschal ausgenommen ist (Fix 10.11.2026).
         "laufzeit_regel": runtime_notes[:MAX_DEVIATIONS_LOGGED],
+        # Zeilen, deren Einstiegstag in der Kursreihe fehlt: max_gain/max_drawdown
+        # dort nicht nachgerechnet (nicht prüfbar, kein Alarm). Zählung + Liste.
+        "einstiegstag_fehlt": len(entry_missing),
+        "einstiegstag_fehlt_zeilen": entry_missing[:MAX_DEVIATIONS_LOGGED],
         "rotation": rotation,
         "ticker_geprueft": sorted(t for t in need),
         "ticker_unbekannt": {t: v for t, v in sorted(unknown.items()) if t in need},
@@ -944,6 +963,7 @@ def main(argv=None) -> int:
           f"{line['bekannt']} bekannt (geprüft) · "
           f"unbekannt Yahoo {u['yahoo_fehler']} / leer {u['ausdruecklich_leer']} / "
           f"Rate-Limit {u['rate_limit']} · nicht prüfbar {line['nicht_pruefbar']} · "
+          f"Einstiegstag fehlt {line['einstiegstag_fehlt']} · "
           f"max |Δ| {line['max_abs_delta']}")
     for d in line["abweichungen"]:
         # Blindfenster-Einstiege (Easy-Entscheid 13.12.2026): im Log ohne Werte —
