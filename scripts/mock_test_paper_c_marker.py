@@ -82,7 +82,7 @@ def _row(stock, phase):
         gr._REPORT_RUN_PHASE = orig
 
 
-TEXT = "Spanne: Replikation nicht bestätigt · ab Einstieg: Test läuft, ~Feb."
+TEXT = "Spanne: Replikation nicht bestätigt · ab Einstieg: Test läuft, ~Jan."
 
 
 def test_row_rendering():
@@ -206,7 +206,7 @@ def test_position_peak_line_js():
     check("null-tolerant „—“", ": '—';" in GR_SRC)
     check("Tooltip-Text ohne Beleg-Behauptung",
           "Bester gemessener Stand ab deinem Einstiegskurs. Kein belegter Vorteil — "
-          "handelbare Variante: Test läuft (~Dez.); Ausstiegsregel unbelegt." in GR_SRC
+          "handelbare Variante: Test läuft (~Ende Jan.); Ausstiegsregel unbelegt." in GR_SRC
           and "Gipfel ist das belegte" not in GR_SRC)
     check("in buildPositionStatus eingebaut", "const peakLine = _psPeakLine(pos);" in GR_SRC
           and "${{peakLine}}" in GR_SRC)

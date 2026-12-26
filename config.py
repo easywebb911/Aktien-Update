@@ -2405,8 +2405,10 @@ SCORE_STATUS_LABELS = {
     # Gipfel-Bericht): der Beleg misst max_gain_pct = Spanne laufendes Tief →
     # Hoch INKLUSIVE Einstiegstag, nicht den Gewinn ab Einstiegskurs. Die
     # handelbare Variante ist eingefroren (Freeze „Paper C handelbar“,
-    # 12.11.2026) und wird mit der Replikation ausgewertet. eval_results.jsonl
-    # und Verdikt bleiben unverändert — nur die Anzeige ändert sich.
+    # 12.11.2026) und wird NACH der Replikation ausgewertet (Auslöser n ≥ 500).
+    # 27.12.2026: Replikation der Spanne am 25.12.2026 „Unklar“ — Status und
+    # Texte nennen das; bleibt BLAU, weil der handelbare Test läuft.
+    # eval_results.jsonl und Verdikt bleiben unverändert — nur die Anzeige ändert sich.
     # GRÜN-REGEL (unverändert): "validated" NUR mit `eval_ref` auf eine
     # eval_results-Zeile mit verdict "Beleg" (Wächter test_15/test_17 in
     # scripts/mock_test_score_status_badges.py). Heute ist GRÜN unvergeben.
@@ -2414,9 +2416,9 @@ SCORE_STATUS_LABELS = {
     # Rein Anzeige — kein Score-/Filter-/Push-Effekt.
     "paper_c": {
         "status":      "Replikation nicht bestätigt (Unklar, 25.12.2026) · "
-                       "handelbare Variante: Test läuft, ~Mitte Feb. 2027",
+                       "handelbare Variante: Test läuft, ~Ende Jan. 2027",
         "status_kind": "pending",
-        "status_date": "2026-12-27",
+        "status_date": "2026-12-25",
         "review_by":   None,
         "review_cond": "erster Befund 07.11.2026 nur für die Spanne Tief→Hoch "
                        "inkl. Einstiegstag (AUC 0,61 [0,56–0,66], n=668, "
@@ -2424,8 +2426,8 @@ SCORE_STATUS_LABELS = {
                        "Unklar (AUC 0,49 [0,42–0,56], n=310) — der erste Befund "
                        "hat sich nicht wiederholt; kein Beleg für Gewinn ab "
                        "Einstieg. Handelbare Variante eingefroren 12.11.2026, "
-                       "Auslöser n ≥ 500 (Stand 26.12.: 310; Schätzung ~Mitte "
-                       "Feb. 2027, nicht bindend)",
+                       "Auslöser n ≥ 500 (Stand 26.12.: 310; Schätzung ~Ende "
+                       "Jan. 2027, nicht bindend)",
         "eval_ref":    {"file": "eval_results.jsonl", "test_id": "paper_c_gipfel"},
     },
     # Hypothesen-Runde November 2026, Stufe 1 (Einstiege 21.07.–23.10.2026,
@@ -2536,7 +2538,7 @@ PAPER_C_BADGE = {
     # eval_results `paper_c_replikation_gipfel`). Kein „höher = größere
     # Spanne“ mehr; der Punkt bleibt blau (handelbarer Test läuft).
     "text": "Spanne: Replikation nicht bestätigt · "
-            "ab Einstieg: Test läuft, ~Feb.",
+            "ab Einstieg: Test läuft, ~Jan.",
 }
 
 # Kopfzeile im Konfidenz-Panel (Produkt-Text, einfache Sprache). Zahlen nur
@@ -2545,7 +2547,7 @@ PAPER_C_BADGE = {
 # eval_results.jsonl (Zeilen = ausgewertete Bestätigungstests, verdict
 # „Beleg“, jüngstes evaluated_at) — Teil B 13.11.2026, statt fester „4“.
 # PFLEGE: Der feste Satzteil nennt die Ziele der „Beleg“-Zeilen in
-# eval_results (Stand 08.12.2026: Gipfel-Ziele paper_c_gipfel, hi_s1;
+# eval_results (Stand 27.12.2026: Gipfel-Ziele paper_c_gipfel, hi_s1;
 # 5-Tage-Treffer setup_edge_a, ki_score_a; je 1 Fenster; 10-Tage-Rendite
 # „Unklar“). Kommt ein neuer Beleg oder eine Replikation dazu, Text anpassen.
 # 27.12.2026: Replikation Paper C (paper_c_replikation_gipfel) „Unklar“ ergänzt.
@@ -2556,7 +2558,7 @@ VALIDATION_SUMMARY_TEXT = (
     "die Rendite nach 10 Tagen, Conviction ohne belegten Mehrwert. Paper C: "
     "der erste Befund zur Spanne hat sich auf neuen Daten nicht wiederholt "
     "(Replikation 25.12.2026: Unklar); handelbare Variante (ab "
-    "Einstiegskurs) Schätzung ~Mitte Feb. 2027. H-I: Bestätigung und "
+    "Einstiegskurs) Schätzung ~Ende Jan. 2027. H-I: Bestätigung und "
     "Rendite-Test laufen. Exit-B.1 „Unklar“ — Nachfolger-Test läuft (n=500, "
     "Schätzung ~Mitte 2027). Kein Kaufsignal."
 )

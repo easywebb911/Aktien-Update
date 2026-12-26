@@ -132,7 +132,12 @@ def test_02_03_paused_with_trigger_reached():
            "⏸ Freeze-Auto-Lauf pausiert (Grund: Rendite-Diagnose)" in body, body[-600:])
     for label in ("Setup-Edge/Conviction:", "KI-Score:", "Exit-B.1 (§4):"):
         _check(f"03 Zähler-Zeile läuft weiter ({label})", f"🧪 {label} n = " in body, body[-600:])
-    _check("03 nirgends „ausgewertet“", "ausgewertet:" not in body)
+    # Nur die drei pausierten Familien prüfen: der Digest liest eval_results.jsonl
+    # des Repos, dort steht seit 25.12.2026 die Zeile „Paper C Replikation
+    # ausgewertet“ (anderer Auslöser, nicht Teil dieser Pause) — der alte
+    # Vergleich auf den ganzen Text war seitdem auf main rot.
+    for label in ("Setup-Edge/Conviction", "KI-Score", "Exit-B.1 (§4)"):
+        _check(f"03 nicht „ausgewertet“ ({label})", f"{label} ausgewertet:" not in body)
 
 
 def test_04_pause_line_survives_counter_crash():
