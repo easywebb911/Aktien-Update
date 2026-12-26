@@ -2413,18 +2413,19 @@ SCORE_STATUS_LABELS = {
     # `eval_ref` bleibt als Verweis auf den formalen Befund stehen (färbt nicht).
     # Rein Anzeige — kein Score-/Filter-/Push-Effekt.
     "paper_c": {
-        "status":      "Test läuft · handelbare Variante (ab Einstiegskurs), "
-                       "Auswertung ~Ende Jan. 2027",
+        "status":      "Replikation nicht bestätigt (Unklar, 25.12.2026) · "
+                       "handelbare Variante: Test läuft, ~Mitte Feb. 2027",
         "status_kind": "pending",
-        "status_date": "2026-11-13",
+        "status_date": "2026-12-27",
         "review_by":   None,
-        "review_cond": "formaler Beleg 07.11.2026 nur für die Spanne Tief→Hoch "
+        "review_cond": "erster Befund 07.11.2026 nur für die Spanne Tief→Hoch "
                        "inkl. Einstiegstag (AUC 0,61 [0,56–0,66], n=668, "
-                       "1 Fenster) — kein Beleg für Gewinn ab Einstieg. "
-                       "Handelbare Variante eingefroren 12.11.2026, Auslöser seit "
-                       "13.11. n ≥ 500 (Schätzung ~Ende Jan. 2027, nicht "
-                       "bindend); Replikation der Spanne bei n ≥ 300 (Schätzung "
-                       "~Dez. 2026)",
+                       "1 Fenster). Replikation auf neuen Daten 25.12.2026: "
+                       "Unklar (AUC 0,49 [0,42–0,56], n=310) — der erste Befund "
+                       "hat sich nicht wiederholt; kein Beleg für Gewinn ab "
+                       "Einstieg. Handelbare Variante eingefroren 12.11.2026, "
+                       "Auslöser n ≥ 500 (Stand 26.12.: 310; Schätzung ~Mitte "
+                       "Feb. 2027, nicht bindend)",
         "eval_ref":    {"file": "eval_results.jsonl", "test_id": "paper_c_gipfel"},
     },
     # Hypothesen-Runde November 2026, Stufe 1 (Einstiege 21.07.–23.10.2026,
@@ -2530,8 +2531,12 @@ PAPER_C_BADGE = {
     "status_key": "paper_c",
     # Kurz gehalten: 2 Zeilen auf dem iPhone bei Standardschrift (15 px,
     # 375–390 px Breite, Playwright-gemessen 12.11.2026).
-    "text": "höher = größere Spanne inkl. Einstiegstag · "
-            "ab Einstieg: Test läuft, ~Jan.",
+    # 27.12.2026 (Easy-Entscheid): Replikation der Spanne am 25.12.2026
+    # ausgewertet — Verdikt „Unklar“ (AUC 0,49 [0,42–0,56], n = 310,
+    # eval_results `paper_c_replikation_gipfel`). Kein „höher = größere
+    # Spanne“ mehr; der Punkt bleibt blau (handelbarer Test läuft).
+    "text": "Spanne: Replikation nicht bestätigt · "
+            "ab Einstieg: Test läuft, ~Feb.",
 }
 
 # Kopfzeile im Konfidenz-Panel (Produkt-Text, einfache Sprache). Zahlen nur
@@ -2543,13 +2548,15 @@ PAPER_C_BADGE = {
 # eval_results (Stand 08.12.2026: Gipfel-Ziele paper_c_gipfel, hi_s1;
 # 5-Tage-Treffer setup_edge_a, ki_score_a; je 1 Fenster; 10-Tage-Rendite
 # „Unklar“). Kommt ein neuer Beleg oder eine Replikation dazu, Text anpassen.
+# 27.12.2026: Replikation Paper C (paper_c_replikation_gipfel) „Unklar“ ergänzt.
 VALIDATION_SUMMARY_TEXT = (
     "Stand {stand}: {n_tests} Bestätigungstests ausgewertet, {belege} "
     "— je 1 Fenster: Gipfel-Ziele (Hoch ≥ 30 %) und 5-Tage-Treffer "
     "(Setup, KI: nach 5 Handelstagen mindestens 5 % im Plus); kein Beleg für "
     "die Rendite nach 10 Tagen, Conviction ohne belegten Mehrwert. Paper C: "
-    "Replikation der Spanne Schätzung ~Dez. 2026, handelbare Variante (ab "
-    "Einstiegskurs) Schätzung ~Ende Jan. 2027. H-I: Bestätigung und "
+    "der erste Befund zur Spanne hat sich auf neuen Daten nicht wiederholt "
+    "(Replikation 25.12.2026: Unklar); handelbare Variante (ab "
+    "Einstiegskurs) Schätzung ~Mitte Feb. 2027. H-I: Bestätigung und "
     "Rendite-Test laufen. Exit-B.1 „Unklar“ — Nachfolger-Test läuft (n=500, "
     "Schätzung ~Mitte 2027). Kein Kaufsignal."
 )

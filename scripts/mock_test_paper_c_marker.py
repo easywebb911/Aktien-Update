@@ -82,7 +82,7 @@ def _row(stock, phase):
         gr._REPORT_RUN_PHASE = orig
 
 
-TEXT = "höher = größere Spanne inkl. Einstiegstag · ab Einstieg: Test läuft, ~Jan."
+TEXT = "Spanne: Replikation nicht bestätigt · ab Einstieg: Test läuft, ~Feb."
 
 
 def test_row_rendering():
