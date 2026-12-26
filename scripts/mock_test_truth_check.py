@@ -687,6 +687,25 @@ def test_k_entry_day_missing():
     line, _, _ = _run([good], [], Fetcher(world=w_hole))
     check("k: Loch am Einstiegstag → keine Abweichung, gezählt",
           line["abweichung"] == 0 and line["einstiegstag_fehlt"] == 1, line)
+    # (3b) Halbzeile am Einstiegstag (Schluss da, Hoch UND Tief leer): D steht
+    #      nicht in ``own`` → max-Felder nicht verglichen (das alte Fenster begann
+    #      erst bei D+1 = Fehlalarm); Renditen werden weiter verglichen.
+    w_half = _world_with("AAA", ENTRY, h=None, l=None)
+    line, _, _ = _run([good], [], Fetcher(world=w_half))
+    check("k: Halbzeile an D → max-Felder nicht verglichen, gezählt, Renditen geprüft",
+          line["abweichung"] == 0 and line["einstiegstag_fehlt"] == 1
+          and line["felder_verglichen"] > 2, line)
+    line, _, _ = _run([dict(good, return_5d=round(good["return_5d"] + 5.0, 2))], [],
+                      Fetcher(world=w_half))
+    check("k: Halbzeile an D, falsche Rendite → Abweichung bleibt",
+          line["abweichung"] == 1 and any(d["feld"] == "return_5d"
+                                          for d in line["abweichungen"]), line["abweichungen"])
+    # Grenze (bewusst festgehalten): fehlt D GANZ, sind auch Renditen nicht
+    # nachrechenbar (kein Entry-Index, schon vorher so) -- die Zeile zählt über
+    # VIX/Regime als "stimmt", sichtbar nur über den Zähler.
+    line, _, _ = _run([dict(good, return_5d=999.0)], [], Fetcher(world=w_late))
+    check("k: Grenze -- D fehlt ganz: Rendite nicht prüfbar, nur Zähler zeigt es",
+          line["abweichung"] == 0 and line["stimmt"] == 1 and line["einstiegstag_fehlt"] == 1, line)
     # (4) KEIN Stummschalten: Einstiegstag vorhanden + falscher Wert → Alarm wie bisher.
     bad = dict(good, max_gain_pct=round(good["max_gain_pct"] + 5.0, 2))
     line, _, _ = _run([bad], [], Fetcher())
@@ -704,7 +723,7 @@ def test_k_entry_day_missing():
         lp.write_text(json.dumps(base) + "\n")
         without = hc.truth_check_digest_line(lp)
     check("k: Digest nennt '2 Einstiegstag fehlt', ohne Zähler unverändert",
-          "2 Einstiegstag fehlt (max-Felder nicht prüfbar)" in with_ef
+          "2 Einstiegstag fehlt (Kursfelder nicht prüfbar)" in with_ef
           and "Einstiegstag" not in without, (with_ef, without))
     # (5) Normalfall unverändert.
     line, _, _ = _run([good], [], Fetcher())

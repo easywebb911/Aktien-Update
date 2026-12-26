@@ -16,6 +16,8 @@ nachgerechnet nach den Produktionsregeln:
   LETZTEN Rolling-Updates ist nicht gespeichert → ein gespeicherter Wert gilt
   als bestätigt, wenn er zum Fenster eines PRÄFIXES (≥ 2 Zeilen) passt
   (Produktion schreibt den Wert des jeweils bis dahin finalen Fensters).
+  Nur wenn der Einstiegstag mit Hoch oder Tief in der Reihe steht (seit
+  27.12.2026); sonst nicht verglichen, Zählung ``einstiegstag_fehlt``.
 * ``forward_3d/5d/10d`` (exit_shadow_log.jsonl) —
   ``ki_agent.update_exit_shadow_forwards`` + ``exit_shadow.compute_forward_return``.
 * ``vix_level`` / ``market_regime`` — PRODUKTIONS-Definition (Fix 10.11.2026):
@@ -285,7 +287,9 @@ def recompute_backtest(row: dict, s: Series | None, spy: Series | None,
             # fehlt genau dieser Tag), wäre "die ersten 11 Zeilen ab D" ein ANDERES
             # Fenster -- alle älteren Einstiege desselben Tickers bekämen dieselben
             # Vergleichswerte (Beleg PLCE, 8 Einstiege 06.05.-06.07.2026). Dann
-            # nicht nachrechnen: "nicht prüfbar" statt Fehlalarm.
+            # nicht nachrechnen: "nicht prüfbar" statt Fehlalarm. Gilt auch für
+            # eine Halbzeile an D (Schluss da, Hoch UND Tief leer): D steht dann
+            # nicht in ``own``, das alte Fenster begann erst bei D+1.
             if (win and win[0]["d"] != edate) or (not win and s.own):
                 out["_einstiegstag_fehlt"] = True
             elif len(win) >= 2:
