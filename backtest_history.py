@@ -1297,7 +1297,9 @@ def _final_window(df, edate, final_cut, n: int = 11):
     ``trading_date.last_final_close_date(jetzt)``), davon die ersten ``n``.
     Eine laufende Tageszeile (heute vor 16:20 ET) zählt nicht — ihr
     Hoch/Tief ist noch nicht endgültig (Fix 03.11.2026, gleiche Regel wie
-    #647). Pure; arbeitet mit jedem DataFrame, dessen ``index.date`` die
+    #647). Die Produktion übergibt seit 27.12.2026 als ``final_cut`` die
+    ENDGÜLTIG-Grenze (``last_settled_close_date``, siehe
+    ``_apply_rolling_window``). Pure; arbeitet mit jedem DataFrame, dessen ``index.date`` die
     Tagesdaten liefert."""
     mask = [(d >= edate and d <= final_cut) for d in df.index.date]
     return df[mask].iloc[:n]
@@ -1364,7 +1366,13 @@ def _rolling_window_is_complete(n_win, edate: date, final_cut: date) -> bool:
     ein Postclose um ~20:28 ET lieferte am 10.11.2026 bei 74/78 Tickern eine
     halbe Tageszeile. Tag 10 gilt deshalb erst ab dem folgenden Handelstag
     (16:20 ET) als endgültig — dann sind die Kurse nachweislich final
-    (Nacht-Probe 11.11.2026)."""
+    (Nacht-Probe 11.11.2026).
+
+    Diese Regel allein genügte nicht: ein am Abend von Tag 10 gelesenes Fenster
+    (n = 11) galt an Tag 11 als fertig und wurde NICHT neu gelesen. Seit
+    27.12.2026 liest das Fenster deshalb nur endgültige Zeilen — n = 11 wird
+    erst erreicht, wenn Tag 10 endgültig ist (open_item
+    rolling-tag10-nicht-endgueltig)."""
     if not (isinstance(n_win, int) and not isinstance(n_win, bool)
             and n_win >= ROLLING_WINDOW_TRADING_DAYS + 1):
         return False

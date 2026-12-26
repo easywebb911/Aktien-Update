@@ -2820,7 +2820,8 @@ Daten-Persistierung — keine Frontend-Anzeige, keine Score-Konsequenzen.
   lesen (Belege ADTN 03.12., FLWS 04.12.2026). Folgen: erste Werte einen Lauf
   später (D+2 statt D+1), Tag 10 frühestens im Lauf an Tag 11. Zeilen, deren
   Fenster so vollständig wurde, tragen `rolling_tag10_endgueltig = true`
-  (S10_OBSERVED; Naht je Zeile, auch im Export). Bestand wird nicht neu gelesen.
+  (S10_OBSERVED; Naht je Zeile, auch im Export). Fertige Fenster und Export-Zeilen
+  werden nicht neu gelesen; offene Fenster laufen mit der neuen Grenze weiter.
   **Vorher** (bis 12.11.2026) endete das Update nach 14
   Kalendertagen (UTC-Datum) — Fenster blieben teils vor Tag 10 stehen
   (open_item `max-gain-rolling-fenster-abgeschnitten`, Wächter S17).

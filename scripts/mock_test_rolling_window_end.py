@@ -232,6 +232,17 @@ def test_tag10_settled():
     if bh._rolling_window_active(alt, d, td.last_final_close_date(run11), run11.date()):
         bh._apply_rolling_window(alt, df_fin, d, td.last_settled_close_date(run11), settled=True)
     check("Bestand mit 11 Zeilen (alte Regel) bleibt unverändert, ohne Kennzeichen", alt == snap, alt)
+    # Übergangsfall (Guardian 27.12.): dieselbe Bestandszeile, aber der Folgelauf
+    # kommt 08:00 ET an Tag 11 (vor 16:20 → Fenster noch nicht "fertig"). Dann
+    # wird neu gelesen: endgültiger Wert + Kennzeichen; Export-Gate ist noch zu.
+    alt = dict(snap)
+    check("Übergang: Export-Gate um 08:00 ET an Tag 11 noch zu",
+          me._rolling_window_complete(alt, "22.10.2026", morn) is False)
+    if bh._rolling_window_active(alt, d, td.last_final_close_date(morn), morn.date()):
+        bh._apply_rolling_window(alt, _bars(d, 11, highs=hi_final), d,
+                                 td.last_settled_close_date(morn), settled=True)
+    check("Übergang: 08:00 ET an Tag 11 → endgültiger Wert + Kennzeichen (vor Export)",
+          alt["max_gain_pct"] == g_fin and alt.get("rolling_tag10_endgueltig") is True, alt)
     # Ohne settled=True (alte Aufrufer/Tests) wird nie ein Kennzeichen gesetzt.
     e = {"max_drawdown_pct": None, "max_gain_pct": None, "rolling_window_n": None}
     bh._apply_rolling_window(e, df_fin, d, date(2026, 11, 5))
