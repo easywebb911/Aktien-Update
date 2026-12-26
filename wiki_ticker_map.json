@@ -458,6 +458,15 @@
     "substrate": "none",
     "reason": "no_p249"
   },
+  "BTDR": {
+    "qid": "Q133042901",
+    "title": "Bitdeer",
+    "resolved_at": "2026-12-26T01:40:06Z",
+    "issuer_verified": true,
+    "company_name_at_resolve": "Bitdeer Technologies Group",
+    "substrate": "en",
+    "reason": null
+  },
   "BYND": {
     "qid": "Q18205509",
     "title": "Beyond_Meat",
