@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-26T11:00:07.540835+01:00",
+  "updated": "2026-12-26T17:26:17.050129+01:00",
   "run_info": {
     "tickers_checked": 12,
     "signals_active": 0,
     "alerts_sent": 0,
-    "elapsed_s": 8.9,
+    "elapsed_s": 24.5,
     "market_phase": "Geschlossen"
   },
   "signals": {
@@ -34,7 +34,7 @@
     "BTDR": {
       "score": 28,
       "confidence": 33,
-      "drivers": "Spanne 11.9% + News-KI 8/30: Massive accounting loss reversal and analyst downgrade significantly weaken short-squeeze potential despite negative sen + UOA Call/Put 7.0×",
+      "drivers": "Spanne 11.9% + News-KI 8/30: Massive accounting loss reversal and downgrade heavily negative outweigh any AI sector optimism; unlikely short-squeeze  + UOA Call/Put 7.0×",
       "price": 3.45,
       "chg_pct": 0.0,
       "rvol_4d": 0.79,
@@ -122,9 +122,9 @@
       "uoa_cp_ratio": 3.589442815249267
     },
     "INSG": {
-      "score": 65,
+      "score": 50,
       "confidence": 70,
-      "drivers": "Volumen 1.7× + Spanne 7.5% + News: acquisition + FINRA Short-Vol 51% + UOA Call/Put 22.4×",
+      "drivers": "Volumen 1.7× + Spanne 7.5% + FINRA Short-Vol 51% + UOA Call/Put 22.4×",
       "price": 3.06,
       "chg_pct": -0.0,
       "rvol_4d": 1.72,
@@ -135,7 +135,7 @@
       "insider_buy": false,
       "stocktwits": null,
       "combo_mult": 1.0,
-      "active_triggers": 1,
+      "active_triggers": 0,
       "ki_sentiment_source": "keyword",
       "uoa_score": 10,
       "uoa_drivers": [
@@ -189,7 +189,7 @@
     "PLAY": {
       "score": 50,
       "confidence": 70,
-      "drivers": "Spanne 10.8% + News: short squeeze, squeeze + SEC Form 4",
+      "drivers": "Spanne 10.8% + News: squeeze, short squeeze + SEC Form 4",
       "price": 9.44,
       "chg_pct": -0.0,
       "rvol_4d": 0.53,
