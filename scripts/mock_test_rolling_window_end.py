@@ -153,6 +153,101 @@ def test_determinism_and_update():
           and e["rolling_window_n"] == 11, e)
 
 
+def _simulate(runs, cut_fn, settled):
+    """Spiegel der Produktions-Schleife in _append_backtest_entries für EINEN
+    Eintrag: je Lauf AKTIV-Regel mit der 16:20-Grenze, dann Fenster lesen mit
+    ``cut_fn(lauf)``. Liefert den Eintrag nach allen Läufen."""
+    d = date(2026, 10, 22)
+    e = {"max_drawdown_pct": None, "max_gain_pct": None, "max_gain_pct_net": None,
+         "rolling_window_n": None}
+    for run, df in runs:
+        final_cut = td.last_final_close_date(run)
+        if not bh._rolling_window_active(e, d, final_cut, run.date()):
+            continue
+        bh._apply_rolling_window(e, df, d, cut_fn(run), settled=settled)
+    return e
+
+
+def test_tag10_settled():
+    """Fix "Tag 10 endgültig" (open_item rolling-tag10-nicht-endgueltig):
+    D 22.10.2026, Tag 10 = 05.11. Am Abend von Tag 10 zeigt Yahoo für Tag 10
+    ein vorläufiges Hoch (13,0), am Folgetag das endgültige (13,3).
+    ALT: Abend-Wert wird gelesen, der Lauf an Tag 11 hält das Fenster für fertig
+    und liest nicht neu → Abend-Wert bleibt. NEU: Tag 10 zählt erst endgültig."""
+    if pd is None:
+        print("  (übersprungen: pandas nicht verfügbar — CI-Slot)")
+        return
+    d = date(2026, 10, 22)
+    check("Vorgabe: Tag 10 = 05.11.2026", bh._rolling_window_end(d) == date(2026, 11, 5))
+    hi_final = [10, 10.4, 10.7, 10.3, 10.3, 10.3, 10.7, 11.0, 10.9, 12.9, 13.3, 20, 20]
+    hi_even = list(hi_final); hi_even[10] = 13.0                 # vorläufig am Abend
+    df_even = _bars(d, 11, highs=hi_even)                        # Abend Tag 10
+    df_fin = _bars(d, 12, highs=hi_final)                        # Abend Tag 11
+    df_fin2 = _bars(d, 13, highs=hi_final)                       # Abend Tag 12
+    et = timezone(timedelta(hours=-5))                           # November = EST
+    run10 = datetime(2026, 11, 5, 20, 0, tzinfo=et)              # Abend Tag 10
+    run11 = datetime(2026, 11, 6, 20, 0, tzinfo=et)              # Abend Tag 11
+    run12 = datetime(2026, 11, 9, 20, 0, tzinfo=et)              # Abend Tag 12 (Mo)
+    runs = [(run10, df_even), (run11, df_fin), (run12, df_fin2)]
+    g_even = round((13.0 / 9.0 - 1) * 100, 2)
+    g_fin = round((13.3 / 9.0 - 1) * 100, 2)
+
+    old = _simulate(runs, td.last_final_close_date, settled=False)
+    check("Gegenprobe ALT (16:20-Lesegrenze): Abend-Wert bleibt stehen",
+          old["max_gain_pct"] == g_even and old["rolling_window_n"] == 11
+          and "rolling_tag10_endgueltig" not in old, old)
+    new = _simulate(runs, td.last_settled_close_date, settled=True)
+    check("NEU: endgültiger Wert von Tag 10, Fenster 11 Zeilen, Tag 11/12 nicht enthalten",
+          new["max_gain_pct"] == g_fin and new["rolling_window_n"] == 11, new)
+    check("NEU: Netto-Feld aus dem endgültigen Wert",
+          new["max_gain_pct_net"] == bh.apply_round_trip_haircut(g_fin), new)
+    check("NEU: Kennzeichen rolling_tag10_endgueltig gesetzt", new.get("rolling_tag10_endgueltig") is True)
+    # Zwischenstand: nach dem Abend von Tag 10 ist das Fenster noch offen (10 Zeilen).
+    mid = _simulate(runs[:1], td.last_settled_close_date, settled=True)
+    check("NEU: Abend Tag 10 → 10 Zeilen, kein Kennzeichen, Export-Gate noch zu",
+          mid["rolling_window_n"] == 10 and "rolling_tag10_endgueltig" not in mid
+          and me._rolling_window_complete(mid, "22.10.2026", run10) is False, mid)
+    check("NEU: nach dem Lauf an Tag 11 ist das Export-Gate offen (kein Tag Verzug mehr als nötig)",
+          me._rolling_window_complete(
+              _simulate(runs[:2], td.last_settled_close_date, settled=True), "22.10.2026", run11) is True)
+    # Nachtlauf: Postclose für Tag 10 läuft 01:00 ET an Tag 11 → Tag 10 noch nicht endgültig.
+    night = datetime(2026, 11, 6, 1, 0, tzinfo=et)
+    e = _simulate([(night, df_even)], td.last_settled_close_date, settled=True)
+    check("NEU: Nachtlauf 01:00 ET liest Tag 10 nicht (10 Zeilen)", e["rolling_window_n"] == 10, e)
+    # Lauf nach 07:00 ET an Tag 11, aber vor 16:20: Tag 10 endgültig → gelesen;
+    # Fenster gilt erst mit dem nächsten Lauf als fertig (wie bisher).
+    morn = datetime(2026, 11, 6, 8, 0, tzinfo=et)
+    e = _simulate([(morn, _bars(d, 11, highs=hi_final))], td.last_settled_close_date, settled=True)
+    check("NEU: 08:00 ET an Tag 11 → Tag 10 gelesen (11 Zeilen, endgültiger Wert)",
+          e["rolling_window_n"] == 11 and e["max_gain_pct"] == g_fin, e)
+    # Fällt der Lauf an Tag 11 aus, holt der an Tag 12 nach (Nachfrist).
+    e = _simulate([(run10, df_even), (run12, df_fin2)], td.last_settled_close_date, settled=True)
+    check("NEU: Lauf an Tag 11 fällt aus → Tag 12 holt nach, Tag 11/12 nicht im Fenster",
+          e["rolling_window_n"] == 11 and e["max_gain_pct"] == g_fin, e)
+    # Bestand: Zeile, die nach ALTER Regel schon 11 Zeilen hat, wird nicht neu gelesen
+    # (keine rückwirkende Änderung) und bekommt das Kennzeichen nicht.
+    alt = {"max_drawdown_pct": -5.0, "max_gain_pct": g_even, "max_gain_pct_net": 1.0,
+           "rolling_window_n": 11}
+    snap = dict(alt)
+    if bh._rolling_window_active(alt, d, td.last_final_close_date(run11), run11.date()):
+        bh._apply_rolling_window(alt, df_fin, d, td.last_settled_close_date(run11), settled=True)
+    check("Bestand mit 11 Zeilen (alte Regel) bleibt unverändert, ohne Kennzeichen", alt == snap, alt)
+    # Ohne settled=True (alte Aufrufer/Tests) wird nie ein Kennzeichen gesetzt.
+    e = {"max_drawdown_pct": None, "max_gain_pct": None, "rolling_window_n": None}
+    bh._apply_rolling_window(e, df_fin, d, date(2026, 11, 5))
+    check("ohne settled kein Kennzeichen (Verhalten alter Aufrufe unverändert)",
+          e["rolling_window_n"] == 11 and "rolling_tag10_endgueltig" not in e, e)
+    # Produktions-Aufruf nutzt die Endgültig-Grenze; AKTIV-Regel weiter 16:20.
+    src = (ROOT / "backtest_history.py").read_text(encoding="utf-8")
+    check("Produktion: Fenster wird mit _settled_cut gelesen, settled=True",
+          "e, df, edate, _settled_cut, settled=True)" in src
+          and "_settled_cut = trading_date.last_settled_close_date(now_et)" in src
+          and "_apply_rolling_window(e, df, edate, _final_cut)" not in src)
+    check("Produktion: AKTIV-Regel weiter mit _final_cut",
+          "_rolling_window_active(e, edate, _final_cut, today_d)" in src)
+    check("Kennzeichen in S10_OBSERVED_FIELDS", "rolling_tag10_endgueltig" in config.S10_OBSERVED_FIELDS)
+
+
 def test_export_gate():
     d = "22.10.2026"
     base = {"ticker": "AAA", "date": d, "return_10d": 1.0, "max_gain_pct": 1.0,
@@ -221,7 +316,7 @@ def test_s17_watchdog():
 
 def run_all() -> int:
     for t in (test_calendar, test_old_red_new_green, test_determinism_and_update,
-              test_export_gate, test_s17_watchdog):
+              test_tag10_settled, test_export_gate, test_s17_watchdog):
         print(t.__name__)
         t()
     print()

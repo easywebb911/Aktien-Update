@@ -119,6 +119,7 @@ class _DF:
 
 
 D4, D5, D6 = _dt.date(2026, 11, 4), _dt.date(2026, 11, 5), _dt.date(2026, 11, 6)
+D9 = _dt.date(2026, 11, 9)   # Montag
 # Kurse: 04.11. High 10.5 / Low 9.5, 05.11. High 12.0 / Low 9.0
 # → max_gain +33.33 (Tief 9.0 → Hoch 12.0), max_drawdown −25.0 (Hoch 12.0 → Tief 9.0)
 ROWS = {D4: (10.5, 9.5), D5: (12.0, 9.0)}
@@ -193,18 +194,30 @@ def main():
             _check(f"A {f} Key vorhanden", f in e)
             _check(f"A {f} is None (nicht 0.0 / −3,92)", e.get(f) is None, repr(e.get(f)))
 
-        print("\n=== B — Folgetag, 2 finale Zeilen → echte Werte ===")
+        # Seit dem Fix "Tag 10 endgültig" zählt eine Tageszeile im Rolling-Fenster
+        # erst, wenn ihr Schluss endgültig ist (ab 07:00 ET des Folgetags). Der Lauf
+        # am Abend des 05.11. (19:30 ET) sieht deshalb nur den 04.11. → weiter None;
+        # die Werte kommen einen Lauf später.
+        print("\n=== B0 — Folgetag-Abend: 05.11. noch nicht endgültig → weiter None ===")
         h2 = _run(wd, D5, _dt.datetime(2026, 11, 6, 0, 30, tzinfo=UTC), [D4, D5])
+        e = h2[("TST", "04.11.2026")]
+        _check("B0 alle drei Felder weiter None (nicht 0.0)", all(e.get(f) is None for f in F),
+               repr([e.get(f) for f in F]))
+        n = h2[("TST", "05.11.2026")]
+        _check("B0 neuer Eintrag 05.11. None", all(n.get(f) is None for f in F), repr([n.get(f) for f in F]))
+
+        print("\n=== B — übernächster Lauf, 2 endgültige Zeilen → echte Werte ===")
+        h2 = _run(wd, D6, _dt.datetime(2026, 11, 7, 0, 30, tzinfo=UTC), [D4, D5])
         e = h2[("TST", "04.11.2026")]
         _check("B max_gain_pct = +33.33 (rollendes Tief 9.0 → Hoch 12.0)", e["max_gain_pct"] == 33.33, repr(e["max_gain_pct"]))
         _check("B max_drawdown_pct = −25.0 (rollendes Hoch 12.0 → Tief 9.0)", e["max_drawdown_pct"] == -25.0, repr(e["max_drawdown_pct"]))
         _check("B max_gain_pct_net = Haircut(Brutto)",
                e["max_gain_pct_net"] == bh.apply_round_trip_haircut(33.33), repr(e["max_gain_pct_net"]))
-        n = h2[("TST", "05.11.2026")]
-        _check("B neuer Eintrag 05.11. wieder None", all(n.get(f) is None for f in F), repr([n.get(f) for f in F]))
+        n = h2[("TST", "06.11.2026")]
+        _check("B neuer Eintrag 06.11. wieder None", all(n.get(f) is None for f in F), repr([n.get(f) for f in F]))
 
         print("\n=== C — Yahoo liefert weniger Zeilen → echter Wert bleibt ===")
-        h3 = _run(wd, D6, _dt.datetime(2026, 11, 7, 0, 30, tzinfo=UTC), [D4])
+        h3 = _run(wd, D9, _dt.datetime(2026, 11, 10, 0, 30, tzinfo=UTC), [D4])
         e = h3[("TST", "04.11.2026")]
         _check("C max_gain_pct bleibt 33.33", e["max_gain_pct"] == 33.33, repr(e["max_gain_pct"]))
         _check("C max_drawdown_pct bleibt −25.0", e["max_drawdown_pct"] == -25.0, repr(e["max_drawdown_pct"]))

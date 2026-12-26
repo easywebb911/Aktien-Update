@@ -2665,6 +2665,11 @@ S10_OBSERVED_FIELDS = frozenset({
     # der finalen Tageszeilen, aus denen max_gain_pct/max_drawdown_pct zuletzt
     # gerechnet wurden (≤ 11). None bis zum ersten Rolling-Update → nur OBSERVED.
     "rolling_window_n",
+    # Fix "Tag 10 endgültig" (open_item rolling-tag10-nicht-endgueltig): True,
+    # sobald das Fenster 11 vollständige Zeilen aus ENDGÜLTIGEN Schlusskursen hat
+    # (Lesegrenze last_settled_close_date). Fehlt auf Zeilen, deren Tag 10 noch
+    # am Abend von Tag 10 gelesen wurde (Naht je Zeile ablesbar). Nur Kennzeichen.
+    "rolling_tag10_endgueltig",
     # Variante A Berichtsdatum (14.11.2026): Laufzeit (ET, ISO) eines
     # Postclose-Laufs NACH Mitternacht ET, der für den letzten Handelstag D
     # schreibt. Nur auf solchen Zeilen gesetzt (KI-/News-/OI-/VIX-Werte aus
