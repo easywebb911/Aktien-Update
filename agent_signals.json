@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-26T02:41:33.127251+01:00",
+  "updated": "2026-12-26T04:01:09.230162+01:00",
   "run_info": {
     "tickers_checked": 12,
     "signals_active": 0,
     "alerts_sent": 0,
-    "elapsed_s": 19.0,
+    "elapsed_s": 8.8,
     "market_phase": "Geschlossen"
   },
   "signals": {
@@ -32,9 +32,9 @@
       "uoa_cp_ratio": 3.788983050847458
     },
     "BTDR": {
-      "score": 28,
+      "score": 35,
       "confidence": 33,
-      "drivers": "Spanne 11.9% + News-KI 8/30: Massive accounting loss reversal and analyst downgrades indicate fundamental weakness, not short squeeze potential; lack + UOA Call/Put 7.0×",
+      "drivers": "Spanne 11.9% + News: short interest + UOA Call/Put 7.0×",
       "price": 3.45,
       "chg_pct": 0.0,
       "rvol_4d": 0.79,
@@ -45,8 +45,8 @@
       "insider_buy": false,
       "stocktwits": null,
       "combo_mult": 1.0,
-      "active_triggers": 0,
-      "ki_sentiment_source": "llm",
+      "active_triggers": 1,
+      "ki_sentiment_source": "keyword",
       "uoa_score": 10,
       "uoa_drivers": [
         "UOA Call/Put 7.0×"
@@ -189,7 +189,7 @@
     "PLAY": {
       "score": 50,
       "confidence": 70,
-      "drivers": "Spanne 10.8% + News: squeeze, short squeeze + SEC Form 4",
+      "drivers": "Spanne 10.8% + News: short squeeze, squeeze + SEC Form 4",
       "price": 9.44,
       "chg_pct": -0.0,
       "rvol_4d": 0.53,
@@ -252,9 +252,9 @@
       "uoa_cp_ratio": null
     },
     "XRX": {
-      "score": 36,
+      "score": 43,
       "confidence": 70,
-      "drivers": "Spanne 33.1% + News-KI 8/30: Viral momentum and retail attention are present, but Xerox's market cap and institutional ownership make a true short sq + Earnings in 34d + UOA Call/Put 5.9×",
+      "drivers": "Spanne 33.1% + News: covering + Earnings in 34d + UOA Call/Put 5.9×",
       "price": 1.31,
       "chg_pct": -0.0,
       "rvol_4d": 1.05,
@@ -265,8 +265,8 @@
       "insider_buy": false,
       "stocktwits": null,
       "combo_mult": 1.0,
-      "active_triggers": 0,
-      "ki_sentiment_source": "llm",
+      "active_triggers": 1,
+      "ki_sentiment_source": "keyword",
       "uoa_score": 10,
       "uoa_drivers": [
         "UOA Call/Put 5.9×"
