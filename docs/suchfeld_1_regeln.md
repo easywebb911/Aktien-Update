@@ -88,11 +88,10 @@ die Nacht vor der Eröffnung von Tag 1 — vereinbar mit dem Kauf zur Eröffnung
 11. **Ein Lauf je Regel.** Das Skript wird vorher nur an erfundenen Daten getestet. Kein zweiter
     Lauf, keine geänderte Grenze, keine Untergruppe im Nachhinein.
 
-**Budget-Zählung (VORSCHLAG, braucht Easys Ja):** Eine Regel, die an der Zählung (Schritt 6)
+**Budget-Zählung (Easy-Entscheid 27.12.2026):** Eine Regel, die an der Zählung (Schritt 6)
 scheitert, verbraucht kein Budget, weil keine Rendite angesehen wurde. Sie wird im Zähler als „an
 Zählung gescheitert“ vermerkt. Ein so frei gebliebener Platz darf nur mit einer Regel gefüllt
-werden, die schon vor dieser Zählung gepusht war. Ohne Easys Ja zählt eine gescheiterte Regel wie
-eine gerechnete.
+werden, die schon vor dieser Zählung gepusht war.
 
 **Bekannte Schwächen dieser Rechnung (vorab benannt):**
 
