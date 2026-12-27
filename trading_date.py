@@ -133,8 +133,8 @@ def last_final_close_date(now_utc: datetime | None = None) -> date:
 # (D = 09./10./11.11.2026) und einmal schon um 01:31 ET (D = 11.11.).
 # Konservativ: der Close von D gilt ab 07:00 ET des FOLGENDEN KALENDERTAGS
 # als endgültig. ``last_final_close_date`` (16:20 ET) bleibt unverändert für
-# Pfade, die ihre Werte später ohnehin neu schreiben oder erst nach dem
-# Fenster-Ende einfrieren (Rolling-Fenster, Export-Reife).
+# die AKTIV-Regel des Rolling-Fensters und die Export-Reife. Das Rolling-Fenster
+# selbst LIEST seit 27.12.2026 nur endgültige Zeilen (``last_settled_close_date``).
 US_CLOSE_SETTLED_NEXT_DAY_ET = time(7, 0)
 
 

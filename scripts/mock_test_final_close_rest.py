@@ -157,11 +157,13 @@ def test_a_window():
     _check("A4 Feiertag/Wochenende: genau 11 Handelstage ab Entry",
            len(w) == 11 and w.index.date == hol[:11], str(w.index.date))
     src = (ROOT / "backtest_history.py").read_text(encoding="utf-8")
-    _check("A5 Rolling-Block nutzt _final_window mit last_final_close_date(now_et)",
-           # seit 13.11.2026 in _apply_rolling_window ausgelagert
-           "_apply_rolling_window(e, df, edate, _final_cut)" in src
+    _check("A5 Rolling-Block: AKTIV-Regel mit last_final_close_date, Lesen mit last_settled_close_date",
+           # seit 13.11.2026 in _apply_rolling_window ausgelagert; seit dem Fix
+           # "Tag 10 endgültig" liest das Fenster nur endgültige Schlusskurse.
+           "e, df, edate, _settled_cut, settled=True)" in src
            and "df_since = _final_window(df, edate, final_cut)" in src
-           and "_final_cut = trading_date.last_final_close_date(now_et)" in src)
+           and "_final_cut = trading_date.last_final_close_date(now_et)" in src
+           and "_settled_cut = trading_date.last_settled_close_date(now_et)" in src)
 
 
 # ── B: Exit-Shadow-Forwards ──────────────────────────────────────────────────

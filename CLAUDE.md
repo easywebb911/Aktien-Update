@@ -2814,7 +2814,17 @@ Daten-Persistierung — keine Frontend-Anzeige, keine Score-Konsequenzen.
   (open_item `postclose-halbzeilen-2028et`); ohne diese Regel hätte der Export
   das Fenster mit fehlendem Tag 10 eingefroren. Der Export
   (`matured_export`) übernimmt die Zeile erst bei vollständigem Fenster oder
-  nach der Nachfrist. **Vorher** (bis 12.11.2026) endete das Update nach 14
+  nach der Nachfrist. **Lesegrenze endgültig (seit 27.12.2026, open_item
+  `rolling-tag10-nicht-endgueltig`):** das Fenster zählt eine Tageszeile erst, wenn
+  ihr Schluss endgültig ist (`last_settled_close_date`, ab 07:00 ET des Folgetags);
+  die AKTIV-Regel bleibt bei 16:20 ET. Vorher las der Lauf am Abend von Tag 10
+  dessen Zeile, und der Lauf an Tag 11 hielt das Fenster für fertig, ohne neu zu
+  lesen (Belege ADTN 03.12., FLWS 04.12.2026). Folgen: erste Werte einen Lauf
+  später (D+2 statt D+1), Tag 10 frühestens im Lauf an Tag 11. Zeilen, deren
+  Fenster so vollständig wurde, tragen `rolling_tag10_endgueltig = true`
+  (S10_OBSERVED; Naht je Zeile, auch im Export). Fertige Fenster und Export-Zeilen
+  werden nicht neu gelesen; offene Fenster laufen mit der neuen Grenze weiter.
+  **Vorher** (bis 12.11.2026) endete das Update nach 14
   Kalendertagen (UTC-Datum) — Fenster blieben teils vor Tag 10 stehen
   (open_item `max-gain-rolling-fenster-abgeschnitten`, Wächter S17).
   Altbestand ohne `rolling_window_n` läuft bis zum Herausfallen nach der alten
@@ -4746,8 +4756,10 @@ Grenze aus Messwerten der Nacht-Probe (Kurse von D gleich der Tag-Referenz um
 01:31/07:09/07:58/08:15 ET des Folgetags, D = 09.–11.11.2026). Log-Zeile
 „N Felder zurückgestellt bis endgültig“. Test `scripts/mock_test_settled_close_fill.py`.
 
-`last_final_close_date` (16:20 ET) bleibt für Pfade, die später neu schreiben oder erst
-nach dem Fenster-Ende einfrieren (Rolling-Fenster `max_gain_pct`, Export-Reife). `scripts/outcome_path_update.py`
+`last_final_close_date` (16:20 ET) bleibt für die AKTIV-Regel des Rolling-Fensters und die
+Export-Reife. Das Rolling-Fenster selbst (`max_gain_pct`/`max_drawdown_pct`) LIEST seit
+27.12.2026 nur endgültige Tageszeilen (`last_settled_close_date`) — der letzte Lauf fror
+sonst den Abend-Wert von Tag 10 ein. `scripts/outcome_path_update.py`
 (schreibt einmal) nutzt seit `#681` ebenfalls `last_settled_close_date`; der Cron 18:53 ET
 schreibt Tag-10-Zeilen damit am Folgeabend. `scripts/truth_check.py`
 (Vergleichs-Referenz) seit `#682` ebenfalls.
