@@ -570,8 +570,10 @@ kein Sortieren.
   Beleg (eval_results `paper_c_gipfel`, Verdikt unverändert) misst
   `max_gain_pct` = Spanne laufendes Tief → Hoch **inkl. Einstiegstag**, nicht
   den Gewinn ab Einstiegskurs. `paper_c` ist `pending` (blau); die handelbare
-  Variante (Freeze „Paper C handelbar“, `outcome_path.jsonl`) wird mit der
-  Replikation ausgewertet. Kein Text darf „Gipfel nach Einstieg“ / „belegt“
+  Variante (Freeze „Paper C handelbar“, `outcome_path.jsonl`) wird nach der
+  Replikation ausgewertet (Auslöser n ≥ 500). **Replikation der Spanne am
+  25.12.2026: „Unklar“** (AUC 0,49, n = 310) — Karte und Panel nennen das seit
+  27.12.2026, der Punkt bleibt blau. Kein Text darf „Gipfel nach Einstieg“ / „belegt“
   für Paper C behaupten.
 - **GRÜN-Regel:** `status_kind = "validated"` (grün) ist **nur** erlaubt mit
   ausdrücklichem Status UND `eval_ref.test_id` auf eine Zeile in

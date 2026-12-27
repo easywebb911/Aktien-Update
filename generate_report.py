@@ -12047,7 +12047,7 @@ function _psPeakLine(pos) {{
   const cur = _psFmtFrac(ex.current_pnl_pct);
   const n = _psTradingDaysSince(pos.entry_date);
   const nStr = (n == null) ? '—' : String(n);
-  const tip = 'Bester gemessener Stand ab deinem Einstiegskurs. Kein belegter Vorteil — handelbare Variante: Test läuft (~Dez.); Ausstiegsregel unbelegt.';
+  const tip = 'Bester gemessener Stand ab deinem Einstiegskurs. Kein belegter Vorteil — handelbare Variante: Test läuft (~Ende Jan.); Ausstiegsregel unbelegt.';
   return `<div class="ps-peak" title="${{tip}}">Hoch seit Einstieg ${{peak}} · aktuell ${{cur}} · Handelstag ${{nStr}}</div>`;
 }}
 function buildPositionStatus(ticker) {{
