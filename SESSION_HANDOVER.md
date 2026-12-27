@@ -155,6 +155,13 @@ Anker.
 
 *(Einträge ab 17.11.2026 kommen aus `handover_eintraege/` (eine Datei je PR), neueste zuerst; ältere Einträge stehen darunter.)*
 
+### 27.12.2026 — Suchfeld 1 und Pool-Schatten 1: Regeln festgeschrieben (nichts gerechnet)
+- `#817` (Branch `claude/suchfeld-1-regeln-k7d3`): Easy-Entscheid 27.12.2026. Neuer Regeltext `docs/suchfeld_1_regeln.md` nach §7·0b: gemeinsames Ziel (Kauf Eröffnung Tag 1, Verkauf Schluss Tag 10, netto 4 % Kosten; Treffer ≥ 20 % nur Nebenzahl), gemeinsame Rechnung (Zählung zuerst, Tages-Median, 95-%-Bereich über ganze Tage, Hälften-Regel) und neun ausformulierte Regeln.
+- Pool-Schatten 1 belegt 7 von 10 (DTC, Short-Zunahme, Kurz-Momentum bei hohem Umsatz, Nähe 52-Wochen-Hoch, viele Shorts/wenig Institutionelle, Lotterie, relatives Volumen); Suchfeld 1 belegt 4 von 10 (Setup und KI, gute Zahlen bei Short-Druck, Entry × Treffer-Score reserviert, Verwässerung vorgemerkt). Vorn stehen die Prüfungen, ob der Score für die Rendite falsch herum zeigt.
+- Fünf Quellen an Kurzfassung oder Zusammenfassung geprüft (nicht am Volltext): zwei Abweichungen im Text benannt (Boehmer/Jones/Zhang misst Tages-Leerverkäufe, nicht Bestandsänderung; Bali u. a. nimmt den Vormonat, wir haben fünf Tage). S10 scheitert voraussichtlich an der Zählung (14 Zeilen).
+- Easy-Entscheid 27.12.2026: eine an der Zählung gescheiterte Regel verbraucht kein Budget. Guardian-Funde eingearbeitet (Merkmal P4 = Vormonat, Prozent-Einheit, Stichtag-Zuordnung, Rechen-Reihenfolge, Gleichstände, gemeinsames Budget mit dem Sucher-Schatten).
+- Nichts gerechnet, keine Kurse angesehen; zwei kurslose Zählungen im open_item `fenster-rollregel` vermerkt. Kein Code, kein Score-/Filter-/Anzeige-Effekt. Rückweg: Revert.
+
 ### 27.12.2026 — Wahrheits-Abgleich: „Einstiegstag fehlt“ ist nicht prüfbar statt Alarm
 - `#816` (Branch `claude/truth-check-einstiegstag-h8k4`): Easy-Entscheid 27.12.2026, open_item `truth-check-einstiegstag-fehlt` (Guardian-Fund 22.12.). `scripts/truth_check.py` rechnet `max_gain_pct`/`max_drawdown_pct` nur noch nach, wenn der Einstiegstag selbst mit Hoch oder Tief in Yahoos Kursreihe steht. Beginnt die Reihe später, fehlt genau dieser Tag oder hat er weder Hoch noch Tief, wäre „die ersten 11 Zeilen ab D“ ein anderes Fenster — das war der PLCE-Fehlalarm (8 Einstiege mit denselben Vergleichswerten).
 - Neu im Log je Lauf: `einstiegstag_fehlt` (Zahl) und `einstiegstag_fehlt_zeilen` (nur Ticker + Datum, keine Kurse). Zeile ohne anderes vergleichbares Feld zählt als `nicht_pruefbar` (nicht „unbekannt“ — sonst zählte sie in die Unbekannt-Warnung von S16). Digest-Zeile nennt „N Einstiegstag fehlt (Kursfelder nicht prüfbar)“, nur wenn N > 0. Kein neuer Alarm, keine Schwelle.
