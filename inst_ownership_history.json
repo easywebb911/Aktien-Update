@@ -3265,6 +3265,11 @@
       "date": "2026-12-17",
       "inst_ownership": 1.02656,
       "insider_ownership": 0.01613
+    },
+    {
+      "date": "2026-12-28",
+      "inst_ownership": 1.02683,
+      "insider_ownership": 0.01613
     }
   ],
   "METC": [
@@ -5209,6 +5214,11 @@
       "date": "2026-12-16",
       "inst_ownership": 0.55189997,
       "insider_ownership": 0.29549
+    },
+    {
+      "date": "2026-12-28",
+      "inst_ownership": 0.55192,
+      "insider_ownership": 0.29549998
     }
   ],
   "LENZ": [
@@ -5430,6 +5440,11 @@
       "date": "2026-12-04",
       "inst_ownership": 0.32263002,
       "insider_ownership": 0.68711
+    },
+    {
+      "date": "2026-12-28",
+      "inst_ownership": 0.32312,
+      "insider_ownership": 0.68615997
     }
   ],
   "KURA": [
@@ -5628,6 +5643,11 @@
     {
       "date": "2026-12-23",
       "inst_ownership": 0.82742,
+      "insider_ownership": 0.02982
+    },
+    {
+      "date": "2026-12-28",
+      "inst_ownership": 0.82749003,
       "insider_ownership": 0.02982
     }
   ],
@@ -7659,6 +7679,11 @@
       "date": "2026-12-17",
       "inst_ownership": 0.70032996,
       "insider_ownership": 0.08771
+    },
+    {
+      "date": "2026-12-28",
+      "inst_ownership": 0.70039004,
+      "insider_ownership": 0.08771
     }
   ],
   "CRVS": [
@@ -8457,6 +8482,11 @@
     {
       "date": "2026-12-15",
       "inst_ownership": 1.01346,
+      "insider_ownership": 0.02604
+    },
+    {
+      "date": "2026-12-28",
+      "inst_ownership": 1.01353,
       "insider_ownership": 0.02604
     }
   ],
@@ -12792,6 +12822,11 @@
       "date": "2026-12-22",
       "inst_ownership": 0.76711,
       "insider_ownership": 0.25597
+    },
+    {
+      "date": "2026-12-28",
+      "inst_ownership": 0.76672,
+      "insider_ownership": 0.25702998
     }
   ],
   "PRGS": [
@@ -14120,6 +14155,11 @@
       "date": "2026-12-21",
       "inst_ownership": 0.86735,
       "insider_ownership": 0.07806
+    },
+    {
+      "date": "2026-12-28",
+      "inst_ownership": 0.8674,
+      "insider_ownership": 0.07806
     }
   ],
   "VITL": [
@@ -14718,6 +14758,11 @@
     {
       "date": "2026-12-22",
       "inst_ownership": 0.81464994,
+      "insider_ownership": 0.43046
+    },
+    {
+      "date": "2026-12-28",
+      "inst_ownership": 0.81471,
       "insider_ownership": 0.43046
     }
   ],
@@ -15412,6 +15457,11 @@
       "date": "2026-10-15",
       "inst_ownership": 0.94265,
       "insider_ownership": 0.094469994
+    },
+    {
+      "date": "2026-12-28",
+      "inst_ownership": 1.00181,
+      "insider_ownership": 0.09441
     }
   ],
   "GOSS": [
@@ -17014,6 +17064,11 @@
       "date": "2026-12-21",
       "inst_ownership": 0.27969998,
       "insider_ownership": 0.56531
+    },
+    {
+      "date": "2026-12-28",
+      "inst_ownership": 0.27678,
+      "insider_ownership": 0.56531
     }
   ],
   "VOYG": [
@@ -18357,6 +18412,11 @@
     {
       "date": "2026-12-18",
       "inst_ownership": 0.62293,
+      "insider_ownership": 0.05088
+    },
+    {
+      "date": "2026-12-28",
+      "inst_ownership": 0.62298,
       "insider_ownership": 0.05088
     }
   ],

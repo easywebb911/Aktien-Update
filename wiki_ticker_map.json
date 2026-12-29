@@ -2330,6 +2330,15 @@
     "substrate": "none",
     "reason": "no_p249"
   },
+  "VELO": {
+    "qid": null,
+    "title": null,
+    "resolved_at": "2026-12-29T03:58:14Z",
+    "issuer_verified": false,
+    "company_name_at_resolve": "Velo3D, Inc.",
+    "substrate": "none",
+    "reason": "no_p249"
+  },
   "VISN": {
     "qid": null,
     "title": null,

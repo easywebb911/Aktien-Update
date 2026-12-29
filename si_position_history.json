@@ -2118,6 +2118,12 @@
       "shares_short": 63468438,
       "short_pct_float": 27.85,
       "pub_date": "2026-12-09"
+    },
+    {
+      "settlement_date": "2026-12-15",
+      "shares_short": 65816641,
+      "short_pct_float": 28.88,
+      "pub_date": "2026-12-24"
     }
   ],
   "FDMT": [
@@ -2901,6 +2907,12 @@
       "shares_short": 18405630,
       "short_pct_float": 15.45,
       "pub_date": "2026-12-09"
+    },
+    {
+      "settlement_date": "2026-12-15",
+      "shares_short": 18326470,
+      "short_pct_float": 15.38,
+      "pub_date": "2026-12-24"
     }
   ],
   "KURA": [
@@ -3825,6 +3837,12 @@
       "shares_short": 9573071,
       "short_pct_float": 35.25,
       "pub_date": "2026-12-09"
+    },
+    {
+      "settlement_date": "2026-12-15",
+      "shares_short": 10452606,
+      "short_pct_float": 38.42,
+      "pub_date": "2026-12-24"
     }
   ],
   "AMCX": [
@@ -4563,6 +4581,12 @@
       "shares_short": 12522070,
       "short_pct_float": 20.5,
       "pub_date": "2026-12-09"
+    },
+    {
+      "settlement_date": "2026-12-15",
+      "shares_short": 12245781,
+      "short_pct_float": 20.05,
+      "pub_date": "2026-12-24"
     }
   ],
   "FIGS": [
@@ -6732,6 +6756,12 @@
       "shares_short": 33780895,
       "short_pct_float": 19.25,
       "pub_date": "2026-12-09"
+    },
+    {
+      "settlement_date": "2026-12-15",
+      "shares_short": 34052724,
+      "short_pct_float": 19.41,
+      "pub_date": "2026-12-24"
     }
   ],
   "VOYG": [
@@ -7200,6 +7230,12 @@
       "shares_short": 14971866,
       "short_pct_float": 20.8,
       "pub_date": "2026-12-09"
+    },
+    {
+      "settlement_date": "2026-12-15",
+      "shares_short": 15703518,
+      "short_pct_float": 21.81,
+      "pub_date": "2026-12-24"
     }
   ],
   "NVAX": [
@@ -7635,6 +7671,12 @@
       "shares_short": 4535003,
       "short_pct_float": 15.86,
       "pub_date": "2026-11-24"
+    },
+    {
+      "settlement_date": "2026-12-15",
+      "shares_short": 7040938,
+      "short_pct_float": 24.62,
+      "pub_date": "2026-12-24"
     }
   ],
   "ULCC": [
@@ -8463,6 +8505,12 @@
       "shares_short": 2457545,
       "short_pct_float": 16.84,
       "pub_date": "2026-12-09"
+    },
+    {
+      "settlement_date": "2026-12-15",
+      "shares_short": 2624200,
+      "short_pct_float": 17.98,
+      "pub_date": "2026-12-24"
     }
   ],
   "SPRY": [
@@ -9180,6 +9228,12 @@
       "shares_short": 7548672,
       "short_pct_float": 35.75,
       "pub_date": "2026-12-09"
+    },
+    {
+      "settlement_date": "2026-12-15",
+      "shares_short": 7908649,
+      "short_pct_float": 37.46,
+      "pub_date": "2026-12-24"
     }
   ],
   "SBH": [
@@ -9426,6 +9480,12 @@
       "shares_short": 55020663,
       "short_pct_float": 17.15,
       "pub_date": "2026-10-09"
+    },
+    {
+      "settlement_date": "2026-12-15",
+      "shares_short": 58139920,
+      "short_pct_float": 18.11,
+      "pub_date": "2026-12-24"
     }
   ],
   "SLDB": [
@@ -10395,6 +10455,12 @@
       "shares_short": 18502146,
       "short_pct_float": 26.04,
       "pub_date": "2026-12-09"
+    },
+    {
+      "settlement_date": "2026-12-15",
+      "shares_short": 18461752,
+      "short_pct_float": 25.98,
+      "pub_date": "2026-12-24"
     }
   ],
   "PACB": [
@@ -10458,6 +10524,12 @@
       "shares_short": 54268946,
       "short_pct_float": 19.92,
       "pub_date": "2026-12-09"
+    },
+    {
+      "settlement_date": "2026-12-15",
+      "shares_short": 55756890,
+      "short_pct_float": 20.46,
+      "pub_date": "2026-12-24"
     }
   ],
   "CRVS": [
@@ -11805,6 +11877,12 @@
       "shares_short": 23663368,
       "short_pct_float": 29.64,
       "pub_date": "2026-12-09"
+    },
+    {
+      "settlement_date": "2026-12-15",
+      "shares_short": 23025876,
+      "short_pct_float": 28.79,
+      "pub_date": "2026-12-24"
     }
   ],
   "VITL": [
@@ -13794,6 +13872,12 @@
       "shares_short": 3518232,
       "short_pct_float": 20.03,
       "pub_date": "2026-12-09"
+    },
+    {
+      "settlement_date": "2026-12-15",
+      "shares_short": 3250202,
+      "short_pct_float": 18.51,
+      "pub_date": "2026-12-24"
     }
   ],
   "RCAT": [
@@ -13866,6 +13950,12 @@
       "shares_short": 65124443,
       "short_pct_float": 34.69,
       "pub_date": "2026-12-09"
+    },
+    {
+      "settlement_date": "2026-12-15",
+      "shares_short": 67683794,
+      "short_pct_float": 36.05,
+      "pub_date": "2026-12-24"
     }
   ],
   "SRZN": [
@@ -14862,6 +14952,12 @@
       "shares_short": 21365985,
       "short_pct_float": 19.62,
       "pub_date": "2026-12-09"
+    },
+    {
+      "settlement_date": "2026-12-15",
+      "shares_short": 23764257,
+      "short_pct_float": 21.83,
+      "pub_date": "2026-12-24"
     }
   ],
   "MARA": [
