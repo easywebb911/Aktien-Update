@@ -4671,6 +4671,15 @@ der Toleranz passen — sonst wieder `abweichung` mit vollem Alarm. `bekannt` z�
 warn/crit noch für „dieselbe Abweichung in 2 Läufen“; die Digest-Zeile nennt „N bekannt (geprüft)“.
 Fehlende/kaputte Liste → alles alarmiert. Neue Einträge nur per PR mit Easy-Merge (Test
 `scripts/mock_test_truth_check_known.py` prüft Grund/Verweis/Datum). Liste leeren = alter Zustand.
+**Blinde Einträge (seit 29.12.2026, Easy-Entscheid):** für Zeilen im Blindfenster dürfen die Werte nicht
+angesehen werden. Ein Eintrag mit `"blind": true` trägt statt `alt`/`vergleich` den Fingerabdruck des
+gespeicherten Werts (`alt_fp` = `truth_check.known_fp`, SHA-256 über Datei, Ticker, Tag, Feld, Wert), nur
+für `max_gain_pct`/`max_drawdown_pct`. Er greift nur, solange der gespeicherte Wert unverändert ist; der
+Vergleichswert von Yahoo wird dabei NICHT geprüft (bewusste Grenze). Ein blinder Eintrag mit Klartext-Wert,
+anderem Feld oder kaputtem Fingerabdruck greift nicht. Stand: ADTN 03.12.2026 und FLWS 04.12.2026 (Tag 10
+vor dem endgültigen Schluss gelesen, Ursache mit #814 behoben). Die 36 Einträge für PLCE und KPTI sind
+entfernt — diese Zeilen meldet der Abgleich seit #815 als „Einstiegstag fehlt“. Nach Stichtag 1 können die
+blinden Einträge durch Einträge mit Werten ersetzt werden.
 
 **Rundungsschranke nach Kapitalmaßnahme (seit 13.11.2026, BJDX-Klasse):** liegt ein Split oder eine
 Dividende NACH dem Rechenfenster (bis heute), bereinigt Yahoo die ganze Reihe neu und liefert die Kurse

@@ -13,6 +13,9 @@ Ohne Netz, ohne pandas/yfinance (künstliche Kursreihen aus mock_test_truth_chec
     abweichung; nur Gruppe (1) → kein S16-Fail; Digest-Zeile „bekannt (geprüft)“.
     Mit Neuberechnung (Rundungsschranke, Produktions-Definition epr) siehe
     mock_test_truth_check_rounding.py / mock_test_truth_check_epr_def.py.
+ 3b PLCE/KPTI-Einträge entfernt (29.12.2026): der Abgleich meldet sie als „Einstiegstag fehlt“.
+ 3c Blinde Einträge (29.12.2026): Fingerabdruck statt Werte; greift nur bei unverändertem
+    gespeichertem Wert; Fail-safe; die zwei echten Einträge passen zur Export-Zeile.
  4  End-to-end über truth_check.run: Eintrag passt → Zähler bekannt, nicht abweichung;
     Eintrag passt nicht mehr → abweichung. Determinismus (zweimal gleich).
 """
@@ -69,22 +72,24 @@ def test_list():
     print("1 Liste")
     raw = json.loads((ROOT / tc.KNOWN_FILE).read_text(encoding="utf-8"))
     items = raw.get("eintraege") or []
-    check("Datei hat Einträge", len(items) == 39, len(items))
+    check("Datei hat Einträge", len(items) == 5, len(items))
     for e in items:
-        miss = [k for k in tc.KNOWN_REQUIRED if e.get(k) in (None, "")]
+        req = tc.KNOWN_BLIND_REQUIRED if e.get("blind") is True else tc.KNOWN_REQUIRED
+        miss = [k for k in req if e.get(k) in (None, "")]
         check(f"Eintrag {e.get('ticker')} {e.get('date')} {e.get('feld')}: Pflichtfelder", not miss, miss)
         check(f"  Verweis + Grund nicht leer, Datum ISO",
               len(str(e.get("grund"))) > 20 and str(e.get("verweis")).strip() != ""
               and len(str(e.get("entscheid_datum"))) == 10 and str(e.get("entscheid_datum"))[4] == "-")
     check("alle Einträge werden geladen", len(_known()) == len(items))
+    normal = next(e for e in items if e.get("blind") is not True)
     with tempfile.TemporaryDirectory() as t:
         p = pathlib.Path(t) / "k.json"
         check("fehlende Datei → leer (alles alarmiert)", tc.load_known(p) == [])
         p.write_text("{kaputt")
         check("kaputte Datei → leer", tc.load_known(p) == [])
-        p.write_text(json.dumps({"eintraege": [dict(items[0], grund="")]}))
+        p.write_text(json.dumps({"eintraege": [dict(normal, grund="")]}))
         check("Eintrag ohne Grund greift nicht", tc.load_known(p) == [])
-        p.write_text(json.dumps({"eintraege": [dict(items[0], vergleich=None)]}))
+        p.write_text(json.dumps({"eintraege": [dict(normal, vergleich=None)]}))
         check("Eintrag ohne Vergleichswert greift nicht", tc.load_known(p) == [])
 
 
@@ -151,42 +156,98 @@ def test_real_8():
     print("    Beispiel-Digest-Zeile:", dl)
 
 
-def test_kpti():
-    print("3b KPTI (S16-Fund 04.12.2026, Easy-Entscheid Variante b)")
-    k = _known()
-    rows = [e for e in json.loads((ROOT / tc.KNOWN_FILE).read_text(encoding="utf-8"))["eintraege"]
-            if e["ticker"] == "KPTI"]
-    check("21 KPTI-Einträge an 12 Tagen", len(rows) == 21 and len({e["date"] for e in rows}) == 12, len(rows))
-    check("nur max_gain_pct / max_drawdown_pct", {e["feld"] for e in rows} == {"max_gain_pct", "max_drawdown_pct"})
-    devs = [{"datei": e["datei"], "ticker": "KPTI", "date": e["date"], "feld": e["feld"],
-             "alt": e["alt"], "neu": e["vergleich"], "klasse": "abweichung"} for e in rows]
-    check("alle 21 → bekannt", all(d["klasse"] == "bekannt" for d in tc.apply_known(devs, k, TOL)))
-    moved = [dict(devs[0], neu=270.0)]
-    check("anderer Neuwert (270,0) → wieder abweichung", tc.apply_known(moved, k, TOL)[0]["klasse"] == "abweichung")
-    other = [dict(devs[0], date="17.09.2026")]
-    check("anderer Tag → abweichung", tc.apply_known(other, k, TOL)[0]["klasse"] == "abweichung")
+def test_entfernt():
+    print("3b PLCE/KPTI entfernt (Easy-Entscheid 29.12.2026)")
+    items = json.loads((ROOT / tc.KNOWN_FILE).read_text(encoding="utf-8"))["eintraege"]
+    # Diese Zeilen meldet der Abgleich seit #815 als „Einstiegstag fehlt“; max_* wird dort
+    # nicht mehr verglichen, die 36 Einträge griffen nie mehr (Lauf 29.12.2026 04:36 UTC:
+    # 20 Zeilen Einstiegstag fehlt, 3 bekannt).
+    check("keine PLCE-/KPTI-Einträge mehr", not [e for e in items if e["ticker"] in ("PLCE", "KPTI")])
+    check("die 3 Einträge vom 12.11.2026 bleiben",
+          {(e["datei"], e["ticker"], e["date"]) for e in items if e.get("blind") is not True} == GROUP1)
 
 
-def test_plce():
-    print("3c PLCE (S16-Fund 10.12.2026, Easy-Entscheid 11.12.2026, Muster KPTI)")
-    k = _known()
-    rows = [e for e in json.loads((ROOT / tc.KNOWN_FILE).read_text(encoding="utf-8"))["eintraege"]
-            if e["ticker"] == "PLCE"]
-    # 9 Einträge an 5 Tagen (11.12.2026) + 6 an 3 Tagen (08.06., 09.06., 06.07.; Easy-Entscheid 22.12.2026)
-    check("15 PLCE-Einträge an 8 Tagen", len(rows) == 15 and len({e["date"] for e in rows}) == 8, len(rows))
-    neu = [e for e in rows if e["entscheid_datum"] == "2026-12-22"]
-    check("Nachtrag 22.12.: 6 Einträge an 08.06./09.06./06.07.2026",
-          len(neu) == 6 and {e["date"] for e in neu} == {"08.06.2026", "09.06.2026", "06.07.2026"}, len(neu))
-    check("nur max_gain_pct / max_drawdown_pct", {e["feld"] for e in rows} == {"max_gain_pct", "max_drawdown_pct"})
-    check("alle Einstiege vor 24.10.2026 (kein Blindfenster)",
-          all(tuple(map(int, e["date"].split(".")))[::-1] < (2026, 10, 24) for e in rows))
-    devs = [{"datei": e["datei"], "ticker": "PLCE", "date": e["date"], "feld": e["feld"],
-             "alt": e["alt"], "neu": e["vergleich"], "klasse": "abweichung"} for e in rows]
-    check("alle 15 → bekannt", all(d["klasse"] == "bekannt" for d in tc.apply_known(devs, k, TOL)))
-    moved = [dict(devs[1], neu=20.0)]
-    check("anderer Neuwert (20,0) → wieder abweichung", tc.apply_known(moved, k, TOL)[0]["klasse"] == "abweichung")
-    other = [dict(devs[1], date="17.09.2026")]
-    check("anderer Tag → abweichung", tc.apply_known(other, k, TOL)[0]["klasse"] == "abweichung")
+def _blind(fp, **kw):
+    e = {"datei": "export", "ticker": "AAA", "date": "01.12.2026", "feld": "max_gain_pct", "blind": True,
+         "alt_fp": fp, "grund": "Testfall synthetisch, blind und geprüft", "verweis": "Test",
+         "entscheid_datum": "2026-12-29"}
+    e.update(kw)
+    return e
+
+
+def test_blind():
+    print("3c Blinde Einträge (Easy-Entscheid 29.12.2026)")
+    fp = tc.known_fp("export", "AAA", "01.12.2026", "max_gain_pct", 12.34)
+    check("Fingerabdruck: 64 Hex-Zeichen, deterministisch",
+          isinstance(fp, str) and len(fp) == 64 and fp == tc.known_fp("export", "AAA", "01.12.2026", "max_gain_pct", 12.34))
+    check("Fingerabdruck hängt an Wert, Ticker, Tag, Feld, Datei",
+          len({fp, tc.known_fp("export", "AAA", "01.12.2026", "max_gain_pct", 12.35),
+               tc.known_fp("export", "AAB", "01.12.2026", "max_gain_pct", 12.34),
+               tc.known_fp("export", "AAA", "02.12.2026", "max_gain_pct", 12.34),
+               tc.known_fp("export", "AAA", "01.12.2026", "max_drawdown_pct", 12.34),
+               tc.known_fp("exit_shadow", "AAA", "01.12.2026", "max_gain_pct", 12.34)}) == 6)
+    check("kein Wert → kein Fingerabdruck", tc.known_fp("export", "AAA", "01.12.2026", "max_gain_pct", None) is None)
+    with tempfile.TemporaryDirectory() as t:
+        p = pathlib.Path(t) / "k.json"
+
+        def load(e):
+            p.write_text(json.dumps({"eintraege": [e]}))
+            return tc.load_known(p)
+        check("gültiger blinder Eintrag wird geladen", len(load(_blind(fp))) == 1)
+        check("blind mit Klartext-Wert greift nicht", load(_blind(fp, alt=12.34)) == [] and load(_blind(fp, vergleich=1.0)) == [])
+        check("blind für anderes Feld greift nicht", load(_blind(fp, feld="return_5d")) == [])
+        check("blind mit kaputtem Fingerabdruck greift nicht",
+              load(_blind("abc")) == [] and load(_blind("Z" * 64)) == [] and load(_blind(None)) == [])
+        check("blind ohne Grund / Verweis / Datum greift nicht",
+              load(_blind(fp, grund="")) == [] and load(_blind(fp, verweis="")) == []
+              and load(_blind(fp, entscheid_datum=None)) == [])
+        k = load(_blind(fp))
+    d0 = {"datei": "export", "ticker": "AAA", "date": "01.12.2026", "feld": "max_gain_pct",
+          "alt": 12.34, "neu": 15.0, "klasse": "abweichung"}
+    r = tc.apply_known([d0], k, TOL)[0]
+    check("gespeicherter Wert unverändert → bekannt + Verweis + Kennzeichen",
+          r["klasse"] == "bekannt" and r["verweis"] == "Test" and r.get("bekannt_blind") is True, r)
+    check("Vergleichswert wird nicht geprüft (bewusste Grenze)",
+          tc.apply_known([dict(d0, neu=99.0)], k, TOL)[0]["klasse"] == "bekannt")
+    check("gespeicherter Wert geändert (12,35) → abweichung",
+          tc.apply_known([dict(d0, alt=12.35)], k, TOL)[0]["klasse"] == "abweichung")
+    check("gespeicherter Wert fehlt → abweichung",
+          tc.apply_known([dict(d0, alt=None)], k, TOL)[0]["klasse"] == "abweichung")
+    check("anderer Ticker / Tag / Feld → abweichung",
+          all(tc.apply_known([dict(d0, **kw)], k, TOL)[0]["klasse"] == "abweichung"
+              for kw in ({"ticker": "AAB"}, {"date": "02.12.2026"}, {"feld": "max_drawdown_pct"})))
+    check("neu_adjustiert bleibt", tc.apply_known([dict(d0, klasse="neu_adjustiert")], k, TOL)[0]["klasse"] == "neu_adjustiert")
+    check("Eingabe unverändert (pure)", d0["klasse"] == "abweichung" and "bekannt_blind" not in d0)
+    # Die zwei echten Einträge: Fingerabdruck passt zur Export-Zeile. Der Wert wird nur
+    # gehasht, nie ausgegeben (Blindfenster 1).
+    real = [e for e in _known() if e.get("blind") is True]
+    check("genau ADTN 03.12.2026 und FLWS 04.12.2026, nur max_gain_pct",
+          {(e["datei"], e["ticker"], e["date"], e["feld"]) for e in real}
+          == {("export", "ADTN", "03.12.2026", "max_gain_pct"), ("export", "FLWS", "04.12.2026", "max_gain_pct")})
+    exp = {}
+    for line in (ROOT / "matured_backtest_export.jsonl").read_text(encoding="utf-8").splitlines():
+        try:
+            row = json.loads(line)
+        except ValueError:
+            continue
+        key = (row.get("ticker"), row.get("date"))
+        if key in {("ADTN", "03.12.2026"), ("FLWS", "04.12.2026")}:
+            exp.setdefault(key, []).append(row)
+    check("je genau eine Export-Zeile", all(len(v) == 1 for v in exp.values()) and len(exp) == 2,
+          {k: len(v) for k, v in exp.items()})
+    for e in real:
+        row = exp.get((e["ticker"], e["date"]), [{}])[0]
+        check(f"Fingerabdruck {e['ticker']} passt zum gespeicherten Wert (Wert nicht ausgegeben)",
+              tc.known_fp("export", e["ticker"], e["date"], e["feld"], row.get(e["feld"])) == e["alt_fp"])
+        dev = {"datei": "export", "ticker": e["ticker"], "date": e["date"], "feld": e["feld"],
+               "alt": row.get(e["feld"]), "neu": 0.0, "klasse": "abweichung"}
+        check(f"  {e['ticker']}: echte Zeile → bekannt", tc.apply_known([dev], _known(), TOL)[0]["klasse"] == "bekannt")
+    devs = [{"datei": "export", "ticker": e["ticker"], "date": e["date"], "feld": e["feld"],
+             "alt": exp[(e["ticker"], e["date"])][0].get(e["feld"]), "neu": 0.0, "klasse": "abweichung"} for e in real]
+    cls = tc.apply_known(devs, _known(), TOL)
+    res, dl = _s16([_line("2026-12-28T04:00:00Z", cls), _line("2026-12-29T04:36:18Z", cls)])
+    check("nur diese zwei, zwei Läufe in Folge → kein S16-Fail", res == [], res)
+    check("Digest-Zeile: 2 bekannt (geprüft), 0 Abweichung", "2 bekannt (geprüft)" in dl and "0 Abweichung" in dl, dl)
 
 
 def test_end_to_end():
@@ -246,7 +307,7 @@ def test_kuerzung_behaelt_echte():
 
 
 def main() -> int:
-    for fn in (test_list, test_apply, test_real_8, test_kpti, test_plce, test_end_to_end,
+    for fn in (test_list, test_apply, test_real_8, test_entfernt, test_blind, test_end_to_end,
                test_kuerzung_behaelt_echte):
         fn()
     print()
