@@ -72,6 +72,7 @@ Aufruf: ``python scripts/truth_check.py`` (``--now ISO`` für Determinismus,
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import os
@@ -101,6 +102,14 @@ UNKNOWN_REASONS = ("yahoo_fehler", "ausdruecklich_leer", "rate_limit")
 KNOWN_FILE = "truth_check_known.json"
 KNOWN_REQUIRED = ("datei", "ticker", "date", "feld", "alt", "vergleich",
                   "grund", "verweis", "entscheid_datum")
+# Blinder Eintrag (Easy-Entscheid 29.12.2026): für Zeilen im Blindfenster dürfen
+# die Werte nicht angesehen werden. Statt ``alt``/``vergleich`` trägt der Eintrag
+# ``alt_fp`` = Fingerabdruck des GESPEICHERTEN Werts (``known_fp``). Er greift nur,
+# solange der gespeicherte Wert unverändert ist; der Vergleichswert wird NICHT
+# geprüft (bewusste Grenze). Nur für ``KNOWN_BLIND_FIELDS``.
+KNOWN_BLIND_REQUIRED = ("datei", "ticker", "date", "feld", "alt_fp",
+                        "grund", "verweis", "entscheid_datum")
+KNOWN_BLIND_FIELDS = ("max_gain_pct", "max_drawdown_pct")
 
 RETURN_FIELDS = tuple(
     f for w in WINDOWS
@@ -671,6 +680,16 @@ def fetch_all(tickers: list[str], starts: dict, end: date, fetch_fn, *, workers:
 
 
 # ── Dateien (nur lesend) + State/Log (einzige Schreibziele) ──────────────────
+def known_fp(datei, ticker, date, feld, alt) -> str | None:
+    """Fingerabdruck eines gespeicherten Werts (SHA-256 über Schlüssel + Wert).
+    Pure; ``None`` wenn der Wert keine endliche Zahl ist."""
+    v = _num(alt)
+    if v is None:
+        return None
+    raw = f"{datei}|{ticker}|{date}|{feld}|{float(v)!r}"
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()
+
+
 def load_known(path: pathlib.Path) -> list:
     """Bekannte Fälle laden. Fail-safe: fehlende/kaputte Datei oder ein
     unvollständiger Eintrag → dieser Eintrag (bzw. alle) greift NICHT, die
@@ -684,7 +703,20 @@ def load_known(path: pathlib.Path) -> list:
         return []
     out = []
     for e in items:
-        if not isinstance(e, dict) or any(e.get(k) in (None, "") for k in KNOWN_REQUIRED):
+        if not isinstance(e, dict):
+            continue
+        if e.get("blind") is True:
+            # Blinder Eintrag: kein Klartext-Wert erlaubt, Fingerabdruck Pflicht.
+            if any(e.get(k) in (None, "") for k in KNOWN_BLIND_REQUIRED):
+                continue
+            if "alt" in e or "vergleich" in e or e.get("feld") not in KNOWN_BLIND_FIELDS:
+                continue
+            fp = str(e.get("alt_fp"))
+            if len(fp) != 64 or any(c not in "0123456789abcdef" for c in fp):
+                continue
+            out.append(e)
+            continue
+        if any(e.get(k) in (None, "") for k in KNOWN_REQUIRED):
             continue
         if _num(e.get("alt")) is None or _num(e.get("vergleich")) is None:
             continue
@@ -708,6 +740,13 @@ def apply_known(devs: list, known: list, tol: float) -> list:
     for d in devs:
         e = idx.get((d.get("datei"), d.get("ticker"), d.get("date"), d.get("feld")))
         a, n = _num(d.get("alt")), _num(d.get("neu"))
+        if e is not None and e.get("blind") is True:
+            if (d.get("klasse") == "abweichung" and a is not None
+                    and known_fp(d.get("datei"), d.get("ticker"), d.get("date"),
+                                 d.get("feld"), a) == e["alt_fp"]):
+                d = dict(d, klasse="bekannt", verweis=e["verweis"], bekannt_blind=True)
+            out.append(d)
+            continue
         if (d.get("klasse") == "abweichung" and e is not None and a is not None and n is not None
                 and _close(a, float(e["alt"]))
                 and _close(n, float(e["vergleich"]))):
