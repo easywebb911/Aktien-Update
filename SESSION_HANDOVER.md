@@ -155,6 +155,12 @@ Anker.
 
 *(Einträge ab 17.11.2026 kommen aus `handover_eintraege/` (eine Datei je PR), neueste zuerst; ältere Einträge stehen darunter.)*
 
+### 29.12.2026 — Wahrheits-Abgleich: blinde „bekannt“-Einträge für ADTN/FLWS, PLCE/KPTI entfernt
+- `#818` (Branch `claude/s16-bekannt-blind-q4w8`): Easy-Entscheid 29.12.2026. Anlass: Digest 29.12. täglich S16 crit „dieselbe Abweichung in 2 Läufen“ durch ADTN 03.12.2026 und FLWS 04.12.2026 (`max_gain_pct`; Tag 10 vor dem endgültigen Schluss gelesen, Ursache seit #814 behoben, Export-Zeilen bleiben).
+- Neu in `scripts/truth_check.py`: blinder Eintrag in `truth_check_known.json` (`"blind": true`, `alt_fp` = Fingerabdruck des gespeicherten Werts über `known_fp`, nur `max_gain_pct`/`max_drawdown_pct`). Greift nur bei unverändertem gespeichertem Wert; der Vergleichswert wird nicht geprüft (bewusste Grenze, im Hinweis der Datei und in CLAUDE.md benannt). Werte der zwei Zeilen wurden nicht angesehen, nur gehasht.
+- `truth_check_known.json`: 36 überholte Einträge für PLCE und KPTI entfernt (der Lauf 29.12. 04:36 UTC meldet diese 20 Zeilen als „Einstiegstag fehlt“, „bekannt“ fiel von 23 auf 3); 2 blinde Einträge neu; 5 Einträge gesamt.
+- Tests `scripts/mock_test_truth_check_known.py` (Fingerabdruck, Fail-safe, echte Zeilen, kein S16-Fail bei zwei Läufen in Folge). open_items: Nachträge in `truth-check-einstiegstag-fehlt` (bleibt beobachtet wegen zweier offener Grenzen), `rolling-tag10-nicht-endgueltig` und `kpti-ohne-kursdaten`. Beleg im echten Lauf steht aus: nächster Abgleich nach dem Merge (erwartet 0 Abweichung, 5 bekannt). Kein Score-/Filter-/Anzeige-Effekt. Rückweg: Revert (dann wieder täglich rot).
+
 ### 27.12.2026 — Suchfeld 1 und Pool-Schatten 1: Regeln festgeschrieben (nichts gerechnet)
 - `#817` (Branch `claude/suchfeld-1-regeln-k7d3`): Easy-Entscheid 27.12.2026. Neuer Regeltext `docs/suchfeld_1_regeln.md` nach §7·0b: gemeinsames Ziel (Kauf Eröffnung Tag 1, Verkauf Schluss Tag 10, netto 4 % Kosten; Treffer ≥ 20 % nur Nebenzahl), gemeinsame Rechnung (Zählung zuerst, Tages-Median, 95-%-Bereich über ganze Tage, Hälften-Regel) und neun ausformulierte Regeln.
 - Pool-Schatten 1 belegt 7 von 10 (DTC, Short-Zunahme, Kurz-Momentum bei hohem Umsatz, Nähe 52-Wochen-Hoch, viele Shorts/wenig Institutionelle, Lotterie, relatives Volumen); Suchfeld 1 belegt 4 von 10 (Setup und KI, gute Zahlen bei Short-Druck, Entry × Treffer-Score reserviert, Verwässerung vorgemerkt). Vorn stehen die Prüfungen, ob der Score für die Rendite falsch herum zeigt.
