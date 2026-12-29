@@ -1,21 +1,21 @@
 {
-  "updated": "2026-12-29T16:02:53.386611+01:00",
+  "updated": "2026-12-29T19:01:32.047452+01:00",
   "run_info": {
     "tickers_checked": 12,
-    "signals_active": 0,
+    "signals_active": 1,
     "alerts_sent": 0,
-    "elapsed_s": 8.9,
+    "elapsed_s": 14.2,
     "market_phase": "Regulär"
   },
   "signals": {
     "AMC": {
       "score": 10,
       "confidence": 17,
-      "drivers": "UOA Call/Put 4.0×",
-      "price": 3.78,
+      "drivers": "UOA Call/Put 13.4×",
+      "price": 3.81,
       "chg_pct": -0.13,
-      "rvol_4d": 0.05,
-      "rvol_20d": 0.05,
+      "rvol_4d": 0.4,
+      "rvol_20d": 0.36,
       "earnings": "in 56 Tagen (23.02.2027)",
       "fda_date": null,
       "upcoming_event": null,
@@ -26,19 +26,19 @@
       "ki_sentiment_source": "keyword",
       "uoa_score": 10,
       "uoa_drivers": [
-        "UOA Call/Put 4.0×"
+        "UOA Call/Put 13.4×"
       ],
-      "uoa_atm_ratio": 0.04601605261449927,
-      "uoa_cp_ratio": 4.033500837520938
+      "uoa_atm_ratio": 0.12978387382904616,
+      "uoa_cp_ratio": 13.353166986564299
     },
     "BKKT": {
       "score": 35,
       "confidence": 33,
-      "drivers": "Spanne 11.0% + SEC 8-K + UOA Call/Put 5.0×",
-      "price": 2.22,
-      "chg_pct": 0.0,
-      "rvol_4d": 0.16,
-      "rvol_20d": 0.16,
+      "drivers": "Spanne 11.7% + SEC 8-K + UOA Call/Put 3.6×",
+      "price": 2.09,
+      "chg_pct": -0.24,
+      "rvol_4d": 0.36,
+      "rvol_20d": 0.36,
       "earnings": "in 76 Tagen (15.03.2027)",
       "fda_date": null,
       "upcoming_event": null,
@@ -49,19 +49,19 @@
       "ki_sentiment_source": "keyword",
       "uoa_score": 10,
       "uoa_drivers": [
-        "UOA Call/Put 5.0×"
+        "UOA Call/Put 3.6×"
       ],
-      "uoa_atm_ratio": 0.011516314779270634,
-      "uoa_cp_ratio": 5.0
+      "uoa_atm_ratio": 0.01727447216890595,
+      "uoa_cp_ratio": 3.5714285714285716
     },
     "EOSE": {
       "score": 20,
       "confidence": 33,
-      "drivers": "Spanne 11.8% + UOA Call/Put 38.3×",
-      "price": 1.97,
-      "chg_pct": -0.02,
-      "rvol_4d": 0.17,
-      "rvol_20d": 0.22,
+      "drivers": "Spanne 14.6% + UOA Call/Put 44.9×",
+      "price": 1.77,
+      "chg_pct": -0.28,
+      "rvol_4d": 0.68,
+      "rvol_20d": 0.87,
       "earnings": "in 58 Tagen (25.02.2027)",
       "fda_date": null,
       "upcoming_event": null,
@@ -72,19 +72,19 @@
       "ki_sentiment_source": "keyword",
       "uoa_score": 10,
       "uoa_drivers": [
-        "UOA Call/Put 38.3×"
+        "UOA Call/Put 44.9×"
       ],
-      "uoa_atm_ratio": 0.8896506692784851,
-      "uoa_cp_ratio": 38.27272727272727
+      "uoa_atm_ratio": null,
+      "uoa_cp_ratio": 44.888888888888886
     },
     "FLWS": {
       "score": 18,
       "confidence": 33,
       "drivers": "Spanne 8.0% + Earnings in 37d",
-      "price": 1.59,
-      "chg_pct": 0.0,
-      "rvol_4d": 0.2,
-      "rvol_20d": 0.14,
+      "price": 1.53,
+      "chg_pct": 0.33,
+      "rvol_4d": 0.67,
+      "rvol_20d": 0.45,
       "earnings": "in 37 Tagen (04.02.2027)",
       "fda_date": null,
       "upcoming_event": null,
@@ -99,13 +99,13 @@
       "uoa_cp_ratio": null
     },
     "GEMI": {
-      "score": 66,
+      "score": 88,
       "confidence": 70,
-      "drivers": "Volumen 2.3× + Spanne 19.2% + News: short interest + SEC Form 4 + UOA Call/Put 9.9×",
-      "price": 1.66,
-      "chg_pct": -0.04,
-      "rvol_4d": 2.26,
-      "rvol_20d": 1.59,
+      "drivers": "Volumen 4.7× + ⚡ Extremes Volumen 4.7×+ + Spanne 19.2% + News: short interest + SEC Form 4 + UOA Call/Put 11.1×",
+      "price": 1.51,
+      "chg_pct": 0.33,
+      "rvol_4d": 4.67,
+      "rvol_20d": 3.28,
       "earnings": "in 79 Tagen (18.03.2027)",
       "fda_date": null,
       "upcoming_event": null,
@@ -116,19 +116,21 @@
       "ki_sentiment_source": "keyword",
       "uoa_score": 10,
       "uoa_drivers": [
-        "UOA Call/Put 9.9×"
+        "UOA Call/Put 11.1×"
       ],
-      "uoa_atm_ratio": 0.12048192771084337,
-      "uoa_cp_ratio": 9.866666666666667
+      "uoa_atm_ratio": 0.7951807228915663,
+      "uoa_cp_ratio": 11.128205128205128,
+      "push_silenced": true,
+      "silenced_reason": "+22% 2T"
     },
     "METC": {
       "score": 10,
       "confidence": 17,
-      "drivers": "Spanne 5.3%",
-      "price": 7.38,
+      "drivers": "Spanne 9.0%",
+      "price": 7.0,
       "chg_pct": 0.0,
-      "rvol_4d": 0.07,
-      "rvol_20d": 0.09,
+      "rvol_4d": 0.28,
+      "rvol_20d": 0.33,
       "earnings": "in 57 Tagen (24.02.2027)",
       "fda_date": null,
       "upcoming_event": null,
@@ -139,25 +141,25 @@
       "ki_sentiment_source": "keyword",
       "uoa_score": 0,
       "uoa_drivers": [],
-      "uoa_atm_ratio": 0.27527405602923266,
-      "uoa_cp_ratio": 1.3868986693961105
+      "uoa_atm_ratio": 0.03537981269510926,
+      "uoa_cp_ratio": 1.3406593406593406
     },
     "NGNE": {
-      "score": 43,
-      "confidence": 33,
-      "drivers": "News-KI 8/30: Inducement grants and analyst price targets are routine corporate events with no short squeeze indicators like high shor + FINRA Short-Vol 100% + UOA Call/Put 2.9×",
-      "price": 19.11,
-      "chg_pct": 0.0,
-      "rvol_4d": 0.03,
-      "rvol_20d": 0.02,
+      "score": 60,
+      "confidence": 70,
+      "drivers": "Spanne 6.8% + News: short interest + FINRA Short-Vol 100% + UOA Call/Put 2.9×",
+      "price": 18.28,
+      "chg_pct": 0.03,
+      "rvol_4d": 0.2,
+      "rvol_20d": 0.13,
       "earnings": "in 85 Tagen (24.03.2027)",
       "fda_date": null,
       "upcoming_event": null,
       "insider_buy": false,
       "stocktwits": null,
       "combo_mult": 1.0,
-      "active_triggers": 0,
-      "ki_sentiment_source": "llm",
+      "active_triggers": 1,
+      "ki_sentiment_source": "keyword",
       "uoa_score": 10,
       "uoa_drivers": [
         "UOA Call/Put 2.9×"
@@ -169,10 +171,10 @@
       "score": 0,
       "confidence": 0,
       "drivers": "",
-      "price": 1.96,
-      "chg_pct": -0.26,
-      "rvol_4d": 0.14,
-      "rvol_20d": 0.09,
+      "price": 1.9,
+      "chg_pct": 0.0,
+      "rvol_4d": 0.0,
+      "rvol_20d": null,
       "earnings": "in 58 Tagen (25.02.2027)",
       "fda_date": null,
       "upcoming_event": null,
@@ -183,17 +185,17 @@
       "ki_sentiment_source": "keyword",
       "uoa_score": 0,
       "uoa_drivers": [],
-      "uoa_atm_ratio": 0.018292682926829267,
-      "uoa_cp_ratio": 0.3142329020332717
+      "uoa_atm_ratio": 0.019817073170731708,
+      "uoa_cp_ratio": 0.06846846846846846
     },
     "QUBT": {
       "score": 20,
       "confidence": 33,
-      "drivers": "Spanne 5.3% + UOA Call/Put 8.4×",
-      "price": 5.64,
+      "drivers": "Spanne 6.8% + UOA Call/Put 2.2×",
+      "price": 5.3,
       "chg_pct": 0.09,
-      "rvol_4d": 0.39,
-      "rvol_20d": 0.25,
+      "rvol_4d": 0.86,
+      "rvol_20d": 0.54,
       "earnings": "in 62 Tagen (01.03.2027)",
       "fda_date": null,
       "upcoming_event": null,
@@ -204,19 +206,19 @@
       "ki_sentiment_source": "keyword",
       "uoa_score": 10,
       "uoa_drivers": [
-        "UOA Call/Put 8.4×"
+        "UOA Call/Put 2.2×"
       ],
-      "uoa_atm_ratio": 0.8282828282828283,
-      "uoa_cp_ratio": 8.365671641791044
+      "uoa_atm_ratio": 2.5220700152207,
+      "uoa_cp_ratio": 2.23993471164309
     },
     "UAA": {
       "score": 58,
       "confidence": 33,
-      "drivers": "News: insider buying + Earnings in 37d + FINRA Short-Vol 63% + SEC Form 4 + UOA Call/Put 3.7×",
+      "drivers": "News: insider buying + Earnings in 37d + FINRA Short-Vol 63% + SEC Form 4 + UOA Call/Put 22.6×",
       "price": 4.43,
       "chg_pct": -0.11,
-      "rvol_4d": 0.07,
-      "rvol_20d": 0.08,
+      "rvol_4d": 0.46,
+      "rvol_20d": 0.51,
       "earnings": "in 37 Tagen (04.02.2027)",
       "fda_date": null,
       "upcoming_event": null,
@@ -227,19 +229,19 @@
       "ki_sentiment_source": "keyword",
       "uoa_score": 10,
       "uoa_drivers": [
-        "UOA Call/Put 3.7×"
+        "UOA Call/Put 22.6×"
       ],
-      "uoa_atm_ratio": 0.00337126000842815,
-      "uoa_cp_ratio": 3.650190114068441
+      "uoa_atm_ratio": 0.012220817530552043,
+      "uoa_cp_ratio": 22.62857142857143
     },
     "VEEA": {
       "score": 25,
       "confidence": 33,
-      "drivers": "Spanne 9.5% + News: merger",
-      "price": 2.42,
-      "chg_pct": 0.0,
-      "rvol_4d": 0.22,
-      "rvol_20d": 0.01,
+      "drivers": "Spanne 14.0% + News: merger",
+      "price": 2.28,
+      "chg_pct": -0.0,
+      "rvol_4d": 1.12,
+      "rvol_20d": 0.07,
       "earnings": null,
       "fda_date": null,
       "upcoming_event": null,
@@ -256,11 +258,11 @@
     "VELO": {
       "score": 35,
       "confidence": 33,
-      "drivers": "Spanne 20.4% + SEC 8-K + UOA Call/Put 5.2×",
-      "price": 3.32,
-      "chg_pct": 0.15,
-      "rvol_4d": 0.35,
-      "rvol_20d": 0.41,
+      "drivers": "Spanne 21.1% + SEC 8-K + UOA Call/Put 26.6×",
+      "price": 3.12,
+      "chg_pct": -0.14,
+      "rvol_4d": 1.03,
+      "rvol_20d": 1.21,
       "earnings": "in 84 Tagen (23.03.2027)",
       "fda_date": null,
       "upcoming_event": null,
@@ -271,10 +273,10 @@
       "ki_sentiment_source": "keyword",
       "uoa_score": 10,
       "uoa_drivers": [
-        "UOA Call/Put 5.2×"
+        "UOA Call/Put 26.6×"
       ],
-      "uoa_atm_ratio": 0.07971014492753623,
-      "uoa_cp_ratio": 5.25
+      "uoa_atm_ratio": 0.19782608695652174,
+      "uoa_cp_ratio": 26.58823529411765
     }
   }
 }
