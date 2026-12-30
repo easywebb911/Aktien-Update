@@ -195,3 +195,4 @@
 {"run_ts": "2026-12-30T02:11:35Z", "run_phase": "ki_agent_tick", "schema_v": 1, "state_fails": [], "provider_fails": []}
 {"run_ts": "2026-12-30T06:29:06Z", "run_phase": "ki_agent_tick", "schema_v": 1, "state_fails": [], "provider_fails": []}
 {"run_ts": "2026-12-30T14:21:39Z", "run_phase": "premarket", "schema_v": 1, "state_fails": [{"id": "S17", "severity": "warn", "detail": "Export-Plausibilität: 1 Zeile(n) mit entry_price ≠ Schluss D (outcome_path), 0 mit Datum an einem Nicht-Handelstag (Preis geprüft 1002, mit Kapitalmaßnahme 24, Altbestand Preis 55 / Datum 0) — nur Zählung, keine Werte"}], "provider_fails": []}
+{"run_ts": "2026-12-30T14:22:30Z", "run_phase": "ki_agent_tick", "schema_v": 1, "state_fails": [], "provider_fails": []}

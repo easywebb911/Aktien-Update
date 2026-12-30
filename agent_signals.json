@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-30T07:29:03.271478+01:00",
+  "updated": "2026-12-30T15:22:25.750057+01:00",
   "run_info": {
     "tickers_checked": 12,
     "signals_active": 1,
     "alerts_sent": 0,
-    "elapsed_s": 17.1,
-    "market_phase": "Geschlossen"
+    "elapsed_s": 8.8,
+    "market_phase": "Pre-Market"
   },
   "signals": {
     "ABEO": {
@@ -162,7 +162,7 @@
     "SHOE": {
       "score": 43,
       "confidence": 70,
-      "drivers": "Volumen 1.5× + Spanne 6.7% + News-KI 8/30: Store closures and shopper alienation indicate fundamental weakness, while dividend/buyback suggest management confidenc + UOA Call/Put 5.3×",
+      "drivers": "Volumen 1.5× + Spanne 6.7% + News-KI 8/30: Store closures and admitted customer alienation suggest weak fundamentals and declining business, making a short squeeze + UOA Call/Put 5.3×",
       "price": 12.61,
       "chg_pct": -0.0,
       "rvol_4d": 1.53,
@@ -206,9 +206,9 @@
       "uoa_cp_ratio": 2.190919674039581
     },
     "VEEA": {
-      "score": 44,
+      "score": 33,
       "confidence": 70,
-      "drivers": "Volumen 2.5× + Spanne 19.9% + News: merger",
+      "drivers": "Volumen 2.5× + Spanne 19.9% + News-KI 8/30: Positive commercialization news lacks evidence of significant short interest, high float limitation, or catalyst for for",
       "price": 2.12,
       "chg_pct": -0.0,
       "rvol_4d": 2.53,
@@ -218,18 +218,18 @@
       "upcoming_event": null,
       "insider_buy": false,
       "stocktwits": null,
-      "combo_mult": 1.1,
-      "active_triggers": 2,
-      "ki_sentiment_source": "keyword",
+      "combo_mult": 1.0,
+      "active_triggers": 1,
+      "ki_sentiment_source": "llm",
       "uoa_score": 0,
       "uoa_drivers": [],
       "uoa_atm_ratio": null,
       "uoa_cp_ratio": null
     },
     "VELO": {
-      "score": 35,
+      "score": 20,
       "confidence": 33,
-      "drivers": "Spanne 21.2% + SEC 8-K + UOA Call/Put 33.8×",
+      "drivers": "Spanne 21.2% + UOA Call/Put 33.8×",
       "price": 3.15,
       "chg_pct": 0.16,
       "rvol_4d": 1.42,
@@ -240,7 +240,7 @@
       "insider_buy": false,
       "stocktwits": null,
       "combo_mult": 1.0,
-      "active_triggers": 1,
+      "active_triggers": 0,
       "ki_sentiment_source": "keyword",
       "uoa_score": 10,
       "uoa_drivers": [
@@ -250,9 +250,9 @@
       "uoa_cp_ratio": 33.76470588235294
     },
     "XPOF": {
-      "score": 20,
+      "score": 28,
       "confidence": 33,
-      "drivers": "Spanne 5.8% + UOA Call/Put 3.5×",
+      "drivers": "Spanne 5.8% + News-KI 8/30: Take-private proposal suggests low stock price and potential shareholder activism, but low short interest in fitness sec + UOA Call/Put 3.5×",
       "price": 4.74,
       "chg_pct": -0.0,
       "rvol_4d": 1.15,
@@ -264,7 +264,7 @@
       "stocktwits": null,
       "combo_mult": 1.0,
       "active_triggers": 0,
-      "ki_sentiment_source": "keyword",
+      "ki_sentiment_source": "llm",
       "uoa_score": 10,
       "uoa_drivers": [
         "UOA Call/Put 3.5×"
