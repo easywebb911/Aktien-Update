@@ -1,5 +1,5 @@
 {
-  "last_run": "2026-12-30T00:39:33.354824+01:00",
+  "last_run": "2026-12-30T03:11:35.961888+01:00",
   "cooldowns": {
     "anomaly_score_jump_XRX": "2026-05-03T18:47:15.315486+02:00",
     "anomaly_uoa_extreme_TDOC": "2026-05-04T13:47:00.365949+02:00",
@@ -1314,18 +1314,18 @@
     }
   ],
   "prev_conviction_scores": {
-    "METC": 62.0,
-    "FLWS": 60.0,
-    "PCT": 65.0,
-    "UAA": 58.0,
-    "BKKT": 57.0,
-    "EOSE": 43.0,
-    "NGNE": 71.0,
-    "QUBT": 56.0,
-    "GEMI": 56.0,
-    "VELO": 32.0,
-    "VEEA": 12.0,
-    "AMC": 11.0
+    "GEMI": 68.0,
+    "RC": 71.0,
+    "PCT": 84.0,
+    "XPOF": 76.0,
+    "SHOE": 59.0,
+    "KREF": 65.0,
+    "CURV": 72.0,
+    "VELO": 37.0,
+    "SOUN": 65.0,
+    "ABEO": 64.0,
+    "AMC": 13.0,
+    "VEEA": 11.0
   },
   "exit_cooldowns": {
     "exitp2_warning_AMC": "2026-05-18T14:48:43.872687+02:00",
