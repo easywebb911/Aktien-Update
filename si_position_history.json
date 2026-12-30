@@ -11301,6 +11301,12 @@
       "shares_short": 9829302,
       "short_pct_float": 44.65,
       "pub_date": "2026-12-09"
+    },
+    {
+      "settlement_date": "2026-12-15",
+      "shares_short": 9451082,
+      "short_pct_float": 42.93,
+      "pub_date": "2026-12-24"
     }
   ],
   "DFSC": [
@@ -14157,6 +14163,12 @@
       "shares_short": 8923840,
       "short_pct_float": 17.1,
       "pub_date": "2026-11-24"
+    },
+    {
+      "settlement_date": "2026-12-15",
+      "shares_short": 9383463,
+      "short_pct_float": 17.98,
+      "pub_date": "2026-12-24"
     }
   ],
   "PRLD": [
@@ -15854,6 +15866,21 @@
       "settlement_date": "2026-12-15",
       "shares_short": 13199507,
       "short_pct_float": 15.43,
+      "pub_date": "2026-12-24"
+    }
+  ],
+  "RC": [
+    {
+      "settlement_date": "2026-11-13",
+      "shares_short": 2024625,
+      "short_pct_float": null,
+      "pub_date": "2026-11-24",
+      "seeded": true
+    },
+    {
+      "settlement_date": "2026-12-15",
+      "shares_short": 2474925,
+      "short_pct_float": 15.95,
       "pub_date": "2026-12-24"
     }
   ]

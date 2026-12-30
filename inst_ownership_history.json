@@ -6635,6 +6635,11 @@
       "date": "2026-12-28",
       "inst_ownership": 0.93609,
       "insider_ownership": 0.34458
+    },
+    {
+      "date": "2026-12-29",
+      "inst_ownership": 0.93613,
+      "insider_ownership": 0.34458
     }
   ],
   "KYTX": [
@@ -11582,6 +11587,11 @@
     {
       "date": "2026-12-15",
       "inst_ownership": 1.0787001,
+      "insider_ownership": 0.06559
+    },
+    {
+      "date": "2026-12-29",
+      "inst_ownership": 1.06479,
       "insider_ownership": 0.06559
     }
   ],
@@ -17472,6 +17482,11 @@
       "date": "2026-12-08",
       "inst_ownership": 0.80654997,
       "insider_ownership": 0.0468
+    },
+    {
+      "date": "2026-12-29",
+      "inst_ownership": 0.80723,
+      "insider_ownership": 0.04682
     }
   ],
   "PRLD": [
@@ -19076,6 +19091,13 @@
       "date": "2026-12-29",
       "inst_ownership": 0.76483,
       "insider_ownership": 0.092530005
+    }
+  ],
+  "RC": [
+    {
+      "date": "2026-12-29",
+      "inst_ownership": 0.58136004,
+      "insider_ownership": 0.1108
     }
   ]
 }

@@ -816,3 +816,10 @@
 {"date":"2026-12-29","ticker":"UAA","ts_utc":"2026-12-29T15:01:52.092724+00:00","found":false,"mentions":null,"mentions_24h_ago":null,"rank":null,"rank_24h_ago":null,"upvotes":null,"quelle":"apewisdom"}
 {"date":"2026-12-29","ticker":"VEEA","ts_utc":"2026-12-29T15:01:52.092732+00:00","found":false,"mentions":null,"mentions_24h_ago":null,"rank":null,"rank_24h_ago":null,"upvotes":null,"quelle":"apewisdom"}
 {"date":"2026-12-29","ticker":"VELO","ts_utc":"2026-12-29T15:01:52.092740+00:00","found":false,"mentions":null,"mentions_24h_ago":null,"rank":null,"rank_24h_ago":null,"upvotes":null,"quelle":"apewisdom"}
+{"date":"2026-12-29","ticker":"ABEO","ts_utc":"2026-12-30T02:10:07.064050+00:00","found":false,"mentions":null,"mentions_24h_ago":null,"rank":null,"rank_24h_ago":null,"upvotes":null,"quelle":"apewisdom"}
+{"date":"2026-12-29","ticker":"CURV","ts_utc":"2026-12-30T02:10:07.064092+00:00","found":false,"mentions":null,"mentions_24h_ago":null,"rank":null,"rank_24h_ago":null,"upvotes":null,"quelle":"apewisdom"}
+{"date":"2026-12-29","ticker":"KREF","ts_utc":"2026-12-30T02:10:07.064104+00:00","found":false,"mentions":null,"mentions_24h_ago":null,"rank":null,"rank_24h_ago":null,"upvotes":null,"quelle":"apewisdom"}
+{"date":"2026-12-29","ticker":"RC","ts_utc":"2026-12-30T02:10:07.064113+00:00","found":true,"mentions":4,"mentions_24h_ago":3,"rank":78,"rank_24h_ago":111,"upvotes":16,"quelle":"apewisdom"}
+{"date":"2026-12-29","ticker":"SHOE","ts_utc":"2026-12-30T02:10:07.064123+00:00","found":false,"mentions":null,"mentions_24h_ago":null,"rank":null,"rank_24h_ago":null,"upvotes":null,"quelle":"apewisdom"}
+{"date":"2026-12-29","ticker":"SOUN","ts_utc":"2026-12-30T02:10:07.064130+00:00","found":false,"mentions":null,"mentions_24h_ago":null,"rank":null,"rank_24h_ago":null,"upvotes":null,"quelle":"apewisdom"}
+{"date":"2026-12-29","ticker":"XPOF","ts_utc":"2026-12-30T02:10:07.064137+00:00","found":false,"mentions":null,"mentions_24h_ago":null,"rank":null,"rank_24h_ago":null,"upvotes":null,"quelle":"apewisdom"}

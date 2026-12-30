@@ -1367,6 +1367,15 @@
     "substrate": "none",
     "reason": "no_p249"
   },
+  "KREF": {
+    "qid": null,
+    "title": null,
+    "resolved_at": "2026-12-30T02:10:18Z",
+    "issuer_verified": false,
+    "company_name_at_resolve": "KKR Real Estate Finance Trust Inc.",
+    "substrate": "none",
+    "reason": "no_p249"
+  },
   "KSS": {
     "qid": "Q967265",
     "title": "Kohl's",
@@ -1853,6 +1862,15 @@
     "substrate": "none",
     "reason": "no_p249"
   },
+  "RC": {
+    "qid": null,
+    "title": null,
+    "resolved_at": "2026-12-30T02:10:18Z",
+    "issuer_verified": false,
+    "company_name_at_resolve": "Ready Capital Corporation",
+    "substrate": "none",
+    "reason": "no_p249"
+  },
   "REAL": {
     "qid": "Q65090792",
     "title": "The_RealReal",
@@ -2048,6 +2066,15 @@
     "resolved_at": "2026-08-10T20:08:55Z",
     "issuer_verified": true,
     "company_name_at_resolve": "Sohu.com Limited",
+    "substrate": "en",
+    "reason": null
+  },
+  "SOUN": {
+    "qid": "Q7564622",
+    "title": "SoundHound_AI",
+    "resolved_at": "2026-12-30T02:10:18Z",
+    "issuer_verified": true,
+    "company_name_at_resolve": "SoundHound AI, Inc.",
     "substrate": "en",
     "reason": null
   },
