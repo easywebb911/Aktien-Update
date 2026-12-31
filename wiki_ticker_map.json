@@ -2249,6 +2249,15 @@
     "substrate": "none",
     "reason": "no_p249"
   },
+  "UA": {
+    "qid": "Q2031485",
+    "title": "Under_Armour",
+    "resolved_at": "2026-12-31T01:54:52Z",
+    "issuer_verified": true,
+    "company_name_at_resolve": "Under Armour, Inc.",
+    "substrate": "en",
+    "reason": null
+  },
   "UAA": {
     "qid": "Q2031485",
     "title": "Under_Armour",
