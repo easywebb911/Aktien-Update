@@ -1,6 +1,6 @@
 {
- "export_lines_seen": 1700,
- "last_run_ts": "2026-12-30T03:23:21Z",
+ "export_lines_seen": 1710,
+ "last_run_ts": "2026-12-31T03:32:51Z",
  "recheck": [
   "export|DBI|08.12.2026",
   "export|FLWS|04.12.2026",
@@ -27,7 +27,7 @@
   "export|WEN|05.11.2026"
  ],
  "retry": [],
- "rotation_pos": 21,
+ "rotation_pos": 31,
  "schema_v": 1,
  "score_abgleich_abende": [
   "2026-11-17T04:09:37Z",
@@ -71,7 +71,8 @@
   "2026-12-24T01:48:50Z",
   "2026-12-25T01:43:54Z",
   "2026-12-26T01:39:49Z",
-  "2026-12-29T03:57:58Z"
+  "2026-12-29T03:57:58Z",
+  "2026-12-30T02:10:02Z"
  ],
  "shadow_checked": [
   "exit_shadow|AI|01.07.2026",
