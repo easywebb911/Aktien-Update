@@ -1,14 +1,16 @@
 {
-  "abruf_fehler_ticker": {},
+  "abruf_fehler_ticker": {
+    "yahoo_fehler": 1
+  },
   "davon_null_nach_grund": {},
   "erneut_versuchen": 0,
-  "geschrieben": 10,
-  "last_run_utc": "2026-12-30T20:26:19+00:00",
+  "geschrieben": 9,
+  "last_run_utc": "2026-12-31T20:41:09+00:00",
   "leer_vorgemerkt": {},
   "nicht_reif": 10,
   "pruefung_hoch_tief_abweichend": 0,
   "pruefung_nicht_moeglich": 0,
   "rate_limit_abbruch": false,
   "schema_v": 1,
-  "zeilen_gesamt": 523
+  "zeilen_gesamt": 532
 }
