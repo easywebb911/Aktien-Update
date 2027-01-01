@@ -1682,6 +1682,15 @@
     "substrate": "none",
     "reason": "no_p249"
   },
+  "OLN": {
+    "qid": "Q7086908",
+    "title": "Olin_Corporation",
+    "resolved_at": "2027-01-01T02:05:14Z",
+    "issuer_verified": true,
+    "company_name_at_resolve": "Olin Corporation",
+    "substrate": "en",
+    "reason": null
+  },
   "OPTU": {
     "qid": null,
     "title": null,
