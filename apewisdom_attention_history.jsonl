@@ -862,3 +862,15 @@
 {"date":"2026-12-31","ticker":"PLAY","ts_utc":"2027-01-01T02:05:02.957780+00:00","found":false,"mentions":null,"mentions_24h_ago":null,"rank":null,"rank_24h_ago":null,"upvotes":null,"quelle":"apewisdom"}
 {"date":"2026-12-31","ticker":"SPCE","ts_utc":"2027-01-01T02:05:02.957787+00:00","found":true,"mentions":1,"mentions_24h_ago":1,"rank":293,"rank_24h_ago":289,"upvotes":1,"quelle":"apewisdom"}
 {"date":"2026-12-31","ticker":"XPOF","ts_utc":"2027-01-01T02:05:02.957796+00:00","found":false,"mentions":null,"mentions_24h_ago":null,"rank":null,"rank_24h_ago":null,"upvotes":null,"quelle":"apewisdom"}
+{"date":"2027-01-01","ticker":"AMC","ts_utc":"2027-01-01T14:58:44.677885+00:00","found":true,"mentions":3,"mentions_24h_ago":1,"rank":89,"rank_24h_ago":516,"upvotes":4,"quelle":"apewisdom"}
+{"date":"2027-01-01","ticker":"CURV","ts_utc":"2027-01-01T14:58:44.677954+00:00","found":false,"mentions":null,"mentions_24h_ago":null,"rank":null,"rank_24h_ago":null,"upvotes":null,"quelle":"apewisdom"}
+{"date":"2027-01-01","ticker":"DMRC","ts_utc":"2027-01-01T14:58:44.677972+00:00","found":false,"mentions":null,"mentions_24h_ago":null,"rank":null,"rank_24h_ago":null,"upvotes":null,"quelle":"apewisdom"}
+{"date":"2027-01-01","ticker":"GRPN","ts_utc":"2027-01-01T14:58:44.677983+00:00","found":false,"mentions":null,"mentions_24h_ago":null,"rank":null,"rank_24h_ago":null,"upvotes":null,"quelle":"apewisdom"}
+{"date":"2027-01-01","ticker":"INDI","ts_utc":"2027-01-01T14:58:44.677991+00:00","found":false,"mentions":null,"mentions_24h_ago":null,"rank":null,"rank_24h_ago":null,"upvotes":null,"quelle":"apewisdom"}
+{"date":"2027-01-01","ticker":"LCID","ts_utc":"2027-01-01T14:58:44.677999+00:00","found":true,"mentions":1,"mentions_24h_ago":null,"rank":489,"rank_24h_ago":0,"upvotes":3,"quelle":"apewisdom"}
+{"date":"2027-01-01","ticker":"LZM","ts_utc":"2027-01-01T14:58:44.678009+00:00","found":false,"mentions":null,"mentions_24h_ago":null,"rank":null,"rank_24h_ago":null,"upvotes":null,"quelle":"apewisdom"}
+{"date":"2027-01-01","ticker":"OLN","ts_utc":"2027-01-01T14:58:44.678016+00:00","found":false,"mentions":null,"mentions_24h_ago":null,"rank":null,"rank_24h_ago":null,"upvotes":null,"quelle":"apewisdom"}
+{"date":"2027-01-01","ticker":"PLAY","ts_utc":"2027-01-01T14:58:44.678023+00:00","found":false,"mentions":null,"mentions_24h_ago":null,"rank":null,"rank_24h_ago":null,"upvotes":null,"quelle":"apewisdom"}
+{"date":"2027-01-01","ticker":"SPCE","ts_utc":"2027-01-01T14:58:44.678031+00:00","found":false,"mentions":null,"mentions_24h_ago":null,"rank":null,"rank_24h_ago":null,"upvotes":null,"quelle":"apewisdom"}
+{"date":"2027-01-01","ticker":"VEEA","ts_utc":"2027-01-01T14:58:44.678038+00:00","found":false,"mentions":null,"mentions_24h_ago":null,"rank":null,"rank_24h_ago":null,"upvotes":null,"quelle":"apewisdom"}
+{"date":"2027-01-01","ticker":"XPOF","ts_utc":"2027-01-01T14:58:44.678045+00:00","found":false,"mentions":null,"mentions_24h_ago":null,"rank":null,"rank_24h_ago":null,"upvotes":null,"quelle":"apewisdom"}
