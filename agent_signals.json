@@ -1,11 +1,11 @@
 {
-  "updated": "2027-01-01T18:25:51.996875+01:00",
+  "updated": "2027-01-02T00:38:47.444694+01:00",
   "run_info": {
     "tickers_checked": 12,
     "signals_active": 3,
     "alerts_sent": 0,
-    "elapsed_s": 8.6,
-    "market_phase": "Regulär"
+    "elapsed_s": 11.7,
+    "market_phase": "After-Hours"
   },
   "signals": {
     "AMC": {
@@ -76,9 +76,9 @@
       "uoa_cp_ratio": 8.767441860465116
     },
     "GRPN": {
-      "score": 0,
-      "confidence": 0,
-      "drivers": "",
+      "score": 12,
+      "confidence": 17,
+      "drivers": "News-KI 12/30: Negative price action and lack of short squeeze indicators; headlines show weakness rather than potential catalyst for f",
       "price": 14.04,
       "chg_pct": -0.0,
       "rvol_4d": 1.06,
@@ -89,28 +89,28 @@
       "insider_buy": false,
       "stocktwits": null,
       "combo_mult": 1.0,
-      "active_triggers": 0,
-      "ki_sentiment_source": "keyword",
+      "active_triggers": 1,
+      "ki_sentiment_source": "llm",
       "uoa_score": 0,
       "uoa_drivers": [],
       "uoa_atm_ratio": 0.04747681182204056,
       "uoa_cp_ratio": 1.6861826697892273
     },
     "INDI": {
-      "score": 35,
-      "confidence": 70,
-      "drivers": "Volumen 2.6× + Spanne 14.0% + UOA Call/Put 8.5×",
+      "score": 10,
+      "confidence": 17,
+      "drivers": "UOA Call/Put 8.5×",
       "price": 1.73,
       "chg_pct": 0.0,
-      "rvol_4d": 2.63,
-      "rvol_20d": 1.18,
+      "rvol_4d": 0.0,
+      "rvol_20d": null,
       "earnings": "in 48 Tagen (18.02.2027)",
       "fda_date": null,
       "upcoming_event": null,
       "insider_buy": false,
       "stocktwits": null,
       "combo_mult": 1.0,
-      "active_triggers": 1,
+      "active_triggers": 0,
       "ki_sentiment_source": "keyword",
       "uoa_score": 10,
       "uoa_drivers": [
@@ -120,9 +120,9 @@
       "uoa_cp_ratio": 8.523076923076923
     },
     "LCID": {
-      "score": 20,
+      "score": 28,
       "confidence": 33,
-      "drivers": "Spanne 7.9% + UOA Call/Put 12.2×",
+      "drivers": "Spanne 7.9% + News-KI 8/30: Massive stock decline with recall issues suggests fundamental problems rather than short-squeeze potential; lack of posi + UOA Call/Put 12.2×",
       "price": 2.82,
       "chg_pct": -0.0,
       "rvol_4d": 0.86,
@@ -134,7 +134,7 @@
       "stocktwits": null,
       "combo_mult": 1.0,
       "active_triggers": 0,
-      "ki_sentiment_source": "keyword",
+      "ki_sentiment_source": "llm",
       "uoa_score": 10,
       "uoa_drivers": [
         "UOA Call/Put 12.2×"
@@ -184,7 +184,7 @@
       "uoa_score": 0,
       "uoa_drivers": [],
       "uoa_atm_ratio": 1.1904761904761905,
-      "uoa_cp_ratio": 1.8960244648318043
+      "uoa_cp_ratio": 1.892966360856269
     },
     "PLAY": {
       "score": 75,
@@ -231,9 +231,9 @@
       "uoa_cp_ratio": 1.4109589041095891
     },
     "VEEA": {
-      "score": 85,
+      "score": 72,
       "confidence": 70,
-      "drivers": "Volumen 9.6× + 🚀 Massives Volumen 9.6×+ + Spanne 35.4% + SEC 8-K + News-KI 12/30: Positive business developments and partnerships, but no short-squeeze indicators (low float, high SI%, or technical cata",
+      "drivers": "Volumen 9.6× + 🚀 Massives Volumen 9.6×+ + Spanne 35.4% + News: merger",
       "price": 2.11,
       "chg_pct": -0.0,
       "rvol_4d": 9.56,
@@ -245,16 +245,16 @@
       "stocktwits": null,
       "combo_mult": 1.1,
       "active_triggers": 2,
-      "ki_sentiment_source": "llm",
+      "ki_sentiment_source": "keyword",
       "uoa_score": 0,
       "uoa_drivers": [],
       "uoa_atm_ratio": null,
       "uoa_cp_ratio": null
     },
     "XPOF": {
-      "score": 58,
+      "score": 50,
       "confidence": 70,
-      "drivers": "Volumen 2.1× + News-KI 8/30: Take-private proposal is negative for short-squeeze potential as it removes public float; positive industry growth forec + FINRA Short-Vol 100% + UOA Call/Put 3.9×",
+      "drivers": "Volumen 2.1× + FINRA Short-Vol 100% + UOA Call/Put 3.9×",
       "price": 4.89,
       "chg_pct": -0.0,
       "rvol_4d": 2.06,
@@ -266,7 +266,7 @@
       "stocktwits": null,
       "combo_mult": 1.0,
       "active_triggers": 1,
-      "ki_sentiment_source": "llm",
+      "ki_sentiment_source": "keyword",
       "uoa_score": 10,
       "uoa_drivers": [
         "UOA Call/Put 3.9×"
