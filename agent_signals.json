@@ -1,11 +1,11 @@
 {
-  "updated": "2027-01-02T00:38:47.444694+01:00",
+  "updated": "2027-01-02T03:12:51.207742+01:00",
   "run_info": {
     "tickers_checked": 12,
     "signals_active": 3,
     "alerts_sent": 0,
-    "elapsed_s": 11.7,
-    "market_phase": "After-Hours"
+    "elapsed_s": 9.8,
+    "market_phase": "Geschlossen"
   },
   "signals": {
     "AMC": {
@@ -76,9 +76,9 @@
       "uoa_cp_ratio": 8.767441860465116
     },
     "GRPN": {
-      "score": 12,
-      "confidence": 17,
-      "drivers": "News-KI 12/30: Negative price action and lack of short squeeze indicators; headlines show weakness rather than potential catalyst for f",
+      "score": 0,
+      "confidence": 0,
+      "drivers": "",
       "price": 14.04,
       "chg_pct": -0.0,
       "rvol_4d": 1.06,
@@ -89,28 +89,28 @@
       "insider_buy": false,
       "stocktwits": null,
       "combo_mult": 1.0,
-      "active_triggers": 1,
-      "ki_sentiment_source": "llm",
+      "active_triggers": 0,
+      "ki_sentiment_source": "keyword",
       "uoa_score": 0,
       "uoa_drivers": [],
       "uoa_atm_ratio": 0.04747681182204056,
       "uoa_cp_ratio": 1.6861826697892273
     },
     "INDI": {
-      "score": 10,
-      "confidence": 17,
-      "drivers": "UOA Call/Put 8.5×",
+      "score": 35,
+      "confidence": 70,
+      "drivers": "Volumen 2.6× + Spanne 14.0% + UOA Call/Put 8.5×",
       "price": 1.73,
       "chg_pct": 0.0,
-      "rvol_4d": 0.0,
-      "rvol_20d": null,
+      "rvol_4d": 2.63,
+      "rvol_20d": 1.18,
       "earnings": "in 48 Tagen (18.02.2027)",
       "fda_date": null,
       "upcoming_event": null,
       "insider_buy": false,
       "stocktwits": null,
       "combo_mult": 1.0,
-      "active_triggers": 0,
+      "active_triggers": 1,
       "ki_sentiment_source": "keyword",
       "uoa_score": 10,
       "uoa_drivers": [
@@ -122,7 +122,7 @@
     "LCID": {
       "score": 28,
       "confidence": 33,
-      "drivers": "Spanne 7.9% + News-KI 8/30: Massive stock decline with recall issues suggests fundamental problems rather than short-squeeze potential; lack of posi + UOA Call/Put 12.2×",
+      "drivers": "Spanne 7.9% + News-KI 8/30: Severe stock decline, negative delivery expectations, and major recall indicate fundamental weakness rather than short-s + UOA Call/Put 12.2×",
       "price": 2.82,
       "chg_pct": -0.0,
       "rvol_4d": 0.86,
@@ -184,12 +184,12 @@
       "uoa_score": 0,
       "uoa_drivers": [],
       "uoa_atm_ratio": 1.1904761904761905,
-      "uoa_cp_ratio": 1.892966360856269
+      "uoa_cp_ratio": 1.8960244648318043
     },
     "PLAY": {
       "score": 75,
       "confidence": 70,
-      "drivers": "Spanne 6.3% + News: squeeze, short squeeze + FINRA Short-Vol 79% + UOA Call/Put 2.7×",
+      "drivers": "Spanne 6.3% + News: short squeeze, squeeze + FINRA Short-Vol 79% + UOA Call/Put 2.7×",
       "price": 11.16,
       "chg_pct": -0.0,
       "rvol_4d": 0.96,
@@ -252,9 +252,9 @@
       "uoa_cp_ratio": null
     },
     "XPOF": {
-      "score": 50,
+      "score": 58,
       "confidence": 70,
-      "drivers": "Volumen 2.1× + FINRA Short-Vol 100% + UOA Call/Put 3.9×",
+      "drivers": "Volumen 2.1× + News-KI 8/30: Take-private proposal signals insider confidence but lacks high short interest metrics, minimal squeeze catalyst visibil + FINRA Short-Vol 100% + UOA Call/Put 3.9×",
       "price": 4.89,
       "chg_pct": -0.0,
       "rvol_4d": 2.06,
@@ -266,7 +266,7 @@
       "stocktwits": null,
       "combo_mult": 1.0,
       "active_triggers": 1,
-      "ki_sentiment_source": "keyword",
+      "ki_sentiment_source": "llm",
       "uoa_score": 10,
       "uoa_drivers": [
         "UOA Call/Put 3.9×"
